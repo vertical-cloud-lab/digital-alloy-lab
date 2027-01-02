@@ -1,0 +1,30 @@
+{
+ "slug": "diii-d-helicon-am-inconel-stripline-inner-conductor",
+ "piece": "split-11mm",
+ "scale": 1.0,
+ "tests": "the split of the stand-in conductor with the top of the quarter-wave stub, flat; thin flat conductors only",
+ "extent_mm": [
+  105.0,
+  47.0,
+  11.0
+ ],
+ "volume_mm3": 14111.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -55,
+  "x1": 50,
+  "y0": -23.5,
+  "y1": 23.5,
+  "z0": -7.0,
+  "z1": 4.5
+ }
+}

@@ -1,0 +1,113 @@
+slug: first-light-fusion-lpbf-tantalum-pressure-amplifier
+part: First Light Fusion LPBF tantalum pressure amplifier (grade D stand-in)
+catalog_id: first-light-fusion-lpbf-tantalum-pressure-amplifier
+generated_utc: '2026-12-17T22:08:50Z'
+fidelity:
+  grade: D
+  reason: the material, process and role are stated (S1, S2); no geometry is published, so the shape and every dimension
+    are plausible stand-ins.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ta
+sources:
+  S1:
+    title: First Light Fusion scales up its Pressure Amplifier production with additive manufacturing
+    org: First Light Fusion
+    date: '2025'
+    url: https://firstlightfusion.com/media/first-light-fusion-pressure-amplifier-production-additive-manufacturing/
+    license: copyrighted, cited only
+    used_for: AM tantalum components matched machined ones under shock compression; Croom Medical, TALOS LPBF
+  S2:
+    title: Equation of state measurements of additively manufactured tantalum up to 437 GPa (J. Appl. Phys. 137,
+      215903)
+    org: First Light Fusion and partners
+    date: '2025-06-03'
+    url: https://doi.org/10.1063/5.0264514
+    license: CC BY-NC-ND 4.0 (cited only)
+    used_for: AM Ta shock data
+dimensions:
+  od:
+    value: 24.0
+    unit: mm
+    source: 'est.: centimeter-scale amplifier body'
+    uncertainty: +-12
+  h:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+  cone_d:
+    value: 18.0
+    unit: mm
+    source: 'est.: mouth of the converging cavity on the impact face'
+    uncertainty: +-8
+  fuel_d:
+    value: 2.0
+    unit: mm
+    source: 'est.: central fuel site'
+    uncertainty: +-1.5
+  fuel_z:
+    value: 10.0
+    unit: mm
+    source: 'est.: depth of the fuel site below the impact face'
+    uncertainty: +-5
+  vent_d:
+    value: 1.0
+    unit: mm
+    source: 'est.: fill / vent hole to the fuel site'
+    uncertainty: +-0.5
+plausible_features:
+- the cylindrical body
+- the converging conical cavity
+- the fuel site and vent
+pins_down:
+- LPBF tantalum, made by Croom Medical's TALOS process (S1)
+- printed Ta matched machined Ta under shock compression; EOS data to 437 GPa (S1, S2)
+still_guessed:
+- the whole geometry
+model:
+  bbox_mm:
+  - 23.985
+  - 23.993
+  - 16.0
+  volume_mm3: 6253.0
+  valid_solid: true
+  mass_g_in_original_material: 103.8
+  mass_g_in_AlSi10Mg: 16.7
+  stl_triangles: 1992
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6875
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 23.99
+      - 23.99
+      height_mm: 16.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9375
+      up_axis: z
+      footprint_dia_mm: 24.0
+      height_mm: 16.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8667
+      up_axis: z
+      footprint_dia_mm: 24.0
+      height_mm: 16.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.9375
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.938x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: first-light-fusion-lpbf-tantalum-pressure-amplifier.step
+  stl: first-light-fusion-lpbf-tantalum-pressure-amplifier.stl
+  render: render.png
+section_suggestion: whole part (stand-in)

@@ -1,0 +1,30 @@
+{
+ "slug": "iter-first-wall-beam-slm-ebm-316ln-mockups",
+ "piece": "nozzle-slice-32x73-11mm",
+ "scale": 1.0,
+ "tests": "the bottom 11 mm of the rectangular nozzle in the bottom pocket, full size: a 3 mm floor and two 3 mm walls 60 mm long standing free in the pocket, joined to the block behind it, the bore open at both ends; built floor-down in 316L, FT-1's second powder, like the original",
+ "extent_mm": [
+  32.0,
+  73.0,
+  11.0
+ ],
+ "volume_mm3": 9448.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 103,
+  "x1": 135,
+  "y0": 12,
+  "y1": 85,
+  "z0": 38,
+  "z1": 49
+ }
+}

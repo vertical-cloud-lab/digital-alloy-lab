@@ -1,0 +1,30 @@
+{
+ "slug": "diii-d-llama-am-inconel-septum-and-shutter",
+ "piece": "loop-slab-11mm",
+ "scale": 1.0,
+ "tests": "a 100 mm slab of the septum's middle, full size: both 6 mm water-loop legs and the 4 mm rod channel inside 12 mm of metal, cut open at both ends so the powder can come out",
+ "extent_mm": [
+  100.0,
+  44.0,
+  11.0
+ ],
+ "volume_mm3": 38836.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 20,
+  "x1": 120,
+  "y0": -23,
+  "y1": 23,
+  "z0": -5.5,
+  "z1": 5.5
+ }
+}

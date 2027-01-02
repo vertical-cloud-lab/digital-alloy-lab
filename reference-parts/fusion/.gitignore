@@ -1,0 +1,6 @@
+# STEP and STL go into the reference-parts-fusion release zip, not git (folder size budget ~100 MB)
+*.step
+*.stl
+*.STEP
+*.STL
+__pycache__/

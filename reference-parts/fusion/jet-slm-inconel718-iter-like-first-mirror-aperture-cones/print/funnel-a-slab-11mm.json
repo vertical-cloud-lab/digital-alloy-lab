@@ -1,0 +1,30 @@
+{
+ "slug": "jet-slm-inconel718-iter-like-first-mirror-aperture-cones",
+ "piece": "funnel-a-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through funnel A's axis, laid flat: the 6 mm plate, the throat and the first 100 mm of the funnel's two 3 mm walls as they diverge; Inconel 718 in the original",
+ "extent_mm": [
+  104.3,
+  11.0,
+  45.0
+ ],
+ "volume_mm3": 7137.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -6,
+  "x1": 100,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 36,
+  "z1": 81
+ }
+}

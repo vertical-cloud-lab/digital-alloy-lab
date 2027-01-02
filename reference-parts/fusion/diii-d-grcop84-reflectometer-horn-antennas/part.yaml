@@ -1,0 +1,168 @@
+slug: diii-d-grcop84-reflectometer-horn-antennas
+part: 'DIII-D high-field-side reflectometer: LPBF GRCop-84 double-ridged horn antenna (41.5 mm version)'
+catalog_id: diii-d-grcop84-reflectometer-horn-antennas
+generated_utc: '2026-12-18T03:05:56Z'
+fidelity:
+  grade: B
+  reason: every internal design variable of the printed antenna (waveguide, slot, ridges, cavity, horn length and
+    aperture) is in S1 table A.1 and the ridge law in S1 eq. 6; the wall thickness, outer body and mounting ears
+    are estimated from S1 fig. 4.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRCop-84
+sources:
+  S1:
+    title: Automated design of an additive manufactured compact broadband antenna for plasma reflectometry (Fusion
+      Eng. Des. 211, 114810)
+    org: MIT Plasma Science and Fusion Center; Oak Ridge National Laboratory
+    date: 2025-02
+    url: https://doi.org/10.1016/j.fusengdes.2025.114810
+    license: 'copyrighted, cited only (DOE accepted manuscript: https://www.osti.gov/biblio/3027582)'
+    used_for: 'table A.1 design variables of both printed versions; eq. 6 ridge law; sec. 3: 41.5 mm tall, 19.6
+      x 24.5 mm aperture; fig. 2 variable definitions; fig. 4 3D model with mounting and coax holes; fig. 7 build
+      plate; fig. 13 the 57 mm pair installed; GRCop-84 by SLM, chemo-mechanically finished (Ra 0.83 um)'
+dimensions:
+  total:
+    value: 41.5
+    unit: mm
+    source: 'S1 sec. 3: total height 41.5 mm'
+    uncertainty: +-0
+  ap_h:
+    value: 19.6
+    unit: mm
+    source: 'S1 sec. 3: aperture 19.6 x 24.5 mm inside the walls (19.6 across the ridges)'
+    uncertainty: +-0
+  ap_w:
+    value: 24.5
+    unit: mm
+    source: 'S1 table A.1: horn width 24.5 mm'
+    uncertainty: +-0
+  horn_len:
+    value: 27.0
+    unit: mm
+    source: 'S1 table A.1: horn height (axial length of the flare) 27 mm'
+    uncertainty: +-0
+  wg_len:
+    value: 12.5
+    unit: mm
+    source: 'S1 table A.1: waveguide length 12.5 mm'
+    uncertainty: +-0
+  wg_w:
+    value: 14.5
+    unit: mm
+    source: 'S1 table A.1: waveguide width (ridge side) 14.5 mm'
+    uncertainty: +-0
+  wg_h:
+    value: 5.8
+    unit: mm
+    source: 'S1 table A.1: waveguide height 5.8 mm'
+    uncertainty: +-0
+  wg_ridge_w:
+    value: 7.22
+    unit: mm
+    source: 'S1 table A.1: waveguide ridge width 7.22 mm'
+    uncertainty: +-0
+  s0:
+    value: 1.74
+    unit: mm
+    source: 'S1 table A.1: slot width between the ridges 1.74 mm (s0 in eq. 6)'
+    uncertainty: +-0
+  cavity:
+    value: 5.0
+    unit: mm
+    source: 'S1 table A.1: cavity length, back wall to the coax pin center, 5 mm'
+    uncertainty: +-0
+  ridge_w:
+    value: 5.0
+    unit: mm
+    source: 'S1 table A.1: ridge width in the horn 5 mm'
+    uncertainty: +-0
+  lam:
+    value: 0.085
+    unit: 1/mm
+    source: 'S1 table A.1: ridge decay constant 0.085 (per mm; gives the 19.6 mm aperture at 27 mm)'
+    uncertainty: +-0
+  wall:
+    value: 2.0
+    unit: mm
+    source: 'est.: back wall 41.5 - 27 - 12.5 = 2 mm; side walls taken the same'
+    uncertainty: +-1
+  pin_d:
+    value: 1.8
+    unit: mm
+    source: 'est.: coax pin hole; S1 gives the pin as ''0.7 inch'' (read as 0.07 in, 1.78 mm)'
+    uncertainty: +-0.5
+  ear_w:
+    value: 32.0
+    unit: mm
+    source: 'est.: mounting ears at the back with four holes (S1 fig. 4)'
+    uncertainty: +-6
+  ear_t:
+    value: 3.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  ear_hole:
+    value: 2.2
+    unit: mm
+    source: 'est.: M2 clearance'
+    uncertainty: +-0.5
+plausible_features:
+- 2 mm walls throughout
+- straight-flared outer shell
+- mounting ears with four M2 holes at the back
+- waveguide ridges running from the back wall to the throat
+pins_down:
+- 41.5 mm tall; 24.5 x 19.6 mm aperture; 27 mm horn on a 12.5 mm double-ridged waveguide (S1)
+- 1.74 mm slot between 7.22 mm waveguide ridges; 5 mm horn ridges receding by gap = 2(exp(0.085x)-1)+1.74 (S1)
+- SLM GRCop-84, chemo-mechanically finished to Ra 0.83 um; pair installed in an HFS tile, operating since 2022 (S1)
+still_guessed:
+- wall thickness and outer shape
+- the coax boss and mounting
+- the ridge transition at the throat
+model:
+  bbox_mm:
+  - 32.0
+  - 23.6
+  - 41.5
+  volume_mm3: 7481.9
+  valid_solid: true
+  mass_g_in_original_material: 65.9
+  mass_g_in_AlSi10Mg: 20.0
+  stl_triangles: 1392
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4661
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 32.0
+      - 41.5
+      height_mm: 23.6
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6356
+      up_axis: y
+      footprint_dia_mm: 51.4
+      height_mm: 23.6
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4508
+      up_axis: x
+      footprint_dia_mm: 46.14
+      height_mm: 32.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6356
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.636x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: diii-d-grcop84-reflectometer-horn-antennas.step
+  stl: diii-d-grcop84-reflectometer-horn-antennas.stl
+  render: render.png
+section_suggestion: an 11 mm center slab (both ridges, slot and flare), lying on its cut face

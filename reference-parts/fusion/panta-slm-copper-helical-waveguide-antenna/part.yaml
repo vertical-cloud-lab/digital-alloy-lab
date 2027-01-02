@@ -1,0 +1,185 @@
+slug: panta-slm-copper-helical-waveguide-antenna
+part: 'NIFS Ku-band phased-array antenna for Doppler reflectometry: SLM copper (C18150) 3-turn coiled waveguide
+  with radiating slots, tried on PANTA'
+catalog_id: panta-slm-copper-helical-waveguide-antenna
+generated_utc: '2026-12-17T23:27:43Z'
+fidelity:
+  grade: B
+  reason: the coil's outside and inside diameters, height, pitch, turn count, the boss width and the 48 mm leg spacing
+    are labeled on S1 fig. 5(a) or stated in S1's text; the waveguide's inside height (WR-62), the slot size, boss
+    height, leg length and flange are estimated from the drawing.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SLM)
+material: C18150
+sources:
+  S1:
+    title: 3D metal powder additive manufacturing phased array antenna for multichannel Doppler reflectometer (Rev.
+      Sci. Instrum. 93, 113535; DOI 10.1063/5.0101723)
+    org: National Institute for Fusion Science (NIFS) with Kyushu University, Kyoto University, the University of
+      Tokyo and QST
+    date: 2022-11
+    url: https://nifs-repository.repo.nii.ac.jp/record/11604/files/13439_Rev.Sci.Instr.pdf
+    license: CC BY 4.0
+    used_for: SLM280PS, C18150 copper powder, 30 um layers, built at a 45 degree tilt; three turns, 12.4 mm between
+      apertures, 118 mm turn diameter; design waveguide width 15.8 mm; inner Ra 12.5-25 um; fig. 5(a) drawing (118,
+      82.4, 34.6, 12.4, 18, 48); fig. 5(b) 16-turn photo; installed in a trial on PANTA
+dimensions:
+  od:
+    value: 118.0
+    unit: mm
+    source: 'S1 text and fig. 5(a): turn diameter 118 mm (outside)'
+    uncertainty: +-0
+  id:
+    value: 82.4
+    unit: mm
+    source: 'S1 fig. 5(a): inside diameter 82.4 mm'
+    uncertainty: +-0
+  pitch:
+    value: 12.4
+    unit: mm
+    source: 'S1: 12.4 mm between apertures, one per turn (fig. 5(a))'
+    uncertainty: +-0
+  turns:
+    value: 3
+    unit: count
+    source: 'S1: three turns'
+    uncertainty: +-0
+  coil_h:
+    value: 34.6
+    unit: mm
+    source: 'S1 fig. 5(a): coil height 34.6 mm (= 2 x 12.4 + 9.8, three passes of the waveguide)'
+    uncertainty: +-0
+  wg_rad:
+    value: 17.8
+    unit: mm
+    source: 'derived from S1 fig. 5(a): (118 - 82.4) / 2 = 17.8 mm, the WR-62 outside broad wall'
+    uncertainty: +-0
+  wg_ax:
+    value: 9.8
+    unit: mm
+    source: 'derived from S1 fig. 5(a): 34.6 - 2 x 12.4 = 9.8 mm, the WR-62 outside narrow wall'
+    uncertainty: +-0.1
+  in_broad:
+    value: 15.8
+    unit: mm
+    source: 'S1: design inside width 15.8 mm (WR-62)'
+    uncertainty: +-0
+  in_narrow:
+    value: 7.9
+    unit: mm
+    source: 'est.: WR-62 standard inside height 7.9 mm'
+    uncertainty: +-0.2
+  boss_w:
+    value: 18.0
+    unit: mm
+    source: 'S1 fig. 5(a): aperture boss 18 mm wide'
+    uncertainty: +-0
+  boss_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: boss stands about 5 mm proud, scaled from S1 fig. 5(a)'
+    uncertainty: +-1.5
+  boss_ax:
+    value: 9.8
+    unit: mm
+    source: 'est.: boss as tall as one waveguide pass (S1 fig. 5(a) top view)'
+    uncertainty: +-1
+  slot_l:
+    value: 16.0
+    unit: mm
+    source: 'est.: obround slot about 16 mm long, scaled from S1 fig. 5(a)'
+    uncertainty: +-2
+  slot_w:
+    value: 6.5
+    unit: mm
+    source: 'est.: slot about 6.5 mm wide, scaled from S1 fig. 5(a)'
+    uncertainty: +-1
+  leg_gap:
+    value: 48.0
+    unit: mm
+    source: 'S1 fig. 5(a): 48 mm between the two legs'' centerlines'
+    uncertainty: +-0
+  leg_drop:
+    value: 82.0
+    unit: mm
+    source: 'est.: flange face about 82 mm below the coil axis, scaled from S1 fig. 5(a) (2.9 px/mm)'
+    uncertainty: +-4
+  flange_x:
+    value: 83.0
+    unit: mm
+    source: 'est.: base flange about 83 x 73 mm, scaled from S1 fig. 5(a)'
+    uncertainty: +-4
+  flange_z:
+    value: 73.0
+    unit: mm
+    source: 'est.: see flange_x'
+    uncertainty: +-4
+  flange_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: flange about 5 mm thick, scaled from S1 fig. 5(a)'
+    uncertainty: +-1.5
+  hole_d:
+    value: 3.4
+    unit: mm
+    source: 'est.: six flange holes for M3 screws'
+    uncertainty: +-0.5
+plausible_features:
+- a uniform helix (the 34.6 mm coil height matches three passes at any angle)
+- the hand of the helix
+- obround slots 16 x 6.5 mm
+- six M3 holes in the flange
+pins_down:
+- SLM (SLM280PS) in C18150 copper, 30 um layers, built at a 45 degree tilt (S1)
+- 3 turns, 118 mm turn diameter, 12.4 mm between apertures; a 16-turn twin with the same spacing (S1)
+- inside roughness Ra 12.5-25 um measured after cutting the 3-turn antenna open (S1)
+still_guessed:
+- how the slots couple to the waveguide (size, tilt)
+- the leg and flange details
+- whether the turns are fused along their whole length (the 16-turn photo shows a smooth tube)
+model:
+  bbox_mm:
+  - 174.6
+  - 151.0
+  - 73.0
+  volume_mm3: 117667.6
+  valid_solid: true
+  mass_g_in_original_material: 1046.1
+  mass_g_in_AlSi10Mg: 314.2
+  stl_triangles: 5543
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1507
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 174.6
+      - 151.0
+      height_mm: 73.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1758
+      up_axis: z
+      footprint_dia_mm: 203.68
+      height_mm: 73.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1021
+      up_axis: z
+      footprint_dia_mm: 203.68
+      height_mm: 73.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1758
+  fine_features:
+  - 'smallest wall 0.176 mm at 0.176 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.176x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: panta-slm-copper-helical-waveguide-antenna.step
+  stl: panta-slm-copper-helical-waveguide-antenna.stl
+  render: render.png
+section_suggestion: the top cap of the coil with the three bosses (a box over the bosses, 11 mm tall)

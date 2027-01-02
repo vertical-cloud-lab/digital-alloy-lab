@@ -1,0 +1,79 @@
+1. (fellinger2023tungstenbaseddivertor pages 5-6): Joris Fellinger, M. Richou, G. Ehrke, M. Endler, F. Kunkel, D. Naujoks, Th. Kremeyer, A. Menzel-Barbara, Th. Sieber, J-F. Lobsien, R. Neu, J. Tretter, Z. Wang, J-H. You, H. Greuner, K. Hunger, P. Junghanns, O. Schneider, M. Wirtz, Th. Loewenhoff, A. Houben, A. Litnovsky, P-E. Fraysinnes, P. Emonot, S. Roccella, O. Widlund, B. Končar, and M. Tekavčič. Tungsten based divertor development for wendelstein 7-x. Nuclear Materials and Energy, 37:101506, Dec 2023. URL: https://doi.org/10.1016/j.nme.2023.101506, doi:10.1016/j.nme.2023.101506. This article has 36 citations and is from a peer-reviewed journal.
+
+2. (fellinger2025technologyqualificationof pages 1-8): J Fellinger, M Richou, G Ehrke, F Kunkel, and D Naujoks. Technology qualification of w based water-cooled target modules for wendelstein 7-x. Unknown journal, 2025.
+
+3. (fellinger2023tungstenbaseddivertor pages 1-2): Joris Fellinger, M. Richou, G. Ehrke, M. Endler, F. Kunkel, D. Naujoks, Th. Kremeyer, A. Menzel-Barbara, Th. Sieber, J-F. Lobsien, R. Neu, J. Tretter, Z. Wang, J-H. You, H. Greuner, K. Hunger, P. Junghanns, O. Schneider, M. Wirtz, Th. Loewenhoff, A. Houben, A. Litnovsky, P-E. Fraysinnes, P. Emonot, S. Roccella, O. Widlund, B. Končar, and M. Tekavčič. Tungsten based divertor development for wendelstein 7-x. Nuclear Materials and Energy, 37:101506, Dec 2023. URL: https://doi.org/10.1016/j.nme.2023.101506, doi:10.1016/j.nme.2023.101506. This article has 36 citations and is from a peer-reviewed journal.
+
+4. (griener2026neutralgaspressure pages 7-8): M. Griener, C. Drobny, G. Schlisio, H. Meister, E. Fox-Widdows, A. Zito, A. Glock, and G. Birkenmeier. Neutral gas pressure gauges in magnetic confinement fusion: from asdex upgrade/w7-x to iter/sparc and beyond (invited). Review of Scientific Instruments, Oct 2026. URL: https://doi.org/10.1063/5.0349923, doi:10.1063/5.0349923. This article has 1 citations and is from a peer-reviewed journal.
+
+5. (wang2024thermalhydraulicandstructural pages 1-2): Zhongwei Wang, Patrick Junghanns, Boris Mendelevitch, and Jean Boscary. Thermal-hydraulic and structural analyses of an additive manufactured panel mock-up for wendelstein7-x. Fusion Engineering and Design, 204:114495, Jul 2024. URL: https://doi.org/10.1016/j.fusengdes.2024.114495, doi:10.1016/j.fusengdes.2024.114495. This article has 0 citations and is from a peer-reviewed journal.
+
+6. (wang2024thermalhydraulicandstructural pages 4-6): Zhongwei Wang, Patrick Junghanns, Boris Mendelevitch, and Jean Boscary. Thermal-hydraulic and structural analyses of an additive manufactured panel mock-up for wendelstein7-x. Fusion Engineering and Design, 204:114495, Jul 2024. URL: https://doi.org/10.1016/j.fusengdes.2024.114495, doi:10.1016/j.fusengdes.2024.114495. This article has 0 citations and is from a peer-reviewed journal.
+
+7. (picchio2026designmanufacturetest pages 8-16): A Picchio. Design, manufacture, test and simulations of w7-x divertor tiles realized in additive manufacturing. Unknown journal, 2026.
+
+8. (neu2023materialandcomponent pages 7-10): R. Neu, J. Coenen, B. Curzadd, H. Gietl, H. Greuner, T. Höschen, K. Hunger, R. Lürbke, A. Müller, J. Riesch, G. Schlick, U. Siefken, E. Visca, and J. You. Material and component developments for the demo divertor using fibre reinforcement and additive manufacturing. Materials Research Express, 10:116516, Nov 2023. URL: https://doi.org/10.1088/2053-1591/ad0c7c, doi:10.1088/2053-1591/ad0c7c. This article has 11 citations and is from a peer-reviewed journal.
+
+9. (neuberger2021advancesinadditive pages 1-2): Heiko Neuberger, Francisco Hernandez, Sebastian Ruck, Frederik Arbeiter, Simon Bonk, Michael Rieth, Ludek Stratil, Oliver Müller, and Kai-Uwe Volker. Advances in additive manufacturing of fusion materials. Fusion Engineering and Design, 167:112309, Jun 2021. URL: https://doi.org/10.1016/j.fusengdes.2021.112309, doi:10.1016/j.fusengdes.2021.112309. This article has 32 citations and is from a peer-reviewed journal.
+
+10. (neuberger2021advancesinadditive pages 2-4): Heiko Neuberger, Francisco Hernandez, Sebastian Ruck, Frederik Arbeiter, Simon Bonk, Michael Rieth, Ludek Stratil, Oliver Müller, and Kai-Uwe Volker. Advances in additive manufacturing of fusion materials. Fusion Engineering and Design, 167:112309, Jun 2021. URL: https://doi.org/10.1016/j.fusengdes.2021.112309, doi:10.1016/j.fusengdes.2021.112309. This article has 32 citations and is from a peer-reviewed journal.
+
+11. (neuberger2021advancesinadditive pages 4-5): Heiko Neuberger, Francisco Hernandez, Sebastian Ruck, Frederik Arbeiter, Simon Bonk, Michael Rieth, Ludek Stratil, Oliver Müller, and Kai-Uwe Volker. Advances in additive manufacturing of fusion materials. Fusion Engineering and Design, 167:112309, Jun 2021. URL: https://doi.org/10.1016/j.fusengdes.2021.112309, doi:10.1016/j.fusengdes.2021.112309. This article has 32 citations and is from a peer-reviewed journal.
+
+12. (marzullo2022experiencesofadditive pages 1-4): Domenico Marzullo, Barbara Motyl, Emanuele Vaglio, Stefano Filippi, Federico Scalzo, Giovanni Totis, Marco Sortino, Vito Imbriani, Giuseppe Mazzone, and Jeong-Ha You. Experiences of additive manufacturing for nuclear fusion applications: the case of the wishbone of the divertor of demo project. Lecture Notes in Mechanical Engineering, pages 1030-1041, Sep 2022. URL: https://doi.org/10.1007/978-3-031-15928-2\_90, doi:10.1007/978-3-031-15928-2\_90. This article has 2 citations and is from a peer-reviewed journal.
+
+13. (marzullo2022experiencesofadditive pages 4-8): Domenico Marzullo, Barbara Motyl, Emanuele Vaglio, Stefano Filippi, Federico Scalzo, Giovanni Totis, Marco Sortino, Vito Imbriani, Giuseppe Mazzone, and Jeong-Ha You. Experiences of additive manufacturing for nuclear fusion applications: the case of the wishbone of the divertor of demo project. Lecture Notes in Mechanical Engineering, pages 1030-1041, Sep 2022. URL: https://doi.org/10.1007/978-3-031-15928-2\_90, doi:10.1007/978-3-031-15928-2\_90. This article has 2 citations and is from a peer-reviewed journal.
+
+14. (hancock2018employingadditivemanufacturingb pages 62-63): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+15. (hancock2018employingadditivemanufacturing pages 62-63): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+16. (hancock2018employingadditivemanufacturinga pages 62-63): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+17. (hancock2018employingadditivemanufacturing pages 94-96): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+18. (hancock2018employingadditivemanufacturingb pages 94-96): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+19. (hancock2018employingadditivemanufacturingc pages 94-96): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+20. (hancock2018employingadditivemanufacturinga pages 94-96): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+21. (varma2024themaintainablefusion pages 15-19): Venugopal Varma, Andrzej Nycz, William Carter, Michael Kirka, Chris Masuo, Dustin Ottinger, Juergen Rapp, Brad Sampson, Michael Sebok, and Jeremy Slade. The maintainable fusion pilot plant. ArXiv, Jan 2024. URL: https://doi.org/10.2172/2573397, doi:10.2172/2573397. This article has 1 citations.
+
+22. (varma2024themaintainablefusion pages 1-7): Venugopal Varma, Andrzej Nycz, William Carter, Michael Kirka, Chris Masuo, Dustin Ottinger, Juergen Rapp, Brad Sampson, Michael Sebok, and Jeremy Slade. The maintainable fusion pilot plant. ArXiv, Jan 2024. URL: https://doi.org/10.2172/2573397, doi:10.2172/2573397. This article has 1 citations.
+
+23. (varma2024themaintainablefusion pages 13-15): Venugopal Varma, Andrzej Nycz, William Carter, Michael Kirka, Chris Masuo, Dustin Ottinger, Juergen Rapp, Brad Sampson, Michael Sebok, and Jeremy Slade. The maintainable fusion pilot plant. ArXiv, Jan 2024. URL: https://doi.org/10.2172/2573397, doi:10.2172/2573397. This article has 1 citations.
+
+24. (varma2024themaintainablefusion pages 10-13): Venugopal Varma, Andrzej Nycz, William Carter, Michael Kirka, Chris Masuo, Dustin Ottinger, Juergen Rapp, Brad Sampson, Michael Sebok, and Jeremy Slade. The maintainable fusion pilot plant. ArXiv, Jan 2024. URL: https://doi.org/10.2172/2573397, doi:10.2172/2573397. This article has 1 citations.
+
+25. (varma2024themaintainablefusion pages 7-10): Venugopal Varma, Andrzej Nycz, William Carter, Michael Kirka, Chris Masuo, Dustin Ottinger, Juergen Rapp, Brad Sampson, Michael Sebok, and Jeremy Slade. The maintainable fusion pilot plant. ArXiv, Jan 2024. URL: https://doi.org/10.2172/2573397, doi:10.2172/2573397. This article has 1 citations.
+
+26. (cardenas2016additivemanufacturingcapabilities pages 6-8): Tana Cardenas, Derek W. Schmidt, and Dominic S. Peterson. Additive manufacturing capabilities applied to inertial confinement fusion at los alamos national laboratory. Fusion Science and Technology, 70:288-294, Sep 2016. URL: https://doi.org/10.13182/fst15-249, doi:10.13182/fst15-249. This article has 5 citations and is from a peer-reviewed journal.
+
+27. (cardenas2016additivemanufacturingcapabilities pages 1-4): Tana Cardenas, Derek W. Schmidt, and Dominic S. Peterson. Additive manufacturing capabilities applied to inertial confinement fusion at los alamos national laboratory. Fusion Science and Technology, 70:288-294, Sep 2016. URL: https://doi.org/10.13182/fst15-249, doi:10.13182/fst15-249. This article has 5 citations and is from a peer-reviewed journal.
+
+28. (cardenas2016additivemanufacturingcapabilities pages 4-6): Tana Cardenas, Derek W. Schmidt, and Dominic S. Peterson. Additive manufacturing capabilities applied to inertial confinement fusion at los alamos national laboratory. Fusion Science and Technology, 70:288-294, Sep 2016. URL: https://doi.org/10.13182/fst15-249, doi:10.13182/fst15-249. This article has 5 citations and is from a peer-reviewed journal.
+
+29. (olson2025physicsoflaser pages 1-3): R.E. Olson, C.A. Thomas, B.M. Haines, and M.J. Schmitt. Physics of laser direct-drive liquid deuterium–tritium wetted foam capsules for inertial confinement fusion. Nuclear Fusion, 66:026002, Dec 2025. URL: https://doi.org/10.1088/1741-4326/ae2596, doi:10.1088/1741-4326/ae2596. This article has 6 citations and is from a domain leading peer-reviewed journal.
+
+30. (olson2025physicsoflaser pages 9-10): R.E. Olson, C.A. Thomas, B.M. Haines, and M.J. Schmitt. Physics of laser direct-drive liquid deuterium–tritium wetted foam capsules for inertial confinement fusion. Nuclear Fusion, 66:026002, Dec 2025. URL: https://doi.org/10.1088/1741-4326/ae2596, doi:10.1088/1741-4326/ae2596. This article has 6 citations and is from a domain leading peer-reviewed journal.
+
+31. (olson2025physicsoflaser pages 10-11): R.E. Olson, C.A. Thomas, B.M. Haines, and M.J. Schmitt. Physics of laser direct-drive liquid deuterium–tritium wetted foam capsules for inertial confinement fusion. Nuclear Fusion, 66:026002, Dec 2025. URL: https://doi.org/10.1088/1741-4326/ae2596, doi:10.1088/1741-4326/ae2596. This article has 6 citations and is from a domain leading peer-reviewed journal.
+
+32. (qian2023designandconstruction pages 13-16): T.M. Qian, X. Chu, C. Pagano, D. Patch, M.C. Zarnstorff, B. Berlinger, D. Bishop, A. Chambliss, M. Haque, D. Seidita, and C. Zhu. Design and construction of the muse permanent magnet stellarator. Journal of Plasma Physics, Oct 2023. URL: https://doi.org/10.1017/s0022377823000880, doi:10.1017/s0022377823000880. This article has 25 citations and is from a peer-reviewed journal.
+
+33. (qian2023designandconstruction pages 30-32): T.M. Qian, X. Chu, C. Pagano, D. Patch, M.C. Zarnstorff, B. Berlinger, D. Bishop, A. Chambliss, M. Haque, D. Seidita, and C. Zhu. Design and construction of the muse permanent magnet stellarator. Journal of Plasma Physics, Oct 2023. URL: https://doi.org/10.1017/s0022377823000880, doi:10.1017/s0022377823000880. This article has 25 citations and is from a peer-reviewed journal.
+
+34. (qian2023designandconstruction pages 24-27): T.M. Qian, X. Chu, C. Pagano, D. Patch, M.C. Zarnstorff, B. Berlinger, D. Bishop, A. Chambliss, M. Haque, D. Seidita, and C. Zhu. Design and construction of the muse permanent magnet stellarator. Journal of Plasma Physics, Oct 2023. URL: https://doi.org/10.1017/s0022377823000880, doi:10.1017/s0022377823000880. This article has 25 citations and is from a peer-reviewed journal.
+
+35. (anderson2025projecttitledemonstration pages 1-5): David Anderson and Mahabubur Rahman. Project Title: Demonstration High Temperature Superconducting NonPlanar Stellarator Magnet with Advanced Manufactured Assemblies. Office of Scientific and Technical Information (OSTI), May 2025. URL: https://doi.org/10.2172/2565718, doi:10.2172/2565718.
+
+36. (anderson2025projecttitledemonstration pages 14-18): David Anderson and Mahabubur Rahman. Project Title: Demonstration High Temperature Superconducting NonPlanar Stellarator Magnet with Advanced Manufactured Assemblies. Office of Scientific and Technical Information (OSTI), May 2025. URL: https://doi.org/10.2172/2565718, doi:10.2172/2565718.
+
+37. (anderson2025projecttitledemonstration pages 11-14): David Anderson and Mahabubur Rahman. Project Title: Demonstration High Temperature Superconducting NonPlanar Stellarator Magnet with Advanced Manufactured Assemblies. Office of Scientific and Technical Information (OSTI), May 2025. URL: https://doi.org/10.2172/2565718, doi:10.2172/2565718.
+
+38. (anderson2025projecttitledemonstration pages 7-11): David Anderson and Mahabubur Rahman. Project Title: Demonstration High Temperature Superconducting NonPlanar Stellarator Magnet with Advanced Manufactured Assemblies. Office of Scientific and Technical Information (OSTI), May 2025. URL: https://doi.org/10.2172/2565718, doi:10.2172/2565718.
+
+39. (anderson2025projecttitledemonstration pages 5-7): David Anderson and Mahabubur Rahman. Project Title: Demonstration High Temperature Superconducting NonPlanar Stellarator Magnet with Advanced Manufactured Assemblies. Office of Scientific and Technical Information (OSTI), May 2025. URL: https://doi.org/10.2172/2565718, doi:10.2172/2565718.
+
+40. (lobelo2026effectsof3d pages 1-3): D. Lobelo, E. Panontin, X. Wang, P. Raj, I. Holmes, and R. Tinguely. Effects of 3d printed capsule material on activation thin foil irradiation and counting for fusion neutron yield measurements. ArXiv, Mar 2026. URL: https://doi.org/10.48550/arxiv.2603.05718, doi:10.48550/arxiv.2603.05718. This article has 4 citations.

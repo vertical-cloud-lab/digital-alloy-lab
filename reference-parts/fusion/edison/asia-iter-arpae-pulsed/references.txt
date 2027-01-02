@@ -1,0 +1,37 @@
+1. (chen2026progressinreactorcore pages 11-13): Ji-Ming Chen, Jian-Bao Wang, Qi-Xiang Cao, Shen Qu, and Zong-Yu Yang. Progress in reactor-core fusion technologies presented at the 30th iaea fusion energy conference 2025. Nuclear Fusion, 66:117004, Oct 2026. URL: https://doi.org/10.1088/1741-4326/aeabb6, doi:10.1088/1741-4326/aeabb6. This article has 0 citations and is from a domain leading peer-reviewed journal.
+
+2. (hsu2025retrospectiveofthe pages 37-40): S. C. Hsu, M. C. Handley, S. E. Wurzel, and P. B. McGrath. Retrospective of the arpa-e bethe-gamow-era fusion programs and project cohorts. Journal of Fusion Energy, Aug 2025. URL: https://doi.org/10.1007/s10894-025-00504-4, doi:10.1007/s10894-025-00504-4. This article has 1 citations and is from a peer-reviewed journal.
+
+3. (dangioUnknownyear…supercriticalco2 pages 19-23): A D'Angio and G Subbaraman. … supercritical co2 energy technologies symposium march 2–5, 2026, pittsburgh, pa paper# 20 considerations of primary heat exchanger materials for fusion …. Unknown journal, Unknown year.
+
+4. (quadling2025summaryofthe pages 7-8): A. Quadling. Summary of the 29th iaea fusion energy conference under the topics materials, in-vessel components, next-step machines, and licensing and safety and socio-economic and environment. Nuclear Fusion, 65:117001, Oct 2025. URL: https://doi.org/10.1088/1741-4326/ae0a6c, doi:10.1088/1741-4326/ae0a6c. This article has 0 citations and is from a domain leading peer-reviewed journal.
+
+5. (chen2026progressinreactorcore pages 9-11): Ji-Ming Chen, Jian-Bao Wang, Qi-Xiang Cao, Shen Qu, and Zong-Yu Yang. Progress in reactor-core fusion technologies presented at the 30th iaea fusion energy conference 2025. Nuclear Fusion, 66:117004, Oct 2026. URL: https://doi.org/10.1088/1741-4326/aeabb6, doi:10.1088/1741-4326/aeabb6. This article has 0 citations and is from a domain leading peer-reviewed journal.
+
+6. (quadling2025summaryofthe pages 5-6): A. Quadling. Summary of the 29th iaea fusion energy conference under the topics materials, in-vessel components, next-step machines, and licensing and safety and socio-economic and environment. Nuclear Fusion, 65:117001, Oct 2025. URL: https://doi.org/10.1088/1741-4326/ae0a6c, doi:10.1088/1741-4326/ae0a6c. This article has 0 citations and is from a domain leading peer-reviewed journal.
+
+7. (effenberg2026comparativequalificationof pages 3-4): DA Kohler, R Kolasinski, and E Martinez-Loran. Comparative qualification of advanced plasma-facing materials for fusion pilot plants through public-and private-sector experiments in diii-d. ArXiv, 2026. URL: https://doi.org/10.48550/arxiv.2607.23400, doi:10.48550/arxiv.2607.23400.
+
+8. (effenberg2026comparativequalificationof pages 5-6): DA Kohler, R Kolasinski, and E Martinez-Loran. Comparative qualification of advanced plasma-facing materials for fusion pilot plants through public-and private-sector experiments in diii-d. ArXiv, 2026. URL: https://doi.org/10.48550/arxiv.2607.23400, doi:10.48550/arxiv.2607.23400.
+
+9. (seltzman2020nuclearresponseof pages 3-3): A.H. Seltzman and S.J. Wukitch. Nuclear response of additive manufactured grcop-84 copper for use in lower hybrid launchers in a fusion environment. Fusion Engineering and Design, 159:111726, Oct 2020. URL: https://doi.org/10.1016/j.fusengdes.2020.111726, doi:10.1016/j.fusengdes.2020.111726. This article has 52 citations and is from a peer-reviewed journal.
+
+10. (seltzman2020nuclearresponseof pages 1-2): A.H. Seltzman and S.J. Wukitch. Nuclear response of additive manufactured grcop-84 copper for use in lower hybrid launchers in a fusion environment. Fusion Engineering and Design, 159:111726, Oct 2020. URL: https://doi.org/10.1016/j.fusengdes.2020.111726, doi:10.1016/j.fusengdes.2020.111726. This article has 52 citations and is from a peer-reviewed journal.
+
+11. (seltzman2020nuclearresponseof pages 11-12): A.H. Seltzman and S.J. Wukitch. Nuclear response of additive manufactured grcop-84 copper for use in lower hybrid launchers in a fusion environment. Fusion Engineering and Design, 159:111726, Oct 2020. URL: https://doi.org/10.1016/j.fusengdes.2020.111726, doi:10.1016/j.fusengdes.2020.111726. This article has 52 citations and is from a peer-reviewed journal.
+
+12. (seltzman2020nuclearresponseof pages 3-4): A.H. Seltzman and S.J. Wukitch. Nuclear response of additive manufactured grcop-84 copper for use in lower hybrid launchers in a fusion environment. Fusion Engineering and Design, 159:111726, Oct 2020. URL: https://doi.org/10.1016/j.fusengdes.2020.111726, doi:10.1016/j.fusengdes.2020.111726. This article has 52 citations and is from a peer-reviewed journal.
+
+13. (hsu2025retrospectiveofthe pages 34-37): S. C. Hsu, M. C. Handley, S. E. Wurzel, and P. B. McGrath. Retrospective of the arpa-e bethe-gamow-era fusion programs and project cohorts. Journal of Fusion Energy, Aug 2025. URL: https://doi.org/10.1007/s10894-025-00504-4, doi:10.1007/s10894-025-00504-4. This article has 1 citations and is from a peer-reviewed journal.
+
+14. (hancock2018employingadditivemanufacturing pages 94-96): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+15. (hancock2018employingadditivemanufacturingb pages 94-96): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+16. (hancock2018employingadditivemanufacturinga pages 94-96): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+17. (hancock2018employingadditivemanufacturingd pages 94-96): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+18. (hancock2018employingadditivemanufacturinge pages 94-96): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.
+
+19. (hancock2018employingadditivemanufacturingc pages 94-96): D Hancock. Employing additive manufacturing for fusion high heat flux structures. Unknown journal, 2018.

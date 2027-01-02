@@ -1,0 +1,30 @@
+{
+ "slug": "diii-d-ebpbf-tungsten-divertor-tiles",
+ "piece": "corner-coupon-11mm",
+ "scale": 1.0,
+ "tests": "a 40 x 40 x 11 mm corner of the plate, plasma face up, with its chamfered edges, full size: edge quality on a dense block",
+ "extent_mm": [
+  39.5,
+  39.5,
+  11.0
+ ],
+ "volume_mm3": 17123.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 28.5,
+  "x1": 68.5,
+  "y0": 32.0,
+  "y1": 72.0,
+  "z0": 9.0,
+  "z1": 20.1
+ }
+}

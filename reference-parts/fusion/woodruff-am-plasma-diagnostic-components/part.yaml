@@ -1,0 +1,125 @@
+slug: woodruff-am-plasma-diagnostic-components
+part: Woodruff Scientific LPBF tungsten RFA probe head for Alcator C-Mod (cooled variant, grade D)
+catalog_id: woodruff-am-plasma-diagnostic-components
+generated_utc: '2026-12-17T22:18:16Z'
+fidelity:
+  grade: D
+  reason: S1 states the slit length, the 0.5 mm cooling-channel depth and the variants, but no outer dimensions;
+    the head shape is a plausible ridge-type RFA head.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLS)
+material: W
+sources:
+  S1:
+    title: Additive manufacture of plasma diagnostic components (DOE SBIR Phase II final report)
+    org: Woodruff Scientific
+    date: '2018-04-16'
+    url: https://www.osti.gov/servlets/purl/1433180
+    license: US-government-funded report, cited only
+    used_for: AM W RFA head run in C-Mod edge melted (fig. 1); slit length ~1.5 mm; cooling channel 0.5 mm behind
+      the surface; 0.4 GW/m2 at the LCFS
+dimensions:
+  w:
+    value: 20.0
+    unit: mm
+    source: 'est.: head width'
+    uncertainty: +-8
+  l:
+    value: 28.0
+    unit: mm
+    source: 'est.: head length along the probe axis'
+    uncertainty: +-10
+  h:
+    value: 16.0
+    unit: mm
+    source: 'est.: head height'
+    uncertainty: +-6
+  tip_ch:
+    value: 6.0
+    unit: mm
+    source: 'est.: chamfers forming the plasma-facing ridge'
+    uncertainty: +-3
+  slit_l:
+    value: 1.5
+    unit: mm
+    source: 'S1: slit length approx. 1.5 mm'
+    uncertainty: +-0.3
+  slit_w:
+    value: 0.3
+    unit: mm
+    source: 'est.: slit width'
+    uncertainty: +-0.2
+  cav_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: analyzer cavity behind each slit'
+    uncertainty: +-2
+  cool_d:
+    value: 1.2
+    unit: mm
+    source: 'est.: helium channel diameter'
+    uncertainty: +-0.5
+  cool_depth:
+    value: 0.5
+    unit: mm
+    source: 'S1: channel 0.5 mm behind the plasma-facing surface'
+    uncertainty: +-0
+plausible_features:
+- the head envelope and ridge chamfers
+- analyzer cavities
+- slit width
+pins_down:
+- LPBF tungsten RFA heads in three variants (one piece; Cu/Ag heat-sink cavity; He channel 0.5 mm below the surface)
+  (S1)
+- an AM head run in C-Mod's edge melted at hot spots and caused a disruption (S1)
+- the probe reciprocates to the last closed flux surface at about 0.4 GW/m2 (S1)
+still_guessed:
+- the whole outer shape
+- the grids and the internal analyzer layout
+model:
+  bbox_mm:
+  - 28.0
+  - 20.0
+  - 16.0
+  volume_mm3: 7484.7
+  valid_solid: true
+  mass_g_in_original_material: 144.5
+  mass_g_in_AlSi10Mg: 20.0
+  stl_triangles: 324
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6875
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 28.0
+      - 20.0
+      height_mm: 16.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9375
+      up_axis: z
+      footprint_dia_mm: 34.41
+      height_mm: 16.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.645
+      up_axis: y
+      footprint_dia_mm: 32.25
+      height_mm: 20.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.9375
+  fine_features:
+  - 'smallest channel/hole 0.3 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.281 mm at 0.938 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.938x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: woodruff-am-plasma-diagnostic-components.step
+  stl: woodruff-am-plasma-diagnostic-components.stl
+  render: render.png
+section_suggestion: whole part, full size

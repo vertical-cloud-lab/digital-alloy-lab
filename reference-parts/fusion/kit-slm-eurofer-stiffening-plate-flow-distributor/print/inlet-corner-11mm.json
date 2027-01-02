@@ -1,0 +1,30 @@
+{
+ "slug": "kit-slm-eurofer-stiffening-plate-flow-distributor",
+ "piece": "inlet-corner-11mm",
+ "scale": 1.0,
+ "tests": "the inlet corner of the manifold band at stub height: the three 8.5 mm stubs, the manifold behind them and the start of the parallel channels, all opened at the cut faces",
+ "extent_mm": [
+  62.0,
+  46.0,
+  11.0
+ ],
+ "volume_mm3": 8645.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 0.0,
+  "x1": 62.0,
+  "y0": -25.5,
+  "y1": 21.0,
+  "z0": 4.5,
+  "z1": 15.5
+ }
+}

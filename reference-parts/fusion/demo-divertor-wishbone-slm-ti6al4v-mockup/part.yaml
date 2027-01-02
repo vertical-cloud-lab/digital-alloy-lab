@@ -1,0 +1,129 @@
+slug: demo-divertor-wishbone-slm-ti6al4v-mockup
+part: 'EU-DEMO divertor cassette ''wishbone'' attachment: SLM Ti-6Al-4V ELI mock-up'
+catalog_id: demo-divertor-wishbone-slm-ti6al4v-mockup
+generated_utc: '2026-12-17T22:34:46Z'
+fidelity:
+  grade: C
+  reason: the shape is read from S1's photo of the printed and milled mock-ups and scaled from the 15 cm rule in
+    the same photo (+-20 % or more, since the parts sit behind the rule); no drawing dimensions are published.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Experiences of additive manufacturing for nuclear fusion applications: the case of the wishbone of the
+      divertor of DEMO project (JCM 2022, Springer)'
+    org: University of Trieste, University of Udine, Consorzio CREATE, IPP
+    date: '2023'
+    url: https://doi.org/10.1007/978-3-031-15928-2_90
+    license: publisher copyright, cited only
+    used_for: Concept Laser M2 Cusing; Ti-6Al-4V ELI; 840 C / 2 h stress relief; fig. 2b design, fig. 6 photo with
+      a 15 cm rule
+dimensions:
+  len:
+    value: 115.0
+    unit: mm
+    source: 'S1 fig. 6: stadium-shaped top about 115 mm long (scaled from the 15 cm rule)'
+    uncertainty: +-20 %
+  wid:
+    value: 65.0
+    unit: mm
+    source: 'S1 fig. 6: about 65 mm deep (scaled, foreshortened)'
+    uncertainty: +-25 %
+  height:
+    value: 120.0
+    unit: mm
+    source: 'S1 fig. 6: about 120 mm tall (scaled, foreshortened)'
+    uncertainty: +-25 %
+  top_h:
+    value: 45.0
+    unit: mm
+    source: 'S1 fig. 6: upper block with the two pin bores'
+    uncertainty: +-25 %
+  bore:
+    value: 30.0
+    unit: mm
+    source: 'S1 fig. 6: two pin bores about 30 mm across'
+    uncertainty: +-20 %
+  bore_pitch:
+    value: 56.0
+    unit: mm
+    source: 'S1 fig. 6: bore spacing'
+    uncertainty: +-20 %
+  slot_h:
+    value: 18.0
+    unit: mm
+    source: 'S1 fig. 6: slot between the upper block and the hooked arm'
+    uncertainty: +-30 %
+  arm_h:
+    value: 26.0
+    unit: mm
+    source: 'S1 fig. 6: hooked arm thickness'
+    uncertainty: +-30 %
+  lug_bore:
+    value: 17.0
+    unit: mm
+    source: 'S1 fig. 6: lug bore about 17 mm'
+    uncertainty: +-25 %
+  column_w:
+    value: 42.0
+    unit: mm
+    source: 'S1 fig. 6: solid right-hand column joining the top and the base'
+    uncertainty: +-30 %
+plausible_features:
+- the arc of the hooked arm
+- the column width
+- bores drawn straight through
+pins_down:
+- SLM Ti-6Al-4V ELI on a Concept Laser M2 Cusing, stress-relieved at 840 C for 2 h (S1)
+- two pin bores in a stadium-shaped head and a hooked arm with a third bore (S1 fig. 6)
+- a milled twin from forged Ti-6Al-4V ELI for comparison (S1)
+still_guessed:
+- every size to +-20 % or more
+- the arm's exact curve
+model:
+  bbox_mm:
+  - 115.0
+  - 65.0
+  - 120.0
+  volume_mm3: 571468.9
+  valid_solid: true
+  mass_g_in_original_material: 2531.6
+  mass_g_in_AlSi10Mg: 1525.8
+  stl_triangles: 1230
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1692
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 115.0
+      - 120.0
+      height_mm: 65.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2154
+      up_axis: y
+      footprint_dia_mm: 166.21
+      height_mm: 65.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1304
+      up_axis: x
+      footprint_dia_mm: 136.47
+      height_mm: 115.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2154
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.215x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: demo-divertor-wishbone-slm-ti6al4v-mockup.step
+  stl: demo-divertor-wishbone-slm-ti6al4v-mockup.stl
+  render: render.png
+section_suggestion: the head's middle 47 mm, 11 mm tall, with both bores, full size

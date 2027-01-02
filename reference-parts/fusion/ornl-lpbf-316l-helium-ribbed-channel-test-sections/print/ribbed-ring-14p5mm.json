@@ -1,0 +1,30 @@
+{
+ "slug": "ornl-lpbf-316l-helium-ribbed-channel-test-sections",
+ "piece": "ribbed-ring-14p5mm",
+ "scale": 1.0,
+ "tests": "a 14.5 mm ring from the middle of the rifled length: the 26.3 mm bore, the five 1.9 x 3.0 mm helical ribs and the 1.6 mm trough; print it axis-vertical on D40 so the ribs grow as overhangs, as in the real build",
+ "extent_mm": [
+  14.5,
+  31.6,
+  31.6
+ ],
+ "volume_mm3": 3887.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 235.0,
+  "x1": 249.5,
+  "y0": -17.0,
+  "y1": 17.0,
+  "z0": -17.0,
+  "z1": 17.0
+ }
+}

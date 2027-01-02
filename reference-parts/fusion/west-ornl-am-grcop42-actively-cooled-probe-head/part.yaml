@@ -1,0 +1,147 @@
+slug: west-ornl-am-grcop42-actively-cooled-probe-head
+part: 'WEST long-pulse reciprocating collector probe: water-cooled AM head (2023 design dimensions; printed in GRCop-42
+  with a W coating by 2025)'
+catalog_id: west-ornl-am-grcop42-actively-cooled-probe-head
+generated_utc: '2026-12-18T03:31:54Z'
+fidelity:
+  grade: C
+  reason: S1 states the tip's length (100 mm), diameter (40 mm), wall (1.5 mm) and edge radius (11.5 mm) for the
+    2023 design; the inlet tube is sized from the stated flow and velocity; the as-built GRCop-42 head (S2) may
+    differ, and its sample slots and probe pins are not dimensioned.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRCop-42
+sources:
+  S1:
+    title: Design and analysis of actively-cooled, edge-transport diagnostic for long-pulsed operation in WEST (Fusion
+      Engineering and Design 201 (2024) 114287; ISFNT-15, 2023), accepted manuscript
+    org: Oak Ridge National Laboratory with CEA
+    date: 2024-04
+    url: https://www.osti.gov/biblio/2438961
+    license: US government-funded accepted manuscript (DOE Public Access Plan); journal DOI 10.1016/j.fusengdes.2024.114287
+    used_for: 'sec. 2: 100 mm tip, 40 mm OD, 1.5 mm wall, central inlet tube impinging on the bottom face, interior
+      gap for temperature diagnostics; sec. 3: 0.68 kg/s at 3 m/s inlet, 3 MPa and 70 C water; figs. 8-9 and table:
+      11.5 mm edge radius, 7.2 MW/m2 peak (19 MW/m2 with a flat end)'
+  S2:
+    title: Tungsten coatings on an actively-cooled, additively-manufactured, reciprocating probe in the long-pulse
+      WEST device (APS DPP 2025, BO05.10)
+    org: Oak Ridge National Laboratory
+    date: 2025-11
+    url: https://meetings-archive.aps.org/dpp/2025/bo05/10
+    license: conference abstract; the page shows a browser check to the runner, so it was read through a search
+      engine's quotation of the abstract
+    used_for: the probe end printed in GRCop-42 with a thin W coating; 2.6 m long, about 0.05 m across, about 0.5
+      m of travel; coating integrity being checked by off-line high-heat-flux tests
+dimensions:
+  tip_len:
+    value: 100.0
+    unit: mm
+    source: 'S1 sec. 2: the 100 mm length of the probe tip'
+    uncertainty: +-0 (2023 design)
+  tip_od:
+    value: 40.0
+    unit: mm
+    source: 'S1 sec. 2: outer diameter of 40 mm'
+    uncertainty: +-0 (2023 design; S2 gives about 50 mm for the probe)
+  wall:
+    value: 1.5
+    unit: mm
+    source: 'S1 sec. 2: wall thickness of 1.5 mm'
+    uncertainty: +-0 (2023 design)
+  end_wall:
+    value: 1.5
+    unit: mm
+    source: 'est.: the stated 1.5 mm wall, taken for the impingement face too'
+    uncertainty: +-0.5
+  edge_r:
+    value: 11.5
+    unit: mm
+    source: 'S1 figs. 8-9: 11.5 mm radius on the plasma-facing edge (7.2 MW/m2 peak)'
+    uncertainty: +-0
+  tube_id:
+    value: 17.0
+    unit: mm
+    source: 'est.: 0.68 kg/s at 3 m/s (S1) in 70 C water (978 kg/m3) needs a 17.2 mm bore'
+    uncertainty: +-2
+  tube_wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: thin central tube'
+    uncertainty: +-0.5
+  impinge_gap:
+    value: 4.0
+    unit: mm
+    source: 'est.: gap between the tube''s end and the impingement face'
+    uncertainty: +-2
+  web_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: four webs that hold the tube on the axis, so the head prints as one piece'
+    uncertainty: +-0.5
+  web_len:
+    value: 20.0
+    unit: mm
+    source: 'est.: webs at the open (shaft) end'
+    uncertainty: +-10
+plausible_features:
+- the 1.5 mm impingement face
+- the 17 mm central tube, its 1 mm wall and the 4 mm impingement gap
+- four webs holding the tube, so the head is one printed piece
+- the open end with no flange
+pins_down:
+- a closed 100 mm tip, 40 mm across, 1.5 mm wall (S1)
+- an 11.5 mm radius on the plasma-facing edge, which cuts the peak heat flux from 19 to 7.2 MW/m2 (S1)
+- water enters through a central tube, impinges on the end face and returns up the annulus (S1)
+- 0.68 kg/s at 3 m/s, 3 MPa and 70 C at the inlet (S1)
+still_guessed:
+- the as-built GRCop-42 head's size (S2 gives about 50 mm for the probe)
+- the sample slots and Langmuir probe pins (not dimensioned) and the gap S1 leaves for temperature diagnostics (not
+  modeled)
+- how the inlet tube is held
+- the W coating (not modeled)
+model:
+  bbox_mm:
+  - 39.975
+  - 39.988
+  - 100.0
+  volume_mm3: 24904.4
+  valid_solid: true
+  mass_g_in_original_material: 219.2
+  mass_g_in_AlSi10Mg: 66.5
+  stl_triangles: 4060
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2752
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 39.99
+      - 100.0
+      height_mm: 39.98
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3414
+      up_axis: y
+      footprint_dia_mm: 104.85
+      height_mm: 39.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1984
+      up_axis: y
+      footprint_dia_mm: 104.85
+      height_mm: 39.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3414
+  fine_features:
+  - 'smallest wall 0.341 mm at 0.341 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.341x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: west-ornl-am-grcop42-actively-cooled-probe-head.step
+  stl: west-ornl-am-grcop42-actively-cooled-probe-head.stl
+  render: render.png
+section_suggestion: an 11 mm axial slab (100 x 40 x 11 mm) laid on its cut face

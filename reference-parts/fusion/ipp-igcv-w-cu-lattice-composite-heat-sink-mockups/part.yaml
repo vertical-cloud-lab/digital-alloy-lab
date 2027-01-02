@@ -1,0 +1,152 @@
+slug: ipp-igcv-w-cu-lattice-composite-heat-sink-mockups
+part: 'IPP / Fraunhofer IGCV PFC mock-up: PBF-LB tungsten honeycomb preform on castellated W armor (before Cu infiltration)'
+catalog_id: ipp-igcv-w-cu-lattice-composite-heat-sink-mockups
+generated_utc: '2026-12-17T21:58:34Z'
+fidelity:
+  grade: B
+  reason: the block length, heights, honeycomb cell size and wall gradient are stated in S1 (fig. 10 and sec. 2);
+    the block width and tile pitch are read from the drawing (est.).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (PBF-LB, AconityONE)
+material: W
+sources:
+  S1:
+    title: High heat flux testing of plasma-facing component mock-ups with tailored tungsten-copper composite heat
+      sinks (J. Nucl. Mater. 618, 156233)
+    org: TU Munich, IPP Garching, Fraunhofer IGCV
+    date: '2025'
+    url: https://doi.org/10.1016/j.jnucmat.2025.156233
+    license: CC BY 4.0 (cited only)
+    used_for: fig. 10 mock-up dimensions (200 mm pipe, 60 mm block, 22 and 17 mm heights, 15/12 mm pipe); sec. 2
+      lattice (2.5 mm cells, 8 mm graded 1.0 to 0.3 mm walls, 9 mm at 0.3 mm); fig. 12 two tiles plus gap = 8.25
+      mm
+dimensions:
+  block_len:
+    value: 60.0
+    unit: mm
+    source: 'S1 fig. 10: 130 mm (block start to pipe end) minus 70 mm (block end to pipe end)'
+    uncertainty: +-0.8
+  block_h:
+    value: 22.0
+    unit: mm
+    source: 'S1 fig. 10: overall height 22 (+0.40/-0.00)'
+    uncertainty: +0.4/-0
+  comp_h:
+    value: 17.0
+    unit: mm
+    source: 'S1 fig. 10: 17 (+0.40/-0.00); equals the 8 mm graded plus 9 mm constant lattice of sec. 2'
+    uncertainty: +0.4/-0
+  block_w:
+    value: 22.0
+    unit: mm
+    source: 'S1 fig. 10 end view: drawn square, as wide as it is tall (est.)'
+    uncertainty: +-2
+  cell:
+    value: 2.5
+    unit: mm
+    source: 'S1 sec. 2: unit cell size of the honeycomb 2.5 mm (taken as the flat-to-flat pitch)'
+    uncertainty: +-0
+  wall_top:
+    value: 1.0
+    unit: mm
+    source: 'S1 sec. 2: graded section starts at 1 mm wall thickness (next to the armor)'
+    uncertainty: +-0
+  wall_min:
+    value: 0.3
+    unit: mm
+    source: 'S1 sec. 2: graded to 0.3 mm, then 9 mm at a constant 0.3 mm'
+    uncertainty: +-0
+  graded_h:
+    value: 8.0
+    unit: mm
+    source: 'S1 sec. 2: linear graded section 8 mm high'
+    uncertainty: +-0
+  layer_h:
+    value: 1.0
+    unit: mm
+    source: 'S1 sec. 2: volume fractions constant in 1 mm layers (used here for the gradient steps)'
+    uncertainty: +-0
+  tile_w:
+    value: 4.0
+    unit: mm
+    source: 'S1 fig. 12: simulated width 8.25 mm = two armor tiles and one castellation gap (est. split)'
+    uncertainty: +-0.2
+  gap:
+    value: 0.25
+    unit: mm
+    source: 'S1 fig. 12: 8.25 mm minus two 4 mm tiles (est.)'
+    uncertainty: +-0.1
+  pipe_od:
+    value: 15.0
+    unit: mm
+    source: 'S1 fig. 10: pipe 15 +-0.10 (copper heat sink pipe, not printed)'
+    uncertainty: +-0.1
+  pipe_id:
+    value: 12.0
+    unit: mm
+    source: 'S1 fig. 10: 12 +0.20/-0.20 (11 mm after the galvanic repair)'
+    uncertainty: +-0.2
+  armor_h:
+    value: 5.0
+    unit: mm
+    source: 'derived: 22 mm overall minus 17 mm composite (S1 also fixes the top 5 mm as pure W)'
+    uncertainty: +-0.4
+plausible_features:
+- a closed 0.3 mm skin round the lattice at the block faces
+- the hexagon orientation (flat sides along y)
+- the gradient drawn as eight 1 mm steps rather than a continuous taper
+pins_down:
+- 'a 60 mm long block, 22 mm tall: 5 mm of W armor over a 17 mm composite (S1 fig. 10)'
+- 2.5 mm honeycomb cells with walls graded from 1.0 to 0.3 mm over 8 mm, then 9 mm at 0.3 mm (S1 sec. 2)
+- the mock-up sits on a 200 mm long copper cooling pipe, 15 mm OD and 12 mm ID (S1 fig. 10)
+still_guessed:
+- the block width (drawn square)
+- 'where the cooling channel runs through the composite (not modeled: it is machined after Cu infiltration)'
+- the optimized (non-heuristic) preform's layer-by-layer wall map (S1 fig. 4)
+model:
+  bbox_mm:
+  - 60.0
+  - 22.0
+  - 22.0
+  volume_mm3: 14243.4
+  valid_solid: true
+  mass_g_in_original_material: 274.9
+  mass_g_in_AlSi10Mg: 38.0
+  stl_triangles: 57336
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 60.0
+      - 22.0
+      height_mm: 22.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5602
+      up_axis: y
+      footprint_dia_mm: 63.91
+      height_mm: 22.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3255
+      up_axis: y
+      footprint_dia_mm: 63.91
+      height_mm: 22.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5602
+  fine_features:
+  - 'smallest wall 0.3 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.168 mm at 0.56 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.56x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ipp-igcv-w-cu-lattice-composite-heat-sink-mockups.step
+  stl: ipp-igcv-w-cu-lattice-composite-heat-sink-mockups.stl
+  render: render.png
+section_suggestion: the top 11 mm (armor plus graded lattice) of the full 60 x 22 mm block, built armor-down

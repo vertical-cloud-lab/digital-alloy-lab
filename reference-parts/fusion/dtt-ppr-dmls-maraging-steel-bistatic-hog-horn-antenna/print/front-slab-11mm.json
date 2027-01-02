@@ -1,0 +1,30 @@
+{
+ "slug": "dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna",
+ "piece": "front-slab-11mm",
+ "scale": 1.0,
+ "tests": "the front 11 mm of the block, laid face-down: both mouths, the 0.5 mm septum between them (near FT-1's limit) and the lower part of both 45-degree mirrors, with the flares opened as channels on the cut face; maraging steel in the original",
+ "extent_mm": [
+  11.0,
+  40.2,
+  99.4
+ ],
+ "volume_mm3": 29918.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -0.6,
+  "x1": 10.5,
+  "y0": -21,
+  "y1": 21,
+  "z0": -77,
+  "z1": 23.5
+ }
+}

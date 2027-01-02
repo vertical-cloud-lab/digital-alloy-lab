@@ -1,0 +1,30 @@
+{
+ "slug": "w7x-lpbf-cucrzr-target-module-heat-sink",
+ "piece": "skin-and-channels-11mm",
+ "scale": 1.0,
+ "tests": "the top 11 mm of the 146 x 57 x 26 mm heat sink, full size: eleven 3 mm channels at 5 mm pitch under a 2 mm skin, opened at both cut ends so the powder can come out; print it face up, channels horizontal",
+ "extent_mm": [
+  100.0,
+  47.0,
+  10.5
+ ],
+ "volume_mm3": 42988.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -50,
+  "x1": 50,
+  "y0": -23.5,
+  "y1": 23.5,
+  "z0": 15.5,
+  "z1": 26.5
+ }
+}

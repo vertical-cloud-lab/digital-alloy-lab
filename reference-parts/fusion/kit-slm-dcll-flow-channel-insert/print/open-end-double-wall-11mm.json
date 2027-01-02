@@ -1,0 +1,30 @@
+{
+ "slug": "kit-slm-dcll-flow-channel-insert",
+ "piece": "open-end-double-wall-11mm",
+ "scale": 1.0,
+ "tests": "the bottom 11 mm of both legs, built spacer-down: two 0.8 mm walls with a 0.8 mm gap all round, the feature KIT found at the limit of SLM, open at the top so the powder can come out",
+ "extent_mm": [
+  47.6,
+  28.8,
+  11.0
+ ],
+ "volume_mm3": 3519.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -25,
+  "x1": 25,
+  "y0": -15,
+  "y1": 15,
+  "z0": -0.5,
+  "z1": 11.0
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "slug": "w7x-lpbf-cucrzr-gyroid-tpms-heat-sink-specimen",
+ "piece": "closed-channel-20x20",
+ "scale": 1.0,
+ "tests": "a 20 x 20 mm column through the whole channel, both shells included (13 mm tall, D40 plate): the roof printed over the gyroid without supports, open at the four cut faces for powder removal",
+ "extent_mm": [
+  20.0,
+  20.0,
+  13.0
+ ],
+ "volume_mm3": 3298.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "hook",
+  "x0": 40,
+  "x1": 60,
+  "y0": -10,
+  "y1": 10,
+  "z0": -1.5,
+  "z1": 11.5,
+  "angtol": 0.6
+ }
+}

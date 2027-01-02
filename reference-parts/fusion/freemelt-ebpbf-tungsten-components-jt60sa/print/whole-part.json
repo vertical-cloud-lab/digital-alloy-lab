@@ -1,0 +1,25 @@
+{
+ "slug": "freemelt-ebpbf-tungsten-components-jt60sa",
+ "piece": "whole-part",
+ "scale": 1.0,
+ "tests": "the whole stand-in tile at full size: flatness and edge quality only, since the real JT-60SA part geometry isn't published",
+ "extent_mm": [
+  25.0,
+  25.0,
+  6.0
+ ],
+ "volume_mm3": 3737.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

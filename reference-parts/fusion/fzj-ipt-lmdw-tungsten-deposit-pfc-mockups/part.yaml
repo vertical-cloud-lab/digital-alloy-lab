@@ -1,0 +1,187 @@
+slug: fzj-ipt-lmdw-tungsten-deposit-pfc-mockups
+part: FZJ / Fraunhofer IPT W plasma-facing mock-up with LMD-w (wire laser DED) tungsten armor layers, JUDITH 2 tested
+catalog_id: fzj-ipt-lmdw-tungsten-deposit-pfc-mockups
+generated_utc: '2026-12-18T08:13:53Z'
+fidelity:
+  grade: C
+  reason: tile faces (28 x 12 mm2 per monoblock), tile thickness (7 mm) and layer height (0.65 mm) are stated (S1,
+    S2); the copper bar, pockets, bores, slot and bead pitch are scaled from S2's photos.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED (wire-based laser metal deposition, LMD-w)
+material: W (LMD-w deposit) on W tiles, Cu cooling bar
+sources:
+  S1:
+    title: High heat flux testing of wire-based laser metal deposition coated plasma-facing components (Nucl. Mater.
+      Energy, 101983)
+    org: Forschungszentrum Juelich, Fraunhofer IPT and RWTH Aachen
+    date: 2025-09
+    url: https://doi.org/10.1016/j.nme.2025.101983
+    license: CC BY 4.0
+    used_for: 'abstract: one or two stacked LMD-w layers, each about 0.65 mm high, on the top faces of W double
+      tiles of 28 x 12 mm2 each (the plasma-facing face of a monoblock); some smoothed by laser remelting; JUDITH
+      2 tests with 200 and 1000 steady-state cycles at surface temperatures equal to 10 MW/m2 (about 1000 C) and
+      15 MW/m2 (about 1500 C) on monoblocks, and combined steady-state and transient loads (0.13-0.55 GW/m2, 1e3
+      to 1e5 pulses of 0.48 ms, 200-700 C base temperature); profiles and cross-sections before and after'
+  S2:
+    title: ENR-MAT.01.FZJ progress report 2023 (slides), EUROfusion Enabling Research
+    org: Forschungszentrum Juelich
+    date: '2023'
+    url: https://indico.euro-fusion.org/event/3001/contributions/11603/attachments/5374/9422/ENR%202021%20-%20FZJ-Report-2023-upload.pdf
+    license: EUROfusion meeting slides, cited only
+    used_for: 'slide 6: LMD-w at Fraunhofer IPT Aachen with a 4 kW IR laser in argon, W on steel, W and W-wire composite;
+      slide 10: photos of the W ''monoblock pair'' tiles (8 mm reference, 7 mm for deposition), the copper cooling
+      structure fitting the JUDITH 2 clamp, and the assembled PFC; slide 11: aims for the same surface temperatures
+      as a monoblock with elevated cooling-water temperature, two components planned (one layer with and without
+      remelting; two layers at 0 and 90 degrees), 10, 15 and 20 MW/m2, at least 200 cycles each'
+  S3:
+    title: Repair of heat load damaged plasma-facing material using the wire-based laser metal deposition process
+      (Nucl. Mater. Energy, 101787)
+    org: Forschungszentrum Juelich, Fraunhofer IPT and RWTH Aachen
+    date: 2024-10
+    url: https://doi.org/10.1016/j.nme.2024.101787
+    license: CC BY 4.0
+    used_for: 'abstract: earlier step on 12 x 12 x 5 mm3 W samples brazed to a copper cooling structure, pre-damaged
+      in JUDITH 2 by 1e5 thermal shocks of 0.5 ms at 0.55 GW/m2 and 700 C, then healed by LMD-w and laser remelting'
+  S4:
+    title: Initial experiments to regenerate the surface of plasma-facing components by wire-based laser metal deposition
+      (Nucl. Mater. Energy, 101577)
+    org: Forschungszentrum Juelich, Fraunhofer IPT and RWTH Aachen
+    date: 2023-12
+    url: https://doi.org/10.1016/j.nme.2023.101577
+    license: CC BY 4.0
+    used_for: 'abstract: LMD-w chosen as the most suitable AM process for in-situ regeneration; single beads, then
+      layers of side-by-side beads, stacking and remelting; laser power, speed, wire feed, gas flow and wire position
+      optimized against oxidation, balling, porosity, cracking and waviness'
+dimensions:
+  face_w:
+    value: 28.0
+    unit: mm
+    source: 'S1 abstract: monoblock face 28 x 12 mm2'
+    uncertainty: +-0
+  face_l:
+    value: 12.0
+    unit: mm
+    source: 'S1 abstract: monoblock face 28 x 12 mm2 (two per double tile)'
+    uncertainty: +-0
+  tile_t:
+    value: 7.0
+    unit: mm
+    source: 'S2 slide 10: 7 mm thick for deposition (8 mm reference)'
+    uncertainty: +-0
+  layer_h:
+    value: 0.65
+    unit: mm
+    source: 'S1 abstract: each layer about 0.65 mm high'
+    uncertainty: +-0.1
+  n_tiles:
+    value: 6.0
+    unit: count
+    source: 'S2 slide 10 photos: six double tiles in six pockets'
+    uncertainty: +-0
+  slot_w:
+    value: 0.5
+    unit: mm
+    source: 'est.: slot between the two monoblock faces, from the photos'
+    uncertainty: +-0.3
+  slot_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: slot depth, leaving 2 mm of tile joined at the bottom'
+    uncertainty: +-2
+  bar_w:
+    value: 32.0
+    unit: mm
+    source: 'est.: copper bar width, a 2 mm rim each side of the 28 mm tiles (S2 photos)'
+    uncertainty: +-3
+  bar_h:
+    value: 22.0
+    unit: mm
+    source: 'est.: copper bar height from the end-face photo (S2)'
+    uncertainty: +-4
+  rib:
+    value: 2.0
+    unit: mm
+    source: 'est.: copper rib between pockets (S2 photos)'
+    uncertainty: +-1
+  end:
+    value: 3.0
+    unit: mm
+    source: 'est.: end wall of the bar'
+    uncertainty: +-2
+  pocket_d:
+    value: 2.0
+    unit: mm
+    source: 'est.: pocket depth'
+    uncertainty: +-1
+  bore:
+    value: 10.0
+    unit: mm
+    source: 'est.: two coolant bores side by side in the end face (S2 photos)'
+    uncertainty: +-2
+  bead_w:
+    value: 2.8
+    unit: mm
+    source: 'est.: LMD-w bead width (S2 slide 6: width set by power and speed)'
+    uncertainty: +-1
+plausible_features:
+- a 163 x 32 x 22 mm copper bar with six pockets and two 10 mm bores joined at the far end
+- beads 2.8 mm wide at 2.3 mm pitch
+- three tiles with one layer and three with two crossed layers
+pins_down:
+- W double tiles, two 28 x 12 mm2 monoblock faces each (S1)
+- 7 mm tiles for deposition (S2)
+- one or two LMD-w layers of about 0.65 mm (S1)
+- six tiles on a copper bar for the JUDITH 2 clamp (S2)
+still_guessed:
+- bar size, bores and pockets
+- slot depth
+- which tiles carry one or two layers
+- bead width and pitch; remelted layers are smooth, not beaded
+model:
+  bbox_mm:
+  - 163.0
+  - 32.0
+  - 28.202
+  volume_mm3: 113221.1
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 302.3
+  stl_triangles: 9978
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.39
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 163.0
+      - 32.0
+      height_mm: 28.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2177
+      up_axis: y
+      footprint_dia_mm: 164.48
+      height_mm: 32.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1265
+      up_axis: y
+      footprint_dia_mm: 164.48
+      height_mm: 32.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.39
+  fine_features:
+  - 'smallest wall 0.195 mm at 0.39 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.195 mm at 0.39 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.39x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: fzj-ipt-lmdw-tungsten-deposit-pfc-mockups.step
+  stl: fzj-ipt-lmdw-tungsten-deposit-pfc-mockups.stl
+  render: render.png
+section_suggestion: one double tile with its two crossed bead layers on a slice of the bar

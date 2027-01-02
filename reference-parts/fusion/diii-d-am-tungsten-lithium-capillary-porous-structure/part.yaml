@@ -1,0 +1,202 @@
+slug: diii-d-am-tungsten-lithium-capillary-porous-structure
+part: DIII-D printed tungsten capillary porous structure for liquid lithium, DiMES head (grade C)
+catalog_id: diii-d-am-tungsten-lithium-capillary-porous-structure
+generated_utc: '2026-12-18T09:27:25Z'
+fidelity:
+  grade: C
+  reason: S2 (CC BY 4.0) draws the head in section and photographs it with a 50 mm scale bar; its text gives the
+    1.5 mm porous layer, the 1.5 mm thermocouple hole 0.5 mm under the surface and the 0.7 g lithium capacity. The
+    rest is scaled from the two figures.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser powder bed (S2 says selective laser sintering for the porous layer)
+material: W
+sources:
+  S1:
+    title: Lithium transport and stability in capillary porous structures exposed to tokamak divertor conditions
+      (APS DPP 2025, invited UI04.5)
+    org: APS Division of Plasma Physics
+    date: 2025-11
+    url: https://meetings-archive.aps.org/dpp/2025/ui04/5
+    license: copyrighted, cited only (page behind a browser check; read via search summary)
+    used_for: AM W CPS with Li at the strike point
+  S2:
+    title: Overview of advanced plasma-facing materials testing for Fusion Pilot Plants at DIII-D (Nucl. Mater.
+      Energy 46, 102064)
+    org: Sandia, PPPL, General Atomics and partners
+    date: '2026'
+    url: https://doi.org/10.1016/j.nme.2026.102064
+    license: CC BY 4.0 (read in full from OSTI's public copy, osti.gov/biblio/3013633; figures from the publisher's
+      image files; not redistributed here)
+    used_for: fig. 2b section drawing, fig. 2c photo with a 50 mm scale bar, the porous layer, thermocouple hole,
+      lithium fill and exposure conditions
+  S3:
+    title: Using 3D-printed tungsten to optimize liquid metal divertor targets for flow and thermal stresses (Nucl.
+      Fusion 59, 054001)
+    org: Eindhoven University of Technology, DIFFER and partners
+    date: '2019'
+    url: https://doi.org/10.1088/1741-4326/ab0a76
+    license: 'copyrighted, cited only (not read: the repository copy sits behind a browser check)'
+    used_for: the tree-like channel design S2 says the CPS follows
+dimensions:
+  dia:
+    value: 50.0
+    unit: mm
+    source: 'S2 fig. 2c: the 50 mm scale bar spans the head (DiMES heads are about 48 mm)'
+    uncertainty: +-2
+  height:
+    value: 25.2
+    unit: mm
+    source: 'S2 fig. 2b, scaled from the diameter: 27.1 mm head less the 1.9 mm steel base plate'
+    uncertainty: +-3
+  cover_d:
+    value: 36.0
+    unit: mm
+    source: 'S2 fig. 2c: the exposed CPS disk, 0.72 of the head diameter'
+    uncertainty: +-2
+  cover_t:
+    value: 1.5
+    unit: mm
+    source: 'S2: fine porous 1.5 mm top layer (pores about 23 um), drawn solid here'
+    uncertainty: +-0
+  ledge:
+    value: 1.0
+    unit: mm
+    source: 'est.: ledge the cover sits on, so the reservoir is 2 mm narrower'
+    uncertainty: +-0.5
+  chan_h:
+    value: 5.0
+    unit: mm
+    source: 'S2 fig. 2b, scaled: height of the tree-like channel layer'
+    uncertainty: +-1
+  chan_pitch:
+    value: 3.8
+    unit: mm
+    source: 'S2 fig. 2b, scaled: about 11 channels across the drawn section'
+    uncertainty: +-0.8
+  chan_d_bot:
+    value: 2.6
+    unit: mm
+    source: 'est.: channel width where it meets the reservoir'
+    uncertainty: +-1
+  chan_d_top:
+    value: 0.5
+    unit: mm
+    source: 'est.: channel width under the porous layer'
+    uncertainty: +-0.3
+  res_gap:
+    value: 0.4
+    unit: mm
+    source: 'est.: open reservoir under the channels, sized so channels and reservoir hold about 0.5 g of lithium
+      and a 30 % porous top layer about 0.25 g, near S2''s 0.7 g capacity'
+    uncertainty: +-0.3
+  tube_d:
+    value: 3.8
+    unit: mm
+    source: 'S2 fig. 2b, scaled: the steel base''s central tube, up to the porous layer'
+    uncertainty: +-0.5
+  tc_d:
+    value: 1.5
+    unit: mm
+    source: 'S2: dedicated hole for a 1.5 mm thermocouple'
+    uncertainty: +-0
+  tc_depth:
+    value: 0.5
+    unit: mm
+    source: 'S2: thermocouple tip 0.5 mm beneath the surface'
+    uncertainty: +-0
+  cone_r:
+    value: 13.2
+    unit: mm
+    source: 'S2 fig. 2b, scaled: base radius of the steel cone the support sits on'
+    uncertainty: +-1.5
+  cone_ang:
+    value: 45.0
+    unit: deg
+    source: 'S2 fig. 2b, scaled: cone flank angle from the base plane'
+    uncertainty: +-5
+  skirt_h:
+    value: 4.4
+    unit: mm
+    source: 'S2 fig. 2b, scaled: the steel base''s vertical skirt under the cone, above its 1.9 mm plate'
+    uncertainty: +-1
+  groove_top:
+    value: 12.5
+    unit: mm
+    source: 'S2 fig. 2b, scaled: top of the side groove above the support''s base'
+    uncertainty: +-1.5
+  groove_r:
+    value: 4.5
+    unit: mm
+    source: 'S2 fig. 2b, scaled: rounded top of the groove, which steps in to the neck'
+    uncertainty: +-1.5
+  flange_h:
+    value: 3.1
+    unit: mm
+    source: 'S2 fig. 2b, scaled: bottom flange'
+    uncertainty: +-1
+  flange_r:
+    value: 24.5
+    unit: mm
+    source: 'S2 fig. 2b, scaled: bottom flange radius'
+    uncertainty: +-1
+plausible_features:
+- the channels as straight tapered holes on a square grid (S2 draws tree-like channels)
+- the reservoir gap and channel sizes, set so the voids hold about 0.7 g of lithium
+- the groove and flange proportions
+pins_down:
+- printed tungsten CPS filled with lithium, exposed at DIII-D's divertor strike point (S1, S2)
+- about 50 mm across, 36 mm exposed lithium surface (S2 fig. 2c)
+- removable 1.5 mm porous tungsten top layer with pores about 23 um (S2)
+- tree-like channels from a lithium reservoir (S2, after S3), on a stainless steel base with a central tube and
+  cone (S2 fig. 2b)
+- 1.5 mm thermocouple hole ending 0.5 mm beneath the surface; 0.5 g of lithium in a 0.7 g capacity (S2)
+still_guessed:
+- the channel branching (drawn as single tapered holes)
+- heights to about +-3 mm
+model:
+  bbox_mm:
+  - 49.969
+  - 49.984
+  - 25.2
+  volume_mm3: 37990.7
+  valid_solid: true
+  mass_g_in_original_material: 733.2
+  mass_g_in_AlSi10Mg: 101.4
+  stl_triangles: 37694
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4365
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 49.97
+      - 49.98
+      height_mm: 25.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5952
+      up_axis: z
+      footprint_dia_mm: 50.0
+      height_mm: 25.2
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.416
+      up_axis: z
+      footprint_dia_mm: 50.0
+      height_mm: 25.2
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5952
+  fine_features:
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.298 mm at 0.595 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.595x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: diii-d-am-tungsten-lithium-capillary-porous-structure.step
+  stl: diii-d-am-tungsten-lithium-capillary-porous-structure.stl
+  render: render.png
+section_suggestion: the top 10 mm as a 50 x 25 mm half disk, full size

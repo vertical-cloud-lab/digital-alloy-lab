@@ -1,0 +1,180 @@
+slug: dtt-ecrh-lpbf-cucrzr-spiral-cooled-mirror
+part: 'DTT ECRH connection-line mirror: LPBF CuCrZr ellipse with a spiral half-circular cooling channel'
+catalog_id: dtt-ecrh-lpbf-cucrzr-spiral-cooled-mirror
+generated_utc: '2026-12-18T02:57:57Z'
+fidelity:
+  grade: B
+  reason: the 178 x 126 mm outline, the 7.5 mm thickness, the 7 mm half-circular channel and the central inlet are
+    stated in S1's text; the spiral's turns and pitch, the outlet and the back features are scaled from S1 fig.
+    9.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: CuCrZr
+sources:
+  S1:
+    title: First RF operations of the gyrotron for the DTT ECRH System (Fusion Eng. Des. 222, 115488)
+    org: CNR-ISTP, Fusion for Energy, INFN Padova, Swiss Plasma Center (EPFL), DTT S.C.a r.l., ENEA
+    date: '2026'
+    url: https://doi.org/10.1016/j.fusengdes.2025.115488
+    license: CC BY 4.0 (open access)
+    used_for: 'sec. 4.1: elliptical mirror 178 x 126 mm, CuCrZr 7.5 mm thick, EOSINT M280; spiral channel of half-circular
+      section 7 mm across, inlet at the center; fig. 9 CAD section (channel, welded tube joints, threaded holes
+      for the cradle); fig. 11 two as-printed mirrors and one milled; 4.2 l/min, 0.86 bar; 52 C maximum at 1 MW'
+  S2:
+    title: Overview of the design and procurement of ECRH system for DTT (IAEA FEC 2025 pre-print)
+    org: CNR-ISTP, DTT S.C.a r.l., ENEA
+    date: '2025'
+    url: https://conferences.iaea.org/event/392/papers/36082/files/13565-Manuscript_ECRH-DTT_v.1.1.pdf
+    license: copyrighted, cited only
+    used_for: spiral channels chosen as the baseline for the transmission-line mirrors; the second LPBF CuCrZr prototype
+      has a TPMS cooling structure; launcher mirrors M1 and M2 to be printed with spiral channels
+dimensions:
+  a:
+    value: 178.0
+    unit: mm
+    source: 'S1 sec. 4.1: elliptical mirror, 178 mm major axis'
+    uncertainty: +-0.5
+  b:
+    value: 126.0
+    unit: mm
+    source: 'S1 sec. 4.1: 126 mm minor axis'
+    uncertainty: +-0.5
+  t:
+    value: 7.5
+    unit: mm
+    source: 'S1 sec. 4.1: CuCrZr 7.5 mm thick (taken as the plate)'
+    uncertainty: +-0.5
+  ch_w:
+    value: 7.0
+    unit: mm
+    source: 'S1 sec. 4.1: half-circular channel section, 7 mm across'
+    uncertainty: +-0.2
+  skin:
+    value: 1.5
+    unit: mm
+    source: 'est.: reflecting face to the channel''s flat side, scaled from S1 fig. 9'
+    uncertainty: +-0.5
+  turns:
+    value: 6.0
+    unit: count
+    source: 'est.: about 5 to 7 channel crossings each side of the center on S1 fig. 9''s section'
+    uncertainty: +-1
+  rim:
+    value: 7.0
+    unit: mm
+    source: 'est.: rim to the outermost channel edge, S1 fig. 9'
+    uncertainty: +-2
+  tube_od:
+    value: 10.0
+    unit: mm
+    source: 'est.: S1 fig. 9, in proportion to the 7 mm channel'
+    uncertainty: +-2
+  tube_id:
+    value: 7.0
+    unit: mm
+    source: 'est.: S1 fig. 9'
+    uncertainty: +-1
+  tube_len:
+    value: 45.0
+    unit: mm
+    source: 'est.: tube stubs as drawn in S1 fig. 9 (the real tubes run on to the flange)'
+    uncertainty: +-15
+  pad_d:
+    value: 18.0
+    unit: mm
+    source: 'est.: round pad around the inlet joint, S1 fig. 9'
+    uncertainty: +-3
+  pad_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: pad and block height, S1 fig. 9'
+    uncertainty: +-2
+  blk:
+    value: 18.0
+    unit: mm
+    source: 'est.: square block around the outlet joint at the rim, S1 fig. 9'
+    uncertainty: +-4
+  boss_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: bosses for the cradle screws, S1 fig. 9'
+    uncertainty: +-3
+  boss_h:
+    value: 14.0
+    unit: mm
+    source: 'est.: S1 fig. 9'
+    uncertainty: +-4
+  boss_x:
+    value: 35.0
+    unit: mm
+    source: 'est.: bosses on the major axis either side of the center, S1 fig. 9'
+    uncertainty: +-8
+  thread:
+    value: 5.0
+    unit: mm
+    source: 'est.: tap drill of an M6 thread (the threaded holes are named in S1 fig. 9''s caption)'
+    uncertainty: +-1
+  rib_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: radial rib bracing one boss, S1 fig. 9'
+    uncertainty: +-1.5
+plausible_features:
+- elliptical Archimedean spiral of six turns
+- outlet on the major axis at the rim
+- pads, bosses, rib and tube stubs on the back
+- flat reflecting face (the real face is a shaped quasi-optical surface; its sag is not published)
+pins_down:
+- elliptical CuCrZr mirror 178 x 126 mm, 7.5 mm thick, printed on an EOSINT M280 (S1)
+- one channel of half-circular section 7 mm across, spiraling from an inlet at the center (S1)
+- face milled to 300 +- 20 nm roughness; tubes electron-beam welded to the back (S1)
+still_guessed:
+- the face curvature
+- channel pitch and turn count
+- the cradle interface
+model:
+  bbox_mm:
+  - 178.0
+  - 125.913
+  - 57.5
+  volume_mm3: 120989.7
+  valid_solid: true
+  mass_g_in_original_material: 1075.6
+  mass_g_in_AlSi10Mg: 323.0
+  stl_triangles: 4834
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1913
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 178.0
+      - 125.91
+      height_mm: 57.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2011
+      up_axis: z
+      footprint_dia_mm: 178.0
+      height_mm: 57.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1169
+      up_axis: z
+      footprint_dia_mm: 178.0
+      height_mm: 57.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2011
+  fine_features:
+  - 'smallest wall 0.302 mm at 0.201 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.201x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: dtt-ecrh-lpbf-cucrzr-spiral-cooled-mirror.step
+  stl: dtt-ecrh-lpbf-cucrzr-spiral-cooled-mirror.stl
+  render: render.png
+section_suggestion: a 100 x 45 mm slab of the 7.5 mm plate across the center, face down (spiral crossings)
