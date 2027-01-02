@@ -63,9 +63,10 @@ After evaluation 16, both runs make the same kind of evaluation on the same powd
   −13.586 for reuse and −14.19 → −13.97 for a new powder (`optimize_acqf` found a better new point).
   The process inputs move by up to 0.019.
 
-At these two states, then, the fix moves the chosen point by no more than the runner and ORC differ
-in choosing it (0.021 and 0.038). Over a whole run, such small moves would change every later
-evaluation, and only new runs can show what that does to the regret.
+At these two states, then, the fix moves the chosen point about as much as the runner and ORC differ
+in choosing it: 0.028 against 0.021 in reuse, and 0.019 against 0.038 in choice. Over a whole run,
+such small moves would change every later evaluation, and only new runs can show what that does to
+the regret.
 
 **The recommendation has the same mismatch, left as it is.** `regrets` (`recommend` and
 `refine_recommendation`) scores every point with the full network, so an observed point on a powder
