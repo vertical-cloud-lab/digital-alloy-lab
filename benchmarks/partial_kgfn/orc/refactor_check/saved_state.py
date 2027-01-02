@@ -7,7 +7,7 @@ fixed candidates (EIFN) or the best knowledge gradient per group (pKGFN), and th
 per code version with that version on PYTHONPATH, and compare the two JSON files (compare_states.py).
 
     python saved_state.py --code old|new --method eifn_new|reuse|choice|pk_a|pk_d --seed S --b B \
-        --stored STORED_RESULT --out OUT.json [--steps K]
+        --stored STORED_RESULT --out OUT.json [--steps K] [--threads N]
 """
 
 import argparse
@@ -37,7 +37,9 @@ p.add_argument("--b", type=int, required=True)
 p.add_argument("--stored", required=True)
 p.add_argument("--steps", type=int, default=1)
 p.add_argument("--out", required=True)
+p.add_argument("--threads", type=int, default=1, help="torch threads (the stored pKGFN (a) runs used 2)")
 a = p.parse_args()
+torch.set_num_threads(a.threads)
 OLD, S, B = a.code == "old", a.seed, a.b
 C_LPBF = Path(pkg.__file__).resolve().parent / "orc" / "results_followup" / "c_lpbf"
 t_start = time.time()

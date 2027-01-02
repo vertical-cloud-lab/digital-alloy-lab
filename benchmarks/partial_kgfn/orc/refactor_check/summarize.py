@@ -19,6 +19,8 @@ from compare_states import compare as compare_state  # noqa: E402
 
 OUT, ORC = HERE / "out", HERE.parent
 TIMINGS = {"wall", "fit_seconds", "acq_seconds", "acq_seconds_log", "fit_seconds_log"}
+KINDS = {"eifn_new": "EIFN `new`", "reuse": "EIFN `reuse`", "choice": "EIFN `choice`", "pk_a": "pKGFN (a)",
+         "pk_d": "pKGFN (d)"}
 
 
 def load(p):
@@ -93,10 +95,12 @@ if pairs:
     row("pKGFN (a), first 6 steps, seeds 0 and 21, 2 threads", pairs,
         compare({"history": st["history"][:7]}, {"history": b["history"][:7]})[1] == 0)
 states = {}
-for folder in ("ss", "ss2"):  # ss2: the EIFN new-powder states again, rows evaluated one at a time
+# ss2: the EIFN new-powder states again, rows evaluated one at a time; ss3: the pKGFN (a) states at 2 threads
+for folder in ("ss", "ss2", "ss3"):
     for fo in sorted((OUT / folder).glob("old_*.json.gz")):
-        states[fo.name[4:-8]] = (fo, fo.with_name("new_" + fo.name[4:]))
-for name, (fo, fn) in sorted(states.items(), key=lambda kv: (kv[0].rsplit("_b", 1)[0], int(kv[0].rsplit("_b", 1)[1]))):
+        states[(fo.name[4:-8], folder == "ss3")] = (fo, fo.with_name("new_" + fo.name[4:]))
+for (name, t2), (fo, fn) in sorted(states.items(), key=lambda kv: (kv[0][0].rsplit("_b", 1)[0], kv[0][1],
+                                                                   int(kv[0][0].rsplit("_b", 1)[1]))):
     a, b = load(fo), load(fn)
     res = compare_state(a, b)
     n, nd = sum(v[0] for v in res.values()), sum(v[1] for v in res.values())
@@ -109,4 +113,6 @@ for name, (fo, fn) in sorted(states.items(), key=lambda kv: (kv[0].rsplit("_b", 
         same = mine is not None and mine["x"] == sn["x"][:len(mine["x"])]
     else:
         same = all(s["stored"]["group"] == s["group"] and s["stored"]["own"] == s["own"] for s in b["steps"])
-    print(f"| saved state {name} | {n:,} | {nd:,} | {worst:.3g} | {'yes' if same else 'no'} |")
+    kind, seed, step = name.rsplit("_s", 1)[0], *name.rsplit("_s", 1)[1].split("_b")
+    label = f"saved state: {KINDS[kind]}, seed {seed}, step {step}" + (", 2 threads" if t2 else "")
+    print(f"| {label} | {n:,} | {nd:,} | {worst:.3g} | {'yes' if same else 'no'} |")

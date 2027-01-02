@@ -1,0 +1,51 @@
+== 2027-01-02T03:47:05Z job 17023063 node-cpu  AMD EPYC 7763 64-Core Processor code f1db2f287043b5953df11525d395ce2e52e5917d
+== python -m benchmarks.partial_kgfn.orc.step3 run --out out/old/eifn --problem lpbf --n-init 16 --no-wilson --family eifn --method pending --q 1 --seed 0 --sample-around-best --sab-sigma 0.025 --refine-rec --tag _sab_s025
+  lpbf eifn/pending seed 0 batch 1: regret 0.0433 (rec 0.0202), acq 7.0 s, fit 118.7 s
+  lpbf eifn/pending seed 0 batch 2: regret 0.0077 (rec 0.0077), acq 22.7 s, fit 117.0 s
+  lpbf eifn/pending seed 0 batch 3: regret 0.0027 (rec 0.0027), acq 21.0 s, fit 127.6 s
+  lpbf eifn/pending seed 0 batch 4: regret 0.0027 (rec 0.0027), acq 27.6 s, fit 97.7 s
+  lpbf eifn/pending seed 0 batch 5: regret 0.0027 (rec 0.0030), acq 21.5 s, fit 99.6 s
+  lpbf eifn/pending seed 0 batch 6: regret 0.0027 (rec 0.0039), acq 18.7 s, fit 71.5 s
+  lpbf eifn/pending seed 0 batch 7: regret 0.0027 (rec 0.0047), acq 17.7 s, fit 69.9 s
+  lpbf eifn/pending seed 0 batch 8: regret 0.0027 (rec 0.0047), acq 19.5 s, fit 79.2 s
+  lpbf eifn/pending seed 0 batch 9: regret 0.0027 (rec 0.0041), acq 20.1 s, fit 76.0 s
+  lpbf eifn/pending seed 0 batch 10: regret 0.0027 (rec 0.0041), acq 18.1 s, fit 85.3 s
+  lpbf eifn/pending seed 0 batch 11: regret 0.0027 (rec 0.0423), acq 23.2 s, fit 92.9 s
+  lpbf eifn/pending seed 0 batch 12: regret 0.0027 (rec 0.0621), acq 41.0 s, fit 86.0 s
+  lpbf eifn/pending seed 0 batch 13: regret 0.0027 (rec 0.0423), acq 61.6 s, fit 104.1 s
+  lpbf eifn/pending seed 0 batch 14: regret 0.0027 (rec 0.0272), acq 37.5 s, fit 97.8 s
+  lpbf eifn/pending seed 0 batch 15: regret 0.0027 (rec 0.0041), acq 52.7 s, fit 119.8 s
+  lpbf eifn/pending seed 0 batch 16: regret 0.0027 (rec 0.0041), acq 45.3 s, fit 114.5 s
+  lpbf eifn/pending seed 0 batch 17: regret 0.0027 (rec 0.0113), acq 29.5 s, fit 88.2 s
+  lpbf eifn/pending seed 0 batch 18: regret 0.0027 (rec 0.0153), acq 60.7 s, fit 124.7 s
+  lpbf eifn/pending seed 0 batch 19: regret 0.0027 (rec 0.0153), acq 53.9 s, fit 96.7 s
+  lpbf eifn/pending seed 0 batch 20: regret 0.0027 (rec 0.0039), acq 44.3 s, fit 110.8 s
+  lpbf eifn/pending seed 0 batch 21: regret 0.0027 (rec 0.0039), acq 42.7 s, fit 119.4 s
+  lpbf eifn/pending seed 0 batch 22: regret 0.0027 (rec 0.0076), acq 69.8 s, fit 103.9 s
+  lpbf eifn/pending seed 0 batch 23: regret 0.0027 (rec 0.0076), acq 78.5 s, fit 128.1 s
+  lpbf eifn/pending seed 0 batch 24: regret 0.0027 (rec 0.0076), acq 74.5 s, fit 86.8 s
+wrote eifn/q1/pending_sab_s025_seed0.json in 3835 s (peak RSS 2569 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/old/eifn --problem lpbf --n-init 16 --no-wilson --family eifn --method pending --q 1 --seed 0 --sample-around-best --sab-sigma 0.025 --refine-rec --tag _sab_s025"
+	User time (seconds): 3231.36
+	System time (seconds): 567.70
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:04:13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2631000
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 347
+	Minor (reclaiming a frame) page faults: 210005801
+	Voluntary context switches: 8009
+	Involuntary context switches: 13596
+	Swaps: 0
+	File system inputs: 40280
+	File system outputs: 240
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 2027-01-02T04:51:19Z exit 0
