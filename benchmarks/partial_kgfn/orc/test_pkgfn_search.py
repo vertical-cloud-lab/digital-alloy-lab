@@ -6,7 +6,7 @@ Run from the repo root: ``python -m pytest benchmarks/partial_kgfn/orc/test_pkgf
 
 from __future__ import annotations
 
-import argparse
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -23,10 +23,8 @@ torch.set_default_dtype(torch.double)
 
 
 def _args(**kw):
-    a = dict(fantasies=4, window_draws=4, grid=16, inner_local=8, sab_sigma=0.025, n_cand=6, chunk=2,
-             kg_reweight=False)
-    a.update(kw)
-    return argparse.Namespace(**a)
+    return SimpleNamespace(**{**pl.SETTINGS, "fantasies": 4, "window_draws": 4, "grid": 16, "inner_local": 8,
+                              "n_cand": 6, "chunk": 2, **kw})
 
 
 def _state(seed=0, n=6, M=4):
@@ -179,9 +177,9 @@ def test_random_steps_follow_the_lineage_rules_and_the_budget():
     for i, s in enumerate(steps):
         g = pl.GROUPS.index(s["group"])
         r = n0 + i
-        assert lin.g[r] == g and lin.parent[r] == s["parent"]
+        assert lin.group[r] == g and lin.parent[r] == s["parent"]
         if g > 0:
-            assert lin.g[s["parent"]] == g - 1
+            assert lin.group[s["parent"]] == g - 1
         if not pl.GROUP_INPUTS[g]:  # density and tensile: one child per parent record
             assert (g, s["parent"]) not in seen_child
             seen_child.add((g, s["parent"]))

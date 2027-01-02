@@ -1,13 +1,14 @@
 """Tests for pKGFN on the LPBF network (``pkgfn_lpbf.py``, issue 464). Some tests compare its
 group knowledge gradient with the batch code's (``batch/mcmc_batch.group_kg_values``), which
-matches it with the plug-in window, or run it through ``orc/step3.py``.
+matches it with the plug-in window. The replay of a logged run is tested in
+``orc/test_resume.py``.
 
 Run from the repo root: ``python -m pytest benchmarks/partial_kgfn/test_pkgfn_lpbf.py``.
 """
 
 from __future__ import annotations
 
-import argparse
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -104,15 +105,6 @@ def test_partial_evaluations_follow_the_true_network_with_fixed_noise():
     assert all(abs(v) < 5 for v in z) and len(set(z)) == len(z)
 
 
-def test_lineage_checks_the_parent_group():
-    prob = LPBFNetwork()
-    X, Y = _design(prob, n=1)
-    lin = pl.Lineages.from_design(prob, X, Y)
-    calphad = lin.records(0)[0]
-    with pytest.raises(ValueError):
-        lin.add(2, calphad, torch.zeros(8), {4: 0.0, 5: 0.0}, {4: 0.0, 5: 0.0}, 1)  # energy from a CALPHAD record
-
-
 def test_candidates_come_from_one_lineage_each():
     prob = LPBFNetwork()
     X, Y = _design(prob, n=5)
@@ -135,7 +127,7 @@ def test_candidates_come_from_one_lineage_each():
             assert u.shape[-1] == len(pl.GROUP_INPUTS[g])
             assert (r == -1) == (g == 0)
             if g:
-                assert lin.g[r] == g - 1
+                assert lin.group[r] == g - 1
                 vals = lin.lineage_obs(r)
                 for k in pl.GROUP_NODES[g]:
                     gp_in = lin.node_input(k, r, u)
@@ -262,7 +254,12 @@ def test_a_group_fantasizes_all_its_nodes():
 # ---------------------------------------------------------------------------
 
 
-def test_short_run_charges_group_costs(monkeypatch, tmp_path):
+SHORT = {**pl.SETTINGS, "n_init": 6, "fantasies": 4, "chunk": 4, "grid": 16, "inner_local": 8, "n_cand": 4,
+         "warmup": 0, "samples": 0, "thinning": 1, "max_batches": 3, "rec_starts": 1, "atomization_cost": 200.0}
+
+
+def short_run(monkeypatch, **over):
+    """A few steps on synthetic node models (no NUTS) from a 6-point design."""
     def initial_fit(prob_, seed, init_dir, n_init):
         X = draw_sobol_samples(bounds=prob_.bounds, n=n_init, q=1, seed=seed).squeeze(-2)
         Y = prob_.evaluate(X)
@@ -273,10 +270,11 @@ def test_short_run_charges_group_costs(monkeypatch, tmp_path):
 
     monkeypatch.setattr(pl, "initial_fit", initial_fit)
     monkeypatch.setattr(pl, "fit_node", fit)
-    args = argparse.Namespace(q=1, n_init=6, evals=24, fantasies=4, chunk=4, grid=16, inner_local=8,
-                              sab_sigma=0.025, n_cand=4, warmup=0, samples=0, thinning=1,
-                              max_batches=3, max_seconds=600.0, rec_starts=1, atomization_cost=200.0)
-    res = pl.run_pkgfn_lpbf(0, args, 0.7282, None)
+    return pl.run_pkgfn_lpbf(0, SimpleNamespace(**{**SHORT, **over}), 0.7282, None)
+
+
+def test_short_run_charges_group_costs(monkeypatch):
+    res = short_run(monkeypatch)
     h = res["history"]
     costs = pl.group_costs()
     assert len(h) == 4 and res["truncated"]  # stopped by max_batches
@@ -296,111 +294,8 @@ def test_short_run_charges_group_costs(monkeypatch, tmp_path):
     assert sum(res["spend"]) == h[-1]["cost"] - h[0]["cost"]
 
 
-def _short_run(monkeypatch, max_batches, **kw):
-    def initial_fit(prob_, seed, init_dir, n_init):
-        X = draw_sobol_samples(bounds=prob_.bounds, n=n_init, q=1, seed=seed).squeeze(-2)
-        Y = prob_.evaluate(X)
-        return X, Y, _models(prob_, X, Y), 0.0
-
-    def fit(train_X, train_Y, seed, warmup=0, samples=0, thinning=1):
-        return synthetic_saas_model(train_X, train_Y, num_draws=4, seed=seed % 1000)
-
-    monkeypatch.setattr(pl, "initial_fit", initial_fit)
-    monkeypatch.setattr(pl, "fit_node", fit)
-    args = argparse.Namespace(q=1, n_init=6, evals=24, fantasies=4, chunk=4, grid=16, inner_local=8,
-                              sab_sigma=0.025, n_cand=4, warmup=0, samples=0, thinning=1,
-                              max_batches=max_batches, max_seconds=600.0, rec_starts=1,
-                              atomization_cost=200.0, **kw)
-    return pl.run_pkgfn_lpbf(0, args, 0.7282, None)
-
-
-def test_replay_repeats_a_logged_run_and_carries_on(monkeypatch, tmp_path, capsys):
-    full = _short_run(monkeypatch, 5)
-    lines = [ln for ln in capsys.readouterr().out.splitlines() if "lpbf pkgfn seed" in ln]
-    assert len(lines) == 5
-    log = tmp_path / "run_seed0.log"
-    # three complete steps, then a fourth line cut short as a process dying mid-write leaves it
-    log.write_text("\n".join(lines[:3] + [lines[3][:-9]]) + "\n")
-    assert len(pl.read_replay_log(log, 0)) == 3
-    res = _short_run(monkeypatch, 5, replay_log=str(tmp_path / "run_seed{seed}.log"))
-    keys = ("cost", "group", "parent", "own", "kind", "kg_per_cost", "regret_recommended", "regret_refined")
-    for a, b in zip(full["history"], res["history"]):
-        assert all(a.get(k) == b.get(k) for k in keys)
-    assert [e.get("replayed", False) for e in res["history"][1:]] == [True] * 3 + [False] * 2
-    assert res["records"] == full["records"]
-    assert res["replay"]["steps"] == 3 and res["replay"]["exact"] == 3
-    # a repeated step only searches the logged group
-    h = res["history"][1]
-    assert h["by_group"][h["group"]] == full["history"][1]["by_group"][h["group"]]
-    assert all(v == {"n": 0} for g, v in h["by_group"].items() if g != h["group"])
-
-
-def test_replay_stops_at_a_step_that_differs_from_its_log(monkeypatch, tmp_path, capsys):
-    _short_run(monkeypatch, 2)
-    lines = [ln for ln in capsys.readouterr().out.splitlines() if "lpbf pkgfn seed" in ln]
-    head, tail = lines[1].split("regret rec ")
-    rec = float(tail.split()[0])
-    lines[1] = head + "regret rec " + f"{rec + 0.01:.4f}" + tail[len(tail.split()[0]):]
-    log = tmp_path / "bad_seed0.log"
-    log.write_text("\n".join(lines) + "\n")
-    with pytest.raises(SystemExit, match="step 2 differs from its log"):
-        _short_run(monkeypatch, 2, replay_log=str(log))
-
-
-def test_quota_safe_output_keeps_what_a_full_quota_refuses(tmp_path):
-    import errno
-    import os
-
-    from benchmarks.partial_kgfn.orc import step3
-
-    refuse = {"n": 2}
-
-    def write(fd, data):
-        if refuse["n"]:
-            refuse["n"] -= 1
-            raise OSError(errno.EDQUOT, "Disk quota exceeded")
-        return os.write(fd, data[:7])  # short writes too
-
-    fd = os.open(tmp_path / "run.log", os.O_WRONLY | os.O_CREAT)
-    s = step3.QuotaSafeStream(fd, write=write)
-    for line in ("step 1\n", "step 2\n", "step 3\n"):
-        assert s.write(line) == len(line)  # never raises for the quota
-    s.flush()
-    os.close(fd)
-    assert (tmp_path / "run.log").read_text() == "step 1\nstep 2\nstep 3\n"
-    assert s.refused == 2 and s.pending == b""
-    bad = step3.QuotaSafeStream(fd)  # closed: any other error is raised as before
-    with pytest.raises(OSError):
-        bad.write("x")
-
-
-def test_result_file_waits_out_a_full_quota(monkeypatch, tmp_path):
-    import errno
-    from pathlib import Path
-
-    from benchmarks.partial_kgfn.orc import step3
-
-    real, refuse, slept = Path.write_text, {"n": 3}, []
-
-    def write_text(self, *a, **kw):
-        if refuse["n"]:
-            refuse["n"] -= 1
-            raise OSError(errno.EDQUOT, "Disk quota exceeded")
-        return real(self, *a, **kw)
-
-    monkeypatch.setattr(Path, "write_text", write_text)
-    path = tmp_path / "q1" / "pending_seed0.json"
-    assert step3.write_when_possible(path, '{"a": 1}', wait=5.0, sleep=slept.append) == 3
-    assert path.read_text() == '{"a": 1}' and slept == [5.0] * 3
-    assert not path.with_suffix(".tmp").exists()
-    refuse["n"] = 1
-    monkeypatch.setattr(Path, "write_text", lambda self, *a, **kw: (_ for _ in ()).throw(OSError(errno.EACCES, "no")))
-    with pytest.raises(OSError):
-        step3.write_when_possible(path, "{}", sleep=slept.append)
-
-
 # ---------------------------------------------------------------------------
-# The LPBF inner value: marginal means, the expected window, the weights
+# The LPBF inner value: marginal means, the expected window, the fantasies
 # ---------------------------------------------------------------------------
 
 
@@ -449,9 +344,9 @@ def test_fantasy_log_density_is_each_configurations_predictive():
     # and the conditioned model passes the fantasy to every configuration
     fm0 = mixture_fantasy_condition(models[k], P, z, cf)
     assert torch.equal(fm.train_targets, fm0.train_targets)
-    # pKGFN's own copy gives the same fantasies and log densities
-    fm1, ll1 = pl.mixture_fantasy_condition(models[k], P, z, cf)
-    assert torch.equal(fm1.train_targets, fm.train_targets) and torch.allclose(ll1, ll, atol=1e-12)
+    # pKGFN's own copy gives the same fantasies, each to every configuration
+    fm1 = pl.mixture_fantasy_condition(models[k], P, z, cf)
+    assert torch.equal(fm1.train_targets, fm.train_targets)
 
 
 def test_expected_window_reduces_to_the_plug_in_window():
@@ -480,8 +375,6 @@ def test_lpbf_kg_with_the_plug_in_window_is_group_kg():
         b = mb.group_kg_values(models, prob.dag, prob.active_input_indices, [], pl.GROUP_NODES[g], inputs, G,
                                z, None, cf, None, "pending", 2, objective=prob.objective)
         assert torch.allclose(a, b, atol=1e-9)
-        w = pl.lpbf_group_kg(models, prob, pl.GROUP_NODES[g], inputs, G, z, cf, 2, None, reweight=True)
-        assert w.shape == a.shape and torch.isfinite(w).all()
 
 
 def test_descendants():

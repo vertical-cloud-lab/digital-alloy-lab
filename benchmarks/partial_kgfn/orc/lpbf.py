@@ -158,6 +158,12 @@ def install_lpbf(window: bool = True) -> None:
         mb.FantasyNetworkLogEI = WindowFantasyLogEI
         mb.fantasize_network = fantasize_network
 
+    from benchmarks.partial_kgfn.orc.pkgfn_replay import run_replay
     from benchmarks.partial_kgfn.pkgfn_lpbf import run_pkgfn_lpbf  # issue 464
 
-    mb.run_pkgfn = lambda seed, method, args, opt: run_pkgfn_lpbf(seed, args, opt["f"], mb.OUT)
+    def run_pkgfn(seed, method, args, opt):
+        if args.replay_log:  # repeat a logged run's steps first (the 23 resumed runs of issue 464)
+            return run_replay(seed, args, opt["f"], mb.OUT, args.replay_log)
+        return run_pkgfn_lpbf(seed, args, opt["f"], mb.OUT)
+
+    mb.run_pkgfn = run_pkgfn

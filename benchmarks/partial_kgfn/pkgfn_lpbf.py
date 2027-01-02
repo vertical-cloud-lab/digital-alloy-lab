@@ -32,16 +32,16 @@ full inputs (``inner_set``) of the configuration-averaged objective of the plug-
 with the process window in expectation over the melt-pool width and depth
 (``expected_objective``). Fantasy f is drawn from configuration ``f mod C``, and every
 configuration is conditioned on it (``mixture_fantasy_condition``). ``BACKGROUND.md`` explains
-these choices and the replay of a logged run.
+these choices.
+
+Shapes: ``b`` candidates, ``F`` fantasies, ``C`` configurations (NUTS draws), ``G`` points of
+the inner set, ``K`` nodes, ``d`` inputs.
 """
 
 from __future__ import annotations
 
-import hashlib
 import math
-import re
 import time
-from pathlib import Path
 from types import SimpleNamespace
 
 import torch
@@ -67,6 +67,22 @@ END = [3, 5, 8, 11, 13, 13, 13]  # a record of group g has fixed inputs 0..END[g
 NODE_GROUP = {k: g for g, ks in enumerate(GROUP_NODES) for k in ks}
 WINDOW_NODES = (4, 5)  # melt-pool width and depth: the window's modeled arguments
 
+# The stored runs' settings (issue 464; ``READING_GUIDE.md`` has the command line).
+SETTINGS = {
+    "n_init": 16, "evals": 24,  # the budget: the cost of n_init + evals full passes
+    "nodes": "saas",  # "saas": option (a), the aligned NUTS draws; "point": option (d), their median
+    "warmup": 128, "samples": 64, "thinning": 8,  # NUTS: 8 draws per node
+    "fantasies": 8,  # fantasy observations per candidate
+    "window_draws": 16,  # normal draws of melt-pool width and depth for the expected window
+    "grid": 128, "inner_local": 128, "sab_sigma": 0.025,  # the inner set: Sobol and local points
+    "n_cand": 16,  # candidates per group and step
+    "chunk": 2,  # candidates scored at once: memory only (option (d) ran with 8)
+    "rec_starts": 3,  # L-BFGS-B starts of the refined recommendation
+    "atomization_cost": demo.ATOMIZATION_COST,  # 200; the one-tenth variant used 20
+    "window": True,  # the process window in the objective
+    "max_batches": math.inf, "max_seconds": math.inf,  # stop after this many steps or seconds
+}
+
 
 def group_costs(atomization=demo.ATOMIZATION_COST):
     """Cost of one evaluation of each group (USD, ``bofn_expanded_demo.NODE_COSTS``)."""
@@ -83,25 +99,21 @@ def group_costs(atomization=demo.ATOMIZATION_COST):
 class Lineages:
     """Every evaluation as a record: its group, parent record, inputs, observations, truth.
 
-    ``prefix[r]`` holds inputs ``0..END[g]-1`` of record ``r`` (its own and its ancestors');
-    ``obs[r]`` and ``true[r]`` map each node of the record's group to its value."""
+    A record's parent is the record of the previous group whose material it used (-1 for a
+    CALPHAD record). ``prefix[r]`` holds inputs ``0..END[g]-1`` of record ``r`` (its own and its
+    ancestors'); ``obs[r]`` and ``true[r]`` map each node of the record's group to its value."""
 
     def __init__(self, prob):
         self.prob = prob
-        self.g, self.parent, self.prefix, self.obs, self.true, self.batch, self.children = [], [], [], [], [], [], []
+        self.group, self.parent, self.prefix, self.obs, self.true, self.batch = [], [], [], [], [], []
+        self.children = []  # the records whose parent is each record
 
     def __len__(self):
-        return len(self.g)
+        return len(self.group)
 
     def add(self, g, parent, prefix, obs, true, batch):
-        if (parent < 0) != (g == 0):
-            raise ValueError("a CALPHAD record has no parent; every other record has one")
-        if parent >= 0 and self.g[parent] != g - 1:
-            raise ValueError(f"the parent of a {GROUPS[g]} record must be a {GROUPS[g - 1]} record")
-        if prefix.shape[-1] != END[g]:
-            raise ValueError(f"a {GROUPS[g]} record fixes {END[g]} inputs, got {prefix.shape[-1]}")
-        r = len(self.g)
-        self.g.append(g)
+        r = len(self.group)
+        self.group.append(g)
         self.parent.append(parent)
         self.prefix.append(prefix.detach().clone().to(torch.double))
         self.obs.append(dict(obs))
@@ -126,7 +138,7 @@ class Lineages:
         return lin
 
     def records(self, g):
-        return [r for r, gg in enumerate(self.g) if gg == g]
+        return [r for r, gg in enumerate(self.group) if gg == g]
 
     def lineage_obs(self, r):
         """Observed values of every node on record ``r``'s lineage (it and its ancestors)."""
@@ -145,17 +157,19 @@ class Lineages:
                             + [par[j] for j in self.prob.parent_nodes[k]], dtype=torch.double)
 
     def new_prefix(self, g, parent, own):
+        """Inputs ``0..END[g]-1`` of a new record of group ``g``: its parent's, then its own."""
         return own.to(torch.double) if parent < 0 else torch.cat([self.prefix[parent], own.to(torch.double)])
 
-    def evaluate(self, g, parent, own, salt=b"-pkgfn-"):
+    def evaluate(self, g, parent, own):
         """True values and noisy observations of group ``g``'s nodes for a new record. The noise
         is a fixed function of the record's inputs and group."""
         prefix = self.new_prefix(g, parent, own)
+        # the inputs of later groups do not reach this group's nodes: zeros stand in for them
         x = torch.cat([prefix, torch.zeros(self.prob.dim - prefix.shape[-1], dtype=torch.double)])
         with torch.no_grad():
             yt = self.prob.evaluate_true(x.unsqueeze(0))[0]
-        eps = _noise(prefix.unsqueeze(0), len(GROUP_NODES[g]), self.prob.noise_salt + salt + GROUPS[g].encode())[0]
         ks = GROUP_NODES[g]
+        eps = _noise(prefix.unsqueeze(0), len(ks), self.prob.noise_salt + b"-pkgfn-" + GROUPS[g].encode())[0]
         true = {k: float(yt[k]) for k in ks}
         obs = {k: float(yt[k] + self.prob.noise_sd[k] * eps[i]) for i, k in enumerate(ks)}
         return obs, true
@@ -165,7 +179,7 @@ class Lineages:
         rs = range(len(self)) if rs is None else rs
         if not len(rs):
             return x_rec.new_zeros(0, x_rec.shape[-1])
-        return torch.stack([torch.cat([self.prefix[r], x_rec[END[self.g[r]]:]]) for r in rs])
+        return torch.stack([torch.cat([self.prefix[r], x_rec[END[self.group[r]]:]]) for r in rs])
 
     def complete_inputs(self):
         """Inputs of the complete lineages (records of the last group)."""
@@ -177,7 +191,7 @@ class Lineages:
     def to_json(self):
         return [{"group": GROUPS[g], "parent": p, "inputs": x.tolist(),
                  "obs": {str(k): v for k, v in o.items()}, "true": {str(k): v for k, v in t.items()}, "batch": b}
-                for g, p, x, o, t, b in zip(self.g, self.parent, self.prefix, self.obs, self.true, self.batch)]
+                for g, p, x, o, t, b in zip(self.group, self.parent, self.prefix, self.obs, self.true, self.batch)]
 
 
 # ---------------------------------------------------------------------------
@@ -229,7 +243,7 @@ def group_candidates(lin, g, x_rec, score, n_cand, sd, gen, sobol_seed, n_top=4)
         for i in range(n_glob):
             r = parents[int(torch.randint(len(parents), (1,), generator=gen))]
             cand.append((r, sob[i], "global"))
-        pert = _perturb(x_rec[ins].unsqueeze(0), n_loc, sd, lo, hi, gen)
+        pert = _perturb(x_rec[ins].unsqueeze(0), n_loc, sd, lo, hi, gen)  # the first len(top) go unused
         for i in range(n_loc):
             cand.append((top[i % len(top)], x_rec[ins].clone() if i < len(top) else pert[i], "local"))
     return [(r, u, kind) for r, u, kind in cand if not lin.has_prefix(g, lin.new_prefix(g, r, u))]
@@ -270,18 +284,32 @@ def descendants(parents, nodes):
 
 
 def propagate_mean_var(models, prob, X, batch_ndim, known=None):
-    """Plug-in means of every node at the points ``X`` (``G x d``), each point evaluated on its
-    own (no ``G x G`` covariance), and the latent posterior variance of the window nodes.
+    """Plug-in means of every node at the points ``X`` (``G x d``), and the posterior variance
+    of the window nodes. Each point is evaluated on its own: no ``G x G`` covariance.
 
-    Each model's batch (``... x C``) is right-aligned against ``batch_ndim`` leading dimensions,
-    so fantasy-conditioned and unconditioned nodes mix. ``known`` maps nodes that a fantasy
-    does not change to their unconditioned ``(mean, variance)``. Returns ``batch x G x K`` means
-    and ``{4: batch x G, 5: batch x G}`` variances."""
+    ``batch_ndim`` is the number of batch dimensions of the models: 1 (``C``) as fitted, 3
+    (``b x F x C``) once a group's nodes are conditioned on fantasies. ``known`` maps the nodes
+    that the fantasies do not change to their means and variances as fitted (``C x G``). Returns
+    ``batch x G x K`` means and ``{4: batch x G, 5: batch x G}`` variances.
+
+    An example: the energy group's fantasies for ``b = 2`` candidates, ``F = C = 8`` and
+    ``G = 257`` (``batch_ndim = 3``).
+
+    - Nodes 0-3 are upstream of the group, so they are in ``known``. Their ``8 x 257`` means
+      are padded to ``1 x 1 x 8 x 257``, which lines up with ``2 x 8 x 8 x 257``.
+    - Node 4, the width, takes inputs 5-7 and the outputs of nodes 2 and 3. The inputs, padded
+      to ``1 x 1 x 1 x 257 x 3``, are joined to the parents' means, ``1 x 1 x 8 x 257 x 2``,
+      as ``1 x 1 x 8 x 257 x 5``. Moving the 257 points to the front (``257 x 1 x 1 x 8 x 1 x
+      5``) makes each point a batch of its own. The node's fantasy model has batch ``2 x 8 x 8``,
+      so its posterior mean is ``257 x 2 x 8 x 8 x 1 x 1``, returned as ``2 x 8 x 8 x 257``.
+    - Node 6, downstream of the width and depth, keeps its fitted model (batch 8). Its parents'
+      means carry the ``2 x 8 x 8`` batch, and the model's batch lines up with the last 8.
+    """
     known = known or {}
     outs, var = [], {}
     for k, model in enumerate(models):
         if k in known:
-            mk, v = known[k]  # C x G, right-aligned against batch x G
+            mk, v = known[k]  # C x G, padded on the left to batch x G
             pad = (1,) * (batch_ndim + 1 - mk.dim())
             outs.append(mk.reshape(pad + mk.shape))
             if k in WINDOW_NODES:
@@ -321,41 +349,41 @@ def expected_objective(prob, m, var, X, xi):
 
 
 def mixture_fantasy_condition(model, P, z, config_of_fantasy):
-    """Condition every configuration of ``model`` (batch ``C``) on the same fantasies at the
-    points ``P`` (``B x n x d``). Returns the fantasy models (batch ``B x F x C``) and the log
-    density of each fantasy under each configuration (``B x F x C``).
+    """``model`` (batch ``C``) with every configuration conditioned on the same ``F`` fantasy
+    observations at the points ``P`` (``b x n x d``: ``n`` points for each of ``b``
+    candidates; pKGFN has ``n = 1``). The result has batch ``b x F x C``.
 
-    Fantasy f is an observation drawn from configuration ``config_of_fantasy[f]`` (with
-    observation noise, jointly over the ``n`` points, from the standard normals ``z[f]``), so
-    the fantasy posterior mean is the mixture over configurations of one coherent update: the
-    knowledge-gradient fantasy for a fully Bayesian model."""
-    B, (n, d), F = P.shape[:-2], P.shape[-2:], z.shape[0]
-    post = BatchedMultiOutputGPyTorchModel.posterior(model, P.reshape(B + (1, n, d)), observation_noise=True)
-    mean = post.mean[..., 0]  # B x C x n
-    L = psd_safe_cholesky(post.distribution.lazy_covariance_matrix.to_dense())  # B x C x n x n
+    Fantasy f is an observation drawn from configuration ``config_of_fantasy[f]``, with
+    observation noise, from the standard normals ``z[f]`` (``n`` of them). Giving it to every
+    configuration makes the fantasy posterior mean the mixture over configurations of one
+    coherent update: the knowledge-gradient fantasy for a fully Bayesian model.
+
+    For the width node of ``b = 2`` candidates (``n = 1``, ``d = 5``, ``F = C = 8``): the
+    posterior at ``P`` has means ``2 x 8 x 1`` and Cholesky factors ``2 x 8 x 1 x 1``, one per
+    configuration; the fantasies are ``2 x 8 x 1``, one per fantasy; each is given to every
+    configuration as targets ``2 x 8 x 8 x 1 x 1`` at inputs ``2 x 8 x 8 x 1 x 5``."""
+    b, n, d = P.shape
+    F = z.shape[0]
+    post = BatchedMultiOutputGPyTorchModel.posterior(model, P.reshape(b, 1, n, d), observation_noise=True)
+    mean = post.mean[..., 0]  # b x C x n
+    L = psd_safe_cholesky(post.distribution.lazy_covariance_matrix.to_dense())  # b x C x n x n
     C = mean.shape[-2]
-    y = mean.index_select(-2, config_of_fantasy) + (L.index_select(-3, config_of_fantasy) @ z.unsqueeze(-1)).squeeze(-1)
-    # log N(y_f; mean_c, L_c L_c^T) for every fantasy f and configuration c
-    diff = y.unsqueeze(-2) - mean.unsqueeze(-3)  # B x F x C x n
-    sol = torch.linalg.solve_triangular(L.unsqueeze(-4), diff.unsqueeze(-1), upper=False)[..., 0]
-    logdet = L.diagonal(dim1=-2, dim2=-1).log().sum(-1)  # B x C
-    ll = -0.5 * sol.pow(2).sum(-1) - logdet.unsqueeze(-2) - 0.5 * n * math.log(2 * math.pi)
-    shape = B + (F, C, n)
-    Y_cond = y.reshape(B + (F, 1, n)).expand(shape).unsqueeze(-1)
-    X_cond = P.reshape(B + (1, 1, n, d)).expand(shape + (d,))
+    cf = config_of_fantasy
+    y = mean.index_select(-2, cf) + (L.index_select(-3, cf) @ z.unsqueeze(-1)).squeeze(-1)  # b x F x n
+    Y_cond = y.reshape(b, F, 1, n).expand(b, F, C, n).unsqueeze(-1)
+    X_cond = P.reshape(b, 1, 1, n, d).expand(b, F, C, n, d)
     # condition_on_observations applies the model's input and outcome transforms to X_cond and Y_cond
-    return model.condition_on_observations(X=X_cond, Y=Y_cond), ll
+    return model.condition_on_observations(X=X_cond, Y=Y_cond)
 
 
-def lpbf_group_kg(models, prob, nodes, inputs, X_inner, z, cf, chunk, xi, reweight=False):
-    """Knowledge gradient of one evaluation of the group ``nodes`` at each of ``B`` candidates
-    (``inputs[k]``: ``B x d_k`` GP inputs of node ``k``).
+def lpbf_group_kg(models, prob, nodes, inputs, X_inner, z, cf, chunk, xi):
+    """Knowledge gradient of one evaluation of the group ``nodes`` at each of ``b`` candidates
+    (``inputs[k]``: ``b x d_k`` GP inputs of node ``k``).
 
     Each chunk of candidates conditions the group's nodes on ``F`` fantasies (``z[k]``:
     ``F x 1`` normals; ``cf``: each fantasy's configuration), and only the nodes downstream of
     the group are evaluated again. The value is the fantasy-averaged inner maximum minus the
-    current one. With ``reweight``, each fantasy weights the configurations by its likelihood
-    under each (off in every run; ``BACKGROUND.md``)."""
+    current one."""
     with torch.no_grad():
         m0, v0 = propagate_mean_var(models, prob, X_inner, batch_ndim=1)
         baseline = expected_objective(prob, m0, v0, X_inner, xi).mean(dim=-2).max(dim=-1).values
@@ -363,18 +391,12 @@ def lpbf_group_kg(models, prob, nodes, inputs, X_inner, z, cf, chunk, xi, reweig
         known = {k: (m0[..., k], v0.get(k)) for k in range(prob.n_nodes) if k not in changed}
         vals = []
         for i in range(0, inputs[nodes[0]].shape[0], chunk):
-            mods, ll = list(models), 0.0
+            mods = list(models)
             for k in nodes:
-                P = inputs[k][i:i + chunk].unsqueeze(-2)
-                mods[k], llk = mixture_fantasy_condition(models[k], P, z[k][:, :1], cf)
-                ll = ll + llk  # b x F x C
+                mods[k] = mixture_fantasy_condition(models[k], inputs[k][i:i + chunk].unsqueeze(-2), z[k], cf)
             m, v = propagate_mean_var(mods, prob, X_inner, batch_ndim=3, known=known)
             obj = expected_objective(prob, m, v, X_inner, xi)  # b x F x C x G
-            if reweight:
-                val = (obj * torch.softmax(ll, dim=-1).unsqueeze(-1)).sum(dim=-2).max(dim=-1).values
-            else:
-                val = obj.mean(dim=-2).max(dim=-1).values
-            vals.append(val.mean(dim=-1))
+            vals.append(obj.mean(dim=-2).max(dim=-1).values.mean(dim=-1))
         return torch.cat(vals) - baseline
 
 
@@ -383,77 +405,47 @@ def lpbf_group_kg(models, prob, nodes, inputs, X_inner, z, cf, chunk, xi, reweig
 # ---------------------------------------------------------------------------
 
 
-def pkgfn_step(models, lin, x_rec, costs, args, seed, only_group=None):
-    """The evaluation with the largest knowledge gradient per unit cost over every group's
-    candidates, and per group the best value found.
-
-    With ``only_group`` (a logged step repeated), only that group's knowledge gradient is
-    computed; the groups before it still draw their candidates, so the generator reaches it in
-    the same state."""
+def step_setup(models, lin, x_rec, args, seed):
+    """What a step fixes from its seed before it scores anything: each node's ``F x 1``
+    fantasy normals, the configuration each fantasy is drawn from, the window draws, the inner
+    set, and every group's candidates (drawn in group order from one generator)."""
     prob = lin.prob
     F, C = args.fantasies, models[0].batch_shape[0]
     zz = draw_sobol_normal_samples(d=prob.n_nodes, n=F, dtype=torch.double, seed=seed + 31)
-    z = {k: zz[:, k:k + 1] for k in range(prob.n_nodes)}  # each node's F x 1 fantasy normals
-    cf = torch.arange(F) % C  # the configuration each fantasy is drawn from
-    S = getattr(args, "window_draws", 16)
-    xi = draw_sobol_normal_samples(d=2, n=S, dtype=torch.double, seed=seed + 41) if S > 0 else None
+    z = {k: zz[:, k:k + 1] for k in range(prob.n_nodes)}
+    cf = torch.arange(F) % C
+    xi = None
+    if args.window_draws > 0:
+        xi = draw_sobol_normal_samples(d=2, n=args.window_draws, dtype=torch.double, seed=seed + 41)
     X_base = lin.completions(x_rec)
     score = plugin_objective(models, prob, X_base)
     X_inner = inner_set(models, prob, X_base, x_rec, args.grid, args.inner_local, args.sab_sigma, seed + 17)
     gen = torch.Generator().manual_seed(seed)
+    cands = [group_candidates(lin, g, x_rec, score, args.n_cand, args.sab_sigma, gen, sobol_seed=seed + 1 + g)
+             for g in range(len(GROUPS))]
+    return z, cf, xi, X_inner, cands
+
+
+def pkgfn_step(models, lin, x_rec, costs, args, seed):
+    """The evaluation with the largest knowledge gradient per unit cost over every group's
+    candidates, and per group the best value found."""
+    z, cf, xi, X_inner, cands = step_setup(models, lin, x_rec, args, seed)
     best, by_group = {"value": -math.inf}, {}
     for g, name in enumerate(GROUPS):
-        if only_group is not None and g > only_group:
-            break
-        cands = group_candidates(lin, g, x_rec, score, args.n_cand, args.sab_sigma, gen, sobol_seed=seed + 1 + g)
-        if not cands:
+        if not cands[g]:
             by_group[name] = {"n": 0}
             continue
-        if only_group is not None and g < only_group:
-            continue
-        inputs = {k: torch.stack([lin.node_input(k, r, u) for r, u, _ in cands]) for k in GROUP_NODES[g]}
-        v = lpbf_group_kg(models, prob, GROUP_NODES[g], inputs, X_inner, z, cf, args.chunk, xi,
-                          reweight=getattr(args, "kg_reweight", False)) / costs[g]
+        inputs = {k: torch.stack([lin.node_input(k, r, u) for r, u, _ in cands[g]]) for k in GROUP_NODES[g]}
+        v = lpbf_group_kg(models, lin.prob, GROUP_NODES[g], inputs, X_inner, z, cf, args.chunk, xi) / costs[g]
         j = int(v.argmax())
-        by_group[name] = {"n": len(cands), "kg_per_cost": float(v[j]), "kind": cands[j][2]}
+        by_group[name] = {"n": len(cands[g]), "kg_per_cost": float(v[j]), "kind": cands[g][j][2]}
         if float(v[j]) > best["value"]:
-            r, u, kind = cands[j]
+            r, u, kind = cands[g][j]
             best = {"value": float(v[j]), "group": g, "parent": r, "own": u, "kind": kind,
                     "inputs": {k: inputs[k][j] for k in GROUP_NODES[g]}}
     best["by_group"] = by_group
     best["n_inner"] = X_inner.shape[0]
     return best
-
-
-REPLAY_STEP = re.compile(r"lpbf pkgfn seed (\d+) step (\d+): (\w+) \(kg/cost ([^)]*)\), cost (\S+), "
-                         r"regret rec (\S+) refined (\S+), acq ([0-9.]+) s, fit ([0-9.]+) s$")
-
-
-def read_replay_log(path, seed):
-    """A logged run's steps in order, as its log prints them (strings): ``group``, ``kg`` (per
-    unit cost), ``cost``, the regrets ``rec`` and ``refined``, and the ``acq`` and ``fit``
-    seconds. A last line cut short is left out; a number the log scrub replaced is not checked."""
-    steps = []
-    for line in Path(path).read_text(errors="replace").splitlines():
-        m = REPLAY_STEP.search(line)
-        if not m or int(m.group(1)) != seed:
-            continue
-        if int(m.group(2)) != len(steps) + 1:
-            raise SystemExit(f"replay log {path}: step {m.group(2)} follows step {len(steps)}")
-        steps.append(dict(zip(("group", "kg", "cost", "rec", "refined", "acq", "fit"), m.groups()[2:])))
-    return steps
-
-
-def replay_check(rp, got, kg):
-    """Whether a repeated step matches its logged line ``rp``: within the tolerances (group and
-    cost exactly, the knowledge gradient per unit cost to 1%, each regret to 1.5e-4), and
-    exactly as printed. ``got`` holds the step's figures formatted as the log prints them."""
-    known = [k for k in got if "<" not in rp[k]]
-    exact = all(got[k] == rp[k] for k in known)
-    close = (got["group"] == rp["group"] and ("cost" not in known or got["cost"] == rp["cost"])
-             and ("kg" not in known or math.isclose(kg, float(rp["kg"]), rel_tol=0.01, abs_tol=1e-15))
-             and all(abs(float(got[k]) - float(rp[k])) < 1.5e-4 for k in ("rec", "refined") if k in known))
-    return close, exact
 
 
 def fit_group(models, tX, tY, nodes, args, seed, batch):
@@ -463,35 +455,34 @@ def fit_group(models, tX, tY, nodes, args, seed, batch):
     for k in nodes:
         models[k] = fit_node(tX[k], tY[k], seed=10_000_000 * seed + 100 * batch + k, warmup=args.warmup,
                              samples=args.samples, thinning=args.thinning)
-        if getattr(args, "nodes", "saas") == "point":
+        if args.nodes == "point":
             models[k] = median_node(models[k])
     return time.perf_counter() - t0
 
 
-def run_pkgfn_lpbf(seed, args, f_star, init_dir):
-    """pKGFN from the shared initial design and NUTS fit. Steps run while the cost is below that of
-    the EIFN runs (``n_init + evals`` full passes), so the last step can pass it by up to one
-    group's cost; or until ``max_batches`` steps or ``max_seconds``.
+def run_pkgfn_lpbf(seed, args, f_star, init_dir, choose_step=None):
+    """pKGFN from the shared initial design and NUTS fit. ``args`` has the fields of
+    ``SETTINGS``. Steps run while the cost is below that of the EIFN runs (``n_init + evals``
+    full passes), so the last step can pass it by up to one group's cost; or until
+    ``max_batches`` steps or ``max_seconds``.
 
-    With ``args.replay_log``, the steps of that log are repeated first (only the logged group
-    is searched) and checked against it, then the run carries on."""
+    ``choose_step`` can stand in for ``pkgfn_step``: ``orc/pkgfn_replay.py`` uses it to repeat
+    the steps of a logged run."""
     t_start = time.perf_counter()
-    prob = LPBFNetwork(window=getattr(args, "window", True))
+    choose_step = choose_step or pkgfn_step
+    prob = LPBFNetwork(window=args.window)
     X, Y, models, fit0 = initial_fit(prob, seed, init_dir, args.n_init)
-    if getattr(args, "nodes", "saas") == "point":
+    if args.nodes == "point":
         models = [median_node(m) for m in models]
     tX, tY = node_data(prob, X, Y)
     lin = Lineages.from_design(prob, X, Y)
-    costs = group_costs(getattr(args, "atomization_cost", demo.ATOMIZATION_COST))
+    costs = group_costs(args.atomization_cost)
     full = sum(costs)
     cost, wall = args.n_init * full, fit0
     budget = (args.n_init + args.evals) * full
     X_rec_grid = draw_sobol_samples(bounds=prob.bounds, n=1024, q=1, seed=4242).squeeze(-2)
     spend, n_eval = [0.0] * len(GROUPS), [0] * len(GROUPS)
-    replay_path = getattr(args, "replay_log", None)
-    replay_path = replay_path.format(seed=seed) if replay_path else None
-    replay = read_replay_log(replay_path, seed) if replay_path else []
-    n_exact, x_rec = 0, None
+    x_rec = None
 
     def record(b, fit_s, acq_s, step=None):
         """Regrets after step ``b``. The refined recommendation also starts from the last one."""
@@ -521,12 +512,8 @@ def run_pkgfn_lpbf(seed, args, f_star, init_dir):
             truncated = True
             break
         b += 1
-        rp = replay[b - 1] if b <= len(replay) else None
         t0 = time.perf_counter()
-        step = pkgfn_step(models, lin, x_rec, costs, args, seed=1000 * seed + b,
-                          only_group=GROUPS.index(rp["group"]) if rp else None)
-        if "group" not in step:
-            raise SystemExit(f"replay of seed {seed} step {b}: no {rp['group']} candidates")
+        step = choose_step(models, lin, x_rec, costs, args, seed=1000 * seed + b)
         g, r, u = step["group"], step["parent"], step["own"]
         obs, true = lin.evaluate(g, r, u)
         acq_s = time.perf_counter() - t0
@@ -538,26 +525,12 @@ def run_pkgfn_lpbf(seed, args, f_star, init_dir):
         spend[g] += costs[g]
         n_eval[g] += 1
         fit_s = fit_group(models, tX, tY, GROUP_NODES[g], args, seed, b)
-        wall += float(rp["acq"]) + float(rp["fit"]) if rp else acq_s + fit_s
+        wall += acq_s + fit_s
         h = record(b, fit_s, acq_s, step)
         hist.append(h)
         print(f"  lpbf pkgfn seed {seed} step {b}: {GROUPS[g]} (kg/cost {step['value']:.3g}), cost {cost:.0f}, "
               f"regret rec {h['regret_recommended']:.4f} refined {h['regret_refined']:.4f}, "
-              f"acq {acq_s:.1f} s, fit {fit_s:.1f} s" + (" (replayed)" if rp else ""), flush=True)
-        if rp:
-            h.update({"replayed": True, "acq_seconds_log": float(rp["acq"]), "fit_seconds_log": float(rp["fit"])})
-            got = {"group": GROUPS[g], "kg": f"{step['value']:.3g}", "cost": f"{cost:.0f}",
-                   "rec": f"{h['regret_recommended']:.4f}", "refined": f"{h['regret_refined']:.4f}"}
-            close, exact = replay_check(rp, got, step["value"])
-            if not close:
-                raise SystemExit(f"replay of seed {seed} step {b} differs from its log: {got} against {rp}")
-            n_exact += exact
-            if b == len(replay):
-                print(f"  replayed {b} logged steps ({n_exact} exactly as logged); carrying on", flush=True)
-    out = {"history": hist, "problem": "lpbf", "window": prob.window, "noise_sd": prob.noise_sd.tolist(),
-           "groups": GROUPS, "group_costs": costs, "full_cost": full, "budget": budget, "truncated": truncated,
-           "records": lin.to_json(), "spend": spend, "n_eval": n_eval}
-    if replay_path:
-        out["replay"] = {"log": replay_path, "sha256": hashlib.sha256(Path(replay_path).read_bytes()).hexdigest(),
-                         "steps": len(replay), "replayed": min(b, len(replay)), "exact": n_exact}
-    return out
+              f"acq {acq_s:.1f} s, fit {fit_s:.1f} s", flush=True)
+    return {"history": hist, "problem": "lpbf", "window": prob.window, "noise_sd": prob.noise_sd.tolist(),
+            "groups": GROUPS, "group_costs": costs, "full_cost": full, "budget": budget, "truncated": truncated,
+            "records": lin.to_json(), "spend": spend, "n_eval": n_eval}

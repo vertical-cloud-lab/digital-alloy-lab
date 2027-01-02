@@ -121,24 +121,28 @@ the inner maximum's set: perturbations of the best 5% of `X_baseline` by the plu
 steps its lineage has not reached. Each group's candidates are, by the same rule, half global and
 half local.
 
-**Fantasy weights.** `reweight=True` weights each fantasy's configurations by its likelihood,
-which makes the mixture mean a martingale. With aligned draws, though, a fantasy at one node then
-reweights every node's draws, and on seed 0's initial fit that spread CALPHAD's knowledge gradient
-over ±8e-4 against 2e-5 with equal weights, so it is off in every run. The inner set's points are
-evaluated one at a time (no `G x G` covariance), and the nodes upstream of the evaluated group are
-not evaluated again; one step's acquisition took 17 s instead of 85 s on a GitHub runner.
+**Fantasy weights.** Every fantasy weights the configurations equally. Weighting each fantasy's
+configurations by its likelihood would make the mixture mean a martingale, but with aligned draws a
+fantasy at one node then reweights every node's draws, and on seed 0's initial fit that spread
+CALPHAD's knowledge gradient over ±8e-4 against 2e-5 with equal weights. No stored run used the
+likelihood weights (`--kg-reweight`), and the option was removed on 2027-01-02 (commit `8278b836`
+still has it). The inner set's points are evaluated one at a time (no `G x G` covariance), and the
+nodes upstream of the evaluated group are not evaluated again; one step's acquisition took 17 s
+instead of 85 s on a GitHub runner.
 
 **Resuming a run from its log** (`--replay-log`). Issue 464's long (a) array lost 23 tasks to
 ORC's home file quota after about 20 h, and a run writes its chosen inputs only at its end. Every
 step is a deterministic function of the run's seed and the steps before it: the candidates'
 generator is seeded per step, the fantasies, window draws and inner set by fixed seeds, each NUTS
 refit by its own seed, and the noise by the inputs. So a run can repeat a logged run's steps
-without searching every group: `pkgfn_step(..., only_group=g)` draws the candidates of every group
-up to the logged group `g` (so that the generator reaches `g` in the same state) and computes the
-knowledge gradient of group `g` only, about a quarter of a step's acquisition time. Each repeated
-step must give the logged group and cost, the logged knowledge gradient per unit cost to within
-1%, and both regrets to within 1.5e-4 of the four decimals logged, or the run stops. Repeated
-steps are flagged `replayed` in the history, with the logged run's times (`acq_seconds_log`,
-`fit_seconds_log`), which `wall` adds up in place of the replay's own; their `by_group` holds only
-the logged group (and any earlier group with no candidates). The result's `replay` gives the log's
-sha256, how many steps were repeated and how many matched every logged figure exactly.
+without searching every group. [`orc/pkgfn_replay.py`](orc/pkgfn_replay.py) does this by handing
+`run_pkgfn_lpbf` its own `choose_step`: each repeated step draws every group's candidates, as
+`pkgfn_step` does, and computes the knowledge gradient of the logged group only, about a quarter of
+a step's acquisition time. Each repeated step must give the logged group and cost, the logged
+knowledge gradient per unit cost to within 1%, and both regrets to within 1.5e-4 of the four
+decimals logged, or the run stops. Repeated steps are flagged `replayed` in the history, with the
+logged run's times (`acq_seconds_log`, `fit_seconds_log`), which `wall` adds up in place of the
+replay's own; their `by_group` holds only the logged group (and any earlier group with no
+candidates). The result's `replay` gives the log's sha256, how many steps were repeated and how
+many matched every logged figure exactly. Until 2027-01-02 this code was part of `pkgfn_lpbf.py`
+(`pkgfn_step(..., only_group=g)`); the move changed no result (`orc/refactor_check2/`).

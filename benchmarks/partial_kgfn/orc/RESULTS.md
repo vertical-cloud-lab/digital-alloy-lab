@@ -1352,7 +1352,8 @@ twice, in a folder under `/nobackup`, since home still refused writes:
   from 22:36 UTC.
 - **Resumed from the died logs**, 16494800 (tag `_long3`, at `f7dbcc5b`, 64 GB and the long
   array's 48 h cap), from 23:20 UTC. Each run repeats its died log's steps, then carries on
-  (`pkgfn_lpbf.py`'s `replay_log`, `step3 --replay-log`). Every step is a deterministic function
+  (`pkgfn_lpbf.py`'s `replay_log`, in [`pkgfn_replay.py`](pkgfn_replay.py) since 2027-01-02;
+  `step3 --replay-log`). Every step is a deterministic function
   of the seed and the steps before it, and the replay is the only change since `dca04b5` to the
   code the runs use. A repeated step computes the knowledge gradient of the logged group only
   (the groups before it still draw their candidates, which keeps the generator in step). It must

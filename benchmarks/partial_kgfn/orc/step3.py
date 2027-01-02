@@ -401,9 +401,6 @@ def main() -> None:
     r.add_argument("--window-draws", type=int, default=16,
                    help="lpbf pKGFN: normal draws of the melt-pool width and depth that put the window into the "
                         "inner value in expectation (0: the plug-in window)")
-    r.add_argument("--kg-reweight", action=argparse.BooleanOptionalAction, default=False,
-                   help="lpbf pKGFN: weight the configurations by each fantasy's likelihood (off: with aligned "
-                        "draws a fantasy at one node reweights every node's draws, which adds spread)")
     r.add_argument("--rec-starts", type=int, default=3,
                    help="lpbf: L-BFGS-B starts for the refined recommendation")
     r.add_argument("--refine-rec", action="store_true",
@@ -411,7 +408,8 @@ def main() -> None:
                         "(pKGFN always does)")
     r.add_argument("--replay-log", default=None,
                    help="lpbf pKGFN: repeat the steps of this log ({seed} is replaced by the seed), checking "
-                        "each against it, then carry on (issue 464: tasks that died at ORC's file quota)")
+                        "each against it, then carry on (issue 464: tasks that died at ORC's file quota; "
+                        "orc/pkgfn_replay.py)")
     r.add_argument("--tag", default="", help="suffix for the result file name, for control runs")
     r.add_argument("--quota-safe", action="store_true",
                    help="wait out a full file quota instead of dying at the next log line (issue 464)")
