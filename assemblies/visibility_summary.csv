@@ -1,0 +1,52 @@
+part_id,shot,station,frames,min_visible,at_frame,mean_visible,frames_below_0p5,last_frame_visible,min_in_frame,min_screen_fraction
+P1-injector,assembly,,120,0.763,24,0.954,0,1.0,1.0,0.0067
+P1-injector,tests,,237,0.729,166,0.992,0,1.0,0.925,0.0091
+P1-injector,tests,1. ct (P1-T03),27,1.0,1,1.0,0,1.0,1.0,0.0445
+P1-injector,tests,2. proof (P1-T05),27,1.0,35,1.0,0,1.0,1.0,0.0455
+P1-injector,tests,3. flow (P1-T06),27,0.983,95,0.992,0,0.983,1.0,0.0427
+P1-injector,tests,4. hotfire (P1-T07),27,1.0,103,1.0,0,1.0,1.0,0.0091
+P1-injector,tests,5. ct_post (P1-T08),27,1.0,137,1.0,0,1.0,1.0,0.0489
+P1-injector,tests,6. cutup (P1-T04),27,0.893,177,0.978,0,1.0,1.0,0.0222
+P1-injector,tests,7. burst (P1-T11),27,1.0,205,1.0,0,1.0,1.0,0.0454
+P2-tank,assembly,,120,0.418,62,0.991,1,1.0,1.0,0.0123
+P2-tank,tests,,339,0.936,232,0.999,0,1.0,1.0,0.0218
+P2-tank,tests,1. ct (P2-T03),27,1.0,1,1.0,0,1.0,1.0,0.0479
+P2-tank,tests,2. proof (P2-T04),27,1.0,35,1.0,0,1.0,1.0,0.0494
+P2-tank,tests,3. hold (P2-T08),27,1.0,69,1.0,0,1.0,1.0,0.0494
+P2-tank,tests,4. cycle (P2-T07),27,1.0,103,1.0,0,1.0,1.0,0.0494
+P2-tank,tests,5. vibe (P2-T06),27,1.0,137,1.0,0,1.0,1.0,0.0218
+P2-tank,tests,6. thermal (P2-T11),27,1.0,171,1.0,0,1.0,1.0,0.0388
+P2-tank,tests,7. leak (P2-T05),27,1.0,205,1.0,0,1.0,1.0,0.0494
+P2-tank,tests,8. ct_post (P2-T09),27,1.0,239,1.0,0,1.0,1.0,0.047
+P2-tank,tests,9. cycle_fail (P2-T12),27,1.0,273,1.0,0,1.0,1.0,0.0494
+P2-tank,tests,10. burst (P2-T13),27,1.0,307,1.0,0,1.0,1.0,0.0493
+P3-fuelnozzle,assembly,,120,0.368,53,0.895,21,1.0,1.0,0.0007
+P3-fuelnozzle,tests,,315,0.638,203,0.984,0,0.984,0.964,0.0216
+P3-fuelnozzle,tests,1. ct (P3-T03),27,1.0,1,1.0,0,1.0,1.0,0.0467
+P3-fuelnozzle,tests,2. proof (P3-T04),27,1.0,35,1.0,0,1.0,1.0,0.048
+P3-fuelnozzle,tests,3. flow (P3-T05),27,0.992,69,0.992,0,0.992,1.0,0.0387
+P3-fuelnozzle,tests,4. burst (P3-T11),27,1.0,103,1.0,0,1.0,1.0,0.048
+P3-fuelnozzle,tests,5. vibe (P3-T06),27,1.0,137,1.0,0,1.0,1.0,0.0216
+P3-fuelnozzle,tests,6. rig (P3-T07),27,0.909,197,0.968,0,0.909,1.0,0.0367
+P3-fuelnozzle,tests,7. coking (P3-T08),105,0.96,205,0.985,0,0.984,1.0,0.0379
+P4-pylonbracket,assembly,,120,0.35,61,0.955,1,0.958,1.0,0.0
+P4-pylonbracket,tests,,135,0.574,30,0.928,0,0.877,1.0,0.0194
+P4-pylonbracket,tests,1. ct (P4-T03),27,1.0,1,1.0,0,1.0,1.0,0.0346
+P4-pylonbracket,tests,2. static (P4-T04),27,0.915,45,0.958,0,1.0,1.0,0.0204
+P4-pylonbracket,tests,3. fatigue (P4-T05),27,0.753,87,0.905,0,1.0,1.0,0.0194
+P4-pylonbracket,tests,4. fit (P4-T06),27,0.789,110,0.883,0,0.877,1.0,0.0653
+P5-kickbracket,assembly,,120,0.889,99,0.982,0,0.903,1.0,0.0
+P5-kickbracket,tests,,135,0.622,30,0.974,0,1.0,1.0,0.013
+P5-kickbracket,tests,1. ct (P5-T01),27,1.0,1,1.0,0,1.0,1.0,0.0247
+P5-kickbracket,tests,2. static (P5-T02),27,0.839,54,0.916,0,0.977,1.0,0.0138
+P5-kickbracket,tests,3. fatigue (P5-T03),27,0.916,76,0.989,0,0.977,1.0,0.013
+P5-kickbracket,tests,4. fit (P5-T05),27,1.0,103,1.0,0,1.0,1.0,0.0447
+P6-horn,assembly,,120,0.857,46,0.998,0,1.0,1.0,0.0018
+P6-horn,tests,,237,0.667,133,0.967,0,0.946,1.0,0.0156
+P6-horn,tests,1. ct (P6-T02),27,1.0,1,1.0,0,1.0,1.0,0.0304
+P6-horn,tests,2. rough (P6-T03),27,0.994,49,1.0,0,1.0,1.0,0.0286
+P6-horn,tests,3. s11 (P6-T04),27,0.94,69,0.942,0,0.946,1.0,0.0268
+P6-horn,tests,4. pattern (P6-T05),27,0.833,105,0.881,0,0.896,1.0,0.0399
+P6-horn,tests,5. vibe (P6-T06),27,0.994,137,1.0,0,1.0,1.0,0.0156
+P6-horn,tests,6. tvac (P6-T07),27,1.0,171,1.0,0,1.0,1.0,0.0196
+P6-horn,tests,7. s11_post (P6-T08),27,0.94,205,0.942,0,0.946,1.0,0.0269
