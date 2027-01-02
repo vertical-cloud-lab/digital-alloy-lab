@@ -1,0 +1,10 @@
+{
+  "task_id": "5d726f5e-f3fc-491f-9abd-d2b9fe1dcb7c",
+  "status": "success",
+  "job_name": "job-futurehouse-data-analysis-crow-high",
+  "created_at": "2026-12-17T22:39:49.704274Z",
+  "query": "The attached part_volumes.csv is the corrected version of a market table you audited earlier today (six metal\nadditive manufacturing anchor parts, P1-injector ... P6-horn; one row per part and customer type plus one\n\"all (total)\" row per part; sources.csv lists the source keys). Please repeat the same checks with code and\nreport them as tables:\n1. Recompute every derived column on the total rows (annual_spend_usd_* = units x price_am_usd at each level;\n   am_savings_vs_conv_usd_per_yr_mid = units_mid x (price_conv_usd_mid - price_am_usd_mid);\n   value_per_month_earlier_usd_mid = benefit_usd_per_yr_mid / 12; faster_qual_value_usd_mid = 0.40 x t_mid x\n   benefit / 12 + 0.20 x c_mid, with t_mid and c_mid the geometric means of qual_time_months_{low,high} and\n   qual_cost_usd_{low,high}) and list any mismatch beyond rounding.\n2. Check that segment rows with counts_in_total = 1 sum to the total row's units at each level.\n3. Re-evaluate every arithmetic expression written in the method, benefit_method and faster_qual_value_method\n   text of the total rows and list any case where the text and the columns disagree beyond rounding to 3\n   significant figures.\n4. Check that every key in each row's \"sources\" column exists in sources.csv.\nKeep the answer short: say plainly if everything matches, and list only the problems otherwise.\n",
+  "has_successful_answer": null,
+  "total_cost": null,
+  "total_queries": null
+}

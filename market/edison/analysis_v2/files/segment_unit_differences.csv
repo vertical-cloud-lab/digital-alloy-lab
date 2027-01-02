@@ -1,0 +1,7 @@
+part_id,units_low,units_mid,units_high
+P1-injector,0,0,0
+P2-tank,0,0,0
+P3-fuelnozzle,0,0,0
+P4-pylonbracket,0,0,0
+P5-kickbracket,0,0,0
+P6-horn,0,0,0

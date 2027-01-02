@@ -1,0 +1,61 @@
+part_id,input,endpoint,baseline_value_usd,scenario_value_usd,baseline_rank,scenario_rank,pairwise_reversals,winner,runner_up,winner_margin_usd
+P1-injector,Qualification time,low,3188498.00100904,2045555.2352919867,3,3,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P1-injector,Qualification time,high,3188498.00100904,5105555.235291988,3,2,1,P3-fuelnozzle,P1-injector,2164354.8159444546
+P2-tank,Qualification time,low,1886799.776448591,1125273.206774383,4,4,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P2-tank,Qualification time,high,1886799.776448591,3220623.2067743833,4,3,1,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P3-fuelnozzle,Qualification time,low,7269910.051236442,4939668.470931839,1,1,0,P3-fuelnozzle,P5-kickbracket,842298.8881344795
+P3-fuelnozzle,Qualification time,high,7269910.051236442,11238168.47093184,1,1,0,P3-fuelnozzle,P5-kickbracket,7140798.8881344795
+P4-pylonbracket,Qualification time,low,996156.0024101024,599816.3141758869,5,5,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P4-pylonbracket,Qualification time,high,996156.0024101024,1687022.9808425535,5,5,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P5-kickbracket,Qualification time,low,4097369.5827973597,1801023.8510922815,2,4,2,P3-fuelnozzle,P1-injector,4081412.0502274022
+P5-kickbracket,Qualification time,high,4097369.5827973597,9369773.851092283,2,1,1,P5-kickbracket,P3-fuelnozzle,2099863.7998558404
+P6-horn,Qualification time,low,162016.60736838818,92925.99818407715,6,6,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P6-horn,Qualification time,high,162016.60736838818,297405.99818407715,6,6,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P1-injector,Annual benefit,low,3188498.00100904,1773276.6181505134,3,4,1,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P1-injector,Annual benefit,high,3188498.00100904,6018940.766726093,3,2,1,P3-fuelnozzle,P1-injector,1250969.284510349
+P2-tank,Annual benefit,low,1886799.776448591,999373.991611487,4,4,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P2-tank,Annual benefit,high,1886799.776448591,3661651.346122799,4,3,1,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P3-fuelnozzle,Annual benefit,low,7269910.051236442,4447289.261084141,1,1,0,P3-fuelnozzle,P5-kickbracket,349919.67828678153
+P3-fuelnozzle,Annual benefit,high,7269910.051236442,12915151.631541045,1,1,0,P3-fuelnozzle,P5-kickbracket,8817782.048743686
+P4-pylonbracket,Annual benefit,low,996156.0024101024,531312.8249596613,5,5,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P4-pylonbracket,Annual benefit,high,996156.0024101024,1925842.3573109845,5,4,1,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P5-kickbracket,Annual benefit,low,4097369.5827973597,2063259.2169448207,2,3,1,P3-fuelnozzle,P1-injector,4081412.0502274022
+P5-kickbracket,Annual benefit,high,4097369.5827973597,8165590.3145024385,2,1,1,P5-kickbracket,P3-fuelnozzle,895680.2632659962
+P6-horn,Annual benefit,low,162016.60736838818,91471.30277623267,6,6,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P6-horn,Annual benefit,high,162016.60736838818,303107.2165526992,6,6,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P1-injector,Qualification cost,low,3188498.00100904,2982616.7657170533,3,3,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P1-injector,Qualification cost,high,3188498.00100904,3672922.7657170533,3,3,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P2-tank,Qualification cost,low,1886799.776448591,1826745.569674208,4,4,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P2-tank,Qualification cost,high,1886799.776448591,2016351.569674208,4,4,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P3-fuelnozzle,Qualification cost,low,7269910.051236442,6190235.580304603,1,1,0,P3-fuelnozzle,P5-kickbracket,2092865.9975072434
+P3-fuelnozzle,Qualification cost,high,7269910.051236442,10488501.580304604,1,1,0,P3-fuelnozzle,P5-kickbracket,6391131.997507244
+P4-pylonbracket,Qualification cost,low,996156.0024101024,955820.3549008821,5,5,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P4-pylonbracket,Qualification cost,high,996156.0024101024,1098746.354900882,5,5,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P5-kickbracket,Qualification cost,low,4097369.5827973597,4079802.7317050784,2,2,0,P3-fuelnozzle,P5-kickbracket,3190107.319531364
+P5-kickbracket,Qualification cost,high,4097369.5827973597,4141580.7317050784,2,2,0,P3-fuelnozzle,P5-kickbracket,3128329.319531364
+P6-horn,Qualification cost,low,162016.60736838818,150672.60918431103,6,6,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P6-horn,Qualification cost,high,162016.60736838818,186790.60918431103,6,6,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P1-injector,Units,low,3188498.00100904,3188498.00100904,3,3,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P1-injector,Units,high,3188498.00100904,3188498.00100904,3,3,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P2-tank,Units,low,1886799.776448591,1886799.776448591,4,4,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P2-tank,Units,high,1886799.776448591,1886799.776448591,4,4,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P3-fuelnozzle,Units,low,7269910.051236442,7269910.051236442,1,1,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P3-fuelnozzle,Units,high,7269910.051236442,7269910.051236442,1,1,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P4-pylonbracket,Units,low,996156.0024101024,996156.0024101024,5,5,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P4-pylonbracket,Units,high,996156.0024101024,996156.0024101024,5,5,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P5-kickbracket,Units,low,4097369.5827973597,4097369.5827973597,2,2,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P5-kickbracket,Units,high,4097369.5827973597,4097369.5827973597,2,2,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P6-horn,Units,low,162016.60736838818,162016.60736838818,6,6,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P6-horn,Units,high,162016.60736838818,162016.60736838818,6,6,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P1-injector,Printed price,low,3188498.00100904,3188498.00100904,3,3,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P1-injector,Printed price,high,3188498.00100904,3188498.00100904,3,3,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P2-tank,Printed price,low,1886799.776448591,1886799.776448591,4,4,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P2-tank,Printed price,high,1886799.776448591,1886799.776448591,4,4,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P3-fuelnozzle,Printed price,low,7269910.051236442,7269910.051236442,1,1,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P3-fuelnozzle,Printed price,high,7269910.051236442,7269910.051236442,1,1,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P4-pylonbracket,Printed price,low,996156.0024101024,996156.0024101024,5,5,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P4-pylonbracket,Printed price,high,996156.0024101024,996156.0024101024,5,5,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P5-kickbracket,Printed price,low,4097369.5827973597,4097369.5827973597,2,2,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P5-kickbracket,Printed price,high,4097369.5827973597,4097369.5827973597,2,2,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P6-horn,Printed price,low,162016.60736838818,162016.60736838818,6,6,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
+P6-horn,Printed price,high,162016.60736838818,162016.60736838818,6,6,0,P3-fuelnozzle,P5-kickbracket,3172540.4684390826
