@@ -1,0 +1,30 @@
+{
+ "slug": "usmc-m1a1-abv-air-cleaner-impeller",
+ "piece": "blade-slice-108x47x11",
+ "scale": 1.0,
+ "tests": "an 11 mm slice across the impeller at mid-height, full size: the hub and bore with the twisted blades crossing the cut (thin, inclined free edges)",
+ "extent_mm": [
+  106.4,
+  47.0,
+  11.0
+ ],
+ "volume_mm3": 20624.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -54,
+  "x1": 54,
+  "y0": -23.5,
+  "y1": 23.5,
+  "z0": 40,
+  "z1": 51
+ }
+}

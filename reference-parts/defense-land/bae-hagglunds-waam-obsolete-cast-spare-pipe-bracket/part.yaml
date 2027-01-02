@@ -1,0 +1,185 @@
+slug: bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket
+part: Obsolete cast spare of a BAE Systems Hägglunds tracked vehicle (seal plate, curved pipe, beam and boss wall),
+  rebuilt in one piece by WAAM
+catalog_id: bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket
+generated_utc: '2026-12-18T12:54:50Z'
+fidelity:
+  grade: D
+  reason: the thesis (S1) describes the features in words and gives the mass (about 4 kg), but none of its figures
+    could be read here and it publishes no dimension; the layout is a plausible arrangement of the described features,
+    and every size is an estimate chosen so the steel model weighs 4 kg.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Wire-arc DED (WAAM, cold metal transfer), Elgamatic 135 steel wire; sandblasted
+material: Carbon steel
+sources:
+  S1:
+    title: 'Evaluation of Additive Manufacturing Methods for Obsolete Components: A Comparison of WAAM, LPBF and
+      Casting (master''s thesis)'
+    org: Luleå University of Technology, with BAE Systems Hägglunds AB
+    date: '2026'
+    url: https://www.diva-portal.org/smash/get/diva2:2074484/FULLTEXT01.pdf
+    license: cited only (the repository copy sits behind a bot check; read through S3)
+    used_for: 'the part''s features and redesign (section 4.2.1: foundation plate trimmed to the seal outline, supporting
+      beam, wall section with the mounting bosses, bosses and plate corners changed from cylindrical to square,
+      holes machined later, 5 mm machining stock); the pipe''s build (experiments 4-7: lower part with inward and
+      outward overhangs, a bend built on stepped planes until an approximately perpendicular surface, a final circular
+      section); the build (one continuous part, about 5 h of deposition, 4 kg of Elgamatic 135 wire); Table 2 (4
+      kg cast, 4 kg WAAM, 3.3 kg LPBF); section 4.3.4 (three parts in a 280 x 280 x 350 mm LPBF chamber)'
+  S2:
+    title: 'Edison Scientific literature search: metal AM parts for non-US land forces (edison/allied-land-forces/,
+      run 2026-12-18)'
+    org: Edison Scientific (search output; e-mail addresses redacted)
+    date: '2026-12-18'
+    url: ../edison/allied-land-forces/answer.md
+    license: search output
+    used_for: summary of the thesis (section 3)
+  S3:
+    title: 'Edison Scientific literature search: vehicle programs and depots not yet covered (edison/vehicle-programs-gap/,
+      run 2026-12-18)'
+    org: Edison Scientific (search output; e-mail addresses redacted)
+    date: '2026-12-18'
+    url: ../edison/vehicle-programs-gap/task_verbose.json
+    license: search output
+    used_for: the thesis text the search retrieved (pages 1-46), from which S1 was read
+dimensions:
+  mass:
+    value: 4.0
+    unit: kg
+    source: 'S1 Table 2 (WAAM: 4 kg; the cast original also 4 kg) and section 4.2.4 (4 kg of wire used)'
+    uncertainty: +-10 %
+    note: 'sets the overall size: all lengths below are chosen together so the steel model weighs about 4 kg'
+  plate_l:
+    value: 150.0
+    unit: mm
+    source: 'est.: foundation plate length; S1 names the plate but gives no size'
+    uncertainty: +-30 %
+  plate_w:
+    value: 116.0
+    unit: mm
+    source: 'est.: foundation plate width'
+    uncertainty: +-30 %
+  plate_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: plate thickness, about two WAAM layers of 5-8 mm beads (S1 Table 1)'
+    uncertainty: +-40 %
+  pipe_od:
+    value: 74.0
+    unit: mm
+    source: 'est.: pipe outside diameter'
+    uncertainty: +-30 %
+  pipe_wall:
+    value: 7.5
+    unit: mm
+    source: 'est.: between S1''s single-bead walls (4-7 mm wide, Table 1) and its two-bead walls'
+    uncertainty: +-40 %
+  rise:
+    value: 34.0
+    unit: mm
+    source: 'est.: straight rise of the pipe from the plate''s underside before the bend'
+    uncertainty: +-50 %
+  bend_r:
+    value: 64.0
+    unit: mm
+    source: 'est.: centerline radius of the bend'
+    uncertainty: +-40 %
+  bend_angle:
+    value: 90.0
+    unit: deg
+    source: 'S1 experiment 6: the bend was built ''forming an approximately perpendicular surface in a different
+      direction than the substrate'', so the pipe turns about 90 degrees'
+    uncertainty: +-20 deg
+  outlet_len:
+    value: 40.0
+    unit: mm
+    source: 'est.: straight circular outlet after the bend (S1: ''the final circular section of the pipe'')'
+    uncertainty: +-50 %
+  beam_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: supporting beam thickness (S1 names the beam; WAAM removed some of its material)'
+    uncertainty: +-40 %
+  wall_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: thickness of the wall section that carries the bosses (S1: material added there for WAAM)'
+    uncertainty: +-40 %
+  wall_h:
+    value: 54.0
+    unit: mm
+    source: 'est.: height of the boss wall'
+    uncertainty: +-40 %
+  boss_s:
+    value: 27.0
+    unit: mm
+    source: 'est.: square boss side (S1: bosses changed from cylindrical to square for WAAM)'
+    uncertainty: +-30 %
+  boss_hole:
+    value: 13.0
+    unit: mm
+    source: 'est.: through-hole drilled after the build (S1); clearance for an M12 bolt'
+    uncertainty: +-3 mm
+plausible_features:
+- 'the layout: where the pipe, the beam and the boss wall sit on the plate'
+- the pipe's diameter, wall, rise, bend radius and outlet length
+- the plate's outline (a rectangle; S1 says it follows the seal's outline)
+- the low rib joining the boss wall to the pipe, and the window in the beam
+- two bosses (S1 does not give the number)
+pins_down:
+- a cast original no longer available, 3D-scanned and rebuilt in CAD (S1)
+- 'features: foundation plate, curved pipe ending in a circular section, supporting beam, wall with mounting bosses
+  and through-holes (S1)'
+- 'WAAM changes: bosses and plate corners square, 5 mm stock on contact faces and holes, holes machined later (S1)'
+- a bend of about 90 degrees (S1 experiment 6)
+- mass about 4 kg (S1 Table 2)
+still_guessed:
+- every dimension
+- which vehicle (CV90 or BvS10) and where on it
+- what flows in the pipe
+model:
+  bbox_mm:
+  - 184.0
+  - 116.0
+  - 134.955
+  volume_mm3: 507040.6
+  valid_solid: true
+  mass_g_in_original_material: 3980.3
+  mass_g_in_AlSi10Mg: 1353.8
+  stl_triangles: 5816
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0948
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 184.0
+      - 134.96
+      height_mm: 116.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1293
+      up_axis: y
+      footprint_dia_mm: 228.19
+      height_mm: 116.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0998
+      up_axis: z
+      footprint_dia_mm: 208.42
+      height_mm: 134.96
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1293
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.129x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket.step
+  stl: bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket.stl
+  render: render.png
+section_suggestion: 'a full-size corner of the plate with one square boss, its hole and the foot of the wall: an
+  11 mm slice about 47 x 47 mm, on T3'

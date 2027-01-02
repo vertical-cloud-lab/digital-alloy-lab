@@ -1,0 +1,30 @@
+{
+ "slug": "ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod",
+ "piece": "shank-108x14x11",
+ "scale": 1.0,
+ "tests": "the flat shank at full size with its raised lettering, the pointed end and the start of the neck, lying flat (a BDR&F temporary-use part with a TACOM part number)",
+ "extent_mm": [
+  108.0,
+  14.2,
+  10.5
+ ],
+ "volume_mm3": 14149.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 86,
+  "x1": 194,
+  "y0": -17,
+  "y1": 18,
+  "z0": -6,
+  "z1": 14
+ }
+}

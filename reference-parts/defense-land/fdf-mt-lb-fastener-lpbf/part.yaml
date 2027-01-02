@@ -1,0 +1,161 @@
+slug: fdf-mt-lb-fastener-lpbf
+part: MT-LB armored personnel carrier fastener (angle bracket), LPBF printed in a batch of 20 by the Finnish Defence
+  Forces
+catalog_id: fdf-mt-lb-fastener-lpbf
+generated_utc: '2026-12-18T15:15:38Z'
+fidelity:
+  grade: C
+  reason: shape read from the photo of the 20 printed fasteners on the build plate (S1 Picture 3(b)) and sized so
+    the model's volume equals the stated 20.6 cm3 per fastener (S1). The photo is oblique, so the proportions carry
+    +-15-30 %. S1 names two alloys for the five parts, maraging steel 18Ni(300) and 316L, without saying which part
+    used which; maraging steel is assumed for the mass.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SLM280 Twin or EOS M290), 20 per build, no supports
+material: Maraging 300
+sources:
+  S1:
+    title: 'Supporting military maintenance and repair with additive manufacturing (J. Military Studies 11(1): 23-36)'
+    org: National Defence University (Finland) and Aalto University, in the Journal of Military Studies
+    date: '2022'
+    url: https://doi.org/10.2478/jms-2022-0003
+    license: CC BY-NC-ND 4.0 (not committed)
+    used_for: Picture 3(b), '20 printed Fasteners' on the build plate (shape and proportions); 'The fastener has
+      optimal size and dimensions for AM. It was possible to build 20 parts at the same time. The printing volume
+      of all these spare parts was 20 x 20.6 cm3', no supports, 2 h + 33 h + 2 h; SLM280 Twin and EOS M290; maraging
+      steel 18Ni(300) and stainless steel ('361L', read as 316L); parts examined and installed
+  S2:
+    title: Simulation analysis of additive manufacturing support for military maintenance during operations (J.
+      Defense Modeling and Simulation)
+    org: National Defence University (Finland), in SAGE's JDMS
+    date: '2026-08-27'
+    url: https://doi.org/10.1177/15485129261473305
+    license: CC BY (publisher refused the runner, HTTP 403; read through the Edison excerpts in S3)
+    used_for: the MT-LB fleet of a mechanized battalion (77 vehicles); 18.5 % of the spare parts catalog judged
+      printable, 300 metal and 30 plastic parts found suitable on closer inspection, 20 metal parts printed (1-67
+      h)
+  S3:
+    title: 'Edison literature search: gap check for missing parts (edison/gap-check-missing-parts/)'
+    org: Edison Scientific
+    date: '2026-12-17'
+    url: ../edison/gap-check-missing-parts/answer.md
+    license: search summary
+    used_for: pointer to S1 and S2, and S2's text excerpts
+dimensions:
+  volume:
+    value: 20.6
+    unit: cm3
+    source: S1 'The printing volume of all these spare parts was 20 x 20.6 cm3' (stated, per fastener)
+    uncertainty: +-0.1 cm3 (stated); the model is scaled to it
+  W:
+    value: 42.05
+    unit: mm
+    source: set so the model's volume is the stated 20.6 cm3 (S1), with the proportions below from S1 Picture 3(b)
+    uncertainty: +-12 % (from the proportions' uncertainty)
+    note: base and wall width; every other dimension is a fraction of it
+  base_h:
+    value: 12.61
+    unit: mm
+    source: 'S1 Picture 3(b): base block about 0.30 of the width tall (front face, corrected for the camera''s about
+      35 deg elevation)'
+    uncertainty: +-20 %
+  depth:
+    value: 26.91
+    unit: mm
+    source: 'S1 Picture 3(b): base about 0.64 of the width deep, wall included (top face corrected for the elevation)'
+    uncertainty: +-20 %
+  wall_t:
+    value: 6.31
+    unit: mm
+    source: 'S1 Picture 3(b): back wall about 0.15 of the width thick (its top face)'
+    uncertainty: +-30 %
+  wall_h:
+    value: 27.33
+    unit: mm
+    source: 'S1 Picture 3(b): wall about 0.65 of the width above the base'
+    uncertainty: +-15 %
+  bolt_hole:
+    value: 7.15
+    unit: mm
+    source: 'S1 Picture 3(b): through hole about 0.17 of the width (about M6 clearance)'
+    uncertainty: +-20 %
+  cbore:
+    value: 10.09
+    unit: mm
+    source: 'S1 Picture 3(b): counterbore about 0.24 of the width, shallow'
+    uncertainty: +-20 %
+  hole_pitch:
+    value: 23.55
+    unit: mm
+    source: 'S1 Picture 3(b): bolt holes about 0.56 of the width apart'
+    uncertainty: +-10 %
+  wall_hole:
+    value: 2.73
+    unit: mm
+    source: 'S1 Picture 3(b): two small holes near the wall''s top corners'
+    uncertainty: +-30 %
+  rib_w:
+    value: 6.73
+    unit: mm
+    source: 'S1 Picture 3(b): center rib about 0.16 of the width, reaching about half the wall''s height'
+    uncertainty: +-30 %
+plausible_features:
+- the rib's exact slope
+- the hole positions in depth
+- fillet radii
+- the hidden back face (plain)
+pins_down:
+- 'an angle bracket: a thick base with two counterbored holes, an upright wall with two small holes near its rounded
+  top corners and a center rib (S1 Picture 3(b))'
+- 20.6 cm3 each, 20 per build, no supports, 2 h + 33 h + 2 h (S1)
+- examined and installed on an MT-LB (S1)
+still_guessed:
+- which alloy
+- the bolt size (about M6 from the scaled hole)
+- where on the MT-LB it goes and what it fastens (S1 does not say)
+model:
+  bbox_mm:
+  - 42.05
+  - 26.912
+  - 39.947
+  volume_mm3: 20600.8
+  valid_solid: true
+  mass_g_in_original_material: 164.8
+  mass_g_in_AlSi10Mg: 55.0
+  stl_triangles: 4336
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4087
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 42.05
+      - 39.95
+      height_mm: 26.91
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5574
+      up_axis: y
+      footprint_dia_mm: 55.29
+      height_mm: 26.91
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3762
+      up_axis: y
+      footprint_dia_mm: 55.29
+      height_mm: 26.91
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5574
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.557x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: fdf-mt-lb-fastener-lpbf.step
+  stl: fdf-mt-lb-fastener-lpbf.stl
+  render: render.png
+section_suggestion: the back 11 mm of the bracket lying on its back (the wall with its two holes and the root of
+  the rib, about 43 x 40 x 11 mm), full size on the T3 plate

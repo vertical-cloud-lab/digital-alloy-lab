@@ -1,0 +1,24 @@
+{
+ "slug": "rbsl-challenger-3-bossed-plate-metal-paste-17-4ph",
+ "piece": "whole-part-0.7x",
+ "scale": 0.7,
+ "tests": "the whole plate at 0.7x: four holes, two of them in the raised bosses on one edge",
+ "extent_mm": [
+  56.0,
+  43.4,
+  9.8
+ ],
+ "volume_mm3": 10580.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

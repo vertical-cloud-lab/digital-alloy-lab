@@ -1,0 +1,149 @@
+slug: ria-jmtc-m113a3-fuel-shutoff-arm-lpbf
+part: M113A3 fuel shut-off arm, reverse engineered from the cast-aluminum original and printed by LPBF at RIA-JMTC
+catalog_id: ria-jmtc-m113a3-fuel-shutoff-arm-lpbf
+generated_utc: '2026-12-17T22:05:38Z'
+fidelity:
+  grade: D
+  reason: 'no photo, drawing or dimension of the arm is public (S1''s photos show training only). It is drawn as
+    a generic clamp-hub control lever: a split hub with a pinch bolt on the shut-off shaft, a main arm to a cable-pin
+    boss and a short return-spring arm. The printed alloy is not stated; AlSi10Mg, the like-for-like LPBF replacement
+    for cast aluminum, is assumed (a steel such as 17-4PH is as likely, given the original''s failures).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF, from a 3D scan of the cast original
+material: AlSi10Mg
+sources:
+  S1:
+    title: Transforming Advanced Manufacturing Within the Ordnance Corps
+    org: US Army Ordnance School (army.mil)
+    date: '2026-01-29'
+    url: https://www.army.mil/article/290034
+    license: US-gov public domain
+    used_for: '''a fuel shut-off arm for the M113A3 armored personnel carrier that causes frequent failures. They
+      were able to take the original arm made of cast aluminum, conduct a 3D scan, transfer it to the CAD software,
+      and manufacture the part using a laser powder bed fusion 3D printer''; the warrant officers made ''multiple
+      parts that exceeded original equipment manufacturer specifications''; photos show training at Fort Lee only'
+dimensions:
+  arm_len:
+    value: 75.0
+    unit: mm
+    source: 'est.: shaft to cable-pin centers for a hand-cable shut-off lever on a diesel governor'
+    uncertainty: +-35 %
+  hub_od:
+    value: 28.0
+    unit: mm
+    source: 'est.: hub boss on the shut-off shaft'
+    uncertainty: +-30 %
+  hub_h:
+    value: 16.0
+    unit: mm
+    source: 'est.: hub height along the shaft'
+    uncertainty: +-30 %
+  shaft_d:
+    value: 12.7
+    unit: mm
+    source: 'est.: 1/2 in shaft bore (the M113A3''s 6V53T engine is inch-dimensioned)'
+    uncertainty: +-30 %
+  slit:
+    value: 1.5
+    unit: mm
+    source: 'est.: clamp slit through the hub, closed by a pinch bolt'
+    uncertainty: +-0.5 mm
+  pinch_d:
+    value: 6.6
+    unit: mm
+    source: 'est.: clearance for a 1/4 in pinch bolt across the slit'
+    uncertainty: +-1 mm
+  arm_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: arm thickness, cast-lever proportions'
+    uncertainty: +-30 %
+  arm_w_root:
+    value: 18.0
+    unit: mm
+    source: 'est.: arm width at the hub'
+    uncertainty: +-30 %
+  arm_w_tip:
+    value: 12.0
+    unit: mm
+    source: 'est.: arm width at the tip boss'
+    uncertainty: +-30 %
+  tip_od:
+    value: 16.0
+    unit: mm
+    source: 'est.: tip boss for the cable clevis pin'
+    uncertainty: +-30 %
+  pin_d:
+    value: 6.5
+    unit: mm
+    source: 'est.: 1/4 in clevis-pin hole'
+    uncertainty: +-1 mm
+  spring_arm:
+    value: 34.0
+    unit: mm
+    source: 'est.: a short second arm for the return spring, about 110 deg from the main arm'
+    uncertainty: +-40 %
+  spring_hole:
+    value: 4.5
+    unit: mm
+    source: 'est.: spring hook hole'
+    uncertainty: +-1 mm
+plausible_features:
+- the whole shape (clamp hub, main arm, spring arm)
+- inch-sized shaft and pin holes
+- every dimension
+pins_down:
+- an arm in the M113A3's fuel shut-off linkage whose cast-aluminum original 'causes frequent failures' (S1)
+- 'the workflow: 3D scan of the original, CAD, LPBF print, by five 914A warrant officers at RIA-JMTC in July 2025
+  (S1)'
+still_guessed:
+- the geometry and size
+- the printed alloy
+- whether it is cable- or rod-operated
+model:
+  bbox_mm:
+  - 104.995
+  - 51.947
+  - 16.0
+  volume_mm3: 19318.7
+  valid_solid: true
+  mass_g_in_original_material: 51.6
+  mass_g_in_AlSi10Mg: 51.6
+  stl_triangles: 10960
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6875
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 104.99
+      - 51.95
+      height_mm: 16.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3313
+      up_axis: z
+      footprint_dia_mm: 108.06
+      height_mm: 16.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.196
+      up_axis: y
+      footprint_dia_mm: 106.1
+      height_mm: 51.95
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6875
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.688x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ria-jmtc-m113a3-fuel-shutoff-arm-lpbf.step
+  stl: ria-jmtc-m113a3-fuel-shutoff-arm-lpbf.stl
+  render: render.png
+section_suggestion: the whole arm fits FT-1 at reduced scale; full size, the hub with the clamp and the arm root
+  (about 50 x 30 x 11 mm) on T3

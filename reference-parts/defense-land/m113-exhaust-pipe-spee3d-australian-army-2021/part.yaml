@@ -1,0 +1,156 @@
+slug: m113-exhaust-pipe-spee3d-australian-army-2021
+part: M113 exhaust pipe (elbow on a square base flange), cold-spray printed in the field at Exercise Koolendong
+  2021
+catalog_id: m113-exhaust-pipe-spee3d-australian-army-2021
+generated_utc: '2026-12-18T13:28:43Z'
+fidelity:
+  grade: D
+  reason: 'shape and proportions read from SPEE3D''s photo of the as-sprayed part (S2): a square base plate, a collar,
+    a pipe rising and turning about 60 deg, and an obliquely cut outlet. Nothing of known size is in the frame,
+    so the 2.5 in pipe diameter is assumed (+-40 %) and every other length is a ratio read from the photo. The alloy
+    is not published; the dark oxidized surface speckled with pink is the look of as-sprayed copper (as on the wheel
+    bearing cover from the same exercise), so copper is assumed.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray AM (SPEE3D WarpSPEE3D), as sprayed (outlet rim chamfered)
+material: CP copper
+sources:
+  S1:
+    title: Australian military 3D prints over a dozen armoured vehicle parts in the field
+    org: 3DPrint.com
+    date: '2021-11-09'
+    url: https://3dprint.com/286608/australian-military-3d-prints-over-a-dozen-armoured-vehicle-parts-in-the-field/
+    license: copyrighted, cited only
+    used_for: '''more than a dozen different replacement parts for the M113'' printed in the field'
+  S2:
+    title: Australian Army pushes SPEE3D 3D printer to the limit with latest field test
+    org: 3D Printing Industry
+    date: '2021-11-01'
+    url: https://3dprintingindustry.com/news/australian-army-pushes-spee3d-3d-printer-to-the-limit-with-latest-field-test-198827/
+    license: copyrighted, cited only (photo kept out of the repo)
+    used_for: 'photo ''A replacement exhaust pipe 3D printed on the SPEE3D WarpSPEE3D. Photo via SPEE3D.'' (1536
+      x 1024 px): the as-sprayed part standing on a wooden table, seen from above at about 45 deg: a square base
+      plate, a collar, an elbow rising and turning, and an obliquely cut outlet with a machined chamfer on its rim;
+      dark oxidized surface speckled pink (as-sprayed copper); shape and proportions are read from it'
+  S3:
+    title: Australian Army succeeds in producing AM armoured vehicle parts in the field
+    org: Metal AM
+    date: '2021-11-01'
+    url: https://www.metal-am.com/australian-army-succeeds-in-producing-am-armoured-vehicle-parts-in-the-field/
+    license: copyrighted, cited only
+    used_for: 'second account of the exercise, read from the Internet Archive copy of 2025-10-17 (the site blocks
+      the runner): M113 parts printed, heat treated, machined, tested, certified and installed in the field, and
+      the 2 kg wheel bearing cover; it does not mention the exhaust pipe'
+dimensions:
+  pipe_od:
+    value: 63.5
+    unit: mm
+    source: 'est.: assumed 2.5 in (no scale in S2; between the personnel heater''s small exhaust and the 6V53T engine''s
+      3.5-4 in exhaust); every other length follows from it'
+    uncertainty: +-40 %
+    note: sets the scale; the model's 133 cm3 is about 1.2 kg in copper, the same order as the 2 kg wheel bearing
+      cover printed in 29 minutes in the same exercise
+  wall:
+    value: 6.3500000000000005
+    unit: mm
+    source: S2, the chamfered outlet rim is about 0.1 of the diameter thick
+    uncertainty: +-30 %
+  base_w:
+    value: 79.375
+    unit: mm
+    source: S2, the square base plate is about 1.25 diameters across
+    uncertainty: +-15 %
+  base_t:
+    value: 6.3500000000000005
+    unit: mm
+    source: S2, base plate edge about 0.1 diameter thick
+    uncertainty: +-40 %
+  collar_d:
+    value: 69.85000000000001
+    unit: mm
+    source: S2, a raised collar round the pipe's foot, about 1.1 diameters
+    uncertainty: +-10 %
+  collar_h:
+    value: 9.525
+    unit: mm
+    source: S2, collar height about 0.15 diameter
+    uncertainty: +-40 %
+  rise:
+    value: 28.575
+    unit: mm
+    source: S2, the pipe rises straight about 0.45 diameter from the base's underside before turning
+    uncertainty: +-40 %
+  bend_r:
+    value: 63.5
+    unit: mm
+    source: S2, bend radius about one diameter
+    uncertainty: +-30 %
+  bend_a:
+    value: 60.0
+    unit: deg
+    source: S2, the pipe turns about 60 deg from vertical
+    uncertainty: +-15 deg
+  outlet_x:
+    value: 31.75
+    unit: mm
+    source: 'S2, the outlet is cut by a near-vertical plane about half a diameter from the base''s center: the mouth
+      runs from the top of the elbow down almost to the collar'
+    uncertainty: +-25 %
+plausible_features:
+- a round bore of uniform wall
+- the outlet's notch and stepped top edge in S2 (left off)
+- the base plate without bolt holes (S2 shows none; it may be machined later or be the print substrate)
+pins_down:
+- an elbow on a square base plate with a collar at the pipe's foot and an obliquely cut, chamfered outlet (S2)
+- printed on the WarpSPEE3D at Bradshaw Field Training Area in 2021 (S2, S3)
+still_guessed:
+- absolute size (diameter assumed)
+- the alloy (copper assumed from color)
+- bend angle and radius
+- how it mounts (no bolt holes visible)
+model:
+  bbox_mm:
+  - 79.375
+  - 79.375
+  - 120.22
+  volume_mm3: 133362.0
+  valid_solid: true
+  mass_g_in_original_material: 1194.9
+  mass_g_in_AlSi10Mg: 356.1
+  stl_triangles: 3816
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1386
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 79.38
+      - 120.22
+      height_mm: 79.38
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.189
+      up_axis: x
+      footprint_dia_mm: 133.33
+      height_mm: 79.38
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.156
+      up_axis: x
+      footprint_dia_mm: 133.33
+      height_mm: 79.38
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.189
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.189x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: m113-exhaust-pipe-spee3d-australian-army-2021.step
+  stl: m113-exhaust-pipe-spee3d-australian-army-2021.stl
+  render: render.png
+section_suggestion: 'the base plate, collar and pipe foot: an 11 mm slice about 79 x 79 mm (too wide for T3), so
+  a 47 mm strip across it through the bore'

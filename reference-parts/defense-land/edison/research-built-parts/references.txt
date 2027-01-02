@@ -1,0 +1,45 @@
+1. (berggren2025optimizationofa pages 1-7): H Berggren. Optimization of a hydraulic manifold with respect to additive manufacturing.: how bae systems hägglunds ab can utilize am technology to improve different parts in …. Unknown journal, 2025.
+
+2. (berggren2025optimizationofa pages 25-31): H Berggren. Optimization of a hydraulic manifold with respect to additive manufacturing.: how bae systems hägglunds ab can utilize am technology to improve different parts in …. Unknown journal, 2025.
+
+3. (berggren2025optimizationofa pages 31-34): H Berggren. Optimization of a hydraulic manifold with respect to additive manufacturing.: how bae systems hägglunds ab can utilize am technology to improve different parts in …. Unknown journal, 2025.
+
+4. (gimbergsson2026topologioptimeringavlänk pages 5-9): A Gimbergsson. Topologioptimering av länk för tillverkning med wire arc additive manufacturing. Unknown journal, 2026.
+
+5. (gimbergsson2026topologioptimeringavlänk pages 1-5): A Gimbergsson. Topologioptimering av länk för tillverkning med wire arc additive manufacturing. Unknown journal, 2026.
+
+6. (petersson2022wireandarca pages 1-6): M Petersson. Wire and arc additive manufacturing: topology optimised vehicle component. Unknown journal, 2022.
+
+7. (petersson2022wireandarca pages 6-10): M Petersson. Wire and arc additive manufacturing: topology optimised vehicle component. Unknown journal, 2022.
+
+8. (petersson2022wireandarca pages 25-31): M Petersson. Wire and arc additive manufacturing: topology optimised vehicle component. Unknown journal, 2022.
+
+9. (mileski2022designofaa pages 1-6): JW Mileski. Design of a surrogate hypersonic inlet for the hifire-6 configuration. Unknown journal, 2022.
+
+10. (mileski2022designofaa pages 59-64): JW Mileski. Design of a surrogate hypersonic inlet for the hifire-6 configuration. Unknown journal, 2022.
+
+11. (kravcov2026utilizationofadditive pages 6-9): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+12. (kravcov2026utilizationofadditive pages 12-15): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+13. (kravcov2026utilizationofadditive pages 15-18): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+14. (wells2022mechanicalandphysical pages 10-15): MC Wells. Mechanical and physical properties in additive friction stir deposited aluminum. Unknown journal, 2022.
+
+15. (love2016developmentanddemonstration pages 30-34): Lonnie Love, Andrzej Nycz, Mark Noakes, Brian Post, Alex Roschli, and Sudarsanam Babu. Development and Demonstration of Large-Scale Metal Additive Manufacturing for Military Vehicle Applications (Final Report). Office of Scientific and Technical Information (OSTI), Dec 2016. URL: https://doi.org/10.2172/1569396, doi:10.2172/1569396.
+
+16. (love2016developmentanddemonstration pages 34-39): Lonnie Love, Andrzej Nycz, Mark Noakes, Brian Post, Alex Roschli, and Sudarsanam Babu. Development and Demonstration of Large-Scale Metal Additive Manufacturing for Military Vehicle Applications (Final Report). Office of Scientific and Technical Information (OSTI), Dec 2016. URL: https://doi.org/10.2172/1569396, doi:10.2172/1569396.
+
+17. (love2016developmentanddemonstration pages 39-44): Lonnie Love, Andrzej Nycz, Mark Noakes, Brian Post, Alex Roschli, and Sudarsanam Babu. Development and Demonstration of Large-Scale Metal Additive Manufacturing for Military Vehicle Applications (Final Report). Office of Scientific and Technical Information (OSTI), Dec 2016. URL: https://doi.org/10.2172/1569396, doi:10.2172/1569396.
+
+18. (love2016developmentanddemonstration pages 44-49): Lonnie Love, Andrzej Nycz, Mark Noakes, Brian Post, Alex Roschli, and Sudarsanam Babu. Development and Demonstration of Large-Scale Metal Additive Manufacturing for Military Vehicle Applications (Final Report). Office of Scientific and Technical Information (OSTI), Dec 2016. URL: https://doi.org/10.2172/1569396, doi:10.2172/1569396.
+
+19. (stavropoulos2026additivemanufacturingin pages 7-9): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+20. (strieby2024operationalizingmetaladditivea pages 1-9): S Strieby. Operationalizing metal additive manufacturing for expeditionary employment by the united states marine corps. Unknown journal, 2024.
+
+21. (strieby2024operationalizingmetaladditivea pages 43-48): S Strieby. Operationalizing metal additive manufacturing for expeditionary employment by the united states marine corps. Unknown journal, 2024.
+
+22. (strieby2024operationalizingmetaladditivea pages 48-53): S Strieby. Operationalizing metal additive manufacturing for expeditionary employment by the united states marine corps. Unknown journal, 2024.
+
+23. (strieby2024operationalizingmetaladditivea pages 53-59): S Strieby. Operationalizing metal additive manufacturing for expeditionary employment by the united states marine corps. Unknown journal, 2024.

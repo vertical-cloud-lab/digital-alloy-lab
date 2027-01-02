@@ -1,0 +1,30 @@
+{
+ "slug": "spee3d-pc22-hemtt-tie-down-bow-shackle",
+ "piece": "eye-leg-top-108x47x11",
+ "scale": 1.0,
+ "tests": "the top 11 mm of one leg and its eye at full size, 47 mm wide, printed cut face down: the oval leg's rounded top running into the eye boss's flat face (trimmed to the plate's width) and its 30 mm machined pin bore (the real shackle is cold-sprayed Al 6061; FT-1's AlSi10Mg tests the geometry, not a load rating)",
+ "extent_mm": [
+  108.0,
+  47.0,
+  11.0
+ ],
+ "volume_mm3": 36391.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 47,
+  "x1": 155,
+  "y0": 60,
+  "y1": 107,
+  "z0": 10,
+  "z1": 21
+ }
+}

@@ -1,0 +1,97 @@
+Context. A university lab keeps a public catalog of REAL metal additively manufactured parts used by land forces
+and land defense (ground vehicles, the Army's arsenals and depots, Marine Corps ground equipment, expeditionary and
+field-repair parts, munitions and their support equipment, and hypersonic ground-test hardware), outside aircraft,
+spacecraft and ships. Any metal AM process counts: LPBF, EBM, powder and wire DED (WAAM, EBAM, wire-laser), cold
+spray (supersonic deposition), binder jetting, metal paste or bound-metal extrusion, friction-stir AM, and AM repair.
+
+The catalog already holds these 73 parts:
+- M1 Abrams turbine-engine impeller ('propeller') fan, printed in AF96 steel by the Army Research Laboratory
+- M1 Abrams final drive saddle (mechanical housing), laser powder-fed additive remanufacturing repair
+- M1A1 Abrams air-cleaner dust-scavenging impeller, 3D printed stainless steel (Marine Corps)
+- Periscope-system component, additively manufactured steel, fitted to Titan and Trojan armored engineer vehicle
+- Project TAMPA additively manufactured metal spares (spiral 1 non-safety-critical and spiral 2 safety-critical)
+- M113A3 fuel shut-off arm, reverse engineered from a cast-aluminum original and printed by laser powder bed fus
+- M88 recovery vehicle actuating arm, Battle Damage Repair and Fabrication (BDRF) temporary-use printed part
+- CV90 final-gear hub, about 25 kg, printed and post-processed by BAE Systems Hagglunds (Microfactory)
+- AAV hydrostatic steer unit PTO yoke shifter, 3D printed steel (DMLS), first in Marine Corps history
+- AAV replacement parts (bolts, mounts, brackets, cranks, couplings) printed by HP Metal Jet binder jetting, abo
+- Titanium cable guard for a US ground combat vehicle, EBM printed (GDLS with GE Additive), replacing an 18-part
+- Bradley Fighting Vehicle transmission mount cap, cold spray printed replacement
+- M-ATV (MRAP) door Battle Lock Handle (latch handle), cold spray printed replacement
+- Generator exhaust cover for MEDEVAC equipment, cold spray printed
+- Mounting brackets for a friendly-fire prevention display, cold spray printed
+- M109 specialist tool for removing a bolt, cold spray printed
+- CVR(T) main drive sprocket wheel, cold spray printed
+- Warrior IFV front towing eye, cold spray printed
+- HEMTT A4 truck tie-down bow shackle, cold spray printed
+- M113 wheel bearing cover (road wheel hub cap), cold spray printed
+- M113 exhaust pipe, cold spray printed replacement
+- Aluminum baseplate for lifting a Humvee (vehicle jack base), cold spray printed
+- M2 Bradley turret 25mm gun mount, cold spray restoration of the worn exit-throat bore
+- Ball screw actuator, cold spray repair of damaged chromium plating (Letterkenny Army Depot)
+- HIMARS cab (cabin) roof and floor corrosion repair by cold spray, Letterkenny Army Depot
+- PATRIOT mast tube, cold spray corrosion repair (fill and re-machine)
+- M149 'Buffalo' water trailer high-value components, cold spray restoration (Sierra Army Depot)
+- Steering wheel removal device for MTVR and LVSR trucks, metal printed
+- Military Land Rover alternator mount, cold spray printed
+- Bradley Fighting Vehicle shroud plate, field cold spray repair of simulated battle damage
+- Rear access door axis (hinge shaft) of a GDELS armored vehicle (ASCOD per Meltio FAQ), wire-laser DED thread r
+- Land Rover brake pedal for the British Army, wire-laser DED printed
+- RAMBO (Rapid Additively Manufactured Ballistics Ordnance) 40 mm grenade launcher, marked M203XX: printed alumi
+- Printed 40 mm M781 training round components for RAMBO: projectile bodies (printed aluminum; printed steel wit
+- M249 sight adjustment tool (front sight adjusting hand tool), printed stainless steel; first Army AM part qual
+- 120 mm mortar attenuating blast cone (ABC), four-part titanium additively manufactured redesign
+- Additively manufactured hydrocarbon scramjet engine for the Lockheed Martin HAWC (Hypersonic Air-breathing Wea
+- Additively manufactured hypersonic dual-mode ramjet (DMRJ) test article
+- One-piece Inconel 718 ramjet engine (inlet spike, heat exchanger, flame holder, struts and fuel injectors cons
+- Full-scale additively manufactured scramjet engine (with cooling channels and combustor), X-51A scale
+- Aires Tide AI-designed flight test vehicle: 11-ft cone-shaped fuselage printed as seven nested pieces (Inconel
+- SkyFox low-cost hypersonic boost-glide test vehicle: metal 3D printed aeroshell
+- PrSM payload skin (metal covering that forms the warhead section), made by laser directed energy deposition; o
+- GMLRS antenna assembly test unit, redesigned for additive manufacturing with fewer parts
+- Hypervelocity Wind Tunnel 9 petal orifice liner, refractory metal by laser powder bed fusion
+- M249 suppressor made by direct metal laser sintering (titanium, aluminum and steel)
+- 'Smuzzle' suppressed muzzle brake (suppressor with integral baffle brake and compensator vents), 3D printed ti
+- L118 Light Gun (105 mm towed howitzer) eye shaft, additively manufactured under UK MoD Project TAMPA
+- 155 mm artillery muzzle brake made by additive manufacturing (EBAM and WAAM attempts; LPBF redesign under way)
+- 50-lb hypersonic warhead with three of five major components additively manufactured (Lethality Enhanced Ordna
+- AF-96 high-strength steel parts printed by ARL for new long-range precision fires rocket, missile and artiller
+- Draper 4,000 lbf storable hydrogen-peroxide/kerosene liquid engine (largely 3D printed), powering the AFRL Aff
+- Raytheon Missile Systems printed guided-weapon components: rocket motor, fins, guidance and control section pa
+- Front bumper for a 1953 Willys military Jeep, printed by robotic wire-arc (TIG) DED in mild steel and machined
+- Night-vision-device mounting component for US Army combat vehicles, printed in two material versions to replac
+- Honeywell AGT1500 gas-turbine components (M1 Abrams), additively repaired (DED, LENS-type)
+- AK5C assault rifle hammer axis, DMLS in MS1 maraging steel (feasibility study, firing-tested)
+- AK5C assault rifle gas cylinder, DMLS in Inconel 718 (feasibility study, firing-tested)
+- Jointless Hull Project: one-piece printed combat-vehicle hull (large-format metal AM at Rock Island Arsenal)
+- Hinge arm (the arm of a two-piece hinge, arm plus bracket), wire arc DED (WAAM) printed and machined by BAE Sy
+- Hinge bracket (the bracket of a two-piece hinge, arm plus bracket), wire arc DED (WAAM) printed and machined b
+- BvS10 / Beowulf component printed in two different materials by BAE Systems Hagglunds (Microfactory developmen
+- Tank track wrench (a specialized tool used to remove tank tracks), wire-laser DED printed in 17-4PH on demand 
+- Gunner's ratchet: a specialized multitool (long wrench with a ratchet socket head and an open-end jaw) used in
+- Bulk fuel support module hinge (mounting bracket for the manual fuel pump), cold spray printed in aluminum bro
+- Trojan armored engineer vehicle deck hatch handle (locking lever), printed by Metal Paste Deposition in 17-4PH
+- Valve (rocker) cover for the Bundeswehr's multipurpose diesel generators, reverse engineered and printed by SL
+- Critical repair parts for Ukrainian armored platforms, troop carriers and guns, cold spray printed near the fr
+- Printed metal replica of a worn vehicle flanged housing (bearing or hub housing, est.), shown beside the origi
+- Water pump valve cover (marked RIA158860, CAGE 19204) for an arsenal boiler (plating) system, 3D printed in me
+- Battle Damage Repair and Fabrication (BDR&F) bearing cover: three-lug flanged ring cover, 3D printed in metal 
+- BDR&F printed metal eye-end link rod marked '19207 12505999-004-AM' and 'MFR-19204 BDRF' (TACOM drawing 125059
+- Burner cone redesigned from a two-piece part into one 3D printed metal piece by the RIA-JMTC Advanced Manufact
+
+Task. Find documented, real metal AM parts for land forces that are NOT in the list above: specific, named parts
+(not test coupons, not hypothetical designs) that were installed, field-trialed, qualified, fielded or are in
+qualification testing. Look especially at: US Army depots and arsenals (Red River, Tobyhanna, Watervliet, Anniston,
+Letterkenny, Sierra, Pine Bluff, Crane, Rock Island), Army Materiel Command and DLA (including DLA's JAMMEX parts
+and NSNs approved for AM), Marine Corps Logistics Command and its maintenance battalions, Army National Guard units,
+DEVCOM GVSC and ARL, US ground-vehicle makers (General Dynamics Land Systems, BAE Systems, Oshkosh Defense, AM
+General); and allied land forces and their industry (UK, Australia, New Zealand, Canada, Germany, France, the
+Netherlands, Belgium, Norway, Sweden, Finland, Denmark, Poland, Czechia, Italy, Spain, Israel, Japan, South Korea,
+Singapore; Rheinmetall, KNDS, Patria, Leonardo, Hanwha, Elbit, ST Engineering, Milrem).
+
+For each part give: the part and the vehicle or system it serves; who printed it and who approved it; process,
+machine and material; size or mass where published; what it replaced; status with dates; and sources with DOI or
+URL, naming the figure or photo that shows its geometry. Prefer primary sources (journal and conference papers with
+DOIs, DTIC reports, Army.mil, DVIDS, marines.mil, defence ministry pages, company case studies). Use PUBLIC
+information only: skip anything marked CUI, distribution-limited, ITAR or export-controlled. Do not name individual
+people. List as many distinct parts as you can, as a table first and then a short paragraph per part.

@@ -1,0 +1,143 @@
+slug: rbsl-challenger-3-bossed-plate-metal-paste-17-4ph
+part: Challenger 3 prototype production part (plate with four holes, two in raised bosses), printed by RBSL by Metal
+  Paste Deposition in 17-4PH on a printed metal support (2026)
+catalog_id: rbsl-challenger-3-bossed-plate-metal-paste-17-4ph
+generated_utc: '2026-12-18T07:18:42Z'
+fidelity:
+  grade: D
+  reason: the layout is read from one oblique photo of the part and its removed support (S1), with no dimension,
+    drawing or scale object; the 80 mm length comes from an assumed M10 clearance hole (+-35 %) and every other
+    length is a ratio of it.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal Paste Deposition on a 17-4PH support with a ceramic release layer, sintered, support removed by hand
+material: 17-4PH
+sources:
+  S1:
+    title: Huge opportunities but no hype (fonmag, Formnext magazine)
+    org: Mesago Messe Frankfurt (Formnext); images from Rheinmetall BAE Systems Land
+    date: '2026-09-09'
+    url: https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles_new/huge-opportunities-but-no-hype.html
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: 'photo Media-07, captioned ''Another Challenger 3 prototype production part - printed using Metal
+      Paste Deposition in 17-4PH stainless steel. Left is the metal support, right is the underside of the part
+      after hand removal of the support.'': the plate, its four holes and two bosses, and the support plate with
+      a two-horned notch where the bosses sat; the material and the process'
+  S2:
+    title: 3D printing bolsters tank production amid new UK investments
+    org: 3D Printing Industry
+    date: '2025-01-15'
+    url: https://3dprintingindustry.com/news/3d-printing-bolsters-tank-production-amid-new-uk-investments-235670/
+    license: copyrighted, cited only
+    used_for: RBSL uses design for AM to print several production parts on Challenger 3, and as design authority
+      leads the qualification of its printed parts
+dimensions:
+  length:
+    value: 80.0
+    unit: mm
+    source: 'est.: no dimension or scale object is published. With M10 clearance holes (11 mm, est.), the holes
+      are about 0.14 of the plate''s length in S1'
+    uncertainty: +-35 %
+    note: sets the scale of the rest
+  width:
+    value: 62.0
+    unit: mm
+    source: S1, the plate about 0.78 as wide as it is long
+    uncertainty: +-25 %
+  plate_t:
+    value: 5.0
+    unit: mm
+    source: S1, the plate's edge about half as tall as the bosses stand
+    uncertainty: +-40 %
+  boss_h:
+    value: 9.0
+    unit: mm
+    source: S1, the bosses stand about 1.8 times the plate's thickness proud of it
+    uncertainty: +-40 %
+  boss_w:
+    value: 24.0
+    unit: mm
+    source: S1, rounded-square bosses about 0.3 of the plate's length, flush with its edges
+    uncertainty: +-25 %
+  boss_r:
+    value: 6.0
+    unit: mm
+    source: S1, the bosses' rounded corners
+    uncertainty: +-40 %
+  hole:
+    value: 11.0
+    unit: mm
+    source: 'est.: M10 clearance'
+    uncertainty: +-25 %
+  hole_in:
+    value: 12.0
+    unit: mm
+    source: S1, the plain holes' centers about 0.15 of the length in from the edges
+    uncertainty: +-30 %
+  corner_r:
+    value: 6.0
+    unit: mm
+    source: S1, the plate's rounded corners
+    uncertainty: +-40 %
+plausible_features:
+- the overall size
+- M10 clearance holes
+- 'a flat plate: the X and the rings seen on its underside are read as the paths of the top layers of the support''s
+  release interface, not as shape'
+- bosses of equal height with straight sides
+pins_down:
+- a rounded-corner plate with four through holes, two of them in rounded-square bosses on one edge (S1)
+- printed bosses down on a printed 17-4PH support whose notch held the bosses, the two separated by a release layer
+  and parted by hand after sintering (S1)
+- 17-4PH, Metal Paste Deposition (S1)
+still_guessed:
+- every absolute size
+- what the part does and where it fits on Challenger 3
+- the fasteners
+- the face that is not shown
+model:
+  bbox_mm:
+  - 80.0
+  - 62.0
+  - 14.0
+  volume_mm3: 30846.0
+  valid_solid: true
+  mass_g_in_original_material: 240.6
+  mass_g_in_AlSi10Mg: 82.4
+  stl_triangles: 1700
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7581
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 80.0
+      - 62.0
+      height_mm: 14.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3714
+      up_axis: z
+      footprint_dia_mm: 96.39
+      height_mm: 14.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2419
+      up_axis: y
+      footprint_dia_mm: 81.22
+      height_mm: 62.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7581
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.758x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: rbsl-challenger-3-bossed-plate-metal-paste-17-4ph.step
+  stl: rbsl-challenger-3-bossed-plate-metal-paste-17-4ph.stl
+  render: render.png
+section_suggestion: the whole plate at 0.7x on the T3 plate (56 x 43 x 10 mm), or one boss corner at full size on
+  the D40 plate

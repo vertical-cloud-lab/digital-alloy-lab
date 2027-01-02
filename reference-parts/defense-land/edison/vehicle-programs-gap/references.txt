@@ -1,0 +1,49 @@
+1. (love2016developmentanddemonstration pages 21-30): Lonnie Love, Andrzej Nycz, Mark Noakes, Brian Post, Alex Roschli, and Sudarsanam Babu. Development and Demonstration of Large-Scale Metal Additive Manufacturing for Military Vehicle Applications (Final Report). Office of Scientific and Technical Information (OSTI), Dec 2016. URL: https://doi.org/10.2172/1569396, doi:10.2172/1569396.
+
+2. (love2016developmentanddemonstration pages 30-34): Lonnie Love, Andrzej Nycz, Mark Noakes, Brian Post, Alex Roschli, and Sudarsanam Babu. Development and Demonstration of Large-Scale Metal Additive Manufacturing for Military Vehicle Applications (Final Report). Office of Scientific and Technical Information (OSTI), Dec 2016. URL: https://doi.org/10.2172/1569396, doi:10.2172/1569396.
+
+3. (love2016developmentanddemonstration pages 44-49): Lonnie Love, Andrzej Nycz, Mark Noakes, Brian Post, Alex Roschli, and Sudarsanam Babu. Development and Demonstration of Large-Scale Metal Additive Manufacturing for Military Vehicle Applications (Final Report). Office of Scientific and Technical Information (OSTI), Dec 2016. URL: https://doi.org/10.2172/1569396, doi:10.2172/1569396.
+
+4. (love2016developmentanddemonstration pages 49-60): Lonnie Love, Andrzej Nycz, Mark Noakes, Brian Post, Alex Roschli, and Sudarsanam Babu. Development and Demonstration of Large-Scale Metal Additive Manufacturing for Military Vehicle Applications (Final Report). Office of Scientific and Technical Information (OSTI), Dec 2016. URL: https://doi.org/10.2172/1569396, doi:10.2172/1569396.
+
+5. (strandberg2026evaluationofadditive pages 23-27): H Strandberg. Evaluation of additive manufacturing methods for obsolete components: a comparison of waam, lpbf and casting. Unknown journal, 2026.
+
+6. (strandberg2026evaluationofadditive pages 27-35): H Strandberg. Evaluation of additive manufacturing methods for obsolete components: a comparison of waam, lpbf and casting. Unknown journal, 2026.
+
+7. (strandberg2026evaluationofadditive pages 35-43): H Strandberg. Evaluation of additive manufacturing methods for obsolete components: a comparison of waam, lpbf and casting. Unknown journal, 2026.
+
+8. (strandberg2026evaluationofadditive pages 43-46): H Strandberg. Evaluation of additive manufacturing methods for obsolete components: a comparison of waam, lpbf and casting. Unknown journal, 2026.
+
+9. (petersson2022wireandarc pages 1-6): M Petersson. Wire and arc additive manufacturing: topology optimised vehicle component. Unknown journal, 2022.
+
+10. (petersson2022wireandarc pages 14-18): M Petersson. Wire and arc additive manufacturing: topology optimised vehicle component. Unknown journal, 2022.
+
+11. (petersson2022wireandarc pages 18-21): M Petersson. Wire and arc additive manufacturing: topology optimised vehicle component. Unknown journal, 2022.
+
+12. (petersson2022wireandarc pages 25-31): M Petersson. Wire and arc additive manufacturing: topology optimised vehicle component. Unknown journal, 2022.
+
+13. (petersson2022wireandarc pages 31-35): M Petersson. Wire and arc additive manufacturing: topology optimised vehicle component. Unknown journal, 2022.
+
+14. (stavropoulos2026additivemanufacturingin pages 7-9): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+15. (strandberg2026evaluationofadditive pages 1-6): H Strandberg. Evaluation of additive manufacturing methods for obsolete components: a comparison of waam, lpbf and casting. Unknown journal, 2026.
+
+16. (strandberg2026evaluationofadditive pages 6-10): H Strandberg. Evaluation of additive manufacturing methods for obsolete components: a comparison of waam, lpbf and casting. Unknown journal, 2026.
+
+17. (brandner2026additivesparepart pages 1-6): A Brandner and B Rinaldo. Additive spare part manufacturing and supply chain resilience within defense: an evaluation of opportunities and internal requirements of an expansion of bae …. Unknown journal, 2026.
+
+18. (brandner2026additivesparepart pages 6-8): A Brandner and B Rinaldo. Additive spare part manufacturing and supply chain resilience within defense: an evaluation of opportunities and internal requirements of an expansion of bae …. Unknown journal, 2026.
+
+19. (brandner2026additivesparepart pages 8-12): A Brandner and B Rinaldo. Additive spare part manufacturing and supply chain resilience within defense: an evaluation of opportunities and internal requirements of an expansion of bae …. Unknown journal, 2026.
+
+20. (kravcov2026utilizationofadditive pages 12-15): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+21. (kravcov2026utilizationofadditive pages 6-9): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+22. (kravcov2026utilizationofadditive pages 9-12): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+23. (kravcov2026utilizationofadditive pages 1-3): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+24. (kravcov2026utilizationofadditive pages 3-6): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+25. (stavropoulos2026additivemanufacturingin pages 4-6): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.

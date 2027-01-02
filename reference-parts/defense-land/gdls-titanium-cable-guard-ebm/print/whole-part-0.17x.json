@@ -1,0 +1,24 @@
+{
+ "slug": "gdls-titanium-cable-guard-ebm",
+ "piece": "whole-part-0.17x",
+ "scale": 0.17,
+ "tests": "the whole guard at 0.17x: the bent tube's wall comes down to about half a millimeter, a thin curved shell built with no internal supports",
+ "extent_mm": [
+  29.3,
+  14.4,
+  15.6
+ ],
+ "volume_mm3": 518.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

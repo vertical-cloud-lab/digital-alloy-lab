@@ -1,0 +1,30 @@
+{
+ "slug": "uva-scramjet-am-inconel718-cavity-flameholder-insert",
+ "piece": "cavity-plate-60x38x10",
+ "scale": 1.0,
+ "tests": "the full-size cavity plate, 9.5 mm deep under the flow surface: the step, the 3 x 18 mm cavity, the 22.5 degree ramp with its four 0.8 mm fuel injectors, three hollow cooling volumes behind 1.27 mm skins (open through their coolant passages, so the powder can be cleared) and the tap and thermocouple holes, standing on the top of the strut; the plate's overhangs need supports (the real part is LPBF IN718; FT-1's 316L tests the geometry)",
+ "extent_mm": [
+  60.0,
+  37.7,
+  9.5
+ ],
+ "volume_mm3": 9635.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -16,
+  "x1": 44,
+  "y0": -19,
+  "y1": 19,
+  "z0": -9.5,
+  "z1": 1
+ }
+}

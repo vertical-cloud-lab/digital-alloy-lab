@@ -1,0 +1,39 @@
+1. (montero2020amethodologyfor pages 15-18): Joaquin Montero, Sebastian Weber, Matthias Bleckmann, and Kristin Paetzold. A methodology for the decentralised design and production of additive manufactured spare parts. Production & Manufacturing Research, 8:313-334, Jan 2020. URL: https://doi.org/10.1080/21693277.2020.1790437, doi:10.1080/21693277.2020.1790437. This article has 42 citations and is from a peer-reviewed journal.
+
+2. (montero2020amethodologyfor pages 12-15): Joaquin Montero, Sebastian Weber, Matthias Bleckmann, and Kristin Paetzold. A methodology for the decentralised design and production of additive manufactured spare parts. Production & Manufacturing Research, 8:313-334, Jan 2020. URL: https://doi.org/10.1080/21693277.2020.1790437, doi:10.1080/21693277.2020.1790437. This article has 42 citations and is from a peer-reviewed journal.
+
+3. (montero2020amethodologyfor pages 18-20): Joaquin Montero, Sebastian Weber, Matthias Bleckmann, and Kristin Paetzold. A methodology for the decentralised design and production of additive manufactured spare parts. Production & Manufacturing Research, 8:313-334, Jan 2020. URL: https://doi.org/10.1080/21693277.2020.1790437, doi:10.1080/21693277.2020.1790437. This article has 42 citations and is from a peer-reviewed journal.
+
+4. (rautio2022supportingmilitarymaintenance pages 9-12): Samu Rautio and Ilari Valtonen. Supporting military maintenance and repair with additive manufacturing. Journal of Military Studies, 11:23-36, Jul 2022. URL: https://doi.org/10.2478/jms-2022-0003, doi:10.2478/jms-2022-0003. This article has 21 citations and is from a peer-reviewed journal.
+
+5. (strandberg2026evaluationofadditive pages 23-27): H Strandberg. Evaluation of additive manufacturing methods for obsolete components: a comparison of waam, lpbf and casting. Unknown journal, 2026.
+
+6. (strandberg2026evaluationofadditive pages 27-35): H Strandberg. Evaluation of additive manufacturing methods for obsolete components: a comparison of waam, lpbf and casting. Unknown journal, 2026.
+
+7. (strandberg2026evaluationofadditive pages 35-43): H Strandberg. Evaluation of additive manufacturing methods for obsolete components: a comparison of waam, lpbf and casting. Unknown journal, 2026.
+
+8. (berggren2025…ofa pages 1-7): H Berggren. … of a hydraulic manifold with respect to additive manufacturing.: how bae systems hägglunds ab can utilize am technology to improve different parts in their vehicles. Unknown journal, 2025.
+
+9. (berggren2025…ofa pages 11-15): H Berggren. … of a hydraulic manifold with respect to additive manufacturing.: how bae systems hägglunds ab can utilize am technology to improve different parts in their vehicles. Unknown journal, 2025.
+
+10. (petersson2022wireandarc pages 1-6): M Petersson. Wire and arc additive manufacturing: topology optimised vehicle component. Unknown journal, 2022.
+
+11. (petersson2022wireandarc pages 14-18): M Petersson. Wire and arc additive manufacturing: topology optimised vehicle component. Unknown journal, 2022.
+
+12. (kravcov2026utilizationofadditive pages 3-6): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+13. (westerweel2019designandcontrol pages 71-74): B Westerweel. Design and control of capital goods service supply chains with additive manufacturing. Unknown journal, 2019.
+
+14. (westerweel2021printingspareparts pages 18-21): Bram Westerweel, Rob Basten, Jelmar denBoer, and Geert‐Jan vanHoutum. Printing spare parts at remote locations: fulfilling the promise of additive manufacturing. Production and Operations Management, 30:1615-1632, Jun 2021. URL: https://doi.org/10.1111/poms.13298, doi:10.1111/poms.13298. This article has 154 citations and is from a highest quality peer-reviewed journal.
+
+15. (montero2020amethodologyfor pages 1-4): Joaquin Montero, Sebastian Weber, Matthias Bleckmann, and Kristin Paetzold. A methodology for the decentralised design and production of additive manufactured spare parts. Production & Manufacturing Research, 8:313-334, Jan 2020. URL: https://doi.org/10.1080/21693277.2020.1790437, doi:10.1080/21693277.2020.1790437. This article has 42 citations and is from a peer-reviewed journal.
+
+16. (kravcov2026utilizationofadditive pages 6-9): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+17. (kravcov2026utilizationofadditive pages 9-12): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+18. (kravcov2026utilizationofadditive pages 1-3): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+19. (stankiewicz2023additivemanufacturingin pages 10-13): Grzegorz Stankiewicz, Robert Kocur, and Kazimierz Kowalski. Additive manufacturing in military using. Systemy Logistyczne Wojsk, 58:127-146, Sep 2023. URL: https://doi.org/10.37055/slw/175936, doi:10.37055/slw/175936. This article has 8 citations.
+
+20. (rautio2022supportingmilitarymaintenance pages 1-2): Samu Rautio and Ilari Valtonen. Supporting military maintenance and repair with additive manufacturing. Journal of Military Studies, 11:23-36, Jul 2022. URL: https://doi.org/10.2478/jms-2022-0003, doi:10.2478/jms-2022-0003. This article has 21 citations and is from a peer-reviewed journal.

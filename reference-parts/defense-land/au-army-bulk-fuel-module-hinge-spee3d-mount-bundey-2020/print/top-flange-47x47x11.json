@@ -1,0 +1,30 @@
+{
+ "slug": "au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020",
+ "piece": "top-flange-47x47x11",
+ "scale": 1.0,
+ "tests": "the hinge's top flange at full size, upside down on its face: the four corner holes, the seal recess and blind bore, and the root of the tongue (the real hinge is cold-sprayed aluminum bronze, machined)",
+ "extent_mm": [
+  45.2,
+  45.2,
+  11.0
+ ],
+ "volume_mm3": 14988.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -23.5,
+  "x1": 23.5,
+  "y0": -23.5,
+  "y1": 23.5,
+  "z0": 59.2,
+  "z1": 71
+ }
+}

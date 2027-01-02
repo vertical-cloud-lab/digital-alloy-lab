@@ -1,0 +1,24 @@
+{
+ "slug": "tnarng-mrap-battle-lock-handle-cold-spray",
+ "piece": "whole-part-0.58x",
+ "scale": 0.58,
+ "tests": "the whole handle at 0.58x in 316L (the real one is stainless): the joggled bar and the rounded-square drive hole",
+ "extent_mm": [
+  107.3,
+  22.0,
+  8.1
+ ],
+ "volume_mm3": 10061.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

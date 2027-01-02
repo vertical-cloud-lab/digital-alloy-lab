@@ -1,0 +1,270 @@
+slug: ria-jmtc-boiler-water-pump-valve-cover
+part: Water pump valve cover (marked RIA158860, CAGE 19204) for an arsenal boiler (plating) system, 3D printed in
+  metal, machined and tested by the RIA-JMTC Advanced Manufacturing Center of Excellence
+catalog_id: ria-jmtc-boiler-water-pump-valve-cover
+generated_utc: '2026-12-18T03:27:17Z'
+fidelity:
+  grade: C
+  reason: 'the plan layout of both faces is read from DVIDS''s two face-on photos (S2, S3) and scaled from the ports''
+    thread, identified as 1-1/4 in NPT from its diameter-to-pitch ratio (+-20 %, including the perspective allowance;
+    a metric M27 x 1.5 port would make the cover 0.7x as large). Neither photo shows heights: the flange, dome,
+    rib, cavity and boss heights are estimates. The alloy is not published: 316L, a common printed stainless for
+    water service, is assumed for the mass.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (process not stated; powder-bed texture), faces, bores and ports machined
+material: 316L
+sources:
+  S1:
+    title: RIA-JMTC's 3D printing revolutionizes military readiness, uniting the best and brightest in the industry
+    org: Rock Island Arsenal-Joint Manufacturing and Technology Center (via DVIDS)
+    date: '2025-03-06'
+    url: https://www.dvidshub.net/news/492379/ria-jmtcs-3d-printing-revolutionizes-military-readiness-uniting-best-and-brightest-industry
+    license: US-gov public domain
+    used_for: 'the story: a water pump for a critical plating system with a four-to-six-week lead time; printed,
+      machined and tested in less than a week'
+  S2:
+    title: RIA-JMTC's 3D printing revolutionizes military readiness, uniting the best and brightest in the industry
+      [Image 3 of 4] (DVIDS image 8905900)
+    org: RIA-JMTC (via DVIDS)
+    date: '2025-01-15'
+    url: https://www.dvidshub.net/image/8905900
+    license: US-gov public domain
+    used_for: 'photo of the outer face from above (1000 x 1333 px thumbnail): flange with four bolt holes, domed
+      face, a rib across it from a machined side port to a boss carrying a hex fitting with a plug, a machined center
+      boss with a through bore; the outer layout is read from it'
+  S3:
+    title: RIA-JMTC's 3D printing revolutionizes military readiness, uniting the best and brightest in the industry
+      (connected image; DVIDS image 8905896)
+    org: RIA-JMTC (via DVIDS)
+    date: '2025-03-10'
+    url: https://www.dvidshub.net/image/8905896
+    license: US-gov public domain
+    used_for: 'photo of the flange face, square on (1000 x 1333 px thumbnail): machined rim, four bolt holes on
+      machined pads, recessed as-printed bands with raised ''RIA158860'' and ''19204'', a wide machined spigot ring,
+      the as-printed cavity with a machined center boss and the two threaded ports; the scale and the flange-face
+      layout are read from it'
+dimensions:
+  scale:
+    value: 0.385
+    unit: mm/px
+    source: 'S3: the ports'' crests repeat every 5.0-5.2 px (autocorrelation down six columns of both ports) across
+      about 96 px; diameter over pitch 18.5 fits 1-1/4 in NPT (19.1; 1 in NPT is 15.1, 1-1/2 in 21.9), so 2.209
+      mm = 5.2 px at the ports, about 0.385 mm/px at the flange face after the perspective allowance'
+    uncertainty: +-20 %
+    note: a metric M27 x 1.5 port (18.0) would make the cover about 0.7x this size; the hex fitting and the side
+      port's opening in S2 agree with 1-1/4 in NPT once their height above the flange is allowed for
+  od:
+    value: 360.0
+    unit: mm
+    source: 'S3: the flange is 925-945 px across'
+    uncertainty: +-20 %
+  flange_t:
+    value: 18.0
+    unit: mm
+    source: 'est.: flange for 3/4 in bolts on a 360 mm cover (not visible in a face-on photo)'
+    uncertainty: +-40 %
+  bolt_circle:
+    value: 306.0
+    unit: mm
+    source: 'S3: the four holes sit 385-407 px from the center (S2 agrees: four holes, 45 deg off the rib)'
+    uncertainty: +-20 %
+  bolt_hole:
+    value: 20.8
+    unit: mm
+    source: 'S3: the holes are about 54 px across (13/16 in clearance for 3/4 in bolts, est.)'
+    uncertainty: +-20 %
+  pad_d:
+    value: 42.0
+    unit: mm
+    source: 'S3: machined pads about 105-110 px across around each hole'
+    uncertainty: +-20 %
+  rim_r_in:
+    value: 160.0
+    unit: mm
+    source: 'S3: the machined outer rim is about 50 px wide'
+    uncertainty: +-20 %
+  band_depth:
+    value: 3.0
+    unit: mm
+    source: 'est.: the as-printed bands between the pads are recessed below the machined rim'
+    uncertainty: +-2 mm
+  ring_r_out:
+    value: 128.0
+    unit: mm
+    source: 'S3: the wide machined spigot ring''s outer edge is 327-335 px from the center'
+    uncertainty: +-20 %
+  ring_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: the spigot ring stands proud of the flange face to pilot into the pump body'
+    uncertainty: +-3 mm
+  cavity_r:
+    value: 100.0
+    unit: mm
+    source: 'S3: the as-printed cavity''s rim is 262-292 px from the center (an 8 mm chamfer drawn between)'
+    uncertainty: +-20 %
+  cavity_depth:
+    value: 24.0
+    unit: mm
+    source: 'est.: depth of the cavity''s wall below the flange face, before its sloped floor'
+    uncertainty: +-40 %
+  floor_z:
+    value: 34.0
+    unit: mm
+    source: 'est.: the cavity''s floor at the center, leaving about 9 mm of wall under the dome'
+    uncertainty: +-40 %
+  boss_in_d:
+    value: 88.0
+    unit: mm
+    source: 'S3: the as-printed center boss inside the cavity is about 230 px across'
+    uncertainty: +-20 %
+  boss_in_z:
+    value: 12.0
+    unit: mm
+    source: 'est.: the inner boss''s machined face, below the flange face'
+    uncertainty: +-40 %
+  cbore_d:
+    value: 60.0
+    unit: mm
+    source: 'S3: the machined counterbore in the inner boss is about 160 px across'
+    uncertainty: +-20 %
+  cbore_depth:
+    value: 8.0
+    unit: mm
+    source: 'est.: counterbore depth'
+    uncertainty: +-50 %
+  bore_d:
+    value: 32.0
+    unit: mm
+    source: 'S3: the through bore is about 85 px across (S2: about 35 mm)'
+    uncertainty: +-20 %
+  dome_h:
+    value: 30.0
+    unit: mm
+    source: 'est.: the outer face rises as a shallow dome from the rim to the center (S2''s shading)'
+    uncertainty: +-50 %
+  dome_r:
+    value: 140.0
+    unit: mm
+    source: 'S2: the dome''s foot is a faint ring just inside the bolt holes, about 0.8 of the flange''s radius,
+      leaving a flat rim for the bolts'
+    uncertainty: +-20 %
+  rib_w:
+    value: 70.0
+    unit: mm
+    source: 'S2: the rib is about 185 px wide at its top, about 78 mm at the flange''s scale, less for its height
+      above the flange (est. 10 %)'
+    uncertainty: +-25 %
+  rib_top:
+    value: 75.0
+    unit: mm
+    source: 'est.: the rib''s top above the flange face, enough to carry the ports with about 8 mm of wall'
+    uncertainty: +-30 %
+  rib_len:
+    value: 165.0
+    unit: mm
+    source: 'S2: the rib''s end faces sit 0.91-0.95 of the flange''s radius from the center'
+    uncertainty: +-20 %
+  rib_chamfer:
+    value: 10.0
+    unit: mm
+    source: 'S2: the rib''s top edges are broken by sloped faces'
+    uncertainty: +-50 %
+  boss_out_d:
+    value: 58.0
+    unit: mm
+    source: 'S2: the machined center boss on the rib is about 125 px across'
+    uncertainty: +-20 %
+  boss_out_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: the center boss stands a little above the rib''s top'
+    uncertainty: +-3 mm
+  port_d:
+    value: 44.5
+    unit: mm
+    source: 1-1/4 in NPT tap drill (the thread identified above); S2's side port opening reads about 45 mm once
+      its height above the flange is allowed for
+    uncertainty: +-20 %
+  port_z:
+    value: 45.0
+    unit: mm
+    source: 'est.: port axis above the flange face, low in the end boss (S2) so it breaks into the cavity''s upper
+      wall, where S3 shows the threads'
+    uncertainty: +-30 %
+  text_h:
+    value: 19.0
+    unit: mm
+    source: 'S3: the raised characters are 50-55 px tall'
+    uncertainty: +-20 %
+  text_relief:
+    value: 1.5
+    unit: mm
+    source: 'est.: raised lettering in the recessed bands, below the machined face'
+    uncertainty: +-1 mm
+plausible_features:
+- every height (flange, dome, rib, cavity depth and floor, inner boss)
+- the dome's spherical shape and the cavity's sloped floor
+- horizontal ports at one height (S3 shows only where they break into the cavity)
+- the lettering's font and relief
+- solid rib and bosses (the real part may be cored)
+pins_down:
+- a round flanged cover with four bolt holes on machined pads 45 deg off a diametral rib (S2, S3)
+- 'on the flange face: a machined outer rim, recessed as-printed bands with raised ''RIA158860'' and ''19204'',
+  a wide machined spigot ring and an as-printed cavity with a machined center boss and bore (S3)'
+- 'on the outer face: a rib from a machined side port to a boss with a hex fitting and plug, and a machined center
+  boss with a through bore (S2)'
+- two threaded ports into the cavity, about 1-1/4 in NPT (S3)
+- printed, machined and tested in under a week, against a four-to-six-week lead time (S1, S2)
+still_guessed:
+- absolute size (thread identification and perspective, +-20 %)
+- all heights
+- the alloy and process
+- what the bore and the hex fitting carry (valve stem, gland or plug)
+model:
+  bbox_mm:
+  - 359.659
+  - 359.829
+  - 85.0
+  volume_mm3: 2463918.8
+  valid_solid: true
+  mass_g_in_original_material: 19588.2
+  mass_g_in_AlSi10Mg: 6578.7
+  stl_triangles: 9388
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1294
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 359.66
+      - 359.83
+      height_mm: 85.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0994
+      up_axis: z
+      footprint_dia_mm: 360.0
+      height_mm: 85.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0578
+      up_axis: z
+      footprint_dia_mm: 360.0
+      height_mm: 85.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1294
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.129x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ria-jmtc-boiler-water-pump-valve-cover.step
+  stl: ria-jmtc-boiler-water-pump-valve-cover.stl
+  render: render.png
+section_suggestion: 'a full-size strip of the flange face through the raised ''19204'' (x -43 to 65, y 131 to 178,
+  z up to 10 mm: rim, recessed band and 1.5 mm raised characters), 108 x 47 x 10 mm, flat on T3'

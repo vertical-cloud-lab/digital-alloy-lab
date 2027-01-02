@@ -1,0 +1,194 @@
+slug: eaton-gvsc-amocc-lpbf-alsi10mg-vane-pump-port-pressure-plate-859339
+part: Eaton vane-pump cartridge port and pressure plate P/N 859339, LPBF AlSi10Mg with a cold-sprayed WC face (GVSC
+  AMoCC Phase II)
+catalog_id: eaton-gvsc-amocc-lpbf-alsi10mg-vane-pump-port-pressure-plate-859339
+generated_utc: '2026-12-18T03:09:19Z'
+fidelity:
+  grade: D
+  reason: 'the report (S1) gives the shape but no size: the layout and every proportion are read from its CAD side
+    views of the additive design (Figures 60-61) and its photos of the machined face (Figures 62-63), but no dimension
+    is stated, P/N 859339 has no public listing, and no figure carries a known scale. The outside diameter, 180
+    mm, is an estimate (+-30 %) from the lathe-jaw cap screw in Figure 62 and the size of mid-size vane-pump cartridge
+    plates. Grade C if a size turns up.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (EOS M400-4), HIP and heat treatment, cold-sprayed WC face (VRC Gen 3), machined
+material: AlSi10Mg
+sources:
+  S1:
+    title: Additive Manufacturing of Critical Components - Phase II, Final Report (NCMS Project No. 142094, Cooperative
+      Agreement HQ0034-20-2-0007, CTMA Program), Distribution Statement A, OPSEC#9316
+    org: National Center for Manufacturing Sciences, for US Army DEVCOM Ground Vehicle Systems Center
+    date: 2024-11
+    url: https://ncms.org/wp-content/uploads/2025/08/142094-AM-of-Critical-Components-II-Final-Report-OPSEC9316.pdf
+    license: copyrighted (NCMS; Distribution A, approved for public release), cited only
+    used_for: 'section 3.4 (pp. 70-73): Figure 60 (CAD side view of the additive design: a stepped plate with a
+      top hub, grooves and a band of ''teardrop'' radial cores, ''45 deg build angles''), Figure 61 (additive vs
+      wrought side views; the wrought part has oblong radial ports), Figures 62-63 (the face in machining: bore,
+      two pairs of arc-shaped kidney slots, two small holes near the rim, a round spot face), Figure 65 (FPI of
+      the high-stress pocket); Table 24 and the text for the process, coating and LCF results'
+dimensions:
+  od:
+    value: 180.0
+    unit: mm
+    source: 'est.: no dimension is published and no figure carries a scale. S1 Figure 62''s lathe-jaw cap screw
+      reads about 1/13.6 of the plate (about 175-245 mm for the M8-M12 screws of a 6-10 in chuck); mid-size vane-pump
+      cartridge plates are about 100-170 mm; 180 mm is taken between'
+    uncertainty: +-30 %
+    note: sets the scale of everything else, which is read from the figures as a fraction of the outside diameter
+  body_h:
+    value: 0.339
+    unit: x od
+    source: 'S1 Figure 61 (additive, left): body height without the hub, 161 of 475 px'
+    uncertainty: +-0.02
+  hub_d:
+    value: 0.5
+    unit: x od
+    source: 'S1 Figure 61: hub diameter, 238 of 475 px'
+    uncertainty: +-0.03
+  hub_h:
+    value: 0.097
+    unit: x od
+    source: 'S1 Figure 61: hub height, 46 of 475 px'
+    uncertainty: +-0.01
+  upper_d:
+    value: 0.92
+    unit: x od
+    source: 'S1 Figure 61: the body above the port band is narrower, 437 of 475 px, with two grooves'
+    uncertainty: +-0.02
+  band_z:
+    value: 0.089
+    unit: x od
+    source: 'S1 Figure 61: the full-diameter port band runs from 0.089 to 0.207 of the diameter above the face,
+      over a groove and a bottom land'
+    uncertainty: +-0.01
+  band_h:
+    value: 0.118
+    unit: x od
+    source: 'S1 Figure 61: port band height, 56 of 475 px'
+    uncertainty: +-0.01
+  port_w:
+    value: 0.108
+    unit: x od
+    source: 'S1 Figure 61: teardrop port width, about 51 px corrected for the cylinder''s curvature'
+    uncertainty: +-0.015
+  port_h:
+    value: 0.084
+    unit: x od
+    source: 'S1 Figure 61: teardrop port height, 40 px; pointed top, so the core builds without supports (S1 text:
+      ''teardrop core shape'', ''45 deg build angles'')'
+    uncertainty: +-0.012
+  port_n:
+    value: 16
+    unit: ports
+    source: 'S1 Figure 61: seven ports on the visible half, about 22 deg apart once the projection is undone'
+    uncertainty: +-2
+  port_r_in:
+    value: 0.25
+    unit: x od
+    source: 'est.: the cores run in from the rim to the outer kidney slots (their inner ends are not shown)'
+    uncertainty: +-0.05
+  bore_d:
+    value: 0.215
+    unit: x od
+    source: 'S1 Figure 63: shaft bore about 215 of 1000 px across the face'
+    uncertainty: +-0.02
+  kid_out_r:
+    value: 0.245
+    unit: x od
+    source: 'S1 Figure 63: mid radius of the two large (outer) kidney slots'
+    uncertainty: +-0.02
+  kid_in_r:
+    value: 0.175
+    unit: x od
+    source: 'S1 Figure 63: mid radius of the two inner arc slots (undervane feed, est.)'
+    uncertainty: +-0.02
+  kid_w:
+    value: 0.035
+    unit: x od
+    source: 'S1 Figure 63: slot width'
+    uncertainty: +-0.01
+  kid_depth:
+    value: 0.16
+    unit: x od
+    source: 'est.: the outer slots run up into the radial cores; the inner ones are shallow (0.06 x od)'
+    uncertainty: +-0.05
+  spot_d:
+    value: 0.22
+    unit: x od
+    source: 'S1 Figure 63: round spot face at the bottom of the face, 0.29 of the diameter off center, where the
+      slots end'
+    uncertainty: +-0.03
+  dowel_d:
+    value: 0.03
+    unit: x od
+    source: 'S1 Figure 63: two small holes near the rim, about 164 deg apart (146 and -18 deg)'
+    uncertainty: +-0.01
+plausible_features:
+- the absolute size
+- where the radial cores end and how they meet the kidney slots (hidden in every figure)
+- the kidney slots' angular extents (+-15-20 deg) and depths
+- the spot face and its hole
+- plain round hub (Figure 61 shows it faceted, perhaps flats)
+- the 0.5 mm WC coating is not modeled
+pins_down:
+- a round plate with a central bore, a smaller hub on its back and a band of teardrop-section radial cores between
+  grooves on its rim (S1 Figures 60-61)
+- teardrop cores and 45 deg angles so it builds without supports (S1 text)
+- two outer and two inner arc slots, two small holes near the rim and a round spot face on the pressure face (S1
+  Figure 63)
+- AlSi10Mg on an EOS M400-4, HIP and heat treatment to Eaton's qualified processes, VRC WC02 cold-spray coating
+  on the face (S1)
+- 'LCF: 141,246 cycles of 0 to 2,000 psid (minimum) to Eaton spec 02-2771, no crack, FPI clean at 80,479 and 141,246
+  cycles (S1 Table 24)'
+still_guessed:
+- the size (+-30 %)
+- the internal passages
+- the back face's pockets (Figure 65 shows a pocket with two holes and a slot at the high-stress location, not placed
+  here)
+model:
+  bbox_mm:
+  - 180.0
+  - 180.0
+  - 78.48
+  volume_mm3: 1261674.9
+  valid_solid: true
+  mass_g_in_original_material: 3368.7
+  mass_g_in_AlSi10Mg: 3368.7
+  stl_triangles: 14342
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1402
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 180.0
+      - 180.0
+      height_mm: 78.48
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1911
+      up_axis: z
+      footprint_dia_mm: 180.0
+      height_mm: 78.48
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1156
+      up_axis: z
+      footprint_dia_mm: 180.0
+      height_mm: 78.48
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1911
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.191x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: eaton-gvsc-amocc-lpbf-alsi10mg-vane-pump-port-pressure-plate-859339.step
+  stl: eaton-gvsc-amocc-lpbf-alsi10mg-vane-pump-port-pressure-plate-859339.stl
+  render: render.png
+section_suggestion: a full-size 47 x 106 x 11 mm strip of the pressure face from the bore to the rim (both slot
+  rings, the spot face), on the T3 plate; the whole plate fits at about 0.2x

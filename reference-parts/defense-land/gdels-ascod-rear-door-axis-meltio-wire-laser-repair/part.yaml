@@ -1,0 +1,148 @@
+slug: gdels-ascod-rear-door-axis-meltio-wire-laser-repair
+part: ASCOD rear access door axis (hinge shaft), thread rebuilt by wire-laser DED in 316LSi at the EDA AM Village
+catalog_id: gdels-ascod-rear-door-axis-meltio-wire-laser-repair
+generated_utc: '2026-12-17T22:09:07Z'
+fidelity:
+  grade: D
+  reason: no photo, drawing or dimension of the axis is published; S1's image is an illustration of the vehicle.
+    The axis is drawn as a turned hinge shaft (a 40 mm pin with a head collar and an M30 threaded end), with the
+    threaded end as the rebuilt deposit, sized so its volume matches the stated 22 minutes of laser-on time at a
+    typical wire-laser rate (a loose check). The deposit is 316LSi (S1); the shaft's own steel is not stated, and
+    316L is used for the whole mass.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'Wire-laser DED repair (Meltio): damaged thread cut away, end rebuilt in 316LSi, machined (est.)'
+material: 316L
+sources:
+  S1:
+    title: 'Point of need manufacturing: Metal Additive Manufacturing in Defense'
+    org: Meltio
+    date: 2026-05
+    url: https://meltio3d.com/point-of-need-manufacturing-metal-additive-manufacturing-in-defense/
+    license: copyrighted, cited only
+    used_for: '''Combat damage repair: GDELS vehicle door axis'': an axis supporting the rear access door, under
+      constant wear from the heavy door; ''the thread was damaged, making assembly impossible''; ''Traditionally,
+      this is manufactured by turning an oversized bar stock''; ''Meltio eliminated the damaged area entirely and
+      the geometry was rebuilt with 316LSi Stainless Steel''; total print time 41 min 12 s, 21 min 57 s of active
+      laser; the image placed with it (AM_village_5) is an illustration of a GDELS tracked vehicle, not the part;
+      the FAQ names ''ASCOD door axes'' (the catalog''s meltio3d.com/?p=92136 redirects here)'
+  S2:
+    title: On-demand repair and manufacturing (Meltio defense)
+    org: Meltio
+    date: unknown
+    url: https://meltio3d.com/meltio-defense
+    license: copyrighted, cited only
+    used_for: mentions ASCOD door axes among Spanish armored-vehicle spare parts; no dimensions
+dimensions:
+  pin_d:
+    value: 40.0
+    unit: mm
+    source: 'est.: hinge-pin diameter for a heavy armored rear door (ASCOD''s rear door is a large single door)'
+    uncertainty: +-30 %
+  length:
+    value: 260.0
+    unit: mm
+    source: 'est.: through two or three hinge knuckles'
+    uncertainty: +-35 %
+  head_d:
+    value: 56.0
+    unit: mm
+    source: 'est.: head collar at the unthreaded end'
+    uncertainty: +-25 %
+  head_l:
+    value: 12.0
+    unit: mm
+    source: 'est.: head collar length'
+    uncertainty: +-30 %
+  thread_d:
+    value: 30.0
+    unit: mm
+    source: 'est.: M30 x 3.5 thread for the retaining nut; with the rebuilt length below, the deposit (as built
+      about 32 mm across) is about 24 cm3, 0.19 kg of 316LSi, which a wire-laser head lays in about 22 min at about
+      0.5 kg/h, matching S1''s laser-on time'
+    uncertainty: +-25 %
+  thread_l:
+    value: 30.0
+    unit: mm
+    source: 'est.: threaded length (see thread_d)'
+    uncertainty: +-30 %
+  pitch:
+    value: 3.5
+    unit: mm
+    source: M30 coarse pitch (drawn as rings, not a helix)
+    uncertainty: +-0.5 mm
+  undercut_l:
+    value: 6.0
+    unit: mm
+    source: 'est.: thread run-out groove at the shoulder'
+    uncertainty: +-3 mm
+  deposit_extra:
+    value: 1.0
+    unit: mm
+    source: 'est.: radial machining allowance on the as-deposited end (not modeled; the model shows the machined
+      thread)'
+    uncertainty: +-1 mm
+  grease_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: cross hole for a cotter pin through the threaded end'
+    uncertainty: +-2 mm
+plausible_features:
+- 'the whole shape: head collar, plain shank, undercut, threaded end, cotter-pin hole'
+- threads drawn as rings
+- every dimension
+pins_down:
+- 'the part: the axis carrying the heavy rear access door of a GDELS vehicle (ASCOD in S1''s FAQ), normally turned
+  from oversized bar (S1)'
+- 'the repair: damaged thread removed entirely, geometry rebuilt in 316LSi by wire-laser DED in 41 min 12 s, 21
+  min 57 s with the laser on (S1)'
+still_guessed:
+- every dimension (the rebuilt volume is a loose check)
+- the base steel
+- post-machining and thread size
+model:
+  bbox_mm:
+  - 260.0
+  - 56.0
+  - 56.0
+  volume_mm3: 316313.4
+  valid_solid: true
+  mass_g_in_original_material: 2514.7
+  mass_g_in_AlSi10Mg: 844.6
+  stl_triangles: 5876
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1964
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 260.0
+      - 56.0
+      height_mm: 56.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.136
+      up_axis: y
+      footprint_dia_mm: 263.33
+      height_mm: 56.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.079
+      up_axis: y
+      footprint_dia_mm: 263.33
+      height_mm: 56.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1964
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.196x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: gdels-ascod-rear-door-axis-meltio-wire-laser-repair.step
+  stl: gdels-ascod-rear-door-axis-meltio-wire-laser-repair.stl
+  render: render.png
+section_suggestion: 'the rebuilt threaded end with the shoulder: a 40 mm diameter x 50 mm piece, cut lengthwise
+  to an 11 mm slab on T3'

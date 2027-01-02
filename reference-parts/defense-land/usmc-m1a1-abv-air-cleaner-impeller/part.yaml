@@ -1,0 +1,166 @@
+slug: usmc-m1a1-abv-air-cleaner-impeller
+part: M1A1 Abrams air-cleaner dust-scavenge impeller, metal 3D printed in stainless steel (USMC, 2018-2019)
+catalog_id: usmc-m1a1-abv-air-cleaner-impeller
+generated_utc: '2026-12-17T22:05:34Z'
+fidelity:
+  grade: C
+  reason: shape, blade count and size read from the public-domain DVIDS photo of the team holding two printed impellers
+    (S2), scaled from the holders' heads (about 230 mm crown to chin, so about 1.3 mm/px, +-20 %). The photo is
+    low resolution at the parts (about 90 px across), so the blade shape, wrap and hub taper are approximate. S2
+    states stainless steel; the grade is not given, so 316L is assumed for the mass estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (process not stated; LPBF est.), stainless steel
+material: 316L
+sources:
+  S1:
+    title: 3D-printed impeller enhances readiness of Corps' main battle tank
+    org: Marine Corps Systems Command (DVIDS)
+    date: '2019-04-04'
+    url: https://www.dvidshub.net/news/printable/316878
+    license: US-gov public domain
+    used_for: function ('expels dust from the tank engine to keep the filters clean'), lead time six to 10 months
+      versus under a week, about 100 hours on Abrams tanks with no unusual wear, a technical data package for qualification
+  S2:
+    title: 3D-printed impeller enhances readiness of Corps' main battle tank (photo 190115-M-ZZ999-010)
+    org: US Marine Corps (DVIDS image 5237335)
+    date: '2019-01-15'
+    url: https://www.dvidshub.net/image/5237335/3d-printed-impeller-enhances-readiness-corps-main-battle-tank
+    license: US-gov public domain (photo kept out of the repo anyway)
+    used_for: caption 'pose with a stainless-steel 3D-printed impeller'; the 2000 x 1333 px photo shows two printed
+      impellers held at chest height (one tilted to show the back disc and hub, one cradled in a palm to show the
+      helical blades); shape, blade count and size are read from it, scaled from the people's heads
+  S4:
+    title: 3D-printed impeller enhances readiness of Corps' main battle tank
+    org: US Marine Corps Systems Command (via DVIDS)
+    date: '2019-04-04'
+    url: https://www.dvidshub.net/news/316878/3d-printed-impeller-enhances-readiness-corps-main-battle-tank
+    license: US-gov public domain
+    used_for: '''We plan to continue to collect operational hours on three 3D-printed impellers'''
+  S5:
+    title: Shaping the future of 3-D printing
+    org: 1st Marine Logistics Group (via DVIDS)
+    date: '2017-11-27'
+    url: https://www.dvidshub.net/news/256573/shaping-future-3-d-printing
+    license: US-gov public domain
+    used_for: the earlier metal-printed impeller fan for the Assault Breacher Vehicle, which 'proved to meet the
+      standard'
+dimensions:
+  tip_d:
+    value: 110.0
+    unit: mm
+    source: S2, the blade tips span about 81-96 px across the two impellers at about 1.3 mm/px
+    uncertainty: +-20 %
+    note: sets the scale of the rest
+  length:
+    value: 80.0
+    unit: mm
+    source: S2, the bladed length reads about 0.7-0.75 of the tip diameter (both views)
+    uncertainty: +-25 %
+  disc_d:
+    value: 99.0
+    unit: mm
+    source: S2, the back disc is a little smaller than the blade tips (the blade ends overhang it in the tilted
+      view)
+    uncertainty: +-10 %
+  disc_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: back disc thickness (seen edge-on only at low resolution)'
+    uncertainty: +-50 %
+  hub_d0:
+    value: 50.0
+    unit: mm
+    source: S2, the blade roots sit on a hub about 0.45 of the tip diameter at the disc
+    uncertainty: +-25 %
+  hub_d1:
+    value: 40.0
+    unit: mm
+    source: S2, the hub narrows toward the free end (est. taper)
+    uncertainty: +-25 %
+  n_blades:
+    value: 10
+    unit: count
+    source: S2, six blades visible on the near half of the tilted impeller
+    uncertainty: +-2
+  blade_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: blade thickness, thin sheet-like blades in S2'
+    uncertainty: +-1 mm
+  wrap:
+    value: 70.0
+    unit: deg
+    source: S2, each blade's tip edge wraps roughly 60-80 deg round the axis over the bladed length
+    uncertainty: +-20 deg
+  bore:
+    value: 19.0
+    unit: mm
+    source: 'est.: shaft bore (3/4 in), with a nut on the hub''s back face in S2'
+    uncertainty: +-4 mm
+  boss_d:
+    value: 34.0
+    unit: mm
+    source: S2, a raised boss round the bore on the back face
+    uncertainty: +-25 %
+plausible_features:
+- blade thickness and the straight radial blade section
+- the hub taper
+- bore and keyway
+- the blades' free ends cut square (S2 shows them sawtooth-cut at an angle)
+pins_down:
+- 'an open impeller: a back disc with a central boss and nut, a hub and about ten long helical blades (S2)'
+- about 110 mm across the blade tips (S2, scaled from people)
+- stainless steel (S2)
+- about 100 hours on M1A1 tanks with no unusual wear (S1)
+still_guessed:
+- every size to +-20 % or worse
+- blade count (10 from six on the near half)
+- blade angle and wrap
+- the stainless grade and the printing process
+model:
+  bbox_mm:
+  - 110.0
+  - 106.527
+  - 91.0
+  volume_mm3: 227102.3
+  valid_solid: true
+  mass_g_in_original_material: 1805.5
+  mass_g_in_AlSi10Mg: 606.4
+  stl_triangles: 3286
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1209
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 110.0
+      - 106.53
+      height_mm: 91.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1648
+      up_axis: z
+      footprint_dia_mm: 110.04
+      height_mm: 91.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1648
+      up_axis: z
+      footprint_dia_mm: 110.04
+      height_mm: 91.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1648
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.165x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: usmc-m1a1-abv-air-cleaner-impeller.step
+  stl: usmc-m1a1-abv-air-cleaner-impeller.stl
+  render: render.png
+section_suggestion: an 11 mm slice across the bladed section, trimmed to a 47 mm-wide strip from the bore to the
+  blade tips (about 60 x 47 mm), flat on the T3 plate

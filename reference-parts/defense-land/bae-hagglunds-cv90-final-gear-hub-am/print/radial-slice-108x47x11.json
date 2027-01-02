@@ -1,0 +1,30 @@
+{
+ "slug": "bae-hagglunds-cv90-final-gear-hub-am",
+ "piece": "radial-slice-108x47x11",
+ "scale": 1.0,
+ "tests": "an 11 mm radial slice of the hub at full size, from 23 to 70 mm below the flange top, printed lying on its cut face: the splined sleeve with a spline tooth, the 28 mm annular groove and its floor, the stepped outer wall left near-net, and the root of the flange (the real hub is wire-arc DED, then machined; its alloy is not published and the model assumes a steel; FT-1 prints the profile in 316L or 17-4PH)",
+ "extent_mm": [
+  106.9,
+  11.0,
+  47.0
+ ],
+ "volume_mm3": 21635.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 50,
+  "x1": 158,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": -70,
+  "z1": -23
+ }
+}

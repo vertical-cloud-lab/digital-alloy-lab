@@ -1,0 +1,185 @@
+slug: humvee-lift-baseplate-spee3d-usmc-itx-4-23
+part: Aluminum jack base plate used to lift a Humvee, cold-spray printed at Marine Corps ITX 4-23 (NPS CAMRE)
+catalog_id: humvee-lift-baseplate-spee3d-usmc-itx-4-23
+generated_utc: '2026-12-18T13:34:10Z'
+fidelity:
+  grade: C
+  reason: 'shape and size read from SPEE3D''s photo of a Marine drilling the as-sprayed plate (S3): a ribbed disc
+    with a raised rim, eight radial ribs and a central hub with a round socket and two lugs. Scaled from the drill''s
+    chuck and a cutting-fluid bottle in the frame (about 0.70 mm/px, +-15 %); the model then comes within about
+    5 % of the stated 31 lb of aluminum (S1), which sets the floor thickness. S1 says aluminum; SPEE3D''s aluminum
+    feedstock is 6061, so Al 6061 is assumed.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray AM (SPEE3D WarpSPEE3D), post-processed in the field
+material: Al 6061
+sources:
+  S1:
+    title: SPEE3D goes to boot camp
+    org: Digital Engineering 24/7
+    date: '2023-08-10'
+    url: https://www.digitalengineering247.com/article/spee3d-goes-to-boot-camp/Additive-Manufacturing
+    license: copyrighted, cited only
+    used_for: the baseplate 'weighing in at 31 pounds and made of aluminum, was printed in 12 hours', used to lift
+      a Humvee shortly after post-processing in the field
+  S2:
+    title: SPEE3D successfully participates in annual US Marine Corps Integrated Training Exercise 4-23
+    org: SPEE3D (GlobeNewswire)
+    date: '2023-08-03'
+    url: https://www.globenewswire.com/news-release/2023/08/03/2718114/0/en/SPEE3D-SUCCESSFULLY-PARTICIPATES-IN-ANNUAL-US-MARINE-CORPS-INTEGRATED-TRAINING-EXERCISE-4-23.html
+    license: copyrighted, cited only
+    used_for: 'press release, read from its Internet Archive copy: WarpSPEE3D at ITX 4-23 printing broken parts
+      ''in a matter of hours''; it does not mention the baseplate'
+  S3:
+    title: SPEE3D successfully participates in annual US Marines Corps Integrated Training Exercise 4-23
+    org: SPEE3D
+    date: 2023-08
+    url: https://www.spee3d.com/spee3d-successfully-participates-in-annual-us-marines-corps-integrated-training-exercise-4-23/
+    license: copyrighted, cited only (photo kept out of the repo)
+    used_for: 'photo captioned ''US Army soldier does final post-processing for base plate manufactured with WarpSPEE3D''
+      (1920 x 2560 px; a Marine drills the as-sprayed plate on a workbench, a cordless drill, dial caliper and a
+      bottle of cutting fluid beside it): a ribbed disc with a raised rim, eight radial ribs rising to a central
+      hub with a round socket and two lugs on top; shape, proportions and scale are read from it; text ''This base
+      plate was then used to lift a 22,000lb Humvee vehicle shortly after being manufactured and post-processed
+      in the field'''
+dimensions:
+  disc_d:
+    value: 470.0
+    unit: mm
+    source: S3 photo, the disc spans about 670 px across at about 0.70 mm/px (drill chuck and cutting-fluid bottle
+      for scale)
+    uncertainty: +-15 %
+    note: sets the scale of the rest
+  floor_t:
+    value: 14.0
+    unit: mm
+    source: S3, the floor between the ribs, thickness set so the volume matches the stated 31 lb (the edge band
+      reads about 28 mm with the rim)
+    uncertainty: +-40 %
+  rim_w:
+    value: 25.0
+    unit: mm
+    source: S3, a flat raised rim about 35 px wide round the edge
+    uncertainty: +-30 %
+  rim_h:
+    value: 12.0
+    unit: mm
+    source: S3, the rim stands above the pocket floors (edge band about 40 px tall in all)
+    uncertainty: +-50 %
+  hub_d0:
+    value: 170.0
+    unit: mm
+    source: S3, the hub's foot is about 240 px across
+    uncertainty: +-20 %
+  hub_d1:
+    value: 120.0
+    unit: mm
+    source: S3, the hub's top about 170 px across
+    uncertainty: +-20 %
+  hub_h:
+    value: 110.0
+    unit: mm
+    source: S3, the hub rises about 158 px above the floor once the 30 deg view is corrected
+    uncertainty: +-20 %
+  socket_d:
+    value: 63.0
+    unit: mm
+    source: S3, a round socket in the hub's top about 90 px across
+    uncertainty: +-20 %
+  socket_depth:
+    value: 80.0
+    unit: mm
+    source: 'est.: socket depth (not visible)'
+    uncertainty: +-40 %
+  n_ribs:
+    value: 8
+    unit: count
+    source: S3, five pockets visible over about 225 deg of the near side
+    uncertainty: +-2
+  rib_t:
+    value: 16.0
+    unit: mm
+    source: S3, ribs about 20-25 px thick
+    uncertainty: +-30 %
+  lug_h:
+    value: 30.0
+    unit: mm
+    source: S3, two lugs stand about 40-55 px above the hub's top on either side of the socket
+    uncertainty: +-30 %
+  lug_w:
+    value: 32.0
+    unit: mm
+    source: S3, each lug about 0.27 of the hub's top across
+    uncertainty: +-30 %
+  lug_t:
+    value: 15.0
+    unit: mm
+    source: S3, lug thickness (radial)
+    uncertainty: +-40 %
+  pin_hole:
+    value: 10.0
+    unit: mm
+    source: 'est.: the Marine in S3 is drilling into the hub''s top beside a lug; drawn as a cross hole through
+      both lugs'
+    uncertainty: +-4 mm
+plausible_features:
+- the socket depth and the cross hole through the lugs
+- the hub as a plain cone between the ribs
+- straight-sloped ribs of constant thickness
+- the underside as a flat face
+pins_down:
+- 'a jack base: a ribbed disc with a raised rim, eight radial ribs and a central hub with a round socket and two
+  lugs on top (S3)'
+- about 470 mm across and 155 mm tall over the lugs (S3, scaled)
+- aluminum, 31 lb, printed in 12 hours and post-processed in the field (S1)
+still_guessed:
+- thicknesses (floor set from the mass)
+- the socket size, which must match the jack
+- the rib count behind the hub (8 assumed)
+- the alloy (Al 6061 assumed)
+model:
+  bbox_mm:
+  - 469.554
+  - 469.777
+  - 154.0
+  volume_mm3: 5479179.2
+  valid_solid: true
+  mass_g_in_original_material: 14793.8
+  mass_g_in_AlSi10Mg: 14629.4
+  stl_triangles: 1594
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0714
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 469.55
+      - 469.78
+      height_mm: 154.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0762
+      up_axis: z
+      footprint_dia_mm: 470.0
+      height_mm: 154.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0443
+      up_axis: z
+      footprint_dia_mm: 470.0
+      height_mm: 154.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0762
+  fine_features:
+  - 'smallest channel/hole 0.762 mm at 0.0762 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0762x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: humvee-lift-baseplate-spee3d-usmc-itx-4-23.step
+  stl: humvee-lift-baseplate-spee3d-usmc-itx-4-23.stl
+  render: render.png
+section_suggestion: 'one lug and the socket''s rim on the hub top, or a rib''s foot at the rim with the pocket floor:
+  about 100 x 47 mm in 11 mm slices, flat on the T3 plate'
