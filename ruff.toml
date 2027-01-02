@@ -1,0 +1,2 @@
+# Xavier's copied code is kept exactly as written (see its README), so ruff skips it.
+extend-exclude = ["benchmarks/partial_kgfn_xavier"]
