@@ -11,7 +11,7 @@ MCMC draws.
 |---|---|---|---|
 | 1 | [`lpbf_problem.py`](lpbf_problem.py) | 292 | The test network: 13 inputs in [0, 1], 10 nodes, the noise, and the objective (yield strength minus the process-window violation). Read [`LPBFNetwork`](lpbf_problem.py#L159-L223), and [`violation` and `window_objective`](lpbf_problem.py#L112-L126). |
 | 2 | [`saas_network.py`](saas_network.py) | 267 | One SAAS GP per node, fitted with NUTS. Samples of the network with aligned draws, its log expected improvement, and the recommendation. |
-| 3 | [`eifn_lpbf.py`](eifn_lpbf.py) | 330 | EIFN, one evaluation at a time, in three arms: a new powder every time (`new`), one of the 16 design powders (`reuse`), or whichever is better per dollar (`choice`). |
+| 3 | [`eifn_lpbf.py`](eifn_lpbf.py) | 338 | EIFN, one evaluation at a time, in three arms: a new powder every time (`new`), one of the 16 design powders (`reuse`), or whichever is better per dollar (`choice`). |
 | 4 | [`pkgfn_lpbf.py`](pkgfn_lpbf.py) | 561 | pKGFN: each step runs the one group of experiments with the largest knowledge gradient per unit cost. |
 | 5 | [`test_eifn_lpbf.py`](test_eifn_lpbf.py), [`test_pkgfn_lpbf.py`](test_pkgfn_lpbf.py) | 654 | What each piece is expected to do, on small settings. |
 | 6 | [`orc/reuse_eifn.py`](orc/reuse_eifn.py), [`orc/step3.py`](orc/step3.py) | | The command lines: `reuse_eifn.py --arm new\|reuse\|choice` runs EIFN, and `step3.py run --problem lpbf --family pkgfn` runs pKGFN. |
@@ -31,12 +31,12 @@ MCMC draws.
   - raw process points for every powder (L133-L146);
   - one L-BFGS-B start per powder, plus the 4 best raw points overall (L148-L154);
   - BoTorch's `FixedFeatureAcquisitionFunction`, which holds each start's powder fixed while the process inputs move (L156-L160).
-- [`run`](eifn_lpbf.py#L222-L330) is the loop:
-  - `choice` compares log EI minus log cost ([L261-L265](eifn_lpbf.py#L261-L265));
-  - a reuse keeps the powder's readings from when it was made, and only the downstream nodes get new rows ([L270-L272](eifn_lpbf.py#L270-L272), L276-L283);
-  - the nodes that got a row are refitted ([L303-L305](eifn_lpbf.py#L303-L305)).
+- [`next_evaluation`](eifn_lpbf.py#L222-L242) runs the searches the arm can afford. `choice` takes the larger log EI minus log cost ([L237-L241](eifn_lpbf.py#L237-L241)).
+- [`run`](eifn_lpbf.py#L245-L338) is the loop:
+  - a reuse keeps the powder's readings from when it was made ([L278-L280](eifn_lpbf.py#L278-L280)), and only the downstream nodes get new rows (L284-L292);
+  - the nodes that got a row are refitted ([L311-L313](eifn_lpbf.py#L311-L313)).
 
-  On a first reading, skip the resume branches (L244-L248, L293-L301).
+  On a first reading, skip the resume branches (L267-L270, L301-L309).
 
 **pKGFN** ([`pkgfn_lpbf.py`](pkgfn_lpbf.py))
 - The groups, their nodes, new inputs and costs are at [L63-L68](pkgfn_lpbf.py#L63-L68) and [`group_costs`](pkgfn_lpbf.py#L71-L75). The module docstring has them as a table.

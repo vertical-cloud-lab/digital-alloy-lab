@@ -119,7 +119,9 @@ if a.method == "eifn_new":
     st = load(a.stored)
     X = draw_sobol_samples(bounds=prob.bounds, n=16, q=1, seed=S).squeeze(-2)
     X = torch.cat([X] + [T(st["history"][i]["X"]) for i in range(1, B + 1)])
-    Y = prob.evaluate(X)
+    # one row at a time after the design, as the run evaluated them: a batched evaluation can differ
+    # in the last bit, and NUTS turns that into different draws
+    Y = torch.cat([prob.evaluate(X[:16])] + [prob.evaluate(X[i:i + 1]) for i in range(16, X.shape[0])])
     t0 = time.time()
     if B == 0:
         models = mb.initial_fit(mb.problem(), S, args)[2] if OLD else sn.initial_fit(prob, S, C_LPBF, 16)[2]

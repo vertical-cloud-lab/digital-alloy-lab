@@ -219,6 +219,29 @@ def append_line(path, line):
             os.fsync(f.fileno())
 
 
+def next_evaluation(arm, models, prob, X, powders, readings, cost, budget, seed, args):
+    """The searches for the next evaluation and the choice between them. Returns its kind
+    (``"new"`` or ``"reuse"``), the searches' figures for the history, the new-powder point, and
+    the reuse search's result."""
+    can_new, can_reuse = affordable(arm, cost, budget)
+    best_f = incumbent(models, prob, X)
+    info, x_new, r = {"best_f": best_f}, None, None
+    if can_new:
+        x_new, info["log_ei_new"] = search_new(models, prob, best_f, X, seed, args)
+    if can_reuse:
+        n_e = N_INIT if arm == "reuse" else powders.shape[0]
+        r = search_reuse(models, prob, best_f, powders[:n_e], readings[:n_e, 2:4], X, 500_000 + seed, args)
+        info.update({"log_ei_reuse": r["log_ei"], "log_ei_reuse_check": r["log_ei_check"],
+                     "per_powder": r["per_powder"], "raw_best_per_powder": r["raw_best_per_powder"],
+                     "n_powders": n_e, "n_starts": r["n_starts"]})
+    if can_new and can_reuse:  # expected improvement per dollar
+        per_new = info["log_ei_new"] - math.log(FULL)
+        kind = "new" if per_new > info["log_ei_reuse"] - math.log(REUSE_COST) else "reuse"
+    else:
+        kind = "new" if can_new else "reuse"
+    return kind, info, x_new, r
+
+
 def run(arm, seed, args, steps_path=None, init_dir=C_LPBF, max_evals=None):
     """One seed of one arm, until the budget is spent (or after ``max_evals`` evaluations).
     ``args`` has the fields of ``SETTINGS``."""
@@ -246,23 +269,8 @@ def run(arm, seed, args, steps_path=None, init_dir=C_LPBF, max_evals=None):
             kind, j = ln["kind"], ln["powder"]
             x, y = torch.tensor(ln["x"], dtype=torch.double), torch.tensor(ln["y"], dtype=torch.double)
         else:
-            can_new, can_reuse = affordable(arm, cost, budget)
-            s = 1000 * seed + b
-            best_f = incumbent(models, prob, X)
-            info = {"best_f": best_f}
-            if can_new:
-                x_new, info["log_ei_new"] = search_new(models, prob, best_f, X, s, args)
-            if can_reuse:
-                n_e = N_INIT if arm == "reuse" else powders.shape[0]
-                r = search_reuse(models, prob, best_f, powders[:n_e], readings[:n_e, 2:4], X, 500_000 + s, args)
-                info.update({"log_ei_reuse": r["log_ei"], "log_ei_reuse_check": r["log_ei_check"],
-                             "per_powder": r["per_powder"], "raw_best_per_powder": r["raw_best_per_powder"],
-                             "n_powders": n_e, "n_starts": r["n_starts"]})
-            if can_new and can_reuse:  # expected improvement per dollar
-                per_new = info["log_ei_new"] - math.log(FULL)
-                kind = "new" if per_new > info["log_ei_reuse"] - math.log(REUSE_COST) else "reuse"
-            else:
-                kind = "new" if can_new else "reuse"
+            kind, info, x_new, r = next_evaluation(arm, models, prob, X, powders, readings, cost, budget,
+                                                   1000 * seed + b, args)
             acq_s = time.perf_counter() - t0
             if kind == "new":
                 x, j = x_new, powders.shape[0]
