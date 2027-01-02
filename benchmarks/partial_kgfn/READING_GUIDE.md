@@ -1,7 +1,7 @@
 # Reading guide
 
 This guide covers the three methods: the SAAS network model with aligned draws (option (a)),
-EIFN on new or reused powder, and pKGFN. Their code is the four modules at this level, about 1,460
+EIFN on new or reused powder, and pKGFN. Their code is the four modules at this level, about 1,470
 lines, read in the order below.
 
 To read the methods, only one thing in the subfolders is needed: the initial design's NUTS
@@ -25,10 +25,10 @@ MCMC draws.
 | # | file | lines | what it does |
 |---|---|---|---|
 | 1 | [`lpbf_problem.py`](lpbf_problem.py) | 288 | The test network: 13 inputs in [0, 1], 10 nodes, the noise, and the objective (yield strength minus the process-window violation). The node functions are those of `benchmarks/bofn_expanded_demo.py`, and the graph is a `dag.DAG`. Read [`LPBFNetwork`](lpbf_problem.py#L156-L219), and [`violation` and `window_objective`](lpbf_problem.py#L109-L123). |
-| 2 | [`saas_network.py`](saas_network.py) | 269 | One SAAS GP per node, fitted with NUTS. Samples of the network with aligned draws, their log expected improvement, and the recommendation. |
-| 3 | [`eifn_lpbf.py`](eifn_lpbf.py) | 357 | EIFN, one evaluation at a time, in three arms: a new powder every time (`new`), one of the 16 design powders (`reuse`), or whichever is better per dollar (`choice`). |
+| 2 | [`saas_network.py`](saas_network.py) | 281 | One SAAS GP per node, fitted with NUTS. Samples of the network with aligned draws, their log expected improvement, and the recommendation. |
+| 3 | [`eifn_lpbf.py`](eifn_lpbf.py) | 354 | EIFN, one evaluation at a time, in three arms: a new powder every time (`new`), one of the 16 design powders (`reuse`), or whichever is better per dollar (`choice`). |
 | 4 | [`pkgfn_lpbf.py`](pkgfn_lpbf.py) | 546 | pKGFN: each step runs the one group of experiments with the largest knowledge gradient per unit cost. |
-| 5 | [`test_eifn_lpbf.py`](test_eifn_lpbf.py), [`test_pkgfn_lpbf.py`](test_pkgfn_lpbf.py), [`test_lpbf_problem.py`](test_lpbf_problem.py) | 718 | What each piece is expected to do, on small settings. The last two also import the batch code in `batch/`. Some of their tests use it as a reference; others test it, `orc/lpbf.py` or `orc/step3.py`'s file writing rather than the modules above. Skip those at first. |
+| 5 | [`test_eifn_lpbf.py`](test_eifn_lpbf.py), [`test_pkgfn_lpbf.py`](test_pkgfn_lpbf.py), [`test_lpbf_problem.py`](test_lpbf_problem.py) | 793 | What each piece is expected to do, on small settings. The last two also import the batch code in `batch/`. Some of their tests use it as a reference; others test it, `orc/lpbf.py` or `orc/step3.py`'s file writing rather than the modules above. Skip those at first. |
 
 **Running them.** EIFN's command line is
 `python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm new|reuse|choice --seed S --out OUT`, with
@@ -58,16 +58,16 @@ without the time cap, for calling `run_pkgfn_lpbf` directly.
 
 **SAAS network, option (a)** ([`saas_network.py`](saas_network.py))
 - [`fit_node`](saas_network.py#L48-L64): a node's GP is a batch of 8 GPs, one per NUTS draw (64 samples, thinned by 8).
-- [`sample_nodes`](saas_network.py#L129-L149) is the heart of option (a):
+- [`sample_nodes`](saas_network.py#L141-L161) is the heart of option (a):
   - it goes node by node, parents first;
-  - a node's input is its own inputs plus its parents' samples, which carry the configuration dimension `C` (L137-L142);
-  - [L145](saas_network.py#L145) evaluates draw c of the node on configuration c's inputs;
-  - [L148](saas_network.py#L148) turns fixed standard normals into samples (mean plus Cholesky factor times normals), so the samples are smooth in the inputs.
-- [`NetworkLogEI.forward`](saas_network.py#L201-L209) is BoTorch's qLogEI applied to the network's samples:
-  - fixed Sobol normals (L204), objective samples (L205);
-  - the smoothed log improvement (L206), and a smoothed maximum over the q points (L207);
-  - the mean over samples and configurations, taken in log space (L208-L209).
-- [`incumbent`](saas_network.py#L244-L247) and [`refine_recommendation`](saas_network.py#L250-L269) score points with [`plugin_objective`](saas_network.py#L231-L236): the objective of the plug-in node means ([`plugin_means`](saas_network.py#L217-L228)), averaged over the configurations.
+  - a node's input is its own inputs plus its parents' samples, which carry the configuration dimension `C` (L149-L154);
+  - [L157](saas_network.py#L157) evaluates draw c of the node on configuration c's inputs;
+  - [L160](saas_network.py#L160) turns fixed standard normals into samples (mean plus Cholesky factor times normals), so the samples are smooth in the inputs.
+- [`NetworkLogEI.forward`](saas_network.py#L213-L221) is BoTorch's qLogEI applied to the network's samples:
+  - fixed Sobol normals (L216), objective samples (L217);
+  - the smoothed log improvement (L218), and a smoothed maximum over the q points (L219);
+  - the mean over samples and configurations, taken in log space (L220-L221).
+- [`incumbent`](saas_network.py#L256-L259) and [`refine_recommendation`](saas_network.py#L262-L281) score points with [`plugin_objective`](saas_network.py#L243-L248): the objective of the plug-in node means ([`plugin_means`](saas_network.py#L229-L240)), averaged over the configurations.
 
 **EIFN, new and reused powder** ([`eifn_lpbf.py`](eifn_lpbf.py))
 - There are two networks. [`full_network`](eifn_lpbf.py#L84-L86) has all 13 inputs. [`powder_network`](eifn_lpbf.py#L89-L91) has only the six nodes downstream of the powder, with its measured D50 and apparent density as inputs. Its wiring is at [L79-L81](eifn_lpbf.py#L79-L81).
@@ -76,12 +76,12 @@ without the time cap, for calling `run_pkgfn_lpbf` directly.
   - raw process points for every powder, scored by the log EI (L149-L162);
   - one L-BFGS-B start per powder (its best raw point), plus the 4 best of the other raw points (L164-L170);
   - BoTorch's `FixedFeatureAcquisitionFunction`, which holds each start's powder fixed while the process inputs move (L172-L176).
-- [`next_evaluation`](eifn_lpbf.py#L240-L260) runs the searches the arm can afford. Their incumbent ([L245](eifn_lpbf.py#L245)) is the largest plug-in objective at the observed points: in `reuse` and `choice`, with each point's measured D50 and apparent density ([`measured_incumbent`](eifn_lpbf.py#L94-L103)), as `search_reuse` scores a powder; in `new`, with the full network's means ([`incumbent`](saas_network.py#L244-L247)). When both searches can be afforded, `choice` takes the larger log EI minus log cost ([L255-L257](eifn_lpbf.py#L255-L257)); otherwise it takes the one it can afford (L258-L259).
-- [`run`](eifn_lpbf.py#L263-L357) is the loop:
+- [`next_evaluation`](eifn_lpbf.py#L240-L260) runs the searches the arm can afford. Their incumbent ([L245](eifn_lpbf.py#L245)) is the largest plug-in objective at the observed points: in `reuse` and `choice`, with each point's measured D50 and apparent density ([`measured_incumbent`](eifn_lpbf.py#L94-L103)), as `search_reuse` scores a powder; in `new`, with the full network's means ([`incumbent`](saas_network.py#L256-L259)). When both searches can be afforded, `choice` takes the larger log EI minus log cost ([L255-L257](eifn_lpbf.py#L255-L257)); otherwise it takes the one it can afford (L258-L259).
+- [`run`](eifn_lpbf.py#L263-L354) is the loop:
   - a reuse keeps the powder's readings from when it was made ([L296-L298](eifn_lpbf.py#L296-L298)), and only the downstream nodes get new rows (L301-L310);
-  - the nodes that got a row are refitted ([L329-L331](eifn_lpbf.py#L329-L331)), and [`regrets`](eifn_lpbf.py#L197-L215) refines the recommendation from the grid, the observed points and the last refined recommendation (L334-L336).
+  - the nodes that got a row are refitted ([L326-L328](eifn_lpbf.py#L326-L328)), and [`regrets`](eifn_lpbf.py#L197-L215) refines the recommendation from the grid, the observed points and the last refined recommendation (L331-L333).
 
-  On a first reading, skip the resume branches (L285-L288, L319-L327).
+  On a first reading, skip the resume branches (L285-L288, L319-L324).
 
 **pKGFN** ([`pkgfn_lpbf.py`](pkgfn_lpbf.py))
 - The groups, their nodes and new inputs are at [L63-L68](pkgfn_lpbf.py#L63-L68), and their costs come from [`group_costs`](pkgfn_lpbf.py#L87-L91). The module docstring has them as a table. [`SETTINGS`](pkgfn_lpbf.py#L71-L84) holds the stored runs' settings.
