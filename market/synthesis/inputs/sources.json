@@ -1,0 +1,310 @@
+{
+ "t1": {
+  "repo": "vertical-cloud-lab/digital-alloy-lab",
+  "pr": 591,
+  "issue": 570,
+  "branch": "claude/issue-570-20261217-2131",
+  "commit": "ecbe7c8e0902d4ab54fa1796ecb23cedf3e2af27",
+  "title": "Thread 1: customers and market volumes",
+  "files": {
+   "market/part_volumes.csv": {
+    "sha256": "8ca4b087e70452e19b5159fa8cfc28fb91fcb0f74bf1a7de4267727559c24fa3",
+    "bytes": 59244,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ecbe7c8e0902d4ab54fa1796ecb23cedf3e2af27/market/part_volumes.csv"
+   },
+   "market/README.md": {
+    "sha256": "542b5ca7e6bd174ab7a37b448702eb99eaf39a52dc6175451206d7917639d987",
+    "bytes": 88052,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ecbe7c8e0902d4ab54fa1796ecb23cedf3e2af27/market/README.md"
+   },
+   "market/build_part_volumes.py": {
+    "sha256": "40acb60d171f597ebe736069d44c0891f5fb411cb3908edea788a4c2bbd1148f",
+    "bytes": 13860,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ecbe7c8e0902d4ab54fa1796ecb23cedf3e2af27/market/build_part_volumes.py"
+   }
+  }
+ },
+ "t2": {
+  "repo": "vertical-cloud-lab/digital-alloy-lab",
+  "pr": 598,
+  "issue": 571,
+  "branch": "claude/issue-571-20261217-2131",
+  "commit": "83c8b68346952dcb8288368a8ae2b9af053dd502",
+  "title": "Thread 2: assemblies and test renders",
+  "files": {
+   "assemblies/test_order.csv": {
+    "sha256": "74da216d598dfb559048099985b13f6bd6365a8ea94ab790ad318a64b9584417",
+    "bytes": 6954,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/test_order.csv"
+   },
+   "assemblies/visibility_summary.csv": {
+    "sha256": "2a0ea663ad06caae8044f6096cb23ae56296c28ab016d48822f8f3caf728dd21",
+    "bytes": 3538,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/visibility_summary.csv"
+   },
+   "assemblies/README.md": {
+    "sha256": "f488772df8e54a9e2e98e08b936102d9ceb5ef3fb7e8feffaf7e998656d90d49",
+    "bytes": 23170,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/README.md"
+   },
+   "assemblies/scripts/narration.py": {
+    "sha256": "6391b4e196225c610ddbcd4f55230585acf08ac18f0de0ba47d30029e5207a1b",
+    "bytes": 11567,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/scripts/narration.py"
+   }
+  }
+ },
+ "t3": {
+  "repo": "vertical-cloud-lab/digital-alloy-lab",
+  "pr": 590,
+  "issue": 572,
+  "branch": "claude/retry-issue-572-20261217-2207",
+  "commit": "0270678da69721d73c7b0a1a928796b9d20801d1",
+  "title": "Thread 3: qualification",
+  "files": {
+   "qualification/summary.csv": {
+    "sha256": "2a33ce47b02838a06a3669858dbf637d322231d61185f93f1bc78a109be41f08",
+    "bytes": 2259,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/summary.csv"
+   },
+   "qualification/gates.csv": {
+    "sha256": "b87163724faf520b8eb0da3309e6863e882ecc51e3e15f2ef1124fc9d2370464",
+    "bytes": 3490,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/gates.csv"
+   },
+   "qualification/test_matrix.csv": {
+    "sha256": "aa047acbf1bca7a57a26250a4e3d862b91f84688d1d2643db00b6c1a00357912",
+    "bytes": 64553,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/test_matrix.csv"
+   },
+   "qualification/README.md": {
+    "sha256": "a5cca454f406dcfc0a4e25a25b6c661a822dcb397d257ed8b728783df5d7d85d",
+    "bytes": 58398,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/README.md"
+   }
+  }
+ },
+ "t3_prev": {
+  "repo": "vertical-cloud-lab/digital-alloy-lab",
+  "pr": 590,
+  "issue": 572,
+  "branch": "claude/retry-issue-572-20261217-2207",
+  "commit": "a92010e16296af06452385784465d8bce1ec8ca3",
+  "title": "Thread 3 before the P3 fix (read by threads 1, 2 and 5 in the second round)",
+  "files": {
+   "qualification/test_matrix.csv": {
+    "sha256": "d8be674ceee89ab387611ee8bb58a349b89adc829906670719521a1fa55a42f6",
+    "bytes": 64341,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/test_matrix.csv"
+   },
+   "qualification/summary.csv": {
+    "sha256": "4706c7ffa9dc3974d40c89230888af3a7bc6b5e528c57cd068b2d2c11b31123f",
+    "bytes": 2291,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/summary.csv"
+   }
+  }
+ },
+ "t1_prev": {
+  "repo": "vertical-cloud-lab/digital-alloy-lab",
+  "pr": 591,
+  "issue": 570,
+  "branch": "claude/issue-570-20261217-2131",
+  "commit": "8d8776629c996e4cd09d6052139b1fd93646607f",
+  "title": "Thread 1 before the C1 and C4 fixes (read by thread 5 until its P3 rerun)",
+  "files": {
+   "market/part_volumes.csv": {
+    "sha256": "338121e97578a91f0044df751f3745fa0aff3f2a96942a84aaa7bbeb922a40d6",
+    "bytes": 57345,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8d8776629c996e4cd09d6052139b1fd93646607f/market/part_volumes.csv"
+   }
+  }
+ },
+ "t1_r2": {
+  "repo": "vertical-cloud-lab/digital-alloy-lab",
+  "pr": 591,
+  "issue": 570,
+  "branch": "claude/issue-570-20261217-2131",
+  "commit": "1fa0c42aabb7791353d774131aeba5d6abdef9a5",
+  "title": "Thread 1 at the second round's head (read by thread 5's P3 rerun)",
+  "files": {
+   "market/part_volumes.csv": {
+    "sha256": "da003d24d8a1207ff26662567cd21086c5fb64f047374210aa2d7180b9d5e246",
+    "bytes": 58428,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/part_volumes.csv"
+   }
+  }
+ },
+ "t4": {
+  "repo": "vertical-cloud-lab/digital-alloy-lab",
+  "pr": 626,
+  "issue": 573,
+  "branch": "claude/retry-issue-573-20261218-1534",
+  "commit": "03bc3867862862693a870d981d749dd024118a1c",
+  "title": "Thread 4: letters of intent",
+  "files": {
+   "market/loi_targets.csv": {
+    "sha256": "deb3b6ce987a8ab376c94921c3fc96ca6c7d2d401835cb1681ea7f13fd6d2bf0",
+    "bytes": 271593,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/03bc3867862862693a870d981d749dd024118a1c/market/loi_targets.csv"
+   },
+   "market/LOI_README.md": {
+    "sha256": "f6330aa1d71ac9b09896fda281ae918888b510395bf07772df537e3595488965",
+    "bytes": 13649,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/03bc3867862862693a870d981d749dd024118a1c/market/LOI_README.md"
+   },
+   "market/loi_letters.md": {
+    "sha256": "2345f9f9ff9f6467e18a160e32f41543ebb5e3c64ca47c6a511c1c8fceb5b565",
+    "bytes": 21004,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/03bc3867862862693a870d981d749dd024118a1c/market/loi_letters.md"
+   }
+  }
+ },
+ "t5": {
+  "repo": "vertical-cloud-lab/byu-vcl",
+  "pr": 580,
+  "issue": 579,
+  "branch": "claude/issue-579-20261217-2131",
+  "commit": "27ca4d1aa7c2228a5e23807f2126937c450b6b03",
+  "title": "Thread 5: twin campaigns",
+  "files": {
+   "vertical-lab/out/parts6/summary.json": {
+    "sha256": "6bc8782bf70decb208e7f9b5baafadaf814c236763ea04f8fe5b5b8842f3d134",
+    "bytes": 133859,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/summary.json"
+   },
+   "vertical-lab/out/parts6/before-394e5fa/summary.json": {
+    "sha256": "5b70cf755aecaf62b60b489f31eec8ac4437eec75f59da6b5bab76ad29b689b3",
+    "bytes": 132973,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/before-394e5fa/summary.json"
+   },
+   "vertical-lab/out/parts6/before-4cd5c94/summary.json": {
+    "sha256": "5e8eef31e7b81b61fab186ea1b4753cfb42063641d6b07b1ca522a8020ea6de9",
+    "bytes": 133815,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/before-4cd5c94/summary.json"
+   },
+   "vertical-lab/out/parts6/runs/runs.jsonl": {
+    "sha256": "a60fbfe867b9fe22ec5ff1b4e6c51327c1796aca7d5af3b36314afe4bdc00859",
+    "bytes": 2492141,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/runs/runs.jsonl"
+   },
+   "vertical-lab/out/parts6/before-394e5fa/runs.jsonl": {
+    "sha256": "9d3d3b3a19f4eff5f04207feca3738cf71c2d6abc78b01718592b3ba56cab03b",
+    "bytes": 2414530,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/before-394e5fa/runs.jsonl"
+   },
+   "vertical-lab/out/parts6/runs/p3_control_a92010e.jsonl": {
+    "sha256": "a862eeb025308daae7e362a549d05bae5f554b609c31c9f60514d22e5b82b2c6",
+    "bytes": 372906,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/runs/p3_control_a92010e.jsonl"
+   },
+   "vertical-lab/out/parts6/sources/sources.json": {
+    "sha256": "26e5150ce4d7d08ea3ddcf00f1b15978e011fdee78361c0dfe4a342c95d7ec78",
+    "bytes": 1596,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/sources/sources.json"
+   },
+   "vertical-lab/out/parts6/sources/part_volumes.csv": {
+    "sha256": "da003d24d8a1207ff26662567cd21086c5fb64f047374210aa2d7180b9d5e246",
+    "bytes": 58428,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/sources/part_volumes.csv"
+   },
+   "vertical-lab/out/parts6/sources/test_matrix.csv": {
+    "sha256": "aa047acbf1bca7a57a26250a4e3d862b91f84688d1d2643db00b6c1a00357912",
+    "bytes": 64553,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/sources/test_matrix.csv"
+   },
+   "vertical-lab/out/parts6/tables.md": {
+    "sha256": "51f195502f1c41149bfd0692b0fe962fd0cfefe4f5b9c37f0323b3cf6f20855b",
+    "bytes": 17503,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/tables.md"
+   },
+   "vertical-lab/out/parts6/compare.md": {
+    "sha256": "9728b9b1eaf6810709d767a8b38bf5e44da4d40c93870a7553ebd5c386a1be2b",
+    "bytes": 33395,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/compare.md"
+   },
+   "vertical-lab/out/parts6/README.md": {
+    "sha256": "115c8fd4d98f76e9675b93b9ded9db7e9e0663ba94aca3249dafda9e3a58fdc3",
+    "bytes": 52633,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/README.md"
+   },
+   "vertical-lab/out/parts6/before-394e5fa/README.md": {
+    "sha256": "dcaec498c0c0deef12fd2820246b3f9f9719e9bf1d2c3757a998baf3cc7b1b8a",
+    "bytes": 1736,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/before-394e5fa/README.md"
+   },
+   "vertical-lab/out/parts6/runs/env_p3_rerun.json": {
+    "sha256": "4c36835828f489b87f936e9f48cb7ea5d969c123a46ebf0f7106596156e0a288",
+    "bytes": 963,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/runs/env_p3_rerun.json"
+   },
+   "vertical-lab/out/parts6/why_conventional_p6.md": {
+    "sha256": "513ff70de6fa8a94f47f0245a444e14753b1cc4faf5b56bea99c73171a570a64",
+    "bytes": 6684,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/why_conventional_p6.md"
+   },
+   "vertical-lab/out/parts6/why_conventional_p3.md": {
+    "sha256": "cc58cc590f53d864cb256424c12f61ff51b6a61b429743eb85726e96354f355f",
+    "bytes": 2426,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/why_conventional_p3.md"
+   },
+   "vertical-lab/twin/parts6/network.py": {
+    "sha256": "1ab97b7c524d9d8f6a92a2bc9e995d9d90898f7e6bfc2ecbf2a08f79664d4482",
+    "bytes": 23873,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/twin/parts6/network.py"
+   },
+   "vertical-lab/twin/parts6/sources_map.py": {
+    "sha256": "e1581ff9d382cb1bfa3276b6bd66a76c69742104b6f6e0d3f3145c9e65f54fcc",
+    "bytes": 4898,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/twin/parts6/sources_map.py"
+   },
+   "vertical-lab/twin/parts6/engine.py": {
+    "sha256": "a7b3a98a2ce025f1e86c68052dc9671eb0661ef9d23721bb7a7c6cd32d39d04d",
+    "bytes": 31258,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/twin/parts6/engine.py"
+   },
+   "vertical-lab/twin/parts6/compare.py": {
+    "sha256": "780d4ab4915fd4c88d283fbe232a6eed725ed39492f755f246c5d91e98c17bcf",
+    "bytes": 36689,
+    "read_utc": "2026-12-19T01:42Z",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/twin/parts6/compare.py"
+   }
+  }
+ }
+}
