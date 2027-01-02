@@ -1,0 +1,10 @@
+plant,owner,state,turbine,units,cans_or_burners_per_unit,per_unit_source,burners,hydrogen,kind,status,sources
+IPP Renewed (Intermountain Power Project),Intermountain Power Agency (LADWP majority off-taker),UT,Mitsubishi M501JAC,2,16,MHI product page,32,30 % at start; 100 % by 2045,new unit,"delivered 2023; replaces 1,800 MW of coal",mhi_ipp;mhi_m501j;eia_h2_2024
+Orange County Advanced Power Station,Entergy Texas,TX,Mitsubishi M501JAC (trade press),2,16,MHI product page,32,up to 30 % (trade press),new unit,operation expected mid-2026,eia_h2_2024;mhi_m501j
+Magnolia Power,Kindle Energy (Blackstone),LA,GE 7HA.03,1,12,est.,12,up to 50 %,new unit,commercial operation February 2026,ge_magnolia;pgj_magnolia;eia_h2_2024
+Long Ridge Energy Generation,Long Ridge Energy,OH,GE 7HA.02,1,12,est.,12,5 % test (March 2022); path to 100 %,new unit,operating,ge_longridge;eia_h2_2024
+Scattergood Generating Station units 1 and 2,LADWP,CA,not found,2,12,est.,24,"30 %, possibly 100 % later",new unit,planned by December 2029,eia_h2_2024
+DeBary peaker,Duke Energy Florida,FL,GE 7E,1,10,est.,10,up to 100 % (green hydrogen system),retrofit,upgrade under way (2024),ge_debary;eia_h2_2024
+Jack McDonough,Georgia Power,GA,Mitsubishi M501G,1,16,est.,16,"up to 20 % (test, June 2022)",retrofit test,tested,eia_h2_2024
+Brentwood,New York Power Authority,NY,GE LM6000,1,30,est.,30,"5 % to 44 % (test, September 2022)",retrofit test,tested,eia_h2_2024
+Hillabee Generating Station,Constellation,AL,Siemens SGT6-6000G (one of two units tested),1,16,est.,16,"up to 38.8 % (test, 2023)",retrofit test,tested on unaltered combustion hardware,eia_h2_2024;harper2024

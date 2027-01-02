@@ -1,0 +1,194 @@
+part,customer_type,key,in_sources
+E1-h2-burner,all (total),anchors_next,True
+E1-h2-burner,all (total),anchor_inputs,True
+E1-h2-burner,all (total),energy_anchors,True
+E1-h2-burner,all (total),turbomag_2024,True
+E1-h2-burner,all (total),spglobal_2025,True
+E1-h2-burner,all (total),siemens_fy2025,True
+E1-h2-burner,all (total),gev_ar2025,True
+E1-h2-burner,all (total),mhi_m501j,True
+E1-h2-burner,all (total),lund_sgt800,True
+E1-h2-burner,all (total),powermag_sgt800,True
+E1-h2-burner,all (total),lfw_gt,True
+E1-h2-burner,all (total),gev_netl2024,True
+E1-h2-burner,all (total),eia_h2_2024,True
+E1-h2-burner,all (total),mhi_ipp,True
+E1-h2-burner,all (total),edison_e1,True
+E1-h2-burner,all (total),locke2025,True
+E1-h2-burner,all (total),barlock2026,True
+E1-h2-burner,all (total),peralta2016,True
+E1-h2-burner,gas-turbine OEMs,turbomag_2024,True
+E1-h2-burner,gas-turbine OEMs,spglobal_2025,True
+E1-h2-burner,gas-turbine OEMs,siemens_fy2025,True
+E1-h2-burner,gas-turbine OEMs,utilitydive_siemens,True
+E1-h2-burner,gas-turbine OEMs,gev_q4_2025,True
+E1-h2-burner,gas-turbine OEMs,mhi_m501j,True
+E1-h2-burner,gas-turbine OEMs,lund_sgt800,True
+E1-h2-burner,aftermarket upgraders and plant owners,gev_ar2025,True
+E1-h2-burner,aftermarket upgraders and plant owners,lfw_gt,True
+E1-h2-burner,aftermarket upgraders and plant owners,energy_anchors,True
+E1-h2-burner,university and national-lab burner rigs,energy_anchors,True
+E1-h2-burner,plant owners (US fleet with announced hydrogen blending),eia_h2_2024,True
+E1-h2-burner,plant owners (US fleet with announced hydrogen blending),mhi_ipp,True
+E1-h2-burner,plant owners (US fleet with announced hydrogen blending),mhi_m501j,True
+E1-h2-burner,plant owners (US fleet with announced hydrogen blending),ge_magnolia,True
+E1-h2-burner,plant owners (US fleet with announced hydrogen blending),pgj_magnolia,True
+E1-h2-burner,plant owners (US fleet with announced hydrogen blending),ge_longridge,True
+E1-h2-burner,plant owners (US fleet with announced hydrogen blending),ge_debary,True
+E1-h2-burner,plant owners (US fleet with announced hydrogen blending),harper2024,True
+E1-h2-burner,plant owners (US fleet with announced hydrogen blending),edison_e1,True
+E1-h2-burner,AM service bureaus,energy_anchors,True
+E1-h2-burner,AM service bureaus,gev_netl2024,True
+I1-interbody-cage,all (total),anchors_next,True
+I1-interbody-cage,all (total),hcup_2018,True
+I1-interbody-cage,all (total),dykhouse2025,True
+I1-interbody-cage,all (total),tritanium_cost,True
+I1-interbody-cage,all (total),implants_anchors,True
+I1-interbody-cage,all (total),anchor_inputs,True
+I1-interbody-cage,all (total),openfda_510k,True
+I1-interbody-cage,all (total),imp_catalog,True
+I1-interbody-cage,all (total),4web_100k,True
+I1-interbody-cage,all (total),4web_3k,True
+I1-interbody-cage,all (total),fda_am_2017,True
+I1-interbody-cage,all (total),edison_i1,True
+I1-interbody-cage,all (total),edison_qual,True
+I1-interbody-cage,all (total),peters2026,True
+I1-interbody-cage,all (total),peralta2016,True
+I1-interbody-cage,hospitals and ambulatory surgery centers,hcup_2018,True
+I1-interbody-cage,hospitals and ambulatory surgery centers,dykhouse2025,True
+I1-interbody-cage,spine device makers,openfda_510k,True
+I1-interbody-cage,spine device makers,imp_catalog,True
+I1-interbody-cage,spine device makers,4web_100k,True
+I1-interbody-cage,spine device makers,xtant_fortilink,True
+I1-interbody-cage,contract manufacturers,implants_anchors,True
+I1-interbody-cage,contract manufacturers,imp_catalog,True
+I1-interbody-cage,contract manufacturers,edison_i1,True
+E2-cooled-vane,all (total),anchors_next,True
+E2-cooled-vane,all (total),anchor_inputs,True
+E2-cooled-vane,all (total),energy_anchors,True
+E2-cooled-vane,all (total),gev_ar2025,True
+E2-cooled-vane,all (total),gev_7f,True
+E2-cooled-vane,all (total),turbomag_2024,True
+E2-cooled-vane,all (total),spglobal_2025,True
+E2-cooled-vane,all (total),epri_psm_2025,True
+E2-cooled-vane,all (total),navrotsky2025,True
+E2-cooled-vane,all (total),ornl_gt_2026,True
+E2-cooled-vane,all (total),power_eng_nozzles,True
+E2-cooled-vane,all (total),gt2023_abd900,True
+E2-cooled-vane,all (total),edison_e2,True
+E2-cooled-vane,all (total),barlock2026,True
+E2-cooled-vane,all (total),lindback2023,True
+E2-cooled-vane,all (total),tripoli2023,True
+E2-cooled-vane,all (total),peralta2016,True
+E2-cooled-vane,gas-turbine OEMs,turbomag_2024,True
+E2-cooled-vane,gas-turbine OEMs,spglobal_2025,True
+E2-cooled-vane,gas-turbine OEMs,siemens_fy2025,True
+E2-cooled-vane,gas-turbine OEMs,edison_e2,True
+E2-cooled-vane,plant owners (through OEM service agreements),gev_ar2025,True
+E2-cooled-vane,plant owners (through OEM service agreements),gev_7f,True
+E2-cooled-vane,plant owners (through OEM service agreements),power_eng_nozzles,True
+E2-cooled-vane,plant owners (through OEM service agreements),edison_e2,True
+E2-cooled-vane,aftermarket upgraders and independent service providers,epri_psm_2025,True
+E2-cooled-vane,aftermarket upgraders and independent service providers,energy_anchors,True
+E2-cooled-vane,aftermarket upgraders and independent service providers,edison_e2,True
+E2-cooled-vane,foundries and AM suppliers,epri_psm_2025,True
+E2-cooled-vane,foundries and AM suppliers,navrotsky2025,True
+E2-cooled-vane,foundries and AM suppliers,energy_anchors,True
+N2-irradiation-capsule,all (total),anchors_next,True
+N2-irradiation-capsule,all (total),anchor_inputs,True
+N2-irradiation-capsule,all (total),fission_anchors,True
+N2-irradiation-capsule,all (total),ornl_tm_2025_3953,True
+N2-irradiation-capsule,all (total),ornl_capsules_2025,True
+N2-irradiation-capsule,all (total),doe_atr_facts,True
+N2-irradiation-capsule,all (total),inl_irradiation_2024,True
+N2-irradiation-capsule,all (total),mit_nrl_incore,True
+N2-irradiation-capsule,all (total),edison_n2,True
+N2-irradiation-capsule,all (total),list2025,True
+N2-irradiation-capsule,all (total),petrie2017,True
+N2-irradiation-capsule,all (total),peralta2016,True
+N2-irradiation-capsule,test-reactor operators: ORNL (HFIR),ornl_tm_2025_3953,True
+N2-irradiation-capsule,test-reactor operators: ORNL (HFIR),ornl_capsules_2025,True
+N2-irradiation-capsule,test-reactor operators: ORNL (HFIR),fission_anchors,True
+N2-irradiation-capsule,test-reactor operators: ORNL (HFIR),edison_n2,True
+N2-irradiation-capsule,test-reactor operators: ORNL (HFIR),petrie2017,True
+N2-irradiation-capsule,"test-reactor operators: INL (ATR, TREAT)",doe_atr_facts,True
+N2-irradiation-capsule,"test-reactor operators: INL (ATR, TREAT)",inl_irradiation_2024,True
+N2-irradiation-capsule,"test-reactor operators: INL (ATR, TREAT)",ornl_tm_2026_4722,True
+N2-irradiation-capsule,"test-reactor operators: INL (ATR, TREAT)",edison_n2,True
+N2-irradiation-capsule,test-reactor operators: MIT (MITR),mit_nrl_incore,True
+N2-irradiation-capsule,test-reactor operators: MIT (MITR),fission_anchors,True
+N2-irradiation-capsule,test-reactor operators: MIT (MITR),edison_n2,True
+N2-irradiation-capsule,DOE programs that fund irradiations,doe_fy2026_ne,True
+N2-irradiation-capsule,DOE programs that fund irradiations,ans_nsuf_2026,True
+N2-irradiation-capsule,DOE programs that fund irradiations,doe_rte_2025,True
+N2-irradiation-capsule,DOE programs that fund irradiations,nsuf_rte_2026,True
+N2-irradiation-capsule,AM makers of capsules,ornl_capsules_2025,True
+N2-irradiation-capsule,AM makers of capsules,ornl_tm_2026_4722,True
+I3-patient-specific,all (total),anchors_next,True
+I3-patient-specific,all (total),implants_anchors,True
+I3-patient-specific,all (total),anchor_inputs,True
+I3-patient-specific,all (total),fda_hde,True
+I3-patient-specific,all (total),fda_h200001,True
+I3-patient-specific,all (total),fda_h230003,True
+I3-patient-specific,all (total),cranioplasty_cost,True
+I3-patient-specific,all (total),vsp_cost_model,True
+I3-patient-specific,all (total),acs_2025,True
+I3-patient-specific,all (total),fda_am_2017,True
+I3-patient-specific,all (total),edison_i3,True
+I3-patient-specific,all (total),do2023,True
+I3-patient-specific,all (total),kormi2026,True
+I3-patient-specific,all (total),peel2022,True
+I3-patient-specific,all (total),peralta2016,True
+I3-patient-specific,hospitals: mandible reconstruction,acs_2025,True
+I3-patient-specific,hospitals: mandible reconstruction,vsp_cost_model,True
+I3-patient-specific,hospitals: mandible reconstruction,edison_i3,True
+I3-patient-specific,hospitals: mandible reconstruction,lawless2022,True
+I3-patient-specific,hospitals: orbital and midface,implants_anchors,True
+I3-patient-specific,hospitals: orbital and midface,edison_i3,True
+I3-patient-specific,hospitals: orbital and midface,kormi2026,True
+I3-patient-specific,hospitals: cranial plates,cranioplasty_cost,True
+I3-patient-specific,hospitals: cranial plates,implants_anchors,True
+I3-patient-specific,hospitals: cranial plates,edison_i3,True
+I3-patient-specific,hospitals: cranial plates,do2023,True
+I3-patient-specific,hospitals: talus replacement (HDE),fda_hde,True
+I3-patient-specific,hospitals: talus replacement (HDE),fda_h200001,True
+I3-patient-specific,hospitals: talus replacement (HDE),fda_h230003,True
+I3-patient-specific,hospitals: talus replacement (HDE),implants_anchors,True
+I3-patient-specific,CMF device makers and contract printers,implants_anchors,True
+N1-debris-filter,all (total),anchors_next,True
+N1-debris-filter,all (total),anchor_inputs,True
+N1-debris-filter,all (total),fission_anchors,True
+N1-debris-filter,all (total),eia_snf_tab2,True
+N1-debris-filter,all (total),eia_snf_tab3,True
+N1-debris-filter,all (total),wna_fab,True
+N1-debris-filter,all (total),wna_econ,True
+N1-debris-filter,all (total),ambn_flysheet,True
+N1-debris-filter,all (total),gnf_columbia,True
+N1-debris-filter,all (total),stp_westinghouse,True
+N1-debris-filter,all (total),iaea_fuel_failures,True
+N1-debris-filter,all (total),ans_nn_2010,True
+N1-debris-filter,all (total),power_eng_2012,True
+N1-debris-filter,all (total),edison_n1,True
+N1-debris-filter,all (total),rudling2024,True
+N1-debris-filter,all (total),faulkner2022,True
+N1-debris-filter,all (total),shropshire2009,True
+N1-debris-filter,all (total),klinger2003,True
+N1-debris-filter,all (total),peralta2016,True
+N1-debris-filter,utilities: US PWR,eia_snf_tab2,True
+N1-debris-filter,utilities: US PWR,eia_snf_tab3,True
+N1-debris-filter,utilities: US PWR,ambn_flysheet,True
+N1-debris-filter,utilities: US PWR,farley_ltas,True
+N1-debris-filter,utilities: US BWR,eia_snf_tab2,True
+N1-debris-filter,utilities: US BWR,eia_snf_tab3,True
+N1-debris-filter,utilities: US BWR,gnf_columbia,True
+N1-debris-filter,utilities: US BWR,gnf_cooper,True
+N1-debris-filter,utilities: rest of world,fission_anchors,True
+N1-debris-filter,utilities: rest of world,wna_fab,True
+N1-debris-filter,fuel vendors,wna_us_fuel,True
+N1-debris-filter,fuel vendors,wna_fab,True
+N1-debris-filter,AM suppliers,ambn_flysheet,True
+N1-debris-filter,AM suppliers,fission_anchors,True
+N1-debris-filter,"utilities: Intermountain West (Arizona Public Service, Palo Verde)",eia_snf_tab2,True
+N1-debris-filter,"utilities: Intermountain West (Arizona Public Service, Palo Verde)",eia_snf_tab3,True
+N1-debris-filter,"utilities: Intermountain West (Arizona Public Service, Palo Verde)",wnn_palo_verde,True
+N1-debris-filter,"utilities: Intermountain West (Arizona Public Service, Palo Verde)",aps_nrc_2019,True

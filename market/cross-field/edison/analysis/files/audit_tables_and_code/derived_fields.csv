@@ -1,0 +1,154 @@
+part,customer_type,column,typed,recomputed,typed_minus_recomputed,rounding_allowance,status,rule
+E1-h2-burner,all (total),annual_spend_usd_low,113445000.0,113445000.0,0.0,0.5,matches,unit count × printed price
+E1-h2-burner,all (total),annual_spend_usd_mid,368192000.0,368192000.0,0.0,0.5,matches,unit count × printed price
+E1-h2-burner,all (total),annual_spend_usd_high,1159704000.0,1159704000.0,0.0,0.5,matches,unit count × printed price
+E1-h2-burner,all (total),am_savings_vs_conv_usd_per_yr_mid,73220000.0,73220000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+E1-h2-burner,all (total),value_per_month_earlier_usd_mid,1262500.0,1262500.0,0.0,0.5,matches,annual benefit / 12
+E1-h2-burner,all (total),faster_qual_value_usd_mid,19366649.0,19341500.0,25149.0,26250.500000000004,matches,40% time × monthly benefit + 20% cost; tolerate displayed mid-input rounding
+E1-h2-burner,gas-turbine OEMs,annual_spend_usd_low,63000000.0,63000000.0,0.0,0.5,matches,unit count × printed price
+E1-h2-burner,gas-turbine OEMs,annual_spend_usd_mid,216000000.0,216000000.0,0.0,0.5,matches,unit count × printed price
+E1-h2-burner,gas-turbine OEMs,annual_spend_usd_high,704000000.0,704000000.0,0.0,0.5,matches,unit count × printed price
+E1-h2-burner,gas-turbine OEMs,am_savings_vs_conv_usd_per_yr_mid,43200000.0,43200000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+E1-h2-burner,aftermarket upgraders and plant owners,annual_spend_usd_low,50400000.0,50400000.0,0.0,0.5,matches,unit count × printed price
+E1-h2-burner,aftermarket upgraders and plant owners,annual_spend_usd_mid,151500000.0,151500000.0,0.0,0.5,matches,unit count × printed price
+E1-h2-burner,aftermarket upgraders and plant owners,annual_spend_usd_high,453000000.0,453000000.0,0.0,0.5,matches,unit count × printed price
+E1-h2-burner,aftermarket upgraders and plant owners,am_savings_vs_conv_usd_per_yr_mid,30300000.0,30300000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+E1-h2-burner,university and national-lab burner rigs,annual_spend_usd_low,15000.0,15000.0,0.0,0.5,matches,unit count × printed price
+E1-h2-burner,university and national-lab burner rigs,annual_spend_usd_mid,200000.0,200000.0,0.0,0.5,matches,unit count × printed price
+E1-h2-burner,university and national-lab burner rigs,annual_spend_usd_high,1800000.0,1800000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,all (total),annual_spend_usd_low,500000000.0,500000000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,all (total),annual_spend_usd_mid,990000000.0,990000000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,all (total),annual_spend_usd_high,2250000000.0,2250000000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,all (total),am_savings_vs_conv_usd_per_yr_mid,0.0,0.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+I1-interbody-cage,all (total),value_per_month_earlier_usd_mid,612083.0,612083.3333333334,-0.33333333337213844,0.5,matches,annual benefit / 12
+I1-interbody-cage,all (total),faster_qual_value_usd_mid,4871117.0,4875366.666666667,-4249.666666666977,12342.16666666667,matches,40% time × monthly benefit + 20% cost; tolerate displayed mid-input rounding
+I1-interbody-cage,hospitals and ambulatory surgery centers,annual_spend_usd_low,500000000.0,500000000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,hospitals and ambulatory surgery centers,annual_spend_usd_mid,990000000.0,990000000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,hospitals and ambulatory surgery centers,annual_spend_usd_high,2250000000.0,2250000000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,spine device makers,annual_spend_usd_low,200000000.0,200000000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,spine device makers,annual_spend_usd_mid,544500000.0,544500000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,spine device makers,annual_spend_usd_high,1800000000.0,1800000000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,contract manufacturers,annual_spend_usd_low,4000000.0,4000000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,contract manufacturers,annual_spend_usd_mid,27300000.0,27300000.0,0.0,0.5,matches,unit count × printed price
+I1-interbody-cage,contract manufacturers,annual_spend_usd_high,150000000.0,150000000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,all (total),annual_spend_usd_low,524700000.0,524700000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,all (total),annual_spend_usd_mid,1733940000.0,1733940000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,all (total),annual_spend_usd_high,6048320000.0,6048320000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,all (total),am_savings_vs_conv_usd_per_yr_mid,0.0,0.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+E2-cooled-vane,all (total),value_per_month_earlier_usd_mid,2400000.0,2400000.0,0.0,0.5,matches,annual benefit / 12
+E2-cooled-vane,all (total),faster_qual_value_usd_mid,41035656.0,40994000.0,41656.0,49000.50000000001,matches,40% time × monthly benefit + 20% cost; tolerate displayed mid-input rounding
+E2-cooled-vane,gas-turbine OEMs,annual_spend_usd_low,148500000.0,148500000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,gas-turbine OEMs,annual_spend_usd_mid,468000000.0,468000000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,gas-turbine OEMs,annual_spend_usd_high,1536000000.0,1536000000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,gas-turbine OEMs,am_savings_vs_conv_usd_per_yr_mid,0.0,0.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+E2-cooled-vane,plant owners (through OEM service agreements),annual_spend_usd_low,289575000.0,289575000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,plant owners (through OEM service agreements),annual_spend_usd_mid,946400000.0,946400000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,plant owners (through OEM service agreements),annual_spend_usd_high,3250000000.0,3250000000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,plant owners (through OEM service agreements),am_savings_vs_conv_usd_per_yr_mid,0.0,0.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+E2-cooled-vane,aftermarket upgraders and independent service providers,annual_spend_usd_low,86625000.0,86625000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,aftermarket upgraders and independent service providers,annual_spend_usd_mid,318500000.0,318500000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,aftermarket upgraders and independent service providers,annual_spend_usd_high,1260000000.0,1260000000.0,0.0,0.5,matches,unit count × printed price
+E2-cooled-vane,aftermarket upgraders and independent service providers,am_savings_vs_conv_usd_per_yr_mid,0.0,0.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+N2-irradiation-capsule,all (total),annual_spend_usd_low,495360.0,495360.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,all (total),annual_spend_usd_mid,3649100.0,3649100.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,all (total),annual_spend_usd_high,22275000.0,22275000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,all (total),am_savings_vs_conv_usd_per_yr_mid,1355900.0,1355900.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+N2-irradiation-capsule,all (total),value_per_month_earlier_usd_mid,200000.0,200000.0,0.0,0.5,matches,annual benefit / 12
+N2-irradiation-capsule,all (total),faster_qual_value_usd_mid,1459141.0,1457800.0000000002,1340.9999999997672,4100.500000000001,matches,40% time × monthly benefit + 20% cost; tolerate displayed mid-input rounding
+N2-irradiation-capsule,test-reactor operators: ORNL (HFIR),annual_spend_usd_low,75000.0,75000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,test-reactor operators: ORNL (HFIR),annual_spend_usd_mid,525000.0,525000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,test-reactor operators: ORNL (HFIR),annual_spend_usd_high,1800000.0,1800000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,test-reactor operators: ORNL (HFIR),am_savings_vs_conv_usd_per_yr_mid,350000.0,350000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+N2-irradiation-capsule,"test-reactor operators: INL (ATR, TREAT)",annual_spend_usd_low,400000.0,400000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,"test-reactor operators: INL (ATR, TREAT)",annual_spend_usd_mid,3000000.0,3000000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,"test-reactor operators: INL (ATR, TREAT)",annual_spend_usd_high,20000000.0,20000000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,"test-reactor operators: INL (ATR, TREAT)",am_savings_vs_conv_usd_per_yr_mid,1000000.0,1000000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+N2-irradiation-capsule,test-reactor operators: MIT (MITR),annual_spend_usd_low,20000.0,20000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,test-reactor operators: MIT (MITR),annual_spend_usd_mid,125000.0,125000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,test-reactor operators: MIT (MITR),annual_spend_usd_high,500000.0,500000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,test-reactor operators: MIT (MITR),am_savings_vs_conv_usd_per_yr_mid,25000.0,25000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+N2-irradiation-capsule,DOE programs that fund irradiations,annual_spend_usd_low,5000000.0,5000000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,DOE programs that fund irradiations,annual_spend_usd_mid,24000000.0,24000000.0,0.0,0.5,matches,unit count × printed price
+N2-irradiation-capsule,DOE programs that fund irradiations,annual_spend_usd_high,120000000.0,120000000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,all (total),annual_spend_usd_low,3952500.0,3952500.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,all (total),annual_spend_usd_mid,18742500.0,18742500.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,all (total),annual_spend_usd_high,85880000.0,85880000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,all (total),am_savings_vs_conv_usd_per_yr_mid,-12960000.0,-12960000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+I3-patient-specific,all (total),value_per_month_earlier_usd_mid,281250.0,281250.0,0.0,0.5,matches,annual benefit / 12
+I3-patient-specific,all (total),faster_qual_value_usd_mid,2071176.0,2074000.0000000002,-2824.000000000233,5725.500000000001,matches,40% time × monthly benefit + 20% cost; tolerate displayed mid-input rounding
+I3-patient-specific,hospitals: mandible reconstruction,annual_spend_usd_low,2500000.0,2500000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,hospitals: mandible reconstruction,annual_spend_usd_mid,9600000.0,9600000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,hospitals: mandible reconstruction,annual_spend_usd_high,45000000.0,45000000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,hospitals: mandible reconstruction,am_savings_vs_conv_usd_per_yr_mid,-6000000.0,-6000000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+I3-patient-specific,hospitals: orbital and midface,annual_spend_usd_low,200000.0,200000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,hospitals: orbital and midface,annual_spend_usd_mid,2400000.0,2400000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,hospitals: orbital and midface,annual_spend_usd_high,12000000.0,12000000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,hospitals: orbital and midface,am_savings_vs_conv_usd_per_yr_mid,-1500000.0,-1500000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+I3-patient-specific,hospitals: cranial plates,annual_spend_usd_low,500000.0,500000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,hospitals: cranial plates,annual_spend_usd_mid,3000000.0,3000000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,hospitals: cranial plates,annual_spend_usd_high,15000000.0,15000000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,hospitals: cranial plates,am_savings_vs_conv_usd_per_yr_mid,-2100000.0,-2100000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+I3-patient-specific,hospitals: talus replacement (HDE),annual_spend_usd_low,750000.0,750000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,hospitals: talus replacement (HDE),annual_spend_usd_mid,3750000.0,3750000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,hospitals: talus replacement (HDE),annual_spend_usd_high,14000000.0,14000000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,CMF device makers and contract printers,annual_spend_usd_low,680000.0,680000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,CMF device makers and contract printers,annual_spend_usd_mid,3375000.0,3375000.0,0.0,0.5,matches,unit count × printed price
+I3-patient-specific,CMF device makers and contract printers,annual_spend_usd_high,16950000.0,16950000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,all (total),annual_spend_usd_low,53404000.0,53404000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,all (total),annual_spend_usd_mid,148814600.0,148814600.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,all (total),annual_spend_usd_high,322240000.0,322240000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,all (total),am_savings_vs_conv_usd_per_yr_mid,-36347300.0,-36347300.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+N1-debris-filter,all (total),value_per_month_earlier_usd_mid,1200000.0,1200000.0,0.0,0.5,matches,annual benefit / 12
+N1-debris-filter,all (total),faster_qual_value_usd_mid,37090970.0,37098000.0,-7030.0,25000.500000000004,matches,40% time × monthly benefit + 20% cost; tolerate displayed mid-input rounding
+N1-debris-filter,utilities: US PWR,annual_spend_usd_low,12000000.0,12000000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,utilities: US PWR,annual_spend_usd_mid,31300000.0,31300000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,utilities: US PWR,annual_spend_usd_high,66000000.0,66000000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,utilities: US PWR,am_savings_vs_conv_usd_per_yr_mid,-9390000.0,-9390000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+N1-debris-filter,utilities: US BWR,annual_spend_usd_low,6080000.0,6080000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,utilities: US BWR,annual_spend_usd_mid,14000000.0,14000000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,utilities: US BWR,annual_spend_usd_high,22680000.0,22680000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,utilities: US BWR,am_savings_vs_conv_usd_per_yr_mid,1000000.0,1000000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+N1-debris-filter,utilities: rest of world,annual_spend_usd_low,35350000.0,35350000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,utilities: rest of world,annual_spend_usd_mid,103530000.0,103530000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,utilities: rest of world,annual_spend_usd_high,234270000.0,234270000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,utilities: rest of world,am_savings_vs_conv_usd_per_yr_mid,-27965000.0,-27965000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+N1-debris-filter,"utilities: Intermountain West (Arizona Public Service, Palo Verde)",annual_spend_usd_low,760000.0,760000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,"utilities: Intermountain West (Arizona Public Service, Palo Verde)",annual_spend_usd_mid,2040000.0,2040000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,"utilities: Intermountain West (Arizona Public Service, Palo Verde)",annual_spend_usd_high,4400000.0,4400000.0,0.0,0.5,matches,unit count × printed price
+N1-debris-filter,"utilities: Intermountain West (Arizona Public Service, Palo Verde)",am_savings_vs_conv_usd_per_yr_mid,-612000.0,-612000.0,0.0,0.5,matches,unit count × (conventional price − printed price)
+E1-h2-burner,all (total),price_am_usd_low,9000.0,8997.61999206664,2.380007933359593,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+E1-h2-burner,all (total),price_conv_usd_low,10800.0,10800.0,0.0,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+E1-h2-burner,all (total),price_am_usd_mid,17600.0,17576.481835564053,23.518164435947256,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+E1-h2-burner,all (total),price_conv_usd_mid,21100.0,21100.47846889952,-0.4784688995205215,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+E1-h2-burner,all (total),price_am_usd_high,35400.0,35372.405372405374,27.594627594626218,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+E1-h2-burner,all (total),price_conv_usd_high,42500.0,42458.71559633027,41.28440366972791,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+I1-interbody-cage,all (total),price_am_usd_low,2000.0,2000.0,0.0,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+I1-interbody-cage,all (total),price_conv_usd_low,2000.0,,,,not computable,unit-weighted mean across counted rows with a price (3 significant figures)
+I1-interbody-cage,all (total),price_am_usd_mid,3000.0,3000.0,0.0,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+I1-interbody-cage,all (total),price_conv_usd_mid,3000.0,,,,not computable,unit-weighted mean across counted rows with a price (3 significant figures)
+I1-interbody-cage,all (total),price_am_usd_high,5000.0,5000.0,0.0,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+I1-interbody-cage,all (total),price_conv_usd_high,5000.0,,,,not computable,unit-weighted mean across counted rows with a price (3 significant figures)
+E2-cooled-vane,all (total),price_am_usd_low,26500.0,26500.0,0.0,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+E2-cooled-vane,all (total),price_conv_usd_low,26500.0,26500.0,0.0,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+E2-cooled-vane,all (total),price_am_usd_mid,51300.0,51269.230769230766,30.769230769234127,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+E2-cooled-vane,all (total),price_conv_usd_mid,51300.0,51269.230769230766,30.769230769234127,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+E2-cooled-vane,all (total),price_am_usd_high,92200.0,92164.63414634146,35.36585365854262,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+E2-cooled-vane,all (total),price_conv_usd_high,92200.0,92164.63414634146,35.36585365854262,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N2-irradiation-capsule,all (total),price_am_usd_low,2580.0,2578.125,1.875,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N2-irradiation-capsule,all (total),price_conv_usd_low,2970.0,2968.75,1.25,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N2-irradiation-capsule,all (total),price_am_usd_mid,8020.0,8021.978021978022,-1.9780219780222978,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N2-irradiation-capsule,all (total),price_conv_usd_mid,11000.0,11043.956043956045,-43.956043956044596,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N2-irradiation-capsule,all (total),price_am_usd_high,27500.0,27530.864197530864,-30.86419753086375,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N2-irradiation-capsule,all (total),price_conv_usd_high,34100.0,34074.07407407407,25.925925925927004,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+I3-patient-specific,all (total),price_am_usd_low,4650.0,4647.058823529412,2.941176470588289,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+I3-patient-specific,all (total),price_conv_usd_low,1300.0,1300.0,0.0,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+I3-patient-specific,all (total),price_am_usd_mid,8330.0,8333.333333333334,-3.3333333333339397,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+I3-patient-specific,all (total),price_conv_usd_mid,2570.0,2571.4285714285716,-1.4285714285715585,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+I3-patient-specific,all (total),price_am_usd_high,15200.0,15221.238938053097,-21.238938053096717,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+I3-patient-specific,all (total),price_conv_usd_high,4710.0,4714.285714285715,-4.2857142857146755,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N1-debris-filter,all (total),price_am_usd_low,3160.0,3161.5384615384614,-1.5384615384614335,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N1-debris-filter,all (total),price_conv_usd_low,3160.0,3161.5384615384614,-1.5384615384614335,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N1-debris-filter,all (total),price_am_usd_mid,7820.0,7820.809248554913,-0.8092485549132107,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N1-debris-filter,all (total),price_conv_usd_mid,5910.0,5910.404624277457,-0.40462427745660534,5.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N1-debris-filter,all (total),price_am_usd_high,15200.0,15233.490566037735,-33.490566037735334,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)
+N1-debris-filter,all (total),price_conv_usd_high,10500.0,10525.0,-25.0,50.0,matches,unit-weighted mean across counted rows with a price (3 significant figures)

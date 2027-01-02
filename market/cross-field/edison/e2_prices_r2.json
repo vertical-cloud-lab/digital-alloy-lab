@@ -1,0 +1,10 @@
+{
+  "task_id": "2c01ca13-5e60-4e96-99e2-4af719fd7bb0",
+  "status": "success",
+  "job_name": "job-futurehouse-paperqa3-high",
+  "created_at": "2026-12-23T03:12:25.833177Z",
+  "query": "Context. A university materials lab (Brigham Young University, Utah, USA) is estimating the market for metal additively\nmanufactured parts outside aerospace. This is a follow-up question. Give every number with its source, year and units.\nWhen a number is an estimate, say so and show the arithmetic. Prefer primary sources (company releases, regulatory\nfilings and databases, government and national-laboratory reports, conference papers, peer-reviewed papers) over trade\npress, and say when only trade press is available. Use public sources only.\n\nPart family: cooled first-stage turbine vanes (nozzle segments) of heavy-duty and industrial gas turbines (GE 7F, 7FA,\n7HA and 9F; Siemens SGT-800, SGT5-4000F and SGT6-5000F; Mitsubishi 501F, 501G and 501J; Ansaldo AE94.3A; Baker Hughes\nNovaLT). A first answer put OEM spare prices at $1-3M a set of 22-32 segments, and aftermarket (PMA) prices 30-50 %\nlower, citing trade press without naming the articles. Questions: (1) name every public, citable source (title,\npublisher or agency, date, and URL or DOI) that states a price for a first-stage nozzle or vane set or segment, new or\nrepaired, for any heavy-duty or aeroderivative gas turbine. Look in utility rate cases, public-power board and city\ncouncil records, government procurement records and awards, EPRI reports, ASME Turbo Expo papers, conference talks,\ncourt filings and trade-press articles. Quote the price, year and engine model. (2) The ratio of a new segment's price\nto a repair's price, with sources. (3) The share of row-1 segments scrapped rather than repaired at a hot-gas-path\ninspection, with sources. (4) The lead time of a new cast first-stage nozzle set in 2022-2026, with sources. Say\nclearly when no public source exists.\n",
+  "has_successful_answer": true,
+  "total_cost": null,
+  "total_queries": null
+}
