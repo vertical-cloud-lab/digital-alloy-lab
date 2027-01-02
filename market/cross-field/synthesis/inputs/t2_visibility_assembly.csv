@@ -1,0 +1,7 @@
+part_id,shot,station,frames,min_visible,at_frame,mean_visible,frames_below_0p5,last_frame_visible,min_in_frame,min_screen_fraction
+E1-h2-burner,assembly,,120,0.16,85,0.81,23,1.0,0.498,0.0002
+E2-cooled-vane,assembly,,120,0.143,66,0.85,21,1.0,1.0,0.0054
+I1-interbody-cage,assembly,,120,0.395,63,0.896,22,1.0,1.0,0.0029
+I3-patient-specific,assembly,,120,0.876,50,0.944,0,0.923,1.0,0.0952
+N1-debris-filter,assembly,,120,0.208,63,0.809,14,1.0,1.0,0.0075
+N2-irradiation-capsule,assembly,,120,0.724,74,0.948,0,0.983,1.0,0.0001
