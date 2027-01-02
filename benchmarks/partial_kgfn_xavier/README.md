@@ -1,11 +1,11 @@
 # Xavier's function network code (copy of 2027-01-02)
 
-Written by **Xavier Zaitzeff**. It is his working copy of the p-KGFN and EIFN code, based on
+Written by **Xavier Zaitzeff**. It is Xavier's working copy of the p-KGFN and EIFN code, based on
 [`frazier-lab/partial_kgfn`](https://github.com/frazier-lab/partial_kgfn) (MIT license, copied here as
 [`LICENSE_partial_kgfn_upstream`](LICENSE_partial_kgfn_upstream)). It is kept here, unreviewed and
 unchanged, so that anyone can read it next to the lab's own port in [`../partial_kgfn/`](../partial_kgfn/).
 
-- **Source:** his `BOFN` project folder in the lab's group directory on BYU's supercomputer (ORC), the only copy
+- **Source:** Xavier's `BOFN` project folder in the lab's group directory on BYU's supercomputer (ORC), the only copy
   found (issue 464's search of 2027-01-02). It is not a git checkout, so it has no commit.
 - **Copied:** 2027-01-02 at 03:07 UTC, read-only. The files matched the search's list of 02:50 UTC, and
   every copied file's sha256 matched the original's (table below).
@@ -22,7 +22,7 @@ fixes.
 
 | Placeholder | Stands for | Where |
 |---|---|---|
-| `XAVIER_EMAIL` | his e-mail address in Slurm's `--mail-user` | line 8 of `EIFN_test.sh`, `debug_pKGFN.sh`, `flaime_test.sh`, `pKGFN_test.sh` |
+| `XAVIER_EMAIL` | Xavier's e-mail address in Slurm's `--mail-user` | line 8 of `EIFN_test.sh`, `debug_pKGFN.sh`, `flaime_test.sh`, `pKGFN_test.sh` |
 | `LAB_GROUP` | the lab's group name in Python import paths (`groups.LAB_GROUP.BOFN...`) | `test_multi_1.py` and `test_multi_2.py` lines 1-2, `run_NEHVI_trial.py` line 51 |
 
 **Licenses.** The package is MIT-licensed upstream code plus Xavier's changes. `utils/multi_qEHVI.py` is
@@ -58,7 +58,7 @@ Thermo-Calc data, and `flaime_surrogate.py` is built from literature test functi
 ## Files
 
 "Against upstream" compares each file in `partial_kgfn/` with `frazier-lab/partial_kgfn` at `501924b`: 26 the
-same, 8 changed, 9 new. The 14 files next to the package are his drivers, Slurm scripts and notebook. The
+same, 8 changed, 9 new. The 14 files next to the package are Xavier's drivers, Slurm scripts and notebook. The
 sha256 is of the original; the 7 files with a placeholder differ from it only there.
 
 | File | Bytes | Modified (UTC) | Original sha256 | Against upstream | Placeholder |
