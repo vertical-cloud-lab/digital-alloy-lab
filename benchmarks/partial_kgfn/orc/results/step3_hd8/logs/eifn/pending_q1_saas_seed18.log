@@ -1,0 +1,48 @@
+  eifn/pending seed 18 batch 1: regret 0.1592 (rec 0.1592), acq 1.3 s, fit 33.9 s
+  eifn/pending seed 18 batch 2: regret 0.0273 (rec 0.0273), acq 2.4 s, fit 33.8 s
+  eifn/pending seed 18 batch 3: regret 0.0273 (rec 0.0273), acq 1.9 s, fit 35.5 s
+  eifn/pending seed 18 batch 4: regret 0.0273 (rec 0.0273), acq 1.4 s, fit 36.0 s
+  eifn/pending seed 18 batch 5: regret 0.0178 (rec 0.0178), acq 1.7 s, fit 35.8 s
+  eifn/pending seed 18 batch 6: regret 0.0031 (rec 0.0031), acq 2.4 s, fit 38.3 s
+  eifn/pending seed 18 batch 7: regret 0.0011 (rec 0.0011), acq 1.3 s, fit 36.9 s
+  eifn/pending seed 18 batch 8: regret 0.0011 (rec 0.0011), acq 1.5 s, fit 35.1 s
+  eifn/pending seed 18 batch 9: regret 0.0011 (rec 0.0011), acq 2.4 s, fit 37.7 s
+  eifn/pending seed 18 batch 10: regret 0.0011 (rec 0.0011), acq 2.1 s, fit 40.8 s
+  eifn/pending seed 18 batch 11: regret 0.0011 (rec 0.0011), acq 2.6 s, fit 39.8 s
+  eifn/pending seed 18 batch 12: regret 0.0011 (rec 0.0031), acq 3.1 s, fit 40.7 s
+  eifn/pending seed 18 batch 13: regret 0.0011 (rec 0.0024), acq 3.1 s, fit 41.8 s
+  eifn/pending seed 18 batch 14: regret 0.0011 (rec 0.0013), acq 3.5 s, fit 43.5 s
+  eifn/pending seed 18 batch 15: regret 0.0011 (rec 0.0013), acq 3.5 s, fit 45.9 s
+  eifn/pending seed 18 batch 16: regret 0.0011 (rec 0.0024), acq 3.5 s, fit 43.0 s
+  eifn/pending seed 18 batch 17: regret 0.0011 (rec 0.0013), acq 3.8 s, fit 43.0 s
+  eifn/pending seed 18 batch 18: regret 0.0011 (rec 0.0024), acq 4.1 s, fit 46.1 s
+  eifn/pending seed 18 batch 19: regret 0.0011 (rec 0.0013), acq 4.6 s, fit 46.3 s
+  eifn/pending seed 18 batch 20: regret 0.0011 (rec 0.0013), acq 4.6 s, fit 47.9 s
+  eifn/pending seed 18 batch 21: regret 0.0001 (rec 0.0001), acq 4.5 s, fit 49.8 s
+  eifn/pending seed 18 batch 22: regret 0.0000 (rec 0.0000), acq 3.2 s, fit 47.2 s
+  eifn/pending seed 18 batch 23: regret 0.0000 (rec 0.0000), acq 5.1 s, fit 42.7 s
+  eifn/pending seed 18 batch 24: regret 0.0000 (rec 0.0000), acq 4.7 s, fit 44.4 s
+wrote eifn/q1/pending_seed18.json in 1120 s (peak RSS 1041 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3_hd8 --family eifn --method pending --q 1 --nodes saas --seed 18 --dummies 8"
+	User time (seconds): 1058.96
+	System time (seconds): 52.72
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 19:06.81
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1065848
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 23738808
+	Voluntary context switches: 6169
+	Involuntary context switches: 5729
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

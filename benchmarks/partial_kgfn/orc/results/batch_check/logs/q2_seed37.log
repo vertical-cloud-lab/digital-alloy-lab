@@ -1,0 +1,26 @@
+seed 37 q 2 state b=1: qEI old pending 2.924e-02, pending 2.926e-02, fantasy 2.493e-02, pending r16 2.926e-02
+seed 37 q 2 state b=9: qEI old pending 1.147e-04, pending 8.684e-04, fantasy 1.030e-03, pending r16 1.694e-03
+wrote out/batch_check/q2_seed37.json
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.batch_check --root out/step3 --out out/batch_check --seed 37 --q 2"
+	User time (seconds): 190.21
+	System time (seconds): 38.66
+	Percent of CPU this job got: 85%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:27.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3341068
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 11205793
+	Voluntary context switches: 5975
+	Involuntary context switches: 3835
+	Swaps: 0
+	File system inputs: 24
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

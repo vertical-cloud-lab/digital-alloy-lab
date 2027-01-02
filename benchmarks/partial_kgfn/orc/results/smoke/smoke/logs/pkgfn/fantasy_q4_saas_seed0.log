@@ -1,0 +1,28 @@
+  pkgfn/fantasy seed 0 batch 1: nodes [0, 0, 0, 2] cost 585, regret (rec) 0.3228, acq 1.6 s, fit 24.3 s
+  pkgfn/fantasy seed 0 batch 2: nodes [0, 0, 2, 2] cost 615, regret (rec) 0.3228, acq 1.9 s, fit 31.7 s
+  pkgfn/fantasy seed 0 batch 3: nodes [0, 3, 2, 2] cost 685, regret (rec) 0.0601, acq 2.2 s, fit 43.4 s
+  pkgfn/fantasy seed 0 batch 4: nodes [1, 0, 3, 2] cost 755, regret (rec) 0.0601, acq 2.3 s, fit 39.7 s
+wrote pkgfn/q4/fantasy_seed0.json in 182 s (peak RSS 700 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/smoke --family pkgfn --method fantasy --q 4 --nodes saas --seed 0 --warmup 16 --evals 4 --budget 700 --restarts 1 --raw 16 --maxiter 5 --n-cand 4 --grid 8 --n-mc 16 --fantasies 4 --pending-fantasies 2"
+	User time (seconds): 46.02
+	System time (seconds): 7.76
+	Percent of CPU this job got: 25%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:29.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 716452
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 55
+	Minor (reclaiming a frame) page faults: 4119652
+	Voluntary context switches: 7034
+	Involuntary context switches: 8437
+	Swaps: 0
+	File system inputs: 19656
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

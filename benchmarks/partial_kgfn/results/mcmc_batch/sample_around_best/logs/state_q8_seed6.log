@@ -1,0 +1,11 @@
+seed 6 q 8: default qEI 8.523e-04 in 67.9 s
+/home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+/home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+/home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+seed 6 q 8: local qEI 1.234e-02 in 43.5 s
+seed 6 q 8: sab_s001 qEI 1.151e-02 in 59.5 s
+seed 6 q 8: sab_s025 qEI 1.173e-02 in 67.3 s
+wrote results/mcmc_batch/sample_around_best/state/q8_seed6.json (old pending qEI 7.416667e-04 here, 2.083753e-03 on ORC)

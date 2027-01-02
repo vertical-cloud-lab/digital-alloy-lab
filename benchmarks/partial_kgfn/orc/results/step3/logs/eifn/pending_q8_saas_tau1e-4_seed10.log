@@ -1,0 +1,27 @@
+  eifn/pending seed 10 batch 1: regret 0.0120 (rec 0.0120), acq 42.0 s, fit 32.6 s
+  eifn/pending seed 10 batch 2: regret 0.0120 (rec 0.0120), acq 41.6 s, fit 36.7 s
+  eifn/pending seed 10 batch 3: regret 0.0120 (rec 0.0120), acq 106.2 s, fit 41.0 s
+wrote eifn/q8/pending_tau1e-4_seed10.json in 310 s (peak RSS 1162 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 8 --nodes saas --seed 10 --tag _tau1e-4 --tau-max 1e-4 --no-wilson"
+	User time (seconds): 284.83
+	System time (seconds): 25.40
+	Percent of CPU this job got: 93%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:32.54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1189824
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 12899191
+	Voluntary context switches: 6127
+	Involuntary context switches: 423
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

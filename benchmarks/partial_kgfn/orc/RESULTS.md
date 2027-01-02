@@ -1,0 +1,1123 @@
+# ORC results for issue 343: batches, scaling and the Wilson check at full scale
+
+> **Update (2026-12-15, the third ORC session).** A third session took the open questions of
+> [`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md), each against the criterion its question stated
+> ([Third session](#third-session-2026-12-15-the-open-questions)). (A) The q = 8 lead of exact
+> fantasy models was not confirmed on 48 new seeds with the test fixed in advance (+0.16 [-0.09,
+> +0.41]). (B) Past q = 8 it grows: 2.0 and 2.5 times lower final regret at q = 12 and 24, both
+> intervals excluding 0; at q = 12, MC pending points catch up with 4 times the MC samples, at 3.3
+> times the fantasy models' compute. (C) On the lab's LPBF network (10 noisy SAAS nodes, synthetic
+> functions from `bofn_expanded_demo.py`), (a) ended 1.6 times lower than (d) and 4.9 times lower
+> than a MAP GP at q = 1, and at q = 2, 4 and 8 MC pending points ended level with fantasy models
+> at 0.35-0.5 times their compute. (D) With 32 and 64 NUTS draws, (a) and (d) stay level on Manu
+> (three of four cells leaning toward (a), none significantly). (E) BoTorch's `sample_around_best` did as
+> well as the local starts or better at every q from 1 to 24. This revises two points of
+> [What this means for Xavier](#what-this-means-for-xavier): (d) is a fallback only where (a)'s
+> acquisition limits a run, and exact fantasy models are the choice for EIFN batches of 12 or more.
+
+> **Update (2026-12-13, the second ORC session).** [`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md) is
+> the single summary of issue 343 and links here for detail. The EIFN fantasy method compared in
+> the first run's tables conditions noise-free fantasies with each node's fitted noise. That is
+> fixed (`mcmc_network.condition_noiseless`, which works around a GPyTorch cache bug), and a second
+> ORC session reran the fixed method for all 48 seeds at q = 2, 4 and 8, paired with the runs here:
+> see [EIFN fantasy models conditioned exactly](#eifn-fantasy-models-conditioned-exactly-second-session-48-seeds).
+> They end level with MC pending points at q = 2 and 4 and 2.1x lower at q = 8, a lead that does not
+> survive Holm's correction for the session's nine comparisons (adjusted p = 0.13; added on
+> 2026-12-15 by the hosted run on PR 381). The same session
+> committed this run's logs and Slurm output, which `.gitignore` had kept off the branch, and
+> prepared the campaign's data for Zenodo ([`zenodo/`](zenodo/)), now published at the concept DOI
+> [10.5281/zenodo.25142878](https://doi.org/10.5281/zenodo.25142878), which resolves to the latest
+> version ([Zenodo](#zenodo)).
+
+This folder holds the compute-heavy part of issue 343's groundwork for PR 381, run on BYU's
+Office of Research Computing (ORC) supercomputer on 2026-12-12. It extends the hosted run's
+note, [`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md), which compares the five ways (a)-(e) of
+carrying SAASBO's MCMC dimension down a BOFN network and recommends (a), aligned draws. Here:
+
+1. **Step 3 at full scale.** Batches of q = 2, 4, 8 (and 12, 24) built by sequential greedy
+   with Monte Carlo (MC) pending points or with fantasy models, for EIFN and pKGFN, with SAAS
+   node GPs carried by option (a): 48 seeds at q = 1-8 and 24 at q = 12, 24, against cumulative
+   cost and compute time, with matched-seed bootstrap intervals.
+2. **Why EIFN's MC pending points fell behind, and a fix.** The runs' states rebuilt exactly and
+   the same batches scored by one objective; the acquisitions' gradients and optimizer moves;
+   and step 3 rerun with local starting points for the acquisition optimizer, for both methods.
+3. **Extensions.** Runtime and memory of options (a)-(e) as the MCMC draws (8-256) and the DAG
+   depth (2-6 nodes) grow; the options and point estimates inside the BO loop, including a
+   SAASBO version of the benchmark with 20 inputs; and an empirical check of the greedy
+   bound of Wilson et al. (2018) for EIFN batches.
+
+**In short.**
+
+- **Carrying the MCMC dimension.** Option (a) is affordable: its time and memory grow linearly in
+  the number of draws M and only mildly with depth. One network qLogEI pass at M = 8 takes under
+  1.3 s and 1.2 GB at any depth up to K = 6 nodes (63 s and 28 GB at M = 256, K = 6). Option (e)
+  runs out of memory beyond K = 3 at M = 8. In the BO loop, (b) and (c) end worse than (a), while (d), a single GP
+  per node with the median of the same NUTS draws, ends level with (a) on both problems and for
+  both EIFN and pKGFN. The SAAS prior is what mattered: on a 20-input version of the benchmark, a
+  MAP GP without it ended 8x (EIFN) and 16x (pKGFN) higher.
+- **EIFN batches: the acquisition optimizer's starting points decided MC pending points vs.
+  fantasy models.** With BoTorch's default starts (128 Sobol raw samples, 4 restarts), fantasy
+  models pulled ahead late in the runs and ended 6x lower at q = 4 and 4x lower at q = 8.
+  Rebuilt states show why: late in a run the MC-pending batch has a third to a half of the
+  fantasy batch's qEI; its gradients do not vanish, and 8x the MC samples does not help, but
+  starting each greedy step near the best observed points and the points already picked does.
+  Given those starts in the BO loop, both methods improve and end level (paired log10 regret
+  -0.12, -0.06 and -0.01 at q = 2, 4, 8, every interval spanning 0), with MC pending points using
+  0.6-0.8x the compute.
+- **Fantasy models conditioned exactly (the second session, 2026-12-13)** end level with MC pending
+  points at q = 2 and 4 and 2.1x lower at q = 8 (paired log10 +0.33 [+0.08, +0.59], 48 seeds), at
+  1.3-1.9x their compute. Corrected for the session's nine comparisons (Holm), the q = 8 lead is not
+  significant (p = 0.13).
+- **pKGFN batches: MC pending points are as good as or better than fantasy models** (1.3x lower
+  final regret at q = 4) at 0.5-0.8x the compute, and get within 1e-3 of the optimum in half the
+  compute at q = 4 and 8.
+- **Greedy selection is not what limits the batches** (Wilson et al. 2018). Exact greedy found
+  the best batch in 71 of 72 cases. Where greedy fell below the 1 - 1/e bound in the loop, its
+  first step (a q = 1 search) had missed a better point: the same kind of miss that the local
+  starts fix.
+
+## What this means for Xavier
+
+**Carry the MCMC dimension with (a), aligned draws.** It is exact for the model, it costs time
+and memory linear in M at any depth, and at M = 8 a network qLogEI pass costs about a second. On
+these problems, though, averaging over the draws was not where the regret came from: (d), one
+GP per node from the median of the same draws, did as well in the loop, although on fixed models
+it understates the output's spread ([`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md)), while
+dropping the SAAS prior cost 8-16x once there were irrelevant inputs. So (a) is the right
+default, and (d) is a cheap fallback where M or the depth makes (a) too slow.
+
+**For batches, use MC pending points** (`X_pending` with sequential greedy), as PR 381 proposes.
+They need no conditioning and no `fantasize()`, which SAAS models lack. For pKGFN they are
+already the better choice, and for EIFN they tie fantasy models at 0.6-0.8x the compute once the
+optimizer gets good starting points. **So give it those starting points**: keep BoTorch's
+default starts for the first point of each batch, and for each later greedy step add raw samples
+near the best observed points and the points already picked (here 16 Gaussian perturbations of
+each, sd 0.05 on [-1, 1]^4). With the default starts alone, late-run EIFN batches miss the region
+where the best next points lie, MC pending points more often than fantasy models. Local starts
+for every point, as in the q = 1 runs, left 3 of 48 runs stuck in a poor region, so keep the
+global search for the first point. With these starts, batches of 2 and 4 cost EIFN little against
+sequential evaluation at the same number of evaluations; q = 8, which is 3 batches in this budget,
+costs 1.2 decades.
+
+**Fantasy models, conditioned exactly, may pay off for larger EIFN batches.** The fantasy method in
+the first run's tables conditions noise-free fantasies with each node's fitted noise (PR 381,
+7f28d956). Conditioned exactly (the second session, below), it ends level with MC pending points
+at q = 2 and 4 and 2.1x lower at q = 8, at 1.3-1.9x their compute. The q = 8 lead does not
+survive Holm's correction for the session's nine comparisons (adjusted p = 0.13, below). So MC
+pending points with local starts remain the simple default, and exactly conditioned fantasy models
+may be worth their extra compute for EIFN batches of about 8, pending new seeds.
+
+These are results for one four-node problem (and its 20-input variant) with M = 8 draws per
+node.
+
+For why these results came out as they did and what would settle the questions they leave open, see
+[Discussion](../MCMC_DIMENSION.md#discussion) and [Open questions](../MCMC_DIMENSION.md#open-questions) in `MCMC_DIMENSION.md`.
+
+## Setup
+
+- **Benchmark.** Manu (`ManufacturingGPNetwork` in
+  [`../manufacturing_problem.py`](../manufacturing_problem.py)): four nodes, 0 -> 1 -> 3 <- 2,
+  inputs x1, x2 at node 0 and x3, x4 at node 2, node costs 5 / 10 / 10 / 45 (a full
+  evaluation costs 70), noiseless, maximum f* = 1.2417 at x = (-0.555, 0.085, 1, -0.955).
+- **Budget.** Every method starts from the same 8-point Sobol design per seed (cost 560) and
+  the same initial NUTS fit, and spends 1680 more: 24 full evaluations for EIFN (in 24 / q
+  batches), and until the cumulative cost reaches 2240 for pKGFN, whose partial evaluations
+  cost 5-45 each.
+- **Models.** One `SaasFullyBayesianSingleTaskGP` per node, NUTS with 128 warmup steps and 64
+  samples thinned by 8, so M = 8 draws per node, refitted after every batch. EIFN: network
+  qLogEI with 64 MC samples per configuration, 4 restarts, 128 raw samples. pKGFN: 16
+  candidates per node, a 64-point grid, 8 fantasies, 4 fantasies per pending evaluation.
+- **Regret.** EIFN: the best full evaluation so far. pKGFN makes partial evaluations, so its
+  regret is that of its recommendation, the maximizer of the final node's posterior mean (see
+  "pKGFN's recorded regret had a floor" below for how it is computed). Curves and tables
+  average log10 regret over seeds (a geometric mean), with 95% percentile bootstrap intervals
+  that resample the same seeds for every method; differences are paired per seed.
+- **Compute.** ORC's `m12` partition (`zen3`: AMD EPYC 7763), one core per run (one PyTorch
+  thread), Slurm job arrays with one seed per task. Python 3.12.2, torch 2.15.0+cpu, BoTorch
+  0.17.2, GPyTorch 1.15.2, Pyro 1.9.2, SciPy 1.18.1, NumPy 2.5.5. The environment lock is
+  [`results/env/`](results/env/) (`pip_freeze.txt`, `module_list.txt`). The repo's `.gitignore`
+  rule `env/` first kept it off this branch; the integration run exempted the folder on
+  2026-12-12, and the second ORC session fetched both files on 2026-12-13, with sha256 matching
+  `MANIFEST.csv`.
+
+## Step 3: batches with MC pending points vs. fantasy models
+
+Both methods build a q-batch by sequential greedy on the SAAS network carried by option (a).
+**MC pending points** (BoTorch's `X_pending`): the next point maximizes the batch's joint
+qLogEI over `[x, X_pending]`, so the pending points are sampled jointly with the candidate.
+**Fantasy models**: the network is conditioned on 8 joint fantasies at the pending points, and
+the next point maximizes q = 1 LogEI averaged over the fantasy networks. For EI both maximize
+the same function in expectation (the tower property). pKGFN fantasizes its pending partial
+evaluations jointly with each candidate (MC pending) or through nested fantasy models
+(fantasy).
+
+Two corrections from PR 381's hosted run apply to the EIFN rows:
+
+1. **qLogEI's max over the q points.** The first runs used a `NetworkQLogEI` that smoothed the
+   max over the q points in output units. PR 381 found this during the session (d453c051) and
+   fixed it to smooth in log space, as BoTorch's qLogEI does. Every EIFN MC-pending run with
+   q > 1 was rerun on the fixed code (tag `_logmax`; 48 seeds at q = 2, 4, 8 and 24 seeds at
+   q = 12, 24), and those are the rows below. The first runs are kept as a labeled comparison.
+   Nothing else goes through the changed code: fantasy runs, every q = 1 run (a smoothed max
+   over one point is exact), pKGFN, the scaling cells and the exact Wilson check.
+2. **The EIFN fantasy method conditions noise-free fantasies with each node's fitted noise**
+   (PR 381, 7f28d956), so its fantasy networks do not pass exactly through the fantasized
+   values. It is the method compared here, as implemented in `mcmc_network.fantasize_network`.
+
+### EIFN (48 seeds)
+
+![Regret against cost](figures/orc_step3_regret_cost.png)
+
+![Regret against compute time](figures/orc_step3_regret_wall.png)
+
+| q | method | final regret, geometric mean [95% CI] | compute to spend the budget, s | acquisition s per batch | NUTS s per batch |
+|---|---|---|---|---|---|
+| 1 | sequential | 2.85e-05 [1.69e-05, 5.09e-05] | 1106 | 1.9 | 44.2 |
+| 2 | MC pending points | 8.84e-05 [4.60e-05, 1.75e-04] | 630 | 7.6 | 44.8 |
+| 2 | fantasy models | 7.28e-05 [4.10e-05, 1.32e-04] | 809 | 19.1 | 48.3 |
+| 4 | MC pending points | 7.28e-04 [3.83e-04, 1.34e-03] | 446 | 27.8 | 46.6 |
+| 4 | fantasy models | 1.15e-04 [6.45e-05, 2.05e-04] | 669 | 59.2 | 52.4 |
+| 8 | MC pending points | 3.45e-03 [2.23e-03, 5.34e-03] | 418 | 94.7 | 44.5 |
+| 8 | fantasy models | 9.05e-04 [5.35e-04, 1.59e-03] | 526 | 124.3 | 50.9 |
+
+Paired log10 regret, MC pending points minus fantasy models (positive: fantasy is better):
+
+| q | cost 1260 | cost 1750 | cost 2240 (budget) | seeds where pending is better | compute, pending / fantasy | first runs at 2240 |
+|---|---|---|---|---|---|---|
+| 2 | +0.10 [-0.11, +0.30] | **+0.44 [+0.22, +0.67]** | +0.08 [-0.20, +0.38] | 24 of 48 | 0.87 | +0.17 [-0.10, +0.44] |
+| 4 | +0.04 [-0.11, +0.19] | **+0.34 [+0.07, +0.60]** | **+0.80 [+0.50, +1.09]** | 11 of 48 | 0.76 | +0.57 [+0.21, +0.91] |
+| 8 | +0.02 [-0.09, +0.14] | **+0.30 [+0.10, +0.52]** | **+0.58 [+0.34, +0.82]** | 12 of 48 | 0.88 | +0.40 [+0.10, +0.68] |
+
+- **With BoTorch's default starts, the two methods tie for the first half of the budget, then
+  fantasy models pull ahead.** At the full budget, fantasy models end 6x lower at q = 4 and 4x
+  lower at q = 8, at 1.1-1.3x the compute. At q = 2 the gap is significant at cost 1750, and
+  the two methods end level. Local starts for the optimizer remove the gap (below).
+- **The qLogEI fix did not close the gap.** On the fixed code, pending ends further behind at
+  q = 4 and 8 than on the first runs, within the intervals.
+- **Batches cost regret at equal evaluations.** Against sequential q = 1, corrected pending ends
+  +0.50, +1.45, +2.04, +2.18 and +3.48 log10 higher at q = 2, 4, 8, 12 and 24 (24 seeds), and
+  fantasy +0.42, +0.85, +1.46, +1.96 and +3.41 ([`figures/orc_step3_by_q.png`](figures/orc_step3_by_q.png)).
+  This is expected for EI with no parallel evaluation to gain from: a batch of q costs q full
+  evaluations, and with 24 evaluations q = 24 is one batch. With local starts, q = 2 and 4 cost
+  little (below).
+- **Compute.** The NUTS refits (about 45 s per batch at M = 8) dominate at small q, so batches
+  spend less compute than sequential (630 s at q = 2 against 1106 s). Pending's acquisition is
+  cheaper than fantasy's up to q = 8. At q = 12 and 24 it is dearer (339 and 1149 s per batch
+  against 209 and 356 s), because each greedy step samples the candidate jointly with every
+  pending point.
+
+**Why the gap: same state, four batches.** [`batch_check.py`](batch_check.py) holds the state
+fixed. At two states of each seed's first MC-pending run (before batch 1, and after 16
+evaluations), it rebuilds the run's node models exactly (same NUTS seeds), then scores four
+batches by the same objective, their qEI on the SAAS network with 4096 shared QMC samples:
+
+| q | state | first runs' pending / fantasy | corrected pending / fantasy | corrected pending, 4x restarts / fantasy | corrected pending at least as good |
+|---|---|---|---|---|---|
+| 2 | before batch 1 | 1.02 [1.00, 1.05] | 1.02 [1.00, 1.05] | 1.06 [1.02, 1.12] | 24 of 48 |
+| 2 | after 16 evaluations | 0.60 [0.36, 0.91] | 0.77 [0.60, 0.99] | 1.16 [0.93, 1.51] | 10 of 48 |
+| 4 | before batch 1 | 1.04 [1.00, 1.08] | 1.03 [1.00, 1.07] | 1.05 [1.01, 1.09] | 25 of 48 |
+| 4 | after 16 evaluations | 0.35 [0.24, 0.48] | 0.35 [0.24, 0.50] | 0.63 [0.45, 0.82] | 3 of 48 |
+| 8 | before batch 1 | 0.98 [0.97, 1.00] | 0.97 [0.96, 0.99] | 0.99 [0.97, 1.01] | 10 of 48 |
+| 8 | after 16 evaluations | 0.48 [0.36, 0.61] | 0.44 [0.33, 0.56] | 0.79 [0.72, 0.88] | 2 of 48 |
+
+(qEI ratios, geometric means over 48 seeds, 95% bootstrap intervals.)
+
+- **Early, the batches are equally good. Late, the pending batch has a third to a half of the
+  fantasy batch's qEI at q = 4 and 8,** on the function both are meant to maximize.
+- **4x the restarts and raw samples recovers part of the gap**, so it is at least partly a
+  question of how well each acquisition can be optimized, not only of what it computes.
+- **The batches look different.** Late at q = 8, 30 of 48 fantasy batches have two points within
+  0.05 of each other (inputs in [-1, 1]^4), against 2 of 48 corrected pending batches. Near the
+  optimum, the qEI-best batch on Manu refines locally around the incumbent, and the fantasy
+  method gets there (the noise-conditioning flaw above also lets it place points close to
+  pending ones). The pending batches are spread out (closest pair 0.34 apart at the median).
+- **The tower property holds where it was checked.** At the first fantasy step of every run,
+  qEI([x, x_p]) minus the fantasy EI at x is the constant EI(x_p) over 128 random x
+  (correlation 0.99, median over 48 seeds). As PR 381 notes, random x mostly lie far from x_p,
+  so this check does not see what happens near the pending points.
+
+**What goes wrong late: the starting points, not the gradients or the MC noise.**
+[`grad_check.py`](grad_check.py) takes the same late state (48 seeds per q). The two methods
+share the batch's first point x1, and the check follows the search for the second point: the
+gradients of both acquisitions at 128 Sobol points, and where L-BFGS-B goes from the best 4 of
+them. It then builds two more corrected pending batches and scores them like the others:
+
+| q | raw points with gradient below 1e-3: pending, fantasy | median L-BFGS-B move: pending, fantasy | second point: seeds where pending's pair qEI is at least fantasy's | batch qEI / fantasy batch: corrected pending | 512 MC samples | local starts | acquisition s per batch: 512 MC samples, local starts |
+|---|---|---|---|---|---|---|---|
+| 2 | 2%, 0% | 0.40, 0.69 | 8 of 48 | 0.77 [0.60, 0.99] | 0.68 [0.49, 0.90] | **1.63 [1.28, 2.14]** | 83, 4 |
+| 4 | 2%, 0% | 0.43, 1.00 | 8 of 48 | 0.35 [0.24, 0.50] | 0.30 [0.19, 0.47] | **1.12 [1.03, 1.25]** | 277, 19 |
+| 8 | 3%, 0% | 0.40, 1.02 | 7 of 48 | 0.44 [0.33, 0.56] | 0.44 [0.33, 0.55] | **0.98 [0.90, 1.10]** | 800, 58 |
+
+(Local starts: the raw samples add 16 Gaussian perturbations, sd 0.05, of each of the 4 best
+observed points and of each point already picked; the run's 64 MC samples and 4 restarts. The
+step 3 runs' default pending batches took 7.6, 27.8 and 94.7 s.)
+
+- **The gradients do not vanish.** At most 3% of the random points have a gradient below 1e-3
+  for the pending acquisition (none for fantasy), so qLogEI's max over the batch does not
+  flatten the surface where a pending point dominates. But from the same starts, L-BFGS-B moves
+  the pending candidate about half as far as the fantasy one (0.40-0.43 against 0.69-1.02, with
+  inputs in [-1, 1]^4), and pending's second point is the worse one in 40 or 41 of 48 seeds.
+- **Monte Carlo noise is not the cause.** 512 MC samples instead of 64 leave the batch where it
+  was (0.30-0.68 of the fantasy batch's qEI), at 10 times the time.
+- **The starting points are.** Starting near the best observed points and the points already
+  picked brings the pending batch level with the fantasy batch or above it (0.98-1.63x), and
+  its search is faster than the default's. This suggests that late in a run the qEI-best next
+  points lie near the incumbent or the batch so far, where 128 Sobol points rarely land, and that
+  the fantasy acquisition reaches them from far away more often than the pending one does.
+
+**In the BO loop: the same starts for both methods.** The step 3 runs were repeated with local
+starts (`step3.py --local-starts`, 48 seeds): every greedy step after the first adds the same
+local raw samples as above, for MC pending points and fantasy models alike, and the first point
+of each batch is found as before. The q = 1 reference has no later step, so its local-start runs
+(`--local-first`) search their one point per batch around the 4 best observed points.
+
+![Local starts in the BO loop](figures/orc_step3_local.png)
+
+| q | method | final regret, geometric mean [95% CI] | log10 vs. fantasy models (default starts) at cost 1750 | at 2240 | compute, s | acquisition s per batch |
+|---|---|---|---|---|---|---|
+| 1 | sequential | 2.85e-05 [1.69e-05, 5.09e-05] | | | 1106 | 1.9 |
+| 1 | sequential, local starts | 2.97e-05 [1.41e-05, 6.59e-05] | | | 989 | 1.5 |
+| 2 | MC pending points | 8.84e-05 [4.60e-05, 1.75e-04] | **+0.44 [+0.22, +0.67]** | +0.08 [-0.20, +0.38] | 630 | 7.6 |
+| 2 | fantasy models | 7.28e-05 [4.10e-05, 1.32e-04] | | | 809 | 19.1 |
+| 2 | MC pending points, local starts | 1.82e-05 [1.09e-05, 3.44e-05] | **-0.43 [-0.71, -0.16]** | **-0.60 [-0.90, -0.30]** | 515 | 4.4 |
+| 2 | fantasy models, local starts | 2.43e-05 [1.32e-05, 4.78e-05] | **-0.41 [-0.67, -0.13]** | **-0.48 [-0.74, -0.21]** | 660 | 17.1 |
+| 4 | MC pending points | 7.28e-04 [3.83e-04, 1.34e-03] | **+0.34 [+0.07, +0.60]** | **+0.80 [+0.50, +1.09]** | 446 | 27.8 |
+| 4 | fantasy models | 1.15e-04 [6.45e-05, 2.05e-04] | | | 669 | 59.2 |
+| 4 | MC pending points, local starts | 4.82e-05 [2.78e-05, 8.84e-05] | **-0.29 [-0.51, -0.07]** | **-0.38 [-0.66, -0.09]** | 344 | 17.3 |
+| 4 | fantasy models, local starts | 5.58e-05 [2.67e-05, 1.28e-04] | **-0.51 [-0.72, -0.29]** | -0.32 [-0.62, +0.01] | 550 | 53.2 |
+| 8 | MC pending points | 3.45e-03 [2.23e-03, 5.34e-03] | **+0.30 [+0.10, +0.52]** | **+0.58 [+0.34, +0.82]** | 418 | 94.7 |
+| 8 | fantasy models | 9.05e-04 [5.35e-04, 1.59e-03] | | | 526 | 124.3 |
+| 8 | MC pending points, local starts | 4.90e-04 [2.74e-04, 9.18e-04] | **-0.23 [-0.43, -0.04]** | -0.27 [-0.54, +0.01] | 300 | 59.9 |
+| 8 | fantasy models, local starts | 5.04e-04 [2.74e-04, 1.00e-03] | -0.08 [-0.30, +0.15] | -0.25 [-0.51, +0.02] | 524 | 135.5 |
+
+Paired log10 regret, both with local starts, MC pending points minus fantasy models (negative:
+pending is better):
+
+| q | cost 1260 | cost 1750 | cost 2240 (budget) | seeds where pending is better | compute, pending / fantasy |
+|---|---|---|---|---|---|
+| 2 | +0.06 [-0.17, +0.31] | -0.03 [-0.35, +0.27] | -0.12 [-0.44, +0.20] | 23 of 48 | 0.78 |
+| 4 | -0.09 [-0.26, +0.09] | +0.22 [-0.04, +0.46] | -0.06 [-0.41, +0.29] | 26 of 48 | 0.62 |
+| 8 | +0.11 [-0.02, +0.24] | -0.15 [-0.37, +0.07] | -0.01 [-0.29, +0.26] | 25 of 48 | 0.57 |
+
+- **With the same starts, the two batch methods end level at every q,** and MC pending points use
+  0.57-0.78x the compute. The gap with the default starts came from the optimizer, not from what
+  the two methods compute.
+- **Local starts help both methods, MC pending points most.** Final regret falls 5x, 15x and 7x
+  for pending (q = 2, 4, 8) and 3x, 2x and 1.8x for fantasy. Pending's acquisition also gets
+  faster (4.4, 17.3 and 59.9 s per batch against 7.6, 27.8 and 94.7 s); fantasy's takes about as
+  long as before (17-136 s against 19-124 s).
+- **With local starts, small batches cost EIFN little.** Against q = 1 with local starts, pending
+  ends -0.21 [-0.56, +0.16] log10 at q = 2 and +0.21 [-0.09, +0.53] at q = 4, at half and a third
+  of the compute; against the default q = 1 the differences are about the same (-0.19 and
+  +0.23). q = 8, which is 3 batches in this budget, ends +1.22 [+0.86, +1.57]
+  ([`results/tables.md`](results/tables.md)).
+- **Local starts for the first point need care.** At q = 1 they help in 30 of 48 seeds and are
+  ahead by about half a decade at cost 1750, but in 3 seeds the run never leaves a poor region
+  (final regret 0.13-0.17, against at most 3e-5 with the default starts on those seeds), so the
+  final geometric means are level. The batch runs keep BoTorch's default search for each batch's
+  first point.
+
+### EIFN fantasy models conditioned exactly (second session, 48 seeds)
+
+The second ORC session (2026-12-13, PR 381) ran [`fixed_fantasy.sh`](fixed_fantasy.sh) at
+d145a879: EIFN fantasy models conditioned exactly (`fantasize_network` through
+`condition_noiseless`), with local starts, at q = 2, 4 and 8 for seeds 0-47 (job 16340055). Every
+run starts from the same design and initial NUTS fit as the first run's runs of its seed, on the
+same partition, with a byte-identical environment lock, so it pairs with the first run's MC-pending
+and fitted-noise fantasy runs with local starts (`results/step3/eifn/q*/{pending,fantasy}_local_*`).
+Two controls reran those two arms at d145a879 for seeds 0-7 (jobs 16340056 and 16340057): all
+48 control runs picked exactly the recorded points in every batch, so the differences below come
+from the conditioning alone. The tables are in
+[`../results/fixed_fantasy_tables.md`](../results/fixed_fantasy_tables.md) (from
+[`../mcmc_fixed_fantasy.py`](../mcmc_fixed_fantasy.py)) and the data in
+[`results_fixed_fantasy/`](results_fixed_fantasy/).
+
+![EIFN regret with the exact fantasy conditioning, q = 2, 4 and 8, 48 seeds](../figures/mcmc_fixed_fantasy.png)
+
+| q | MC pending points | fantasy, fitted noise | fantasy, exact | paired log10, pending minus exact | exact minus fitted noise | batches with two points within 0.05: pending, fitted noise, exact | compute, pending / exact |
+|---|---|---|---|---|---|---|---|
+| 2 | 1.82e-05 | 2.43e-05 | 3.10e-05 | -0.23 [-0.59, +0.12] | +0.11 [-0.10, +0.33] | 25, 111 and 41 of 576 | 0.76 |
+| 4 | 4.82e-05 | 5.58e-05 | 2.96e-05 | +0.21 [-0.06, +0.51] | -0.28 [-0.55, +0.03] | 41, 153 and 55 of 288 | 0.59 |
+| 8 | 4.90e-04 | 5.04e-04 | 2.30e-04 | **+0.33 [+0.08, +0.59]** | **-0.34 [-0.62, -0.07]** | 49, 77 and 32 of 144 | 0.53 |
+
+(Final regret, geometric mean over 48 seeds; paired log10 regret at the budget with 95% bootstrap
+intervals, so a positive "pending minus exact" favors the exact fantasy method; bold intervals
+exclude 0. Compute: the time to spend the budget, one core per run.)
+
+- **At q = 8, exactly conditioned fantasy models end ahead:** 2.1x lower final regret than MC
+  pending points, lower in 29 of 48 seeds, with a median per-seed difference of +0.22 and 5 runs
+  above 1e-3 against 12. They also end 2.2x lower than the fitted-noise version. They are ahead
+  after the first batch too (+0.22 [+0.10, +0.35] at cost 1260), and level after the second
+  (+0.07 [-0.12, +0.25] at 1750).
+- **At q = 4 the 15-seed lead doesn't hold.** The hosted rerun had exact fantasy models 3.4x lower
+  (+0.53 [+0.16, +0.90], seeds 0-14). Here the exact runs give +0.47 [+0.02, +0.92] on those same
+  seeds, so the hosted result was not a machine effect, but +0.09 [-0.23, +0.44] on the 33 new
+  seeds, and +0.21 [-0.06, +0.51] (1.6x) over all 48.
+- **At q = 2 the three end level**; MC pending points have the lowest geometric mean (1.7x below the
+  exact method), with an interval that spans 0.
+- **The fix spreads the batches out.** Batches with two points within 0.05 fall from 111 to 41 of
+  576 at q = 2, from 153 to 55 of 288 at q = 4 and from 77 to 32 of 144 at q = 8 (MC pending
+  points: 25, 41 and 49).
+- **Compute.** The exact method takes 1.3, 1.7 and 1.9x the compute of MC pending points to spend
+  the budget (acquisition 17.7, 57.3 and 147.6 s per batch against 4.4, 17.3 and 59.9 s; NUTS
+  refits about 40 s per batch for both), and about what the fitted-noise version took (1.03-1.07x).
+- **Across machines,** ORC's exact runs and the hosted rerun of seeds 0-14 pick identical points
+  through cost 1260 in every seed (the first different batch ends at cost 1400-1680), then drift
+  apart as two methods do: +0.10 [-0.05, +0.25] (q = 2) and +0.06 [-0.20, +0.33] (q = 4) log10
+  at the budget.
+- **Corrected for the nine comparisons, none survives** (hosted analysis, PR 381, 5fa0d632). The
+  session made nine paired comparisons (three pairs at three q).
+  [`../mcmc_holm.py`](../mcmc_holm.py) gives each a two-sided sign-flip permutation p-value for the
+  mean paired difference and adjusts the nine with Holm's method
+  ([`../results/holm_tables.md`](../results/holm_tables.md)):
+
+  | q | pending minus exact | exact minus fitted noise | pending minus fitted noise |
+  |---|---|---|---|
+  | 2 | -0.23 [-0.59, +0.12]; p 0.21, Holm 1 | +0.11 [-0.10, +0.33]; p 0.38, Holm 1 | -0.12 [-0.44, +0.20]; p 0.46, Holm 1 |
+  | 4 | +0.21 [-0.06, +0.51]; p 0.14, Holm 0.84 | -0.28 [-0.55, +0.03]; p 0.071, Holm 0.50 | -0.06 [-0.41, +0.29]; p 0.71, Holm 1 |
+  | 8 | +0.33 [+0.08, +0.59]; p 0.015, Holm 0.13 | -0.34 [-0.62, -0.07]; p 0.021, Holm 0.17 | -0.01 [-0.29, +0.26]; p 0.93, Holm 1 |
+
+  The q = 8 lead's 99.44% (Bonferroni) interval is [-0.01, +0.70], and the paired t-test and the
+  Wilcoxon signed-rank test agree. It would pass only if q = 8's three comparisons had been the
+  whole question (Holm p 0.044).
+
+### pKGFN (48 seeds)
+
+**pKGFN's recorded regret had a floor.** `mcmc_batch.run_pkgfn` scores each state by the true
+regret of its recommendation, the maximizer of the final node's posterior mean over a fixed set
+of 1024 Sobol points plus the initial design. The best of those 1024 points has regret 0.0601
+([`floor_check.py`](floor_check.py)), so every pKGFN run, whatever its method, ended at exactly
+0.0601. PR 381's hosted run found the same for its final states. [`pkgfn_rec.py`](pkgfn_rec.py)
+rescores every run every 280 of cost (560, 840, ..., 2240). It replays the run's evaluations on
+the deterministic network and rebuilds the node models the run had at that state: each node's
+model is refitted with the NUTS seed of the batch that last gave it data, which reproduces the
+draws exactly. It then maximizes the plug-in posterior mean of the final node with L-BFGS-B
+from the best 8 grid points. All 600 rescored runs (528 on Manu, 72 on the 20-input Manu)
+reproduce their recorded grid recommendation at 7 of 7 checkpoints. The pKGFN regrets below are
+these refined recommendations.
+
+| q | method | final regret, geometric mean [95% CI] | compute to spend the budget, s | share of seeds within 1e-3 of f* at cost 1120 | median compute to get within 1e-3, s |
+|---|---|---|---|---|---|
+| 1 | sequential | 3.57e-04 [2.96e-04, 4.17e-04] | 2318 | 0.94 | 430 |
+| 2 | MC pending points | 2.58e-04 [1.92e-04, 3.37e-04] | 1845 | 0.92 | 430 |
+| 2 | fantasy models | 3.00e-04 [2.25e-04, 3.87e-04] | 2362 | 0.98 | 560 |
+| 4 | MC pending points | 2.59e-04 [1.91e-04, 3.39e-04] | 1369 | 0.88 | 323 |
+| 4 | fantasy models | 3.41e-04 [2.80e-04, 4.04e-04] | 2166 | 0.69 | 650 |
+| 8 | MC pending points | 4.14e-04 [3.41e-04, 4.85e-04] | 979 | 0.67 | 262 |
+| 8 | fantasy models | 4.43e-04 [3.82e-04, 4.97e-04] | 1956 | 0.56 | 573 |
+
+Paired log10 regret, MC pending points minus fantasy models (negative: pending is better):
+
+| q | cost 1120 | cost 1680 | cost 2240 (budget) | seeds where pending is better | compute, pending / fantasy |
+|---|---|---|---|---|---|
+| 2 | +0.03 [-0.01, +0.07] | -0.06 [-0.15, +0.02] | -0.07 [-0.20, +0.06] | 28 of 48 | 0.78 |
+| 4 | **-0.13 [-0.22, -0.05]** | +0.03 [-0.13, +0.22] | **-0.12 [-0.24, -0.02]** | 30 of 48 | 0.63 |
+| 8 | -0.14 [-0.32, +0.03] | -0.03 [-0.10, +0.04] | -0.03 [-0.08, +0.02] | 32 of 48 | 0.50 |
+
+- **For pKGFN, MC pending points are as good as or better than fantasy models, at half to
+  four fifths of the compute.** They are better at q = 4 at cost 1120 and at the budget, and
+  never significantly worse. On the compute axis they reach a given regret about twice as fast
+  at q = 4 and 8.
+- **Batches cost pKGFN little up to q = 12.** Against sequential, pending ends -0.20 to +0.03
+  log10 at q = 2-12 (none significant) and +0.31 [+0.09, +0.53] at q = 24, and it uses 0.2-0.8x
+  the compute (24 seeds, [`results/tables.md`](results/tables.md)). Fantasy models reach f* within
+  1e-3 by cost 2240 in 92% of seeds at q = 12 and 54% at q = 24, against 100% and 71% for pending.
+- **Below about 5e-4, pKGFN's regret mostly says whether a run found the optimum's basin.** The
+  optimum has x4 = -0.955. In 130 of 311 rescored runs (seeds 0-23), the posterior mean put x4
+  on the bound (-1), and that corner point has regret 5.14e-4; this is the median final regret
+  of most rows. The share of seeds within 1e-3, and when they got there, separates the methods
+  better than the final regret does.
+- **Where the evaluations went.** Every method spends about half its evaluations at node 0
+  (cost 5), a quarter at node 2 (10), and a tenth each at nodes 1 (10) and 3 (45). Larger
+  batches shift evaluations toward the expensive final node (0.22-0.26 of them at q = 24).
+
+## Extensions
+
+### The options inside the BO loop, and SAASBO with 20 inputs
+
+[`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md) compares the options on fixed models. Here each
+one drives a whole run at q = 1 (same designs and initial fits), alongside two point-estimate
+variants of the node GPs: (d), the element-wise median of the same NUTS draws, and a MAP GP
+with the same Matern-5/2 ARD kernel and no NUTS at all. Options (b) and (c) only change how an
+acquisition propagates samples, so they were run for EIFN; pKGFN's fantasies need
+configurations.
+
+![End-to-end BO at q = 1](figures/orc_bo_options_saasbo.png)
+
+| q = 1, Manu (4 inputs) | EIFN (24 seeds): final regret | log10 vs. (a) at cost 1260 | log10 vs. (a) at 2240 | compute, s | pKGFN (48 seeds): final regret | log10 vs. (a) at cost 1120 | log10 vs. (a) at 2240 | compute, s |
+|---|---|---|---|---|---|---|---|---|
+| (a) SAAS draws, aligned | 2.11e-05 | | | 1288 | 3.57e-04 | | | 2318 |
+| (b) one draw per MC sample | 6.14e-05 | +0.10 [-0.19, +0.36] | **+0.46 [+0.15, +0.81]** | 884 | | | | |
+| (c) moment-matched | 4.20e-05 | +0.02 [-0.22, +0.26] | **+0.30 [+0.05, +0.55]** | 900 | | | | |
+| (d) median point estimate | 2.08e-05 | **-0.27 [-0.57, -0.01]** | -0.00 [-0.31, +0.30] | 1150 | 3.84e-04 | **+0.12 [+0.03, +0.23]** | +0.03 [-0.04, +0.12] | 2032 |
+| MAP GP | 2.30e-05 | -0.50 [-0.95, +0.02] | +0.04 [-0.37, +0.47] | 59 | 6.26e-04 | **+1.42 [+1.13, +1.69]** | **+0.24 [+0.07, +0.44]** | 56 |
+
+- **(b) and (c) are worse than (a) late in the run.** (b) here uses the same 64 MC samples
+  as (a), one configuration each, so its acquisition sees 8 times fewer network samples; the
+  hosted note's "matches (a) at equal cost" would give (b) 512. (c) hands each child a
+  Gaussian instead of the mixture.
+- **(d) ends level with (a) for both families.** It is ahead of (a) for EIFN at cost 1260 and
+  behind it for pKGFN at cost 1120, both by about a quarter of a decade or less.
+- **A MAP GP does as well as (a) for EIFN on Manu, with 1/20 of the compute (no NUTS), but not
+  for pKGFN**, which ends 1.7x higher with it and is 26x higher at cost 1120. These runs do not
+  say why.
+
+**SAASBO on a 20-input Manu.** SAASBO is built for many inputs of which few matter, and Manu's
+four inputs all matter. [`highdim.py`](highdim.py) adds 8 irrelevant inputs to each root node
+(20 inputs, the same f*), the usual way SAASBO is benchmarked. Same designs and budget, q = 1,
+24 seeds:
+
+| q = 1, 20 inputs | EIFN final regret | log10 vs. SAAS (a) at 2240 | compute, s | pKGFN final regret | log10 vs. SAAS (a) at 2240 | compute, s |
+|---|---|---|---|---|---|---|
+| SAAS draws, (a) | 6.89e-04 | | 1067 | 3.54e-04 | | 3175 |
+| (d) median point estimate | 6.67e-04 | -0.01 [-0.47, +0.46] | 1034 | 4.10e-04 | +0.06 [-0.07, +0.19] | 2644 |
+| MAP GP | 5.51e-03 | **+0.90 [+0.28, +1.54]** | 50 | 5.58e-03 | **+1.20 [+0.82, +1.59]** | 61 |
+
+- **With irrelevant inputs, the SAAS prior matters: a MAP GP with the usual priors ends 8x
+  higher for EIFN and 16x higher for pKGFN** (pKGFN: 220x higher at cost 1120, +2.35 [+2.18,
+  +2.51]).
+- **Averaging over the MCMC draws does not: (d), one GP per node with the median of the same
+  NUTS draws, matches (a) on both problems and for both families.** On these problems the
+  regret comes from the SAAS prior's fit, not from carrying the MCMC dimension down the DAG.
+
+### Scaling of options (a)-(e) with the MCMC draws M and the DAG depth K
+
+One network qLogEI forward and backward pass on a chain of K SAAS nodes, 32 candidates, 128
+base samples, one thread, under a 112 GB memory cap ([`scaling.py`](scaling.py), every M in
+8-256 and K in 2-6, one subprocess per cell). Full table: [`results/tables.md`](results/tables.md).
+
+![Scaling](figures/orc_scaling.png)
+
+| | M = 8, K = 6 | M = 64, K = 6 | M = 256, K = 6 | M = 64, K = 2 |
+|---|---|---|---|---|
+| (a) aligned | 0.77 s, 1.2 GB | 15.4 s, 7.0 GB | 62.8 s, 28 GB | 2.3 s, 1.5 GB |
+| (b) one draw per MC sample | 0.11 s, 0.24 GB | 0.12 s, 0.22 GB | 0.12 s, 0.25 GB | 0.02 s, 0.07 GB |
+| (c) moment-matched | 0.82 s, 0.87 GB | 11.0 s, 6.4 GB | 48.6 s, 25 GB | 1.9 s, 1.4 GB |
+| (d) point estimate | 0.07 s, 0.10 GB | 0.07 s, 0.09 GB | 0.08 s, 0.09 GB | 0.02 s, 0.03 GB |
+| (e) outer product | skipped (3e5 configurations) | skipped | skipped | 226 s, 90 GB |
+
+- **(a) grows linearly in M and mildly in K**: its configuration dimension is C = M at every
+  depth. At the M = 8 used in the runs it costs under 1.3 s and 1.2 GB per pass at any depth.
+- **(c) costs as much as (a)**, since its moments need all M GPs.
+- **(b) and (d) do not grow with M**: (b) uses one configuration per MC sample (at most 128
+  here), (d) one GP per node.
+- **(e) is out of reach beyond toy sizes**: M^K configurations. At M = 8 it runs for K = 2
+  (3.9 s, 1.5 GB) and K = 3 (43 s, 23 GB) and fails for K = 4; at K = 2 it reaches M = 64
+  (226 s, 90 GB) and fails at M = 128.
+
+### Greedy vs. joint batches: the Wilson et al. (2018) bound for EIFN
+
+Wilson, Hutter and Deisenroth (2018) show that sample-average qEI over fixed joint samples is a
+monotone submodular function of the batch (a facility-location function), so the exact greedy
+batch has at least (1 - 1/e) = 0.632 of the best batch's value. [`wilson.py`](wilson.py) checks
+this on each seed's initial SAAS network (24 seeds), first where greedy and the best batch can be
+computed exactly, then with BoTorch's continuous optimizer. The step 3 runs also record, at every
+batch, the greedy batch against a joint optimization of all q points.
+
+![Wilson check](figures/orc_wilson.png)
+
+- **Exact, discrete: greedy is optimal or nearly so.** On 512 joint network paths x 8
+  configurations at 128 Sobol candidates (64 at q = 4), with the best batch found by enumerating
+  every subset, greedy found the best batch in 71 of 72 cases (q = 2, 3, 4); the one miss is at
+  0.982 of the best. None is near the bound.
+- **Continuous, BoTorch's optimizer, before batch 1: greedy is within 3% of the best batch found
+  (median), and never below the bound** (0 of 216 cases, q = 2-4, 4-64 restarts; corrected
+  qLogEI). Greedy beats joint optimization of all q points at the same number of restarts in 15
+  to 23 of 24 seeds, and the gap widens with q: joint reaches a median 0.88-0.92 of the best at
+  q = 4. More restarts help greedy (q = 4: median 0.970 at 4 restarts, 0.993 at 64).
+- **In the BO loop, late, greedy does fall below the bound, because its inner optimization
+  misses.** Over every batch of the corrected EIFN runs (48 seeds; joint from 4 random starts and
+  from the greedy batch), greedy falls below 1 - 1/e of the joint batch in 115 of 576 batches at
+  q = 2, 43 of 288 at q = 4 and 7 of 144 at q = 8, never in the first batch, and mostly where qEI
+  is small (median 1.8e-3 against 3.1e-3 at q = 2). In 108 of the 115 at q = 2 (27 of 43 at
+  q = 4), the joint batch's qEI exceeds q times the EI of greedy's first point. A batch's qEI is
+  at most q times the best single point's EI, so some point had more EI than greedy's first
+  point, and greedy's first step (a q = 1 optimization from 4 restarts) missed it: the shortfall
+  comes from the non-convex inner optimization, which the bound does not cover, not from greedy
+  selection.
+
+## Third session (2026-12-15): the open questions
+
+The third ORC session took the open questions that `../MCMC_DIMENSION.md` listed on 2026-12-14,
+in the order Sterling gave them: A, confirm the q = 8 lead of exact fantasy models on new seeds
+with the test fixed in advance; B, the same two arms past q = 8; C, a network like the lab's,
+with synthetic functions and noisy nodes; D, (a) against (d) with more NUTS draws; and E,
+BoTorch's `sample_around_best` at 48 seeds. Time allowed four extensions: `sample_around_best`
+at q = 1 and at q = 12 and 24, MC pending points with 4 times the MC samples at q = 12 and 24 (a
+control for B), and 48 seeds instead of 24 at `M = 64` (D). Every job ran from a snapshot of PR
+381's head (`c690d05`; C from `c0747d5`, which adds the LPBF problem) on ORC's `zen3` nodes (AMD
+EPYC 7763), one core per run. The driver is [`followup.sh`](followup.sh), the analysis
+[`followup_analyze.py`](followup_analyze.py), the tables
+[`results_followup/tables.md`](results_followup/tables.md), and the data
+[`results_followup/`](results_followup/) (fetched by [`fetch_followup.sh`](fetch_followup.sh)).
+The statistics are those of the earlier sessions: paired per-seed differences of log10 regret at
+the budget, 95% percentile bootstrap intervals over seeds (2,000 resamples), and two-sided
+sign-flip p-values (10^6 sign vectors, `mcmc_holm.sign_flip_p`). Each item's criterion is the one
+its open question stated.
+
+| item | the open question and its criterion | result (paired log10 regret, 95% interval) | against the criterion |
+|---|---|---|---|
+| A | Does exact fantasy models' q = 8 lead hold on new seeds? Confirmed if the interval excludes 0 on the positive side (test fixed in advance) | +0.16 [-0.09, +0.41], p = 0.23, seeds 48-95 | not confirmed |
+| B | Do fantasy models keep gaining past q = 8? A lead whose interval excludes 0 at both q = 12 and 24 | +0.29 [+0.08, +0.49] at q = 12, +0.39 [+0.23, +0.57] at q = 24 | met |
+| C | Do the results hold on a deeper network with noisy nodes? The same signs as on Manu | q = 1: (a) - (d) -0.20 [-0.32, -0.09], (a) - MAP -0.69 [-0.82, -0.56]; q = 2, 4, 8: MC pending - fantasy +0.05 [-0.07, +0.18], -0.17 [-0.33, -0.03], -0.00 [-0.13, +0.14] | mostly: SAAS and MC pending points as on Manu, (a) now ahead of (d) |
+| D | Does (d) still tie (a) with more NUTS draws? (a) ahead with an interval excluding 0 would retire (d) | -0.20, -0.22 (Manu, `M` = 32, 64); -0.16, +0.02 (20-input Manu); no interval excludes 0 | not met |
+| E | Can `sample_around_best` replace the local starts? Intervals spanning 0 at every q | -0.31 [-0.62, -0.06], -0.27 [-0.54, +0.01], +0.01 [-0.23, +0.26] at q = 2, 4, 8 | missed only by being better at q = 2: it can replace them |
+
+![Paired differences of the third session's comparisons](figures/followup_paired.png)
+
+### A. The q = 8 lead on new seeds: not confirmed
+
+The test was fixed in the issue comment before any result came in: EIFN at q = 8, local starts in
+both arms, seeds 48-95 with fresh initial NUTS fits (`M = 8`); per seed, d = log10 regret (MC
+pending points) - log10 regret (exact fantasy models) of the best observed point at cost 2240,
+floored at 1e-6; a 95% percentile bootstrap interval of the mean and a two-sided sign-flip p-value;
+one comparison, no adjustment; confirmed if the interval excludes 0 on the positive side.
+
+| seeds | mean d [95% interval] | p | median d | fantasy better / pending better | final regret, pending / fantasy (geometric mean) | compute, pending / fantasy (median s) |
+|---|---|---|---|---|---|---|
+| 48-95 (the test) | +0.16 [-0.09, +0.41] | 0.23 | +0.03 | 25 / 23 | 4.6e-4 / 3.2e-4 | 352 / 522 |
+| 0-47 (second session) | +0.33 [+0.08, +0.59] | 0.015 | | 29 / 19 | 4.9e-4 / 2.3e-4 | 295 / 549 |
+| all 96 (descriptive) | +0.24 [+0.06, +0.42] | 0.010 | | 54 / 42 | | |
+
+**Not confirmed.** On new seeds the exact fantasy models end 1.4x lower in geometric mean, not
+2.1x, and the interval spans 0; half the seeds go each way (median +0.03). Pooled with the
+second session's seeds the lead is 1.7x and its interval excludes 0, but that pool includes the
+seeds that prompted the test, so it is descriptive only. A lead at q = 8 smaller than the second
+session suggested, at 1.5x the compute, is what the data support; B shows it growing with q.
+
+### B. Past q = 8: fantasy models lead at q = 12 and 24
+
+The same two arms at q = 12 and 24 on seeds 0-47 (the first session's initial fits), with the same
+budget, so two batches at q = 12 and a single batch of 24 at q = 24.
+
+| q | mean d [95% interval] | p (Holm over the two) | fantasy better / pending better (ties) | final regret, pending / fantasy | compute, pending / fantasy (median s) |
+|---|---|---|---|---|---|
+| 2 (second session) | -0.23 [-0.59, +0.12] | 0.21 | 21 / 27 | 1.8e-5 / 3.1e-5 | 498 / 659 |
+| 4 (second session) | +0.21 [-0.06, +0.51] | 0.14 | 28 / 20 | 4.8e-5 / 3.0e-5 | 340 / 555 |
+| 8 (second session) | +0.33 [+0.08, +0.59] | 0.015 | 29 / 19 | 4.9e-4 / 2.3e-4 | 295 / 549 |
+| 12 | +0.29 [+0.08, +0.49] | 0.009 (0.009) | 27 / 21 | 2.6e-3 / 1.3e-3 | 463 / 668 |
+| 24 | +0.39 [+0.23, +0.57] | < 0.001 (< 0.001) | 37 / 10 (1) | 7.0e-2 / 2.8e-2 | 881 / 807 |
+
+**The criterion is met:** the lead's interval excludes 0 at both q = 12 and 24 (2.0x and 2.5x
+lower final regret), and survives Holm's adjustment over the two. Across q the mean difference
+rises from -0.23 at q = 2 to +0.39 at q = 24, so the larger the batch, the more the fantasy
+models' exact conditioning on the earlier points of the batch is worth. At q = 24 the MC pending
+points' joint qLogEI over 23 pending points becomes the dearer acquisition (1.09x the fantasy
+models' compute, against 0.5-0.8x at q = 2-12).
+
+**Control: four times the MC samples.** The MC pending points again, with 256 MC samples per
+configuration instead of 64 (`pending_local_mc256`), seeds 0-47; d = log10 regret (256 samples) -
+log10 regret (other), negative favoring the 256-sample runs:
+
+| q | against 64 samples | against exact fantasy models | compute, 256 samples / 64 samples / fantasy (median s) |
+|---|---|---|---|
+| 12 | -0.38 [-0.58, -0.18], p < 0.001 | -0.09 [-0.28, +0.11], p = 0.37 | 2193 / 463 / 668 |
+| 24 | -0.05 [-0.21, +0.11], p = 0.59 | +0.34 [+0.17, +0.52], p < 0.001 | 3790 / 881 / 807 |
+
+At q = 12 the extra samples close the gap: the MC pending points end 2.4 times lower than with 64
+samples and level with the fantasy models, so the deficit there was the sample-average error of
+a joint qLogEI over 12 points, which the fantasy models avoid by scoring one point at a time on
+conditioned networks. They get there at 0.3 times the compute. At q = 24 the extra samples change
+nothing and the fantasy models stay 2.2 times ahead, at 0.2 times the compute.
+
+### C. The lab's LPBF network, with synthetic node functions and noisy nodes
+
+**The network.** [`../lpbf_problem.py`](../lpbf_problem.py) builds the expanded LPBF DAG of
+[`../../bofn_expanded_demo.py`](../../bofn_expanded_demo.py) (v2, after Edison review 98edd2c3),
+the newest definition of the lab's network in the repo, from that file's own node functions.
+Its nine nodes become 10 single-output SAAS GPs, each multi-output node a list of single-output
+GPs with the same inputs and the same `M = 8`:
+
+| file's node | inputs (active; parents) | GP nodes here | noise sd (3% of the output range) |
+|---|---|---|---|
+| 0 CALPHAD screening | composition (3) | 0 phase fraction, 1 solidification range | 0.0300, 0.0210 |
+| 1a powder PSD | atomization (2); phase fraction, solidification range | 2 D50 | 0.0087 |
+| 1b powder flowability | atomization (2); phase fraction | none (feeds nothing in v2) | |
+| 1c powder density | atomization (2); phase fraction | 3 apparent density | 0.0130 |
+| 2a energy delivery | power, speed, spot size; D50, apparent density | 4 melt-pool width, 5 depth | 0.0227, 0.0245 |
+| 2b scan strategy | hatch, rotation, contour; width, depth | 6 layer quality | 0.0165 |
+| 2c thermal management | preheat, dwell; layer quality, depth | 7 residual stress | 0.0070 |
+| 2d integration | depth, layer quality, residual stress | 8 part density | 0.0100 |
+| 3 characterization | part density | 9 yield strength (elongation feeds nothing) | 0.0051 |
+
+- **Inputs:** the file's decision vector, 13 entries in `[0, 1]` (composition 3, atomization 2,
+  and 8 LPBF parameters). The file's docstring says d = 14 "plus 1 passthrough", but its vector
+  and functions take 13, and no 14th is defined.
+- **Depth and branching:** seven levels from the inputs to yield strength; phase fraction feeds
+  both powder nodes, melt-pool depth feeds scan, thermal management and integration, and layer
+  quality feeds thermal management and integration.
+- **Noise:** measurement noise at every node, sd 3% of that node's output range over 2^14 Sobol
+  points (table). True values propagate unchanged; each node's observation is its true value plus
+  noise, so a child's training inputs are its parents' noisy observations. The noise of an
+  evaluation is a fixed function of the point, so every method sees the same initial data.
+- **Objective: yield strength inside the file's process window.** With plain yield strength,
+  which the file's visualization labels its objective, every node function is a monotone sigmoid
+  in the LPBF parameters, and the maximum sits at a corner of the box. In a smoke test the first
+  EI step reached it: regret 7.7e-3 after the 16 initial points, 3.4e-5 after one more
+  evaluation, under the 5.1e-3 noise on yield strength, so no two methods could be told apart.
+  That corner keyholes (melt-pool depth / width 1.0), and the file defines the LPBF process
+  window that rules it out: keyholing (depth / width at most 0.8), balling (pi w / l at least 1,
+  with l = 2w + 0.3) and lack of fusion ((h / w)^2 + (l_t / d)^2 at most 1, with l_t = 0.3), which
+  `bofn_expanded_visualize.py` draws over its power-speed map. So the objective is yield strength
+  minus the total violation of the three constraints (an exact L1 penalty, weight 1): yield
+  strength inside the window (2.2% of the box), lower outside. Its maximum, 0.7282, is on the
+  keyholing boundary at an interior power and composition. The optimizer applies the window to
+  the network's samples of the width and depth nodes and the hatch input (`orc/lpbf.py`), since
+  the constraints are known functions of modeled outputs. A 12-seed control keeps plain yield
+  strength.
+- **Runs:** 16 initial Sobol evaluations (for 13 inputs) and 24 more, 48 seeds, every method of a
+  seed from the same initial NUTS fit. The EI incumbent is the best plug-in posterior mean of the
+  objective at the observed points (the largest noisy observation is biased upward). Regret is
+  measured on the noiseless network: the best evaluated point (`regret_best_observed`, the metric
+  of the Manu analyses) and the posterior-mean recommendation over a fixed 1024-point Sobol set
+  and the evaluated points (`regret_recommended`). Fantasy models are conditioned with the fitted
+  noise, the right model for noisy observations, from noise-free fantasies (which understates the
+  fantasies' spread by about 1-2% here).
+
+**q = 1: (a) ahead of (d), and SAAS far ahead of a MAP GP.** d = log10 regret (first) - log10
+regret (second) at 40 evaluations; negative favors the first. Holm's adjustment is over (a) - (d)
+and (a) - MAP, per metric.
+
+| comparison | best evaluated point: mean d [95% interval] | p (Holm) | first better / second better | recommendation: mean d [95% interval] | p (Holm) |
+|---|---|---|---|---|---|
+| (a) - (d) | -0.20 [-0.32, -0.09] | 0.002 (0.002) | 33 / 15 | -0.25 [-0.46, -0.06] | 0.018 (0.018) |
+| (a) - MAP GP | -0.69 [-0.82, -0.56] | < 0.001 (< 0.001) | 44 / 4 | -0.58 [-0.79, -0.39] | < 0.001 (< 0.001) |
+| (d) - MAP GP | -0.50 [-0.61, -0.37] | < 0.001 | 42 / 6 | -0.33 [-0.48, -0.18] | < 0.001 |
+
+Final regret (geometric mean over the 48 seeds): best evaluated point 2.0e-3 for (a), 3.1e-3 for
+(d) and 9.8e-3 for the MAP GP; recommendation 4.7e-3, 8.3e-3 and 1.8e-2. Median compute after the
+initial fit: (a) 1,844 s of NUTS and 538 s of acquisition, (d) 1,883 s and 125 s, the MAP GP 13 s
+and 143 s. Of the 40 evaluated points, a median of 4 lie inside the window for (a), 3 for (d)
+and 1 for the MAP GP (the initial 16 hold 0.35 on average).
+
+Unlike Manu, where (a) and (d) ended level at `M = 8`, here (a) ends 1.6 times lower on both
+metrics, and (d) saves only 15% of a run's compute, since NUTS dominates. The network is deeper
+(seven levels from the inputs to yield strength, against three on Manu) and noisy, so the spread
+between the draws, which (d) drops, has more nodes to compound through; on Manu's fixed models
+(d) already made the final output 11-13% too narrow. The MAP GP's priors suit these nodes less
+well than SAAS, as on the 20-input Manu (8 times higher there, 4.9 times here).
+
+The evaluated point with the largest noisy observation is a poor choice on this network: its true
+regret is 1.2e-2 for (a) (geometric mean), 6 times the best evaluated point's and 2.6 times the
+recommendation's, because noise in the width and depth nodes makes points just outside the window
+look inside it. A lab campaign should report the model's recommendation, not the best
+measurement.
+
+**q = 2, 4 and 8: MC pending points level with fantasy models, at 0.35-0.5 times their
+compute.** Both with local starts; the fantasy models conditioned with each node's fitted noise.
+d = log10 regret (MC pending points) - log10 regret (fantasy models) at 40 evaluations; positive
+favors the fantasy models; Holm's adjustment over the three q, per metric.
+
+| q | best evaluated point: mean d [95% interval] | p (Holm) | fantasy better / pending better (ties) | recommendation: mean d [95% interval] | p (Holm) | final regret (best evaluated), pending / fantasy | compute, pending / fantasy (median s) |
+|---|---|---|---|---|---|---|---|
+| 2 | +0.05 [-0.07, +0.18] | 0.43 (0.85) | 22 / 24 (2) | -0.03 [-0.17, +0.12] | 0.72 (1) | 2.3e-3 / 2.1e-3 | 2808 / 5693 |
+| 4 | -0.17 [-0.33, -0.03] | 0.028 (0.084) | 18 / 28 (2) | -0.18 [-0.35, -0.04] | 0.030 (0.089) | 2.0e-3 / 2.9e-3 | 2519 / 6645 |
+| 8 | -0.00 [-0.13, +0.14] | 0.96 (0.96) | 23 / 24 (1) | -0.01 [-0.19, +0.16] | 0.94 (1) | 2.9e-3 / 2.9e-3 | 2655 / 7308 |
+
+On Manu, exact fantasy models were level with MC pending points at q = 2 and 4 and ahead at
+q = 8 (a lead A did not confirm). Here no q favors the fantasy models, and q = 4 leans the other
+way, though not after Holm's adjustment. They cost 2.0-2.8 times the compute: on this network
+every fantasy conditions all 10 nodes of every configuration. Batching itself costs little here:
+(a) at q = 1 ended at 2.0e-3 (best evaluated point), against 2.0e-3 to 2.9e-3 for the batches.
+
+**Control: plain yield strength** ((a) at q = 1, 12 seeds, the same settings without the window):
+median regret 7.4e-3 after the 16 initial points, 1.1e-4 after one EI evaluation (8 of 12 seeds
+below 2e-4) and 2.3e-5 at the end, all below the 5.1e-3 noise on yield strength. The first EI
+step finds the corner, as the smoke test did, so without the window the network could not tell
+methods apart.
+
+![The LPBF network: regret against evaluations](figures/followup_lpbf.png)
+
+### D. (a) against (d) with more NUTS draws
+
+EIFN at q = 1 with BoTorch's default starts, as the first session's `M = 8` runs, with longer
+chains: warmup 256 and 256 samples (`M = 32`) or 512 (`M = 64`), thinning 8 (the `M = 8` runs:
+warmup 128, 64 samples). Every seed and `M` has its own initial NUTS fit, shared by both arms.
+d = log10 regret (a) - log10 regret (d) at cost 2240; negative favors (a), the aligned draws,
+over (d), one GP per node from the median of the same draws.
+
+| problem | M | seeds | mean d [95% interval] | p (Holm over the four new cells) | (a) better / (d) better | final regret, (a) / (d) (geometric mean) | compute, (a) / (d) (median s) |
+|---|---|---|---|---|---|---|---|
+| Manu | 8 (first session) | 48 | -0.00 [-0.34, +0.31] | 0.98 | 21 / 27 | 2.9e-5 / 2.9e-5 | 921 / 887 |
+| Manu | 32 | 48 | -0.20 [-0.51, +0.09] | 0.21 (0.62) | 28 / 20 | 3.1e-5 / 4.8e-5 | 1645 / 1510 |
+| Manu | 64 | 48 | -0.22 [-0.46, +0.03] | 0.075 (0.30) | 31 / 17 | 3.5e-5 / 5.9e-5 | 2308 / 2068 |
+| 20-input Manu | 8 (first session) | 24 | +0.01 [-0.46, +0.47] | 0.96 | 10 / 14 | 6.9e-4 / 6.7e-4 | 1035 / 995 |
+| 20-input Manu | 32 | 48 | -0.16 [-0.57, +0.23] | 0.44 (0.87) | 28 / 20 | 6.0e-4 / 8.6e-4 | 2394 / 2231 |
+| 20-input Manu | 64 | 48 | +0.02 [-0.37, +0.43] | 0.91 (0.91) | 25 / 23 | 5.3e-4 / 5.0e-4 | 3250 / 2826 |
+
+**Against the criterion** ((a) ahead with an interval excluding 0 would retire (d) as the
+fallback): not met in any cell. Three of the four new cells lean toward (a), by up to 1.7 times
+in geometric mean, and at `M = 64` on Manu the first 24 seeds alone gave -0.41 [-0.67, -0.13]
+(p = 0.008), which seeds 24-47, added because time allowed, brought back to -0.22 [-0.46, +0.03].
+So D does not retire (d); the case against it is C, on a deeper, noisy network.
+
+With more draws the chains dominate the compute: at `M = 32` on Manu a run spends a median 1,500 s
+in NUTS, against 141 s in (a)'s acquisitions and 13 s in (d)'s, so (d) saves 7-13% of a run across
+the four cells (15% on the LPBF network).
+
+### E. `sample_around_best` at 48 seeds: level with the local starts or better
+
+MC pending points with BoTorch's `sample_around_best` at every greedy step (σ = 0.025, the
+setting the hosted check recommended, through `NetworkQLogEI`'s `X_baseline`), on seeds 0-47 and
+the first session's initial fits, paired with that session's runs with local starts
+(`greedy_batch_local_starts`) and with BoTorch's default starts. Eight local-start runs per q,
+rerun at this session's commit, reproduced the first session's regret histories exactly and its
+points to 1e-6, so the pairing across sessions holds. d = log10 regret (`sample_around_best`) -
+log10 regret (other) at cost 2240; negative favors `sample_around_best`.
+
+| q | vs. local starts | p (Holm over q = 2, 4, 8) | sab better / local better | vs. default starts | p | final regret: sab / local / default | compute, sab / local (median s) |
+|---|---|---|---|---|---|---|---|
+| 2 | -0.31 [-0.62, -0.06] | 0.024 (0.073) | 30 / 18 | -1.09 [-1.44, -0.75] | < 0.001 | 8.8e-6 / 1.8e-5 / 1.1e-4 | 590 / 498 |
+| 4 | -0.27 [-0.54, +0.01] | 0.064 (0.13) | 28 / 20 | -1.21 [-1.47, -0.95] | < 0.001 | 2.6e-5 / 4.8e-5 / 4.2e-4 | 449 / 340 |
+| 8 | +0.01 [-0.23, +0.26] | 0.92 (0.92) | 21 / 27 | -0.65 [-0.96, -0.33] | < 0.001 | 5.1e-4 / 4.9e-4 / 2.3e-3 | 457 / 295 |
+
+**Against the criterion** (intervals spanning 0 at every q would let it replace the helper): missed
+as written, but only because `sample_around_best` is better at q = 2; no interval excludes 0
+against it, so it can replace `greedy_batch_local_starts`, at 1.2 to 1.5 times its compute.
+
+**Extensions.** At q = 1, where the local starts are BoTorch's default starts (they only change
+the later greedy steps), `sample_around_best` ended 2.1 times lower than the default starts:
+-0.33 [-0.59, -0.07], p = 0.017, 48 seeds (the hosted check had -0.60 [-1.19, -0.09] on 10). At
+q = 12 and 24, beside B's arms on the same seeds and fits, it ended level with the local starts
+(-0.09 [-0.32, +0.12] and -0.09 [-0.24, +0.06]) and, like them, behind the exact fantasy models
+at q = 24 (+0.30 [+0.15, +0.47], p < 0.001; at q = 12, +0.20 [-0.04, +0.44]). Two different
+ways of starting the optimizer end at the same place there, behind the fantasy models, so at
+large q the gap is not about where the optimizer starts.
+
+## Caveats
+
+- **One benchmark in the first two sessions.** Manu has 4 nodes, 4 inputs (20 in the SAASBO
+  variant), noiseless node functions drawn from GPs, and M = 8 NUTS draws per node. The batch
+  results are for this problem and these settings; the scaling cells are the only part that goes
+  deeper or to more draws. The third session added more draws (D) and the lab's LPBF network (C),
+  with the caveats listed [below](#third-session-caveats).
+- **The EIFN fantasy method in the first run's tables** conditions noise-free fantasies with
+  each node's fitted noise (PR 381, 7f28d956). The exactly conditioned method ran in the second
+  session (above); its q = 8 lead does not survive Holm's correction for the nine paired
+  comparisons there (adjusted p = 0.13) and was not confirmed on new seeds in the third (A), and
+  the q = 4 lead seen at 15 seeds shrank at 48. Past q = 8 the lead is established (B).
+- **The local starts are one untuned heuristic:** 16 Gaussian perturbations (sd 0.05) of each of
+  the 4 best observed points and of each point picked so far, added to 128 Sobol raw samples, with
+  the best 4 as restarts. BoTorch's `sample_around_best` initializer option, at the same width
+  (σ = 0.025 of the box), matched or beat them at 48 seeds in the third session (E). The same-state checks are at one late state per seed (after 16
+  evaluations).
+- **The first EIFN MC-pending runs used the old qLogEI** (max over q in output units), and so did
+  their two controls (tau_max 1e-4; 512 MC samples, seeds 0-23). The corrected runs replace them
+  in every headline number; the in-loop Wilson record also comes from the corrected runs.
+- **pKGFN's regret is rescored after the run,** at 7 costs, from models rebuilt exactly. Below
+  about 5e-4 it mostly records whether a run found the optimum's basin (see above).
+- **Compute times** are CPU seconds of one core (AMD EPYC 7763), with 1 to 9 runs sharing a node.
+  They compare methods within a job well, and across jobs approximately. Function evaluations
+  cost nothing here, so batches show no wall-clock gain from parallel evaluation; their compute
+  advantage comes from refitting NUTS once per batch.
+- **Intervals** are 95% percentile bootstraps over seeds, one comparison at a time. The second
+  session's nine comparisons are corrected for their number (Holm, above), and the third
+  session's within each item.
+- **The Wilson checks** are on each seed's initial fit (before batch 1) and, in the loop, against
+  a joint optimization from 4 random starts and the greedy batch, which is a lower bound on the
+  best batch.
+- **Housekeeping on ORC.** Before rerunning the failed batch-check array (16316543), I deleted its
+  logs in `out/batch_check/logs/`, and the rerun's provenance records replaced its own. Its Slurm
+  output files are kept in [`results/slurm/`](results/slurm/). CLAUDE.md asks to check before
+  deleting files on ORC, and I did not. Nothing else was deleted, apart from this run's own
+  temporary files (upload tarballs and helper scripts).
+
+### Third session caveats
+
+- **The LPBF network is the demo file's synthetic functions,** smooth sigmoids chosen to look
+  plausible, not fits to lab data. The noise (independent Gaussian, 3% of each node's output
+  range, fixed per evaluated point) and the objective (yield strength inside the file's process
+  window, as an exact L1 penalty of weight 1) are this session's choices; the window was needed
+  because plain yield strength is solved by the first EI step (see C). The file's docstring counts
+  14 inputs, "plus 1 passthrough", which its code doesn't define; its decision vector has 13. Its
+  three dead-end outputs (crack susceptibility, flowability, elongation) feed nothing and are not
+  modeled.
+- **On the noisy network, fantasies are drawn noise-free and conditioned with each node's fitted
+  noise.** That is the right conditioning for noisy observations (and sidesteps the GPyTorch cache
+  bug, which needs a noise level other than the fitted one); drawing the fantasies from the latent
+  posterior instead of the predictive one understates their spread by about 1-2% here. The EI
+  incumbent is the best plug-in posterior mean at the observed points, not the largest noisy
+  observation, which is biased upward.
+- **Two regret metrics on the noisy network.** `regret_best_observed`, the metric of every Manu
+  table, scores the evaluated point that is truly best, which a lab could not identify from noisy
+  data; `regret_recommended` scores the point the model would recommend (the best plug-in mean over
+  a fixed 1024-point Sobol set and the evaluated points), which it could.
+- **Several arms shared a task:** C's q = 1 arms ran side by side on 3 cores and its batch arms on
+  6, D's two arms on 2, each run on its own core, so compute times compare within a task, and
+  across tasks approximately.
+- **Each `M` in D has its own initial NUTS fits,** so the cells at different `M` are not paired
+  with each other; only (a) against (d) within a cell is. At `M = 64` the first 24 seeds ran with
+  the other cells and seeds 24-47 were added later in the session (same settings and snapshot).
+- **E pairs across sessions:** its `sample_around_best` runs ran in this session, its local-start
+  and default-start runs in the first. Eight local-start runs per q, rerun here, reproduced the
+  first session's histories exactly.
+- **At q = 24 the whole budget is one batch,** so B's q = 24 comparison is of batches built from
+  the initial fit alone; at q = 12 there are two.
+- **Holm's adjustment is applied within each item** (B over its two q, D over its `M > 8` cells, E
+  over its three q, C over its comparisons), not across the session. A has one comparison, fixed in
+  advance; its pooled 96-seed figure includes the seeds that prompted the test and is descriptive.
+- **pKGFN was not run on the LPBF network.** The port's pKGFN (`mcmc_batch.pkgfn_batch`) is
+  written for Manu: one output per node, candidate inputs built from Manu's parents, and node
+  costs from Manu. The lab's network needs evaluation groups that return two outputs from one
+  experiment (CALPHAD; single tracks give width and depth), candidates for seven downstream nodes
+  built only from parent outputs actually observed together (one powder, one build), the
+  atomization cost shared by the three powder measurements, and the window inside the knowledge
+  gradient's inner maximum. That is a new implementation, not a setting (see the open questions;
+  started in [issue 464](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464)).
+
+## Files and reproduction
+
+Scripts (all in this folder, run from the repo root):
+
+| file | what it does |
+|---|---|
+| [`orc.sh`](orc.sh) | login-node helper: the pinned Python environment, code snapshots, job submission, status |
+| [`step3.py`](step3.py), [`step3.sbatch`](step3.sbatch) | one (family, method, q, seed, node variant) run of `../mcmc_batch.py`, and the controls (`--tau-max`, `--local-starts`, `--local-first`); one seed per array task, every run on its own core |
+| [`highdim.py`](highdim.py) | the 20-input Manu (8 irrelevant inputs per root node) |
+| [`pkgfn_rec.py`](pkgfn_rec.py), [`pkgfn_rec.sbatch`](pkgfn_rec.sbatch) | rebuilds pKGFN runs and rescores their recommendations every 280 of cost |
+| [`floor_check.py`](floor_check.py) | the regret floor of the 1024-point recommendation grid |
+| [`batch_check.py`](batch_check.py), [`batch_check.sbatch`](batch_check.sbatch) | same-state batches: first runs' pending, corrected pending, fantasy, 4x restarts |
+| [`grad_check.py`](grad_check.py), [`grad_check.sbatch`](grad_check.sbatch) | gradients and L-BFGS-B moves of both acquisitions late in a run; pending with 512 MC samples and with local starts |
+| [`scaling.py`](scaling.py), [`scaling.sbatch`](scaling.sbatch) | runtime and memory of options (a)-(e) for M = 8-256 and K = 2-6 |
+| [`wilson.py`](wilson.py), [`wilson.sbatch`](wilson.sbatch) | greedy vs. best batch, exact (discrete) and with BoTorch's optimizer (continuous) |
+| [`provenance.py`](provenance.py), [`init_provenance.py`](init_provenance.py) | a `PROVENANCE.json` per job (`results/*/provenance/`), and post hoc from `sacct` for the three initial-fit jobs |
+| [`fetch.sh`](fetch.sh) | brings `out/` back from ORC, checks every sha256, runs the scrub gate, writes `results/MANIFEST.csv` |
+| [`fixed_fantasy.sh`](fixed_fantasy.sh) | the second session's job: EIFN fantasy models conditioned exactly, 48 seeds, q = 2, 4, 8, and the two reproduction controls (`REPRO_SEEDS`) |
+| [`fetch_fixed_fantasy.sh`](fetch_fixed_fantasy.sh) | the same as `fetch.sh` for the second session, into `results_fixed_fantasy/` |
+| [`zenodo/`](zenodo/) | the campaign's Zenodo bundles: `BUNDLES`, `MANIFEST.csv`, `REVIEW.json`, `.zenodo.json` (see "Data") |
+| [`analyze.py`](analyze.py) | every table ([`results/tables.md`](results/tables.md)) and figure ([`figures/`](figures/)) |
+| [`data_table.py`](data_table.py) | the data tables below, from each session's `MANIFEST.csv` |
+
+To reproduce on ORC (the job comments in each `.sbatch` give the settings used):
+
+```bash
+RUN=~/dal_hpc/runs/<folder> bash orc.sh setup                     # venv with the pinned versions; writes env/pip_freeze.txt
+git archive -o code.tar <commit> benchmarks && RUN=... bash orc.sh code <commit> < code.tar
+RUN=... bash orc.sh submit init <commit> "0 1 2 ..."                # initial designs and NUTS fits
+RUN=... TIME=04:30:00 bash orc.sh submit step3 <commit> eifn 0-47  # and pkgfn; RUNS, RUNTAG, EXTRA for variants
+RUN=... ARRAY=0-47 bash orc.sh submit job <commit> pkgfn_rec.sbatch
+RUN_REMOTE=dal_hpc/runs/<folder> bash benchmarks/partial_kgfn/orc/fetch.sh   # on a machine with `ssh orc`
+python benchmarks/partial_kgfn/orc/analyze.py all
+```
+
+Slurm jobs, all on `m12` (`zen3`), no QOS, each task with its `PROVENANCE.json`:
+
+| job | what | code |
+|---|---|---|
+| 16314062, 16314063, 16314114, 16314270 | smoke tests (`results/smoke/`) | 353ccd04, bddadf90, 9748dc6d |
+| 16314111, 16314405 | initial designs and NUTS fits, seeds 12-47 (seeds 0-11 are the hosted run's) | bddadf90, 592b678d |
+| 16314112, 16314113 | EIFN and pKGFN step 3, seeds 0-23: q = 1, 2, 4, 8, and q = 1 with point and MAP nodes | bddadf90 |
+| 16315035, 16315036 | the same, seeds 24-47 | 2b55eb4c |
+| 16314403, 16314404 | EIFN and pKGFN at q = 12, 24, seeds 0-23 | 592b678d |
+| 16314379 | EIFN with options (b) and (c), q = 1, seeds 0-23 | 592b678d |
+| 16314899, 16314900, 16314901 | 20-input Manu: initial fits, EIFN, pKGFN (q = 1; SAAS, point, MAP), seeds 0-23 | 8553b852 |
+| 16314940, 16314941 | first-run controls for EIFN MC pending points: tau_max 1e-4, 512 MC samples | 2b55eb4c |
+| 16316541, 16316542 | EIFN MC pending points on the fixed qLogEI: q = 2, 4, 8 (48 seeds), q = 12, 24 (24 seeds) | c94f9803 |
+| 16314115 | scaling | bddadf90 |
+| 16314190, 16316544 | Wilson check (exact and continuous), and the continuous part on the fixed qLogEI | bddadf90, c94f9803 |
+| 16315330, 16315797, 16316887, 16316889, 16316890 | pKGFN rescoring | d5160b8f, 2af6e878 |
+| 16316543 | same-state batch check: failed at its first call (a missing argument), cancelled | c94f9803 |
+| 16316826 | same-state batch check | 2af6e878 |
+| 16317415, 16317521 | gradient check: smoke on seed 0; then 48 seeds with the 512-sample and local-start batches, where 44 of 48 tasks ran out of memory at 16 GB (their finished results are kept, with provenance written afterwards from `sacct`) | 6066c24c, 6434351d |
+| 16318093, 16318094, 16318126 | gradient check: the 46 (q, seed) runs missing from 16317521, one core and 24-48 GB each | 00868554 |
+| 16318225, 16318226 | EIFN MC pending points with local starts: smoke test (seed 0, short budget), then q = 2, 4, 8 | d45e5cea |
+| 16318672, 16318673 | EIFN fantasy models with local starts (q = 2, 4, 8), and q = 1 with local starts | c8a7c4a8 |
+| 16340055 | second session (2026-12-13): EIFN fantasy models conditioned exactly, local starts, q = 2, 4, 8, seeds 0-47 (`results_fixed_fantasy/`) | d145a879 |
+| 16340056, 16340057 | second session: reproduction controls, seeds 0-7: MC pending points, and fantasy models with the fitted noise (`--fantasy-noise fitted`), local starts, q = 2, 4, 8 | d145a879 |
+
+Third session (2026-12-15):
+
+| file | what it does |
+|---|---|
+| [`../lpbf_problem.py`](../lpbf_problem.py), [`../test_lpbf_problem.py`](../test_lpbf_problem.py) | the lab's LPBF network (`bofn_expanded_demo.py`, v2) as a noisy BOFN problem, its process-window objective and its optimum; and its tests |
+| [`lpbf.py`](lpbf.py) | installs the LPBF problem in `mcmc_batch` (`step3.py --problem lpbf`): the window inside the acquisitions, the plug-in incumbent and recommendation, and the regret on the noiseless network |
+| [`followup.sh`](followup.sh) | the session's driver on the login node: stages the inputs, submits A-E and the extensions, writes the initial-fit jobs' provenance |
+| [`fetch_followup.sh`](fetch_followup.sh) | brings `out/` and `env/` back into [`results_followup/`](results_followup/), checks every sha256, scrubs and gates, writes `MANIFEST.csv` |
+| [`followup_analyze.py`](followup_analyze.py) | the tables ([`results_followup/tables.md`](results_followup/tables.md), `summary.json`) and the two figures |
+
+```bash
+# on ORC, in the session folder, after orc.sh setup and orc.sh code for both snapshots
+RUN=$PWD bash followup.sh stage c690d05fdd454a7111d229791008c39356c76af5
+RUN=$PWD bash followup.sh submit-abde c690d05fdd454a7111d229791008c39356c76af5   # also submit-e1, -e2, -b2, -d64b
+RUN=$PWD bash followup.sh submit-c c0747d50c6ef6431494e679405df97712f773acc   # C, from the snapshot with the LPBF problem
+RUN=$PWD bash followup.sh init-provenance c690d05fdd454a7111d229791008c39356c76af5
+# on a machine with `ssh orc`, from the repo root
+RUN_REMOTE=dal_hpc/runs/343-49462606388 bash benchmarks/partial_kgfn/orc/fetch_followup.sh
+python -m benchmarks.partial_kgfn.orc.followup_analyze
+python -m pytest benchmarks/partial_kgfn/test_lpbf_problem.py
+```
+
+Slurm jobs of the third session (2026-12-15), all on `m12` (`zen3`), no QOS; the run jobs write a
+`PROVENANCE.json` per task, and `followup.sh init-provenance` wrote one per initial-fit job from
+`sacct`:
+
+| job | what | code |
+|---|---|---|
+| 16423106-16423109 | A: initial designs and NUTS fits, seeds 48-95 | c690d05f |
+| 16423110 | A: EIFN q = 8, MC pending points and exact fantasy models, local starts, seeds 48-95 | c690d05f |
+| 16423111 | B: the same two arms at q = 12 and 24, seeds 0-47 | c690d05f |
+| 16423128, 16423129 | E: `sample_around_best` (σ = 0.025) at q = 2, 4, 8, seeds 0-47; its control, local starts rerun, seeds 0-7 | c690d05f |
+| 16423130-33, 16423135-38, 16423140, 16423161, 16423163-64, 16425609-10, 16425612-13 | D: initial fits at `M = 32` and 64, Manu and the 20-input Manu | c690d05f |
+| 16423134, 16423139, 16423162, 16423165, 16425611, 16425614 | D: (a) and (d) at q = 1 (`M = 64`: seeds 0-23, then 24-47) | c690d05f |
+| 16424326-29, 16424333 | C: initial fits on the LPBF network, with the window (48 seeds) and without (12) | c0747d50 |
+| 16424331, 16424332, 16424334 | C: (a), (d) and MAP at q = 1; MC pending points and fantasy models at q = 2, 4, 8; the control without the window | c0747d50 |
+| 16424684, 16424946 | E extensions: q = 1; q = 12 and 24 | c690d05f |
+| 16425169 | B control: MC pending points with 256 MC samples, q = 12 and 24 | c690d05f |
+
+Every job ran from a snapshot of `benchmarks/` at a pushed commit of this branch
+(`git archive`, unpacked on ORC with the commit in a `COMMIT` file), so later commits never
+changed a queued job. The environment lock (`env/pip_freeze.txt`, `env/module_list.txt`) is in
+[`results/env/`](results/env/) (the third session's, identical, in
+[`results_followup/env/`](results_followup/env/)); see "Compute" above.
+
+## Data
+
+Every file this run wrote under `out/` and `env/` in its ORC folder has a copy with a matching
+sha256 on this branch, under [`results/`](results/). 3244 of them came late: the repo's
+`.gitignore` rules `env/`, `*.log` and `*.out` kept the environment lock, the 2436 per-run logs
+and the 806 Slurm output files out of this run's commits, although `MANIFEST.csv` listed them as
+committed. The second ORC session (2026-12-13) fetched them from this run's ORC folder, checked
+every sha256 against `MANIFEST.csv` (3244 of 3244 matched), exempted these folders from those
+rules, and committed them. Two Slurm output files named a compute node in a cancellation
+message; the copies here say `(node)` instead, and their `MANIFEST.csv` rows give both sums.
+[`results/MANIFEST.csv`](results/MANIFEST.csv)
+lists each file's ORC path, size, sha256 and repo path; [`fetch.sh`](fetch.sh) checked every sum
+after the transfer, and checked that no file names the ORC user. Per folder
+([`data_table.py`](data_table.py); the digest is the sha256 of the folder's sorted
+`sha256  path` lines):
+
+| folder on ORC (`~/dal_hpc/runs/343-48943363625/`) | files | size | sha256 digest (first 16 hex) | copies |
+|---|---|---|---|---|
+| `env` | 2 | 0.00 MB | `ae1f03fdaaf36de1` | ORC; repo (this branch, since 2026-12-13) |
+| `out` | 1 | 0.00 MB | `b76bfd0dfc9a55d0` | ORC; repo (this branch) |
+| `out/batch_check` | 336 | 0.91 MB | `caa6308f051d652b` | ORC; repo (this branch) |
+| `out/grad_check` | 7 | 0.04 MB | `5cb948f71ab1c95e` | ORC; repo (this branch) |
+| `out/grad_check2` | 382 | 2.21 MB | `97b022861e110e95` | ORC; repo (this branch) |
+| `out/scaling` | 18 | 0.06 MB | `c59a5fe5cef63def` | ORC; repo (this branch) |
+| `out/slurm` | 806 | 0.04 MB | `ee4f0a5399821b91` | ORC; repo (this branch; 2 files with a node name scrubbed, both sums in `MANIFEST.csv`) |
+| `out/smoke` | 24 | 0.05 MB | `7f862b8058923e32` | ORC; repo (this branch) |
+| `out/smoke2` | 7 | 0.01 MB | `20feb63012f1da30` | ORC; repo (this branch) |
+| `out/smoke_local` | 7 | 0.01 MB | `19f839f7a6c23a7c` | ORC; repo (this branch) |
+| `out/step3` | 1 | 0.00 MB | `3c0e46e0bb1cf5e0` | ORC; repo (this branch) |
+| `out/step3/eifn` | 1248 | 6.85 MB | `0c7cbfc00b8b0d71` | ORC; repo (this branch) |
+| `out/step3/init` | 84 | 0.16 MB | `47fe30aee522e506` | ORC; repo (this branch) |
+| `out/step3/logs` | 1776 | 6.28 MB | `48f27035bf20b378` | ORC; repo (this branch) |
+| `out/step3/pkgfn` | 528 | 15.28 MB | `9485de926da90eae` | ORC; repo (this branch) |
+| `out/step3/pkgfn_rec` | 577 | 1.78 MB | `3c937261c9daa06d` | ORC; repo (this branch) |
+| `out/step3/provenance` | 483 | 1.75 MB | `4b271f69644776fd` | ORC; repo (this branch) |
+| `out/step3_hd8` | 1 | 0.00 MB | `4d71ce0d58ba78a2` | ORC; repo (this branch) |
+| `out/step3_hd8/eifn` | 72 | 1.01 MB | `fe9f048358004dd8` | ORC; repo (this branch) |
+| `out/step3_hd8/init` | 48 | 0.14 MB | `91ce183332988a5b` | ORC; repo (this branch) |
+| `out/step3_hd8/logs` | 144 | 1.44 MB | `ffc76deef4afa28c` | ORC; repo (this branch) |
+| `out/step3_hd8/pkgfn` | 72 | 5.46 MB | `d195915ff8123f58` | ORC; repo (this branch) |
+| `out/step3_hd8/pkgfn_rec` | 119 | 0.40 MB | `e77a0fcc861f9df7` | ORC; repo (this branch) |
+| `out/step3_hd8/provenance` | 96 | 0.25 MB | `0416af080c60456c` | ORC; repo (this branch) |
+| `out/wilson` | 96 | 0.26 MB | `4f393ed4481501c9` | ORC; repo (this branch) |
+| `out/wilson_logmax` | 72 | 0.21 MB | `2febf08ef234d920` | ORC; repo (this branch) |
+| `out/wilson_smoke` | 4 | 0.01 MB | `a7f553159c379aa5` | ORC; repo (this branch) |
+| **total** | 7011 | 44.6 MB | `MANIFEST.csv` sha256 `292644bfe18c257a` (1.71 MB) | none only on ORC |
+
+Only on ORC, and not needed to reuse the results:
+
+| what | size | why there is no copy |
+|---|---|---|
+| `venv/` | 1.2 GB | the Python environment; `orc.sh setup` rebuilds it with the pinned versions |
+| `code/` | 296 MB, 15 snapshots | `git archive` of `benchmarks/` at pushed commits of this branch (the jobs table's `code` column) |
+| `floor_check.py` | under 1 kB | the copy run on the login node; [`floor_check.py`](floor_check.py) here is the same file with its recorded output added as a docstring |
+| `pack.tgz`, `sums.txt` | 11 MB, 0.8 MB | the last transfer's tarball and checksums |
+
+### Second session (2026-12-13)
+
+Every file the second session wrote under `out/` and `env/` in its ORC folder has a copy with a
+matching sha256 on this branch: under [`results_fixed_fantasy/`](results_fixed_fantasy/), or, for
+the 48 initial fits and `optimum.json` the jobs read, the committed files they were copied from
+(`MANIFEST.csv` checks them against those). [`fetch_fixed_fantasy.sh`](fetch_fixed_fantasy.sh)
+checked every sum after the transfer, and that no file names the ORC user or is dropped by
+`.gitignore`. Per folder ([`data_table.py`](data_table.py) `results_fixed_fantasy`):
+
+| folder on ORC (`~/dal_hpc/runs/381-49055217243/`) | files | size | sha256 digest (first 16 hex) | copies |
+|---|---|---|---|---|
+| `env` | 4 | 0.00 MB | `e8c7efd374961092` | ORC; repo (this branch) |
+| `out` | 1 | 0.00 MB | `f9cf949324860c2d` | ORC; repo (this branch) |
+| `out/slurm` | 64 | 0.00 MB | `dcf247caa827911a` | ORC; repo (this branch) |
+| `out/step3` | 1 | 0.00 MB | `3c0e46e0bb1cf5e0` | ORC; repo (this branch) |
+| `out/step3/eifn` | 192 | 0.84 MB | `91b466df36bafb9a` | ORC; repo (this branch) |
+| `out/step3/init` | 48 | 0.16 MB | `ebeacd6e7b396e43` | ORC; repo (this branch) |
+| `out/step3/logs` | 192 | 0.34 MB | `6d700d1f9b1ad6a5` | ORC; repo (this branch) |
+| `out/step3/provenance` | 64 | 0.20 MB | `f5d547602bcbe158` | ORC; repo (this branch) |
+| **total** | 566 | 1.5 MB | `MANIFEST.csv` sha256 `6d42f234739d35ba` (0.15 MB) | 0 files only on ORC |
+
+Only on ORC, and not needed to reuse the results: `venv/` (1.2 GB, built from the first run's
+lock, `env/req_from_first_run.txt`), the code snapshot `code/d145a8798b60/` and its tarball
+(`git archive` of d145a879), `x/` (the same archive, unpacked to run `fixed_fantasy.sh`),
+`pack.tgz` and `sums.txt` (the transfer), and `run1_missing.txt` and `run1_missing.tgz` (the
+transfer of the first run's 3242 logs and Slurm output files).
+
+### Third session (2026-12-15)
+
+Every file the third session wrote under `out/` and `env/` in its ORC folder has a copy with a
+matching sha256 on this branch: under [`results_followup/`](results_followup/), or, for the
+initial fits that B and E read from the earlier sessions and the `optimum.json` files the jobs
+read, the committed files they were copied from (`MANIFEST.csv` checks them against those). Of
+the 4998 files, 4895 are under `results_followup/`, which adds `MANIFEST.csv`, `summary.json`
+and `tables.md` (4898 files in all). The other 103 are copies of 49 files committed earlier:
+B and E each read the initial fits of seeds 0-11 (`../results/mcmc_batch/init/`) and 12-47
+(`results/step3/init/`), and seven jobs read `../results/mcmc_batch/optimum.json`. [`fetch_followup.sh`](fetch_followup.sh)
+checked every sum after the transfer, scrubbed the logs of tasks still running when it ran (each
+job scrubs its own at the end), and checked that no file names the ORC user or is dropped by
+`.gitignore`. Per folder ([`data_table.py`](data_table.py) `results_followup`):
+
+| folder on ORC (`~/dal_hpc/runs/343-49462606388/`) | files | size | sha256 digest (first 16 hex) | copies |
+|---|---|---|---|---|
+| `env` | 2 | 0.00 MB | `ae1f03fdaaf36de1` | ORC; repo (this branch) |
+| `out` | 1 | 0.00 MB | `732612159193c5e5` | ORC; repo (this branch) |
+| `out/a_q8` | 341 | 0.93 MB | `17531a7caac88ec5` | ORC; repo (this branch) |
+| `out/b_qlarge` | 961 | 3.21 MB | `e7598df610aea3ac` | ORC; repo (this branch) |
+| `out/c_lpbf` | 1061 | 7.23 MB | `e8ac2d384014ecbe` | ORC; repo (this branch) |
+| `out/c_lpbf_nowin` | 62 | 0.39 MB | `655e329597b839d4` | ORC; repo (this branch) |
+| `out/d_m32` | 341 | 1.83 MB | `5a85da5b743476ab` | ORC; repo (this branch) |
+| `out/d_m32_hd8` | 341 | 2.74 MB | `cd88b1561b69d043` | ORC; repo (this branch) |
+| `out/d_m64` | 341 | 2.42 MB | `41e753cce8c6f5bd` | ORC; repo (this branch) |
+| `out/d_m64_hd8` | 341 | 3.80 MB | `0b00207e351b921c` | ORC; repo (this branch) |
+| `out/e_sab` | 585 | 2.05 MB | `a4459135505f24e0` | ORC; repo (this branch) |
+| `out/slurm` | 621 | 0.02 MB | `ee6c68ad4e4baafd` | ORC; repo (this branch) |
+| **total** | 4998 | 24.6 MB | `MANIFEST.csv` sha256 `799c61c670a4d9ac` (1.28 MB) | 0 files only on ORC |
+
+Only on ORC, and not needed to reuse the results: `venv/` (1.2 GB, built from the first run's
+lock; its `pip freeze` is identical), the code snapshots `code/c690d05fdd45/` and
+`code/c0747d50c6ef/` and their tarballs `code.tar` and `code2.tar` (`git archive` of c690d05 and
+c0747d50), `x/` (`code.tar` unpacked on the login node), `followup.sh` (the committed driver),
+and `pack.tgz` and `sums.txt` (the last transfer).
+
+### Zenodo
+
+[`zenodo/`](zenodo/) is the input of `.github/workflows/orc-data.yml` (`path:
+benchmarks/partial_kgfn/orc/zenodo`, `mode: publish`). `BUNDLES` lists four tars, each one
+folder of this branch packed by `scripts/orc_bundle.sh`: `results/` (this run, 6998 files),
+`results_fixed_fantasy/` (the second session, 518 files), the hosted runs'
+`../results/mcmc_batch/` (419 files, with the hosted `sample_around_best` check since
+2026-12-15) and `results_followup/` (the third session, 4898 files, added 2026-12-15).
+`MANIFEST.csv` gives each tar's sha256 (built twice, from a clean worktree and from a working
+tree, with identical bytes); `REVIEW.json` is the check against byu-vcl
+`transcripts-archive/REVIEW.md`, tied to that `MANIFEST.csv`; `.zenodo.json` gives the
+description, the creators and links to issue 343 and PR 381. The lab's redaction gate (byu-vcl's
+patterns and gitleaks 8.30.1) passed on these exact tars in a local run. The tars themselves are
+not committed: the workflow rebuilds them at the commit it is given and checks them against
+`MANIFEST.csv`.
+
+Published in the lab's Zenodo community at the concept DOI
+[10.5281/zenodo.25142878](https://doi.org/10.5281/zenodo.25142878), which resolves to the latest
+version; cite that one. The redaction gate passed in both runs that published it.
+
+- **Version 1**, [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879), published
+  2026-12-13 by `orc-data.yml`
+  [run 49066786754](https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/49066786754)
+  at `e06ae55`: the first two sessions' bundles and the hosted bundle before its
+  `sample_around_best` check.
+- **Version 2**, [10.5281/zenodo.25260917](https://doi.org/10.5281/zenodo.25260917), published
+  2026-12-16 by `orc-data.yml`
+  [run 49680499225](https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/49680499225)
+  at `761ff39`: adds the third session's bundle, `issue343-orc-run3-followup.tar`
+  (`results_followup/`), and replaces the hosted bundle with the one that includes the
+  `sample_around_best` check. The first two bundles are unchanged (same bytes), and the record's
+  `MANIFEST.csv` matches [`zenodo/MANIFEST.csv`](zenodo/MANIFEST.csv).

@@ -1,0 +1,77 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16425689",
+  "SLURM_ARRAY_JOB_ID": "16425611",
+  "SLURM_ARRAY_TASK_ID": "31",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "2",
+  "SLURM_MEM_PER_NODE": "24576",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-eifn"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-15T21:10:54Z",
+ "utc_end": "2026-12-15T21:54:37Z",
+ "commit": "c690d05fdd454a7111d229791008c39356c76af5",
+ "code_snapshot": "code/c690d05fdd45",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/d_m64 --family eifn --method pending --q 1 --nodes saas --seed 31   --warmup 256 --samples 512 --thinning 8 --no-wilson",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/d_m64 --family eifn --method pending --q 1 --nodes point --seed 31   --warmup 256 --samples 512 --thinning 8 --no-wilson"
+ ],
+ "exit_codes": [
+  0,
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/d_m64/init/seed31.json",
+   "bytes": 25203,
+   "sha256": "c8982b92bd73ba759fa185616147924fc87196880cca8c378e11099e37b1754b"
+  },
+  {
+   "path": "out/d_m64/optimum.json",
+   "bytes": 131,
+   "sha256": "c1d590d3c7951953e60964d31db802c7ba0376e9c4d2c42365020040661a26e2"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/d_m64/eifn/q1/pending_point_seed31.json",
+   "bytes": 8640,
+   "sha256": "9c8b3212ff3540640dff544fb2acbd9a3e02bdba4364e389d8cb8aeb7fc76974"
+  },
+  {
+   "path": "out/d_m64/eifn/q1/pending_seed31.json",
+   "bytes": 8469,
+   "sha256": "e456132554dcbb2d5d14fa4f2cb6e6a81ee016794491678c536a48282da1c927"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/d_m64/logs/eifn/pending_q1_point_seed31.log",
+   "bytes": 2960,
+   "sha256": "af74999d13676d4e132758fe4bad7d8fd66c2786d215410b260860be57a5d927"
+  },
+  {
+   "path": "out/d_m64/logs/eifn/pending_q1_saas_seed31.log",
+   "bytes": 2972,
+   "sha256": "b304aa5aabd0daeedd6a5263301d3da0f6d30427e3380ce1f52903dac863e858"
+  }
+ ]
+}

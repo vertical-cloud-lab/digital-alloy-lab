@@ -1,0 +1,89 @@
+# Log of the EIFN rerun with MC pending points after the qLogEI smoothing fix (log space), 12 seeds, no Wilson check. Lines starting with == are notes.
+== 09:31:00 free -m before:
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1085       14201          40        1071       14897
+optimum f* = 1.24166 at [-0.5548, 0.0846, 1.0, -0.9551]
+  eifn/pending seed 0 batch 1: regret 0.1132 (rec 0.1144), acq 7.9 s, fit 28.9 s
+  eifn/pending seed 0 batch 2: regret 0.1132 (rec 0.1273), acq 7.1 s, fit 31.6 s
+  eifn/pending seed 0 batch 3: regret 0.1132 (rec 0.1144), acq 6.1 s, fit 32.1 s
+  eifn/pending seed 0 batch 4: regret 0.0134 (rec 0.0134), acq 5.2 s, fit 32.3 s
+wrote eifn/pending_seed0.json in 157 s (peak RSS 788 MB)
+  eifn/pending seed 1 batch 1: regret 0.2118 (rec 0.2118), acq 4.4 s, fit 31.1 s
+  eifn/pending seed 1 batch 2: regret 0.1509 (rec 0.1138), acq 4.9 s, fit 31.6 s
+  eifn/pending seed 1 batch 3: regret 0.0142 (rec 0.0142), acq 6.2 s, fit 34.0 s
+  eifn/pending seed 1 batch 4: regret 0.0142 (rec 0.0142), acq 7.4 s, fit 37.9 s
+wrote eifn/pending_seed1.json in 163 s (peak RSS 801 MB)
+  eifn/pending seed 2 batch 1: regret 0.0753 (rec 0.0753), acq 6.4 s, fit 29.5 s
+  eifn/pending seed 2 batch 2: regret 0.0753 (rec 0.0753), acq 4.1 s, fit 31.8 s
+  eifn/pending seed 2 batch 3: regret 0.0753 (rec 0.0753), acq 9.6 s, fit 32.6 s
+  eifn/pending seed 2 batch 4: regret 0.0340 (rec 0.0340), acq 6.7 s, fit 36.0 s
+wrote eifn/pending_seed2.json in 163 s (peak RSS 814 MB)
+  eifn/pending seed 3 batch 1: regret 0.0063 (rec 0.0063), acq 5.7 s, fit 33.1 s
+  eifn/pending seed 3 batch 2: regret 0.0063 (rec 0.0063), acq 5.0 s, fit 34.5 s
+  eifn/pending seed 3 batch 3: regret 0.0044 (rec 0.0044), acq 12.5 s, fit 33.6 s
+  eifn/pending seed 3 batch 4: regret 0.0044 (rec 0.0044), acq 7.9 s, fit 34.1 s
+wrote eifn/pending_seed3.json in 173 s (peak RSS 827 MB)
+  eifn/pending seed 4 batch 1: regret 0.2899 (rec 0.1144), acq 1.9 s, fit 30.1 s
+  eifn/pending seed 4 batch 2: regret 0.0612 (rec 0.0612), acq 4.7 s, fit 34.6 s
+  eifn/pending seed 4 batch 3: regret 0.0612 (rec 0.0612), acq 6.2 s, fit 32.0 s
+  eifn/pending seed 4 batch 4: regret 0.0123 (rec 0.0123), acq 6.9 s, fit 32.0 s
+wrote eifn/pending_seed4.json in 154 s (peak RSS 840 MB)
+  eifn/pending seed 5 batch 1: regret 0.1756 (rec 0.1756), acq 3.1 s, fit 30.1 s
+  eifn/pending seed 5 batch 2: regret 0.1756 (rec 0.1756), acq 4.1 s, fit 32.6 s
+  eifn/pending seed 5 batch 3: regret 0.1756 (rec 0.1778), acq 6.7 s, fit 41.4 s
+  eifn/pending seed 5 batch 4: regret 0.1756 (rec 0.1778), acq 9.7 s, fit 30.7 s
+wrote eifn/pending_seed5.json in 165 s (peak RSS 853 MB)
+  eifn/pending seed 6 batch 1: regret 0.4231 (rec 0.4476), acq 1.8 s, fit 32.0 s
+  eifn/pending seed 6 batch 2: regret 0.1392 (rec 0.1392), acq 7.9 s, fit 32.0 s
+  eifn/pending seed 6 batch 3: regret 0.1318 (rec 0.1318), acq 8.1 s, fit 34.9 s
+  eifn/pending seed 6 batch 4: regret 0.0030 (rec 0.0030), acq 7.3 s, fit 36.2 s
+wrote eifn/pending_seed6.json in 166 s (peak RSS 869 MB)
+  eifn/pending seed 7 batch 1: regret 0.2005 (rec 0.1144), acq 1.7 s, fit 31.0 s
+  eifn/pending seed 7 batch 2: regret 0.0039 (rec 0.0039), acq 6.3 s, fit 32.2 s
+  eifn/pending seed 7 batch 3: regret 0.0039 (rec 0.0039), acq 13.6 s, fit 33.0 s
+  eifn/pending seed 7 batch 4: regret 0.0039 (rec 0.0039), acq 8.5 s, fit 33.1 s
+wrote eifn/pending_seed7.json in 165 s (peak RSS 880 MB)
+  eifn/pending seed 8 batch 1: regret 0.2241 (rec 0.2241), acq 6.4 s, fit 35.0 s
+  eifn/pending seed 8 batch 2: regret 0.1505 (rec 0.1505), acq 9.6 s, fit 32.8 s
+  eifn/pending seed 8 batch 3: regret 0.1505 (rec 0.1144), acq 3.3 s, fit 34.6 s
+  eifn/pending seed 8 batch 4: regret 0.0083 (rec 0.0083), acq 5.9 s, fit 35.7 s
+wrote eifn/pending_seed8.json in 169 s (peak RSS 894 MB)
+  eifn/pending seed 9 batch 1: regret 0.0755 (rec 0.0755), acq 6.1 s, fit 28.2 s
+  eifn/pending seed 9 batch 2: regret 0.0755 (rec 0.0755), acq 5.6 s, fit 32.9 s
+  eifn/pending seed 9 batch 3: regret 0.0755 (rec 0.0755), acq 5.7 s, fit 33.2 s
+  eifn/pending seed 9 batch 4: regret 0.0263 (rec 0.0263), acq 9.7 s, fit 36.0 s
+wrote eifn/pending_seed9.json in 163 s (peak RSS 908 MB)
+  eifn/pending seed 10 batch 1: regret 0.0120 (rec 0.0120), acq 11.4 s, fit 31.7 s
+  eifn/pending seed 10 batch 2: regret 0.0120 (rec 0.0120), acq 6.0 s, fit 36.3 s
+  eifn/pending seed 10 batch 3: regret 0.0120 (rec 0.0120), acq 6.5 s, fit 34.9 s
+  eifn/pending seed 10 batch 4: regret 0.0120 (rec 0.0120), acq 8.7 s, fit 36.2 s
+wrote eifn/pending_seed10.json in 178 s (peak RSS 908 MB)
+  eifn/pending seed 11 batch 1: regret 0.0136 (rec 0.0136), acq 3.2 s, fit 30.9 s
+  eifn/pending seed 11 batch 2: regret 0.0136 (rec 0.0136), acq 4.6 s, fit 32.9 s
+  eifn/pending seed 11 batch 3: regret 0.0136 (rec 0.0136), acq 6.4 s, fit 32.9 s
+  eifn/pending seed 11 batch 4: regret 0.0136 (rec 0.0136), acq 5.6 s, fit 36.3 s
+wrote eifn/pending_seed11.json in 159 s (peak RSS 926 MB)
+	Command being timed: "/tmp/venv/bin/python -m benchmarks.partial_kgfn.mcmc_batch run --families eifn --methods pending --no-wilson"
+	User time (seconds): 3819.47
+	System time (seconds): 127.52
+	Percent of CPU this job got: 199%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 32:58.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 948548
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 61399169
+	Voluntary context switches: 3772
+	Involuntary context switches: 24823
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 608
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 10:03:58 exit 0

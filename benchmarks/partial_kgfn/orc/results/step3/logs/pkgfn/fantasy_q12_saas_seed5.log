@@ -1,0 +1,10 @@
+  pkgfn/fantasy seed 5 batch 1: nodes [2, 0, 0, 2, 0, 2, 2, 0, 2, 0, 0, 3] cost 685, regret (rec) 0.1144, acq 84.2 s, fit 29.2 s
+  pkgfn/fantasy seed 5 batch 2: nodes [0, 0, 0, 0, 3, 2, 0, 2, 3, 3, 3, 0] cost 915, regret (rec) 0.2406, acq 88.3 s, fit 34.7 s
+  pkgfn/fantasy seed 5 batch 3: nodes [0, 0, 0, 0, 2, 3, 1, 0, 1, 2, 0, 3] cost 1075, regret (rec) 0.0601, acq 106.9 s, fit 40.9 s
+  pkgfn/fantasy seed 5 batch 4: nodes [1, 3, 0, 2, 0, 0, 2, 2, 0, 0, 3, 3] cost 1275, regret (rec) 0.0601, acq 105.3 s, fit 37.9 s
+  pkgfn/fantasy seed 5 batch 5: nodes [0, 0, 2, 0, 3, 0, 2, 2, 0, 0, 0, 1] cost 1395, regret (rec) 0.0601, acq 93.2 s, fit 46.2 s
+  pkgfn/fantasy seed 5 batch 6: nodes [0, 0, 3, 3, 3, 2, 0, 3, 0, 3, 1, 0] cost 1665, regret (rec) 0.0601, acq 79.8 s, fit 41.7 s
+  pkgfn/fantasy seed 5 batch 7: nodes [3, 0, 3, 0, 1, 2, 2, 2, 0, 2, 2, 0] cost 1835, regret (rec) 0.0601, acq 109.4 s, fit 47.2 s
+  pkgfn/fantasy seed 5 batch 8: nodes [0, 0, 0, 0, 0, 1, 2, 1, 2, 3, 3, 3] cost 2035, regret (rec) 0.0601, acq 151.2 s, fit 48.4 s
+  pkgfn/fantasy seed 5 batch 9: nodes [0, 0, 0, 0, 0, 1, 0, 2, 1, 0, 2, 1] cost 2120, regret (rec) 0.0601, acq 139.8 s, fit 52.9 s
+  pkgfn/fantasy seed 5 batch 10: nodes [0, 2, 0, 2, 2, 0, 2, 0, 1, 0, 0, 2] cost 2210, regret (rec) 0.0601, acq 122.6 s, fit 48.7 s

@@ -1,0 +1,27 @@
+  eifn/pending seed 22 batch 1: regret 0.2967 (rec 0.0601), acq 43.0 s, fit 37.8 s
+  eifn/pending seed 22 batch 2: regret 0.0471 (rec 0.0471), acq 82.0 s, fit 41.7 s
+  eifn/pending seed 22 batch 3: regret 0.0007 (rec 0.0007), acq 86.4 s, fit 45.1 s
+wrote eifn/q8/pending_logmax_seed22.json in 409 s (peak RSS 1173 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 8 --nodes saas --seed 22 --tag _logmax"
+	User time (seconds): 374.50
+	System time (seconds): 35.02
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:12.98
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1200772
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 17505822
+	Voluntary context switches: 5902
+	Involuntary context switches: 1028
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,40 @@
+  eifn/pending seed 2 batch 1: regret 0.0753 (rec 0.0753), acq 13.7 s, fit 35.4 s
+  eifn/pending seed 2 batch 2: regret 0.0065 (rec 0.0065), acq 7.0 s, fit 36.5 s
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+  eifn/pending seed 2 batch 3: regret 0.0065 (rec 0.0065), acq 12.9 s, fit 46.7 s
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+  eifn/pending seed 2 batch 4: regret 0.0002 (rec 0.0002), acq 15.4 s, fit 42.0 s
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+  eifn/pending seed 2 batch 5: regret 0.0000 (rec 0.0000), acq 38.9 s, fit 47.9 s
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+  eifn/pending seed 2 batch 6: regret 0.0000 (rec 0.0000), acq 25.4 s, fit 37.1 s
+wrote eifn/q4/pending_local_repro_seed2.json in 376 s (peak RSS 1619 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/e_sab --family eifn --method pending --q 4 --nodes saas --seed 2 --tag _local_repro --local-starts --no-wilson"
+	User time (seconds): 342.62
+	System time (seconds): 32.98
+	Percent of CPU this job got: 87%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:08.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1658308
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 14414361
+	Voluntary context switches: 6216
+	Involuntary context switches: 611
+	Swaps: 0
+	File system inputs: 2680
+	File system outputs: 104
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

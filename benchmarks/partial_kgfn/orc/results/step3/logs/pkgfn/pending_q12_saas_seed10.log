@@ -1,0 +1,37 @@
+  pkgfn/pending seed 10 batch 1: nodes [0, 2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2] cost 670, regret (rec) 0.2406, acq 21.3 s, fit 21.7 s
+  pkgfn/pending seed 10 batch 2: nodes [0, 0, 0, 2, 3, 0, 0, 0, 0, 1, 0, 0] cost 780, regret (rec) 0.0601, acq 27.3 s, fit 38.4 s
+  pkgfn/pending seed 10 batch 3: nodes [0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 0, 0] cost 885, regret (rec) 0.0601, acq 29.8 s, fit 29.8 s
+  pkgfn/pending seed 10 batch 4: nodes [2, 3, 1, 1, 0, 0, 0, 3, 0, 3, 0, 0] cost 1080, regret (rec) 0.0601, acq 28.5 s, fit 42.4 s
+  pkgfn/pending seed 10 batch 5: nodes [0, 1, 0, 3, 2, 0, 0, 0, 0, 3, 2, 2] cost 1240, regret (rec) 0.0601, acq 30.4 s, fit 48.5 s
+  pkgfn/pending seed 10 batch 6: nodes [0, 1, 1, 2, 0, 3, 3, 2, 2, 2, 2, 2] cost 1420, regret (rec) 0.0601, acq 25.5 s, fit 46.5 s
+  pkgfn/pending seed 10 batch 7: nodes [0, 0, 0, 0, 2, 2, 2, 0, 0, 0, 0, 2] cost 1500, regret (rec) 0.0601, acq 25.5 s, fit 29.9 s
+  pkgfn/pending seed 10 batch 8: nodes [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] cost 1560, regret (rec) 0.0601, acq 33.6 s, fit 17.2 s
+  pkgfn/pending seed 10 batch 9: nodes [0, 0, 0, 3, 1, 0, 2, 2, 2, 2, 3, 2] cost 1730, regret (rec) 0.0601, acq 37.3 s, fit 48.1 s
+  pkgfn/pending seed 10 batch 10: nodes [0, 3, 0, 1, 1, 2, 0, 3, 3, 3, 2, 3] cost 2010, regret (rec) 0.0601, acq 32.0 s, fit 49.2 s
+  pkgfn/pending seed 10 batch 11: nodes [0, 2, 2, 2, 0, 1, 0, 0, 3, 2, 2, 2] cost 2145, regret (rec) 0.0601, acq 32.1 s, fit 51.7 s
+  pkgfn/pending seed 10 batch 12: nodes [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1] cost 2230, regret (rec) 0.0601, acq 40.0 s, fit 28.2 s
+  pkgfn/pending seed 10 batch 13: nodes [3, 0, 3, 2, 2, 3, 3, 1, 1, 3, 3, 0] cost 2550, regret (rec) 0.0601, acq 35.6 s, fit 50.1 s
+wrote pkgfn/q12/pending_seed10.json in 939 s (peak RSS 2566 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family pkgfn --method pending --q 12 --nodes saas --seed 10 --no-wilson"
+	User time (seconds): 826.88
+	System time (seconds): 109.32
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:01.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2627844
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 87
+	Minor (reclaiming a frame) page faults: 41434074
+	Voluntary context switches: 6725
+	Involuntary context switches: 2613
+	Swaps: 0
+	File system inputs: 14768
+	File system outputs: 144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

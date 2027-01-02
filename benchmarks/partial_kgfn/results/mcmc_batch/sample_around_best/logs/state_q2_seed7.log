@@ -1,0 +1,5 @@
+seed 7 q 2: default qEI 7.258e-04 in 5.5 s
+seed 7 q 2: local qEI 8.090e-04 in 3.5 s
+seed 7 q 2: sab_s001 qEI 7.720e-04 in 4.0 s
+seed 7 q 2: sab_s025 qEI 7.352e-04 in 4.4 s
+wrote results/mcmc_batch/sample_around_best/state/q2_seed7.json (old pending qEI 5.857480e-05 here, 1.332570e-05 on ORC)

@@ -1,0 +1,48 @@
+  lpbf eifn/pending seed 4 batch 1: regret 0.0001 (rec 0.0037), acq 4.9 s, fit 69.8 s
+  lpbf eifn/pending seed 4 batch 2: regret 0.0001 (rec 0.0020), acq 8.2 s, fit 73.3 s
+  lpbf eifn/pending seed 4 batch 3: regret 0.0001 (rec 0.0010), acq 4.0 s, fit 70.2 s
+  lpbf eifn/pending seed 4 batch 4: regret 0.0001 (rec 0.0008), acq 9.2 s, fit 72.3 s
+  lpbf eifn/pending seed 4 batch 5: regret 0.0001 (rec 0.0001), acq 9.5 s, fit 72.2 s
+  lpbf eifn/pending seed 4 batch 6: regret 0.0001 (rec 0.0010), acq 6.1 s, fit 70.0 s
+  lpbf eifn/pending seed 4 batch 7: regret 0.0001 (rec 0.0003), acq 4.9 s, fit 68.3 s
+  lpbf eifn/pending seed 4 batch 8: regret 0.0001 (rec 0.0002), acq 7.0 s, fit 70.5 s
+  lpbf eifn/pending seed 4 batch 9: regret 0.0001 (rec 0.0002), acq 5.1 s, fit 73.1 s
+  lpbf eifn/pending seed 4 batch 10: regret 0.0001 (rec 0.0010), acq 12.1 s, fit 72.9 s
+  lpbf eifn/pending seed 4 batch 11: regret 0.0001 (rec 0.0002), acq 11.8 s, fit 74.2 s
+  lpbf eifn/pending seed 4 batch 12: regret 0.0001 (rec 0.0010), acq 12.7 s, fit 77.9 s
+  lpbf eifn/pending seed 4 batch 13: regret 0.0001 (rec 0.0012), acq 14.1 s, fit 77.2 s
+  lpbf eifn/pending seed 4 batch 14: regret 0.0001 (rec 0.0002), acq 17.8 s, fit 75.2 s
+  lpbf eifn/pending seed 4 batch 15: regret 0.0001 (rec 0.0008), acq 18.6 s, fit 72.2 s
+  lpbf eifn/pending seed 4 batch 16: regret 0.0001 (rec 0.0008), acq 12.7 s, fit 78.7 s
+  lpbf eifn/pending seed 4 batch 17: regret 0.0001 (rec 0.0008), acq 12.0 s, fit 76.2 s
+  lpbf eifn/pending seed 4 batch 18: regret 0.0001 (rec 0.0008), acq 18.5 s, fit 74.9 s
+  lpbf eifn/pending seed 4 batch 19: regret 0.0001 (rec 0.0008), acq 15.2 s, fit 77.5 s
+  lpbf eifn/pending seed 4 batch 20: regret 0.0001 (rec 0.0008), acq 26.3 s, fit 79.3 s
+  lpbf eifn/pending seed 4 batch 21: regret 0.0001 (rec 0.0018), acq 16.4 s, fit 78.1 s
+  lpbf eifn/pending seed 4 batch 22: regret 0.0001 (rec 0.0011), acq 21.5 s, fit 79.3 s
+  lpbf eifn/pending seed 4 batch 23: regret 0.0001 (rec 0.0008), acq 24.7 s, fit 78.5 s
+  lpbf eifn/pending seed 4 batch 24: regret 0.0001 (rec 0.0009), acq 28.4 s, fit 79.1 s
+wrote eifn/q1/pending_seed4.json in 2258 s (peak RSS 1620 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf_nowin --family eifn --method pending --q 1 --nodes saas --seed 4 --problem lpbf --n-init 16 --no-window --no-wilson"
+	User time (seconds): 2061.62
+	System time (seconds): 177.23
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 37:53.57
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1658784
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 91276754
+	Voluntary context switches: 7677
+	Involuntary context switches: 8942
+	Swaps: 0
+	File system inputs: 528
+	File system outputs: 224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

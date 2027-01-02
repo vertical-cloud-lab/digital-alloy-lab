@@ -1,0 +1,3 @@
+16340055 step3 eifn fantasy exact (condition_noiseless), local starts, q=2,4,8, seeds 0-47, commit d145a879
+16340056 step3 eifn pending, local starts (reproduction control), q=2,4,8, seeds 0-7, commit d145a879
+16340057 step3 eifn fantasy fitted noise, local starts (reproduction control), q=2,4,8, seeds 0-7, commit d145a879

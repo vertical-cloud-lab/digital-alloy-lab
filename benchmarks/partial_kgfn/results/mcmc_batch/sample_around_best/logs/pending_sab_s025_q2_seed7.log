@@ -1,0 +1,13 @@
+  eifn/pending seed 7 batch 1: regret 0.2005 (rec 0.1144), acq 2.9 s, fit 31.4 s
+  eifn/pending seed 7 batch 2: regret 0.0153 (rec 0.0153), acq 1.4 s, fit 41.0 s
+  eifn/pending seed 7 batch 3: regret 0.0124 (rec 0.0124), acq 2.4 s, fit 34.6 s
+  eifn/pending seed 7 batch 4: regret 0.0017 (rec 0.0017), acq 2.7 s, fit 33.6 s
+  eifn/pending seed 7 batch 5: regret 0.0017 (rec 0.0017), acq 3.7 s, fit 26.0 s
+  eifn/pending seed 7 batch 6: regret 0.0012 (rec 0.0012), acq 3.2 s, fit 31.9 s
+  eifn/pending seed 7 batch 7: regret 0.0012 (rec 0.0012), acq 4.4 s, fit 32.2 s
+  eifn/pending seed 7 batch 8: regret 0.0000 (rec 0.0000), acq 4.4 s, fit 28.6 s
+  eifn/pending seed 7 batch 9: regret 0.0000 (rec 0.0000), acq 5.2 s, fit 31.9 s
+  eifn/pending seed 7 batch 10: regret 0.0000 (rec 0.0000), acq 6.6 s, fit 33.8 s
+  eifn/pending seed 7 batch 11: regret 0.0000 (rec 0.0000), acq 7.5 s, fit 29.7 s
+  eifn/pending seed 7 batch 12: regret 0.0000 (rec 0.0000), acq 11.1 s, fit 30.2 s
+wrote eifn/q2/pending_sab_s025_seed7.json in 454 s (peak RSS 1639 MB)

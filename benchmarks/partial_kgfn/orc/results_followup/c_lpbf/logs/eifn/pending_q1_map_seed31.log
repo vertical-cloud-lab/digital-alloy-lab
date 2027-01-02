@@ -1,0 +1,48 @@
+  lpbf eifn/pending seed 31 batch 1: regret 0.0521 (rec 0.0106), acq 5.9 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 2: regret 0.0441 (rec 0.0106), acq 4.9 s, fit 0.7 s
+  lpbf eifn/pending seed 31 batch 3: regret 0.0441 (rec 0.0313), acq 7.7 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 4: regret 0.0441 (rec 0.0234), acq 4.6 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 5: regret 0.0441 (rec 0.0441), acq 4.4 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 6: regret 0.0441 (rec 0.0441), acq 4.7 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 7: regret 0.0422 (rec 0.0165), acq 4.7 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 8: regret 0.0422 (rec 0.0165), acq 4.6 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 9: regret 0.0188 (rec 0.0188), acq 6.5 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 10: regret 0.0188 (rec 0.0188), acq 5.7 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 11: regret 0.0188 (rec 0.0188), acq 8.3 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 12: regret 0.0188 (rec 0.0681), acq 6.3 s, fit 0.6 s
+  lpbf eifn/pending seed 31 batch 13: regret 0.0188 (rec 0.0313), acq 6.9 s, fit 0.6 s
+  lpbf eifn/pending seed 31 batch 14: regret 0.0188 (rec 0.0313), acq 4.8 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 15: regret 0.0188 (rec 0.0234), acq 8.1 s, fit 0.6 s
+  lpbf eifn/pending seed 31 batch 16: regret 0.0086 (rec 0.0086), acq 9.0 s, fit 0.8 s
+  lpbf eifn/pending seed 31 batch 17: regret 0.0086 (rec 0.0086), acq 12.6 s, fit 0.6 s
+  lpbf eifn/pending seed 31 batch 18: regret 0.0086 (rec 0.0086), acq 10.2 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 19: regret 0.0086 (rec 0.0086), acq 3.7 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 20: regret 0.0086 (rec 0.0086), acq 5.7 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 21: regret 0.0086 (rec 0.0086), acq 5.4 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 22: regret 0.0086 (rec 0.0086), acq 7.4 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 23: regret 0.0086 (rec 0.0086), acq 13.2 s, fit 0.5 s
+  lpbf eifn/pending seed 31 batch 24: regret 0.0086 (rec 0.0086), acq 3.8 s, fit 0.5 s
+wrote eifn/q1/pending_map_seed31.json in 191 s (peak RSS 924 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method pending --q 1 --nodes map --seed 31 --problem lpbf --n-init 16 --no-wilson"
+	User time (seconds): 181.32
+	System time (seconds): 5.34
+	Percent of CPU this job got: 83%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:43.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 946692
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1652070
+	Voluntary context switches: 6102
+	Involuntary context switches: 5805
+	Swaps: 0
+	File system inputs: 24
+	File system outputs: 176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

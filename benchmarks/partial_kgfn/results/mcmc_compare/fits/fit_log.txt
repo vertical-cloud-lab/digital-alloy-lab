@@ -1,0 +1,57 @@
+== 04:53:17 free -m before:
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1109       10533          51        4736       14874
+n_init=8 rep=0 node 0:  11.1 s, M=8, lengthscale median [0.5585433624160298, 2.763295526517304], spread (q90/q10) [2.2013717998641797, 9.513686827763355], peak RSS 480 MB
+n_init=8 rep=0 node 1:  10.7 s, M=8, lengthscale median [1.7639964302412465], spread (q90/q10) [1.3794649569392767], peak RSS 480 MB
+n_init=8 rep=0 node 2:   9.9 s, M=8, lengthscale median [0.9959837983771332, 2.1812364392634285], spread (q90/q10) [2.148278571033537, 4.218952485739862], peak RSS 480 MB
+n_init=8 rep=0 node 3:  10.0 s, M=8, lengthscale median [3.4300265934960112, 2.672230177777051], spread (q90/q10) [3.3810978358199177, 2.2269670736171343], peak RSS 480 MB
+wrote benchmarks/partial_kgfn/results/mcmc_compare/fits/fit_n8_rep0_M8.json
+n_init=8 rep=1 node 0:  16.6 s, M=8, lengthscale median [2.274275074547111, 3.4485065234678163], spread (q90/q10) [4.049377336479899, 4.565541162323382], peak RSS 480 MB
+n_init=8 rep=1 node 1:  11.6 s, M=8, lengthscale median [2.103089225740359], spread (q90/q10) [2.12113142085772], peak RSS 480 MB
+n_init=8 rep=1 node 2:  12.0 s, M=8, lengthscale median [1.0972705159453289, 1.2131061712430984], spread (q90/q10) [1.6954331166377907, 2.347831279121472], peak RSS 480 MB
+n_init=8 rep=1 node 3:  10.0 s, M=8, lengthscale median [7.396046327244299, 3.78725519404284], spread (q90/q10) [2.640801670440233, 2.3125172021272027], peak RSS 480 MB
+wrote benchmarks/partial_kgfn/results/mcmc_compare/fits/fit_n8_rep1_M8.json
+n_init=8 rep=2 node 0:  14.2 s, M=8, lengthscale median [0.7262284461999866, 5.501669450347233], spread (q90/q10) [5.977852572396837, 5.347271222724131], peak RSS 480 MB
+n_init=8 rep=2 node 1:  13.3 s, M=8, lengthscale median [1.0258846342664565], spread (q90/q10) [1.4887720559635367], peak RSS 480 MB
+n_init=8 rep=2 node 2:  18.7 s, M=8, lengthscale median [0.853230887988851, 1.0811429273154494], spread (q90/q10) [2.599415690257946, 1.8193405781982215], peak RSS 480 MB
+n_init=8 rep=2 node 3:  10.6 s, M=8, lengthscale median [3.376046694226333, 2.247535088468845], spread (q90/q10) [2.340033417251412, 3.0499031863176485], peak RSS 480 MB
+wrote benchmarks/partial_kgfn/results/mcmc_compare/fits/fit_n8_rep2_M8.json
+n_init=16 rep=0 node 0:  14.4 s, M=8, lengthscale median [0.7474451705839705, 0.5109185391254544], spread (q90/q10) [4.753166593342443, 19.276386306812906], peak RSS 480 MB
+n_init=16 rep=0 node 1:  12.5 s, M=8, lengthscale median [1.1538471608573462], spread (q90/q10) [1.828356878352608], peak RSS 480 MB
+n_init=16 rep=0 node 2:  12.5 s, M=8, lengthscale median [1.234018460851122, 1.1563167335647397], spread (q90/q10) [1.2787087283728877, 1.2110139118726206], peak RSS 480 MB
+n_init=16 rep=0 node 3:  10.2 s, M=8, lengthscale median [7.52861197302794, 5.066710981683378], spread (q90/q10) [2.627685120221131, 2.1732317118197804], peak RSS 480 MB
+wrote benchmarks/partial_kgfn/results/mcmc_compare/fits/fit_n16_rep0_M8.json
+n_init=16 rep=1 node 0:  10.7 s, M=8, lengthscale median [0.742885487799733, 2.1996960209731067], spread (q90/q10) [6.7951160019384655, 3.17557305175834], peak RSS 480 MB
+n_init=16 rep=1 node 1:  12.1 s, M=8, lengthscale median [1.0785804119547573], spread (q90/q10) [1.4452455030021714], peak RSS 480 MB
+n_init=16 rep=1 node 2:  13.5 s, M=8, lengthscale median [1.1864945455717375, 1.0373146952187882], spread (q90/q10) [1.5221606822812355, 1.787500530598233], peak RSS 480 MB
+n_init=16 rep=1 node 3:  10.2 s, M=8, lengthscale median [6.0992521746034285, 5.205482594450792], spread (q90/q10) [1.5082604969656979, 1.8496229491498206], peak RSS 480 MB
+wrote benchmarks/partial_kgfn/results/mcmc_compare/fits/fit_n16_rep1_M8.json
+n_init=16 rep=2 node 0:  12.8 s, M=8, lengthscale median [0.2935126392827237, 0.5542474866168169], spread (q90/q10) [2.149816619122942, 3.070332845510207], peak RSS 480 MB
+n_init=16 rep=2 node 1:  11.8 s, M=8, lengthscale median [1.3291701841081913], spread (q90/q10) [1.2961529035307977], peak RSS 480 MB
+n_init=16 rep=2 node 2:  13.7 s, M=8, lengthscale median [1.1940878346888524, 1.0230223428903469], spread (q90/q10) [1.4878332411957182, 1.8587777206939011], peak RSS 480 MB
+n_init=16 rep=2 node 3:  10.5 s, M=8, lengthscale median [6.960272836985433, 5.156397091631774], spread (q90/q10) [1.9713618907911978, 1.3448547360240528], peak RSS 480 MB
+wrote benchmarks/partial_kgfn/results/mcmc_compare/fits/fit_n16_rep2_M8.json
+	Command being timed: "/tmp/venv/bin/python -m benchmarks.partial_kgfn.mcmc_compare fit --n-init 8 16 --reps 3 --warmup 256 --samples 128 --thinning 16"
+	User time (seconds): 589.16
+	System time (seconds): 0.86
+	Percent of CPU this job got: 199%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:56.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 491260
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 97695
+	Voluntary context switches: 92
+	Involuntary context switches: 4561
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 04:58:13 exit 0

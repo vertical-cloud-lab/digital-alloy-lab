@@ -1,0 +1,31 @@
+  discrete seed 10 q 2: greedy/opt 1.0, same set True, 8128 subsets in 0.3 s
+  discrete seed 10 q 3: greedy/opt 1.0, same set True, 341376 subsets in 13.2 s
+  discrete seed 10 q 4: greedy/opt 1.0, same set True, 635376 subsets in 31.0 s
+wrote discrete_seed10.json in 53 s
+  continuous seed 10 q 2: R4 greedy/best 0.978, R16 greedy/best 1.000, R64 greedy/best 1.000
+  continuous seed 10 q 3: R4 greedy/best 0.999, R16 greedy/best 0.994, R64 greedy/best 1.000
+  continuous seed 10 q 4: R4 greedy/best 0.994, R16 greedy/best 0.993, R64 greedy/best 1.000
+wrote continuous_seed10.json in 489 s
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.wilson --out out/wilson --init out/step3 --seed 10"
+	User time (seconds): 1923.35
+	System time (seconds): 170.88
+	Percent of CPU this job got: 370%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:25.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3228080
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1665
+	Minor (reclaiming a frame) page faults: 69846921
+	Voluntary context switches: 27165
+	Involuntary context switches: 4719
+	Swaps: 0
+	File system inputs: 375576
+	File system outputs: 72
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

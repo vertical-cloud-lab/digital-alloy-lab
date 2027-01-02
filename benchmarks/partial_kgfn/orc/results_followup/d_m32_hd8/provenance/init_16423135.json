@@ -1,0 +1,156 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16423135",
+  "SLURM_JOB_NAME": "dal343-init",
+  "SLURM_JOB_PARTITION": "m12",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "alloc_cpus": "12",
+  "req_mem": "48G"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor (zen3 constraint)"
+ },
+ "utc_start": "2026-12-15T20:06:39Z",
+ "utc_end": "2026-12-15T20:09:04Z",
+ "commit": "c690d05fdd454a7111d229791008c39356c76af5",
+ "code_snapshot": "code/c690d05fdd45",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "for s in 0 1 2 3 4 5 6 7 8 9 10 11; do python -m benchmarks.partial_kgfn.orc.step3 init --out out/d_m32_hd8 --seeds $s --dummies 8 --warmup 256 --samples 256 --thinning 8 > out/d_m32_hd8/init/fit_seed$s.log 2>&1 & done; wait"
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "recorded_after_the_job": "from sacct; the job ran as an sbatch --wrap without its own record",
+ "outputs": [
+  {
+   "path": "out/d_m32_hd8/init/fit_seed0.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/d_m32_hd8/init/fit_seed1.log",
+   "bytes": 20,
+   "sha256": "806a22cd72537d27cbf99455aa5f37f08e31859ed2eb59083bba65b7f1807060"
+  },
+  {
+   "path": "out/d_m32_hd8/init/fit_seed10.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/d_m32_hd8/init/fit_seed11.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/d_m32_hd8/init/fit_seed2.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/d_m32_hd8/init/fit_seed3.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/d_m32_hd8/init/fit_seed4.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/d_m32_hd8/init/fit_seed5.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/d_m32_hd8/init/fit_seed6.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/d_m32_hd8/init/fit_seed7.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/d_m32_hd8/init/fit_seed8.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/d_m32_hd8/init/fit_seed9.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed0.json",
+   "bytes": 22409,
+   "sha256": "67884781ddc5153231aba84281d6dbe86d3d1cb6ce3cd1760a6edf8fb4552aa7"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed1.json",
+   "bytes": 22670,
+   "sha256": "e021924c7d215cc4bdc03d644e8fd67516e7066874b2a255c71c339d39b3a7fa"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed10.json",
+   "bytes": 22642,
+   "sha256": "c7a560428ba09ed3983614f8a8f30e623b3e1e1150d18797f41734544c7a0721"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed11.json",
+   "bytes": 22664,
+   "sha256": "c07c5453349e2a5d5ce6bbe72a3e4a96f035be0267be638aebc885f62316cad0"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed2.json",
+   "bytes": 22447,
+   "sha256": "9904a92a6eb9e6a4825592944859f04ed2b22e3d1aaf6bc187096b0703cb332c"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed3.json",
+   "bytes": 22694,
+   "sha256": "7861d2376645d57ee44903acf5e90287f3b60e624c24470cd450ea44592a12ed"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed4.json",
+   "bytes": 22584,
+   "sha256": "e3390b6372c21346aa0753fa8a084de8b310ae8d9414ccdf5f5cfd0b4c901cbf"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed5.json",
+   "bytes": 22581,
+   "sha256": "5301c902a6048c5275017d2d110d9a9d9620e309aeb998da09eda6b59634d7fa"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed6.json",
+   "bytes": 22602,
+   "sha256": "bdab48cd594bd45d897dc1c151244fb6ae940827f8c98982ce8e1e88440a944c"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed7.json",
+   "bytes": 22612,
+   "sha256": "0fc5d196bb09c42de8852b78fa9750b6d37ebd846a27b50c3aaf9cad0e9d119e"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed8.json",
+   "bytes": 22428,
+   "sha256": "5e2521d56f22dab5ae1e88a7215a4695aa4ebd5e2936ff59c2237927d1756619"
+  },
+  {
+   "path": "out/d_m32_hd8/init/seed9.json",
+   "bytes": 22551,
+   "sha256": "5cde006df2d315bcf32ed077443c6fb60e2ccbdef3253bff6795c7dab3351ac9"
+  }
+ ]
+}

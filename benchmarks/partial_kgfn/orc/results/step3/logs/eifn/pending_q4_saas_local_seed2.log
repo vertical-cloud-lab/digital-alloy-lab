@@ -1,0 +1,40 @@
+  eifn/pending seed 2 batch 1: regret 0.0753 (rec 0.0753), acq 11.5 s, fit 33.0 s
+  eifn/pending seed 2 batch 2: regret 0.0065 (rec 0.0065), acq 7.4 s, fit 39.0 s
+~/dal_hpc/runs/343-48943363625/code/d45e5cea9ad1/benchmarks/partial_kgfn/orc/grad_check.py:91: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=prob.bounds[0], upper_bounds=prob.bounds[1],
+  eifn/pending seed 2 batch 3: regret 0.0065 (rec 0.0065), acq 10.2 s, fit 46.2 s
+~/dal_hpc/runs/343-48943363625/code/d45e5cea9ad1/benchmarks/partial_kgfn/orc/grad_check.py:91: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=prob.bounds[0], upper_bounds=prob.bounds[1],
+~/dal_hpc/runs/343-48943363625/code/d45e5cea9ad1/benchmarks/partial_kgfn/orc/grad_check.py:91: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=prob.bounds[0], upper_bounds=prob.bounds[1],
+  eifn/pending seed 2 batch 4: regret 0.0002 (rec 0.0002), acq 17.0 s, fit 45.5 s
+~/dal_hpc/runs/343-48943363625/code/d45e5cea9ad1/benchmarks/partial_kgfn/orc/grad_check.py:91: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=prob.bounds[0], upper_bounds=prob.bounds[1],
+  eifn/pending seed 2 batch 5: regret 0.0000 (rec 0.0000), acq 28.6 s, fit 48.6 s
+~/dal_hpc/runs/343-48943363625/code/d45e5cea9ad1/benchmarks/partial_kgfn/orc/grad_check.py:91: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=prob.bounds[0], upper_bounds=prob.bounds[1],
+  eifn/pending seed 2 batch 6: regret 0.0000 (rec 0.0000), acq 26.6 s, fit 43.7 s
+wrote eifn/q4/pending_local_seed2.json in 375 s (peak RSS 1550 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 4 --nodes saas --seed 2 --tag _local --local-starts --no-wilson"
+	User time (seconds): 342.69
+	System time (seconds): 31.96
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:33.66
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1586748
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 14373780
+	Voluntary context switches: 5914
+	Involuntary context switches: 2712
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 64
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

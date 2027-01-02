@@ -1,0 +1,8 @@
+  eifn/fantasy seed 5 batch 1: regret 0.2967 (rec 0.2438), acq 6.7 s, fit 32.9 s
+  eifn/fantasy seed 5 batch 2: regret 0.1741 (rec 0.1766), acq 10.2 s, fit 34.7 s
+  eifn/fantasy seed 5 batch 3: regret 0.0569 (rec 0.0569), acq 15.2 s, fit 34.2 s
+  eifn/fantasy seed 5 batch 4: regret 0.0049 (rec 0.0049), acq 22.1 s, fit 35.8 s
+  eifn/fantasy seed 5 batch 5: regret 0.0002 (rec 0.0002), acq 40.9 s, fit 36.5 s
+  eifn/fantasy seed 5 batch 6: regret 0.0000 (rec 0.0000), acq 58.6 s, fit 37.0 s
+wrote eifn/q4/fantasy_local_seed5.json in 373 s (peak RSS 8662 MB)
+375.93 s wall, 8869628 KB peak RSS

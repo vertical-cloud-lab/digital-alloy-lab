@@ -1,0 +1,26 @@
+skip q1/pending_map_seed5.json (done)
+skip q1/pending_point_seed5.json (done)
+wrote pkgfn_rec/q1/pending_seed5.json: regret 2.15e-04 (grid 0.1119), grid matches the run at 7 of 7 checkpoints, 342 s
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.pkgfn_rec --root out/step3_hd8 --seed 5 --workers 8"
+	User time (seconds): 343.05
+	System time (seconds): 13.67
+	Percent of CPU this job got: 92%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:26.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 770440
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5952919
+	Voluntary context switches: 35268
+	Involuntary context switches: 569
+	Swaps: 0
+	File system inputs: 168
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

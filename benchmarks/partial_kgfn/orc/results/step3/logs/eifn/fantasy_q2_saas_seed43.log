@@ -1,0 +1,36 @@
+  eifn/fantasy seed 43 batch 1: regret 0.4215 (rec 0.3991), acq 4.9 s, fit 31.3 s
+  eifn/fantasy seed 43 batch 2: regret 0.4215 (rec 0.3991), acq 3.8 s, fit 35.4 s
+  eifn/fantasy seed 43 batch 3: regret 0.2544 (rec 0.1144), acq 6.1 s, fit 35.5 s
+  eifn/fantasy seed 43 batch 4: regret 0.0366 (rec 0.0366), acq 9.1 s, fit 35.8 s
+  eifn/fantasy seed 43 batch 5: regret 0.0366 (rec 0.0366), acq 5.5 s, fit 37.0 s
+  eifn/fantasy seed 43 batch 6: regret 0.0082 (rec 0.0082), acq 16.9 s, fit 34.5 s
+  eifn/fantasy seed 43 batch 7: regret 0.0011 (rec 0.0011), acq 15.6 s, fit 39.7 s
+  eifn/fantasy seed 43 batch 8: regret 0.0011 (rec 0.0011), acq 22.6 s, fit 38.6 s
+  eifn/fantasy seed 43 batch 9: regret 0.0004 (rec 0.0004), acq 16.4 s, fit 38.2 s
+  eifn/fantasy seed 43 batch 10: regret 0.0001 (rec 0.0001), acq 28.8 s, fit 34.9 s
+  eifn/fantasy seed 43 batch 11: regret 0.0001 (rec 0.0001), acq 31.1 s, fit 35.5 s
+  eifn/fantasy seed 43 batch 12: regret 0.0001 (rec 0.0001), acq 18.4 s, fit 34.2 s
+wrote eifn/q2/fantasy_seed43.json in 662 s (peak RSS 4809 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method fantasy --q 2 --nodes saas --seed 43"
+	User time (seconds): 550.08
+	System time (seconds): 108.21
+	Percent of CPU this job got: 93%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:47.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4924696
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 53044259
+	Voluntary context switches: 6146
+	Involuntary context switches: 3287
+	Swaps: 0
+	File system inputs: 760
+	File system outputs: 112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,9 @@
+seed 0 fitted_noise: (joint - fantasy - EI(x_p)) / EI(x_p) at x_p -0.1175, within 0.02 -0.1154, Sobol x -0.0006
+seed 0 noiseless: (joint - fantasy - EI(x_p)) / EI(x_p) at x_p -0.0004, within 0.02 -0.0002, Sobol x -0.0000
+seed 1 fitted_noise: (joint - fantasy - EI(x_p)) / EI(x_p) at x_p -0.0659, within 0.02 -0.0637, Sobol x -0.0002
+seed 1 noiseless: (joint - fantasy - EI(x_p)) / EI(x_p) at x_p -0.0003, within 0.02 -0.0001, Sobol x -0.0000
+seed 2 fitted_noise: (joint - fantasy - EI(x_p)) / EI(x_p) at x_p -0.1384, within 0.02 -0.1360, Sobol x -0.0023
+seed 2 noiseless: (joint - fantasy - EI(x_p)) / EI(x_p) at x_p -0.0005, within 0.02 -0.0003, Sobol x -0.0003
+seed 3 fitted_noise: (joint - fantasy - EI(x_p)) / EI(x_p) at x_p -0.0942, within 0.02 -0.0899, Sobol x +0.0001
+seed 3 noiseless: (joint - fantasy - EI(x_p)) / EI(x_p) at x_p -0.0008, within 0.02 -0.0003, Sobol x +0.0002
+633.97 s wall, 4705120 KB peak RSS

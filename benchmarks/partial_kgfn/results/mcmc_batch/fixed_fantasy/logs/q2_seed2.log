@@ -1,0 +1,14 @@
+  eifn/fantasy seed 2 batch 1: regret 0.0753 (rec 0.0753), acq 2.6 s, fit 30.6 s
+  eifn/fantasy seed 2 batch 2: regret 0.0371 (rec 0.0371), acq 3.2 s, fit 32.5 s
+  eifn/fantasy seed 2 batch 3: regret 0.0371 (rec 0.0371), acq 3.6 s, fit 33.5 s
+  eifn/fantasy seed 2 batch 4: regret 0.0266 (rec 0.0266), acq 4.3 s, fit 35.2 s
+  eifn/fantasy seed 2 batch 5: regret 0.0122 (rec 0.0122), acq 5.3 s, fit 36.4 s
+  eifn/fantasy seed 2 batch 6: regret 0.0122 (rec 0.0122), acq 5.9 s, fit 32.9 s
+  eifn/fantasy seed 2 batch 7: regret 0.0025 (rec 0.0025), acq 6.3 s, fit 34.2 s
+  eifn/fantasy seed 2 batch 8: regret 0.0025 (rec 0.0025), acq 8.7 s, fit 37.4 s
+  eifn/fantasy seed 2 batch 9: regret 0.0025 (rec 0.0025), acq 8.3 s, fit 37.3 s
+  eifn/fantasy seed 2 batch 10: regret 0.0001 (rec 0.0001), acq 10.7 s, fit 38.0 s
+  eifn/fantasy seed 2 batch 11: regret 0.0001 (rec 0.0001), acq 20.0 s, fit 36.9 s
+  eifn/fantasy seed 2 batch 12: regret 0.0001 (rec 0.0001), acq 12.4 s, fit 36.7 s
+wrote eifn/q2/fantasy_local_seed2.json in 529 s (peak RSS 7553 MB)
+531.12 s wall, 7734276 KB peak RSS

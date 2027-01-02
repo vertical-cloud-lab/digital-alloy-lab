@@ -1,0 +1,25 @@
+  eifn/fantasy seed 5 batch 1: regret 0.1742 (rec 0.1742), acq 458.8 s, fit 45.3 s
+wrote eifn/q24/fantasy_seed5.json in 545 s (peak RSS 4832 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method fantasy --q 24 --nodes saas --seed 5 --no-wilson"
+	User time (seconds): 332.95
+	System time (seconds): 211.76
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:29.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4948052
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 54303695
+	Voluntary context switches: 5875
+	Involuntary context switches: 4376
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

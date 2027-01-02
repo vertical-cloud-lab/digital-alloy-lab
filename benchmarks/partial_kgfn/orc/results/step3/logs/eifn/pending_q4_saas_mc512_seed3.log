@@ -1,0 +1,30 @@
+  eifn/pending seed 3 batch 1: regret 0.0057 (rec 0.0057), acq 138.2 s, fit 47.8 s
+  eifn/pending seed 3 batch 2: regret 0.0057 (rec 0.0057), acq 155.9 s, fit 47.6 s
+  eifn/pending seed 3 batch 3: regret 0.0013 (rec 0.0013), acq 201.2 s, fit 47.9 s
+  eifn/pending seed 3 batch 4: regret 0.0013 (rec 0.0013), acq 371.3 s, fit 52.0 s
+  eifn/pending seed 3 batch 5: regret 0.0000 (rec 0.0000), acq 354.0 s, fit 47.2 s
+  eifn/pending seed 3 batch 6: regret 0.0000 (rec 0.0000), acq 218.8 s, fit 39.0 s
+wrote eifn/q4/pending_mc512_seed3.json in 1738 s (peak RSS 5411 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 4 --nodes saas --seed 3 --tag _mc512 --n-mc 512 --no-wilson"
+	User time (seconds): 1436.97
+	System time (seconds): 293.93
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 29:18.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5540848
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 107304472
+	Voluntary context switches: 6095
+	Involuntary context switches: 2309
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 64
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

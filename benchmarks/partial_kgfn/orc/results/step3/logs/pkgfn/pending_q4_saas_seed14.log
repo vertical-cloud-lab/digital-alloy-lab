@@ -1,0 +1,57 @@
+  pkgfn/pending seed 14 batch 1: nodes [0, 0, 0, 0] cost 580, regret (rec) 0.4727, acq 10.8 s, fit 9.9 s
+  pkgfn/pending seed 14 batch 2: nodes [0, 0, 2, 2] cost 610, regret (rec) 0.2838, acq 7.6 s, fit 22.4 s
+  pkgfn/pending seed 14 batch 3: nodes [2, 0, 0, 0] cost 635, regret (rec) 0.0601, acq 7.5 s, fit 16.8 s
+  pkgfn/pending seed 14 batch 4: nodes [3, 2, 0, 0] cost 700, regret (rec) 0.1144, acq 6.9 s, fit 24.6 s
+  pkgfn/pending seed 14 batch 5: nodes [0, 3, 2, 0] cost 765, regret (rec) 0.1144, acq 6.2 s, fit 24.5 s
+  pkgfn/pending seed 14 batch 6: nodes [2, 2, 2, 0] cost 800, regret (rec) 0.1144, acq 6.1 s, fit 18.5 s
+  pkgfn/pending seed 14 batch 7: nodes [0, 0, 0, 1] cost 825, regret (rec) 0.1144, acq 7.0 s, fit 18.6 s
+  pkgfn/pending seed 14 batch 8: nodes [3, 0, 0, 1] cost 890, regret (rec) 0.0601, acq 11.7 s, fit 26.4 s
+  pkgfn/pending seed 14 batch 9: nodes [0, 2, 2, 0] cost 920, regret (rec) 0.0601, acq 7.5 s, fit 22.6 s
+  pkgfn/pending seed 14 batch 10: nodes [0, 2, 2, 2] cost 955, regret (rec) 0.0601, acq 9.9 s, fit 23.1 s
+  pkgfn/pending seed 14 batch 11: nodes [0, 0, 0, 0] cost 975, regret (rec) 0.0601, acq 8.9 s, fit 12.0 s
+  pkgfn/pending seed 14 batch 12: nodes [2, 0, 0, 2] cost 1005, regret (rec) 0.0601, acq 10.7 s, fit 24.1 s
+  pkgfn/pending seed 14 batch 13: nodes [1, 3, 0, 1] cost 1075, regret (rec) 0.0601, acq 14.5 s, fit 28.9 s
+  pkgfn/pending seed 14 batch 14: nodes [0, 0, 2, 3] cost 1140, regret (rec) 0.0601, acq 10.5 s, fit 35.4 s
+  pkgfn/pending seed 14 batch 15: nodes [0, 0, 0, 0] cost 1160, regret (rec) 0.0601, acq 11.5 s, fit 14.7 s
+  pkgfn/pending seed 14 batch 16: nodes [0, 0, 0, 2] cost 1185, regret (rec) 0.0601, acq 13.0 s, fit 25.2 s
+  pkgfn/pending seed 14 batch 17: nodes [0, 0, 3, 3] cost 1285, regret (rec) 0.0601, acq 13.7 s, fit 22.7 s
+  pkgfn/pending seed 14 batch 18: nodes [0, 2, 2, 1] cost 1320, regret (rec) 0.0601, acq 10.2 s, fit 38.1 s
+  pkgfn/pending seed 14 batch 19: nodes [0, 2, 2, 0] cost 1350, regret (rec) 0.0601, acq 12.5 s, fit 27.4 s
+  pkgfn/pending seed 14 batch 20: nodes [3, 0, 1, 0] cost 1415, regret (rec) 0.0601, acq 14.1 s, fit 33.2 s
+  pkgfn/pending seed 14 batch 21: nodes [0, 0, 0, 0] cost 1435, regret (rec) 0.0601, acq 10.7 s, fit 15.2 s
+  pkgfn/pending seed 14 batch 22: nodes [0, 0, 2, 0] cost 1460, regret (rec) 0.0601, acq 11.4 s, fit 27.9 s
+  pkgfn/pending seed 14 batch 23: nodes [0, 0, 2, 2] cost 1490, regret (rec) 0.0601, acq 16.0 s, fit 30.7 s
+  pkgfn/pending seed 14 batch 24: nodes [3, 0, 0, 0] cost 1550, regret (rec) 0.0601, acq 9.0 s, fit 21.1 s
+  pkgfn/pending seed 14 batch 25: nodes [2, 0, 3, 3] cost 1655, regret (rec) 0.0601, acq 12.1 s, fit 35.6 s
+  pkgfn/pending seed 14 batch 26: nodes [0, 2, 2, 0] cost 1685, regret (rec) 0.0601, acq 10.4 s, fit 29.2 s
+  pkgfn/pending seed 14 batch 27: nodes [2, 3, 0, 2] cost 1755, regret (rec) 0.0601, acq 10.5 s, fit 35.9 s
+  pkgfn/pending seed 14 batch 28: nodes [0, 3, 3, 2] cost 1860, regret (rec) 0.0601, acq 10.5 s, fit 38.1 s
+  pkgfn/pending seed 14 batch 29: nodes [0, 0, 1, 1] cost 1890, regret (rec) 0.0601, acq 13.1 s, fit 25.4 s
+  pkgfn/pending seed 14 batch 30: nodes [3, 2, 0, 0] cost 1955, regret (rec) 0.0601, acq 9.9 s, fit 39.5 s
+  pkgfn/pending seed 14 batch 31: nodes [2, 3, 3, 3] cost 2100, regret (rec) 0.0601, acq 13.2 s, fit 20.8 s
+  pkgfn/pending seed 14 batch 32: nodes [0, 0, 0, 2] cost 2125, regret (rec) 0.0601, acq 12.2 s, fit 30.3 s
+  pkgfn/pending seed 14 batch 33: nodes [2, 3, 3, 3] cost 2270, regret (rec) 0.0601, acq 12.9 s, fit 19.3 s
+wrote pkgfn/q4/pending_seed14.json in 1274 s (peak RSS 1867 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family pkgfn --method pending --q 4 --nodes saas --seed 14"
+	User time (seconds): 1137.08
+	System time (seconds): 128.79
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 21:58.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1911512
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 83
+	Minor (reclaiming a frame) page faults: 50552621
+	Voluntary context switches: 6357
+	Involuntary context switches: 2107
+	Swaps: 0
+	File system inputs: 9168
+	File system outputs: 280
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

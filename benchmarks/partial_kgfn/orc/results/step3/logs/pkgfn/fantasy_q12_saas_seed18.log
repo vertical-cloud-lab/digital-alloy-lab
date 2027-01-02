@@ -1,0 +1,36 @@
+  pkgfn/fantasy seed 18 batch 1: nodes [0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 2, 0] cost 635, regret (rec) 0.1144, acq 67.1 s, fit 16.0 s
+  pkgfn/fantasy seed 18 batch 2: nodes [0, 0, 0, 0, 2, 0, 1, 0, 2, 1, 3, 1] cost 760, regret (rec) 0.1144, acq 77.7 s, fit 38.3 s
+  pkgfn/fantasy seed 18 batch 3: nodes [2, 0, 2, 0, 2, 0, 0, 3, 3, 2, 2, 3] cost 965, regret (rec) 0.1144, acq 82.9 s, fit 26.4 s
+  pkgfn/fantasy seed 18 batch 4: nodes [0, 0, 0, 2, 2, 0, 0, 2, 0, 1, 2, 0] cost 1050, regret (rec) 0.0601, acq 95.7 s, fit 30.0 s
+  pkgfn/fantasy seed 18 batch 5: nodes [0, 0, 2, 1, 2, 2, 3, 0, 1, 2, 0, 3] cost 1220, regret (rec) 0.0601, acq 99.6 s, fit 39.0 s
+  pkgfn/fantasy seed 18 batch 6: nodes [0, 3, 3, 2, 2, 3, 3, 2, 0, 3, 0, 3] cost 1535, regret (rec) 0.0601, acq 111.7 s, fit 32.1 s
+  pkgfn/fantasy seed 18 batch 7: nodes [0, 2, 1, 0, 2, 0, 0, 2, 2, 2, 0, 3] cost 1665, regret (rec) 0.0601, acq 79.7 s, fit 40.5 s
+  pkgfn/fantasy seed 18 batch 8: nodes [0, 2, 0, 2, 1, 0, 2, 2, 2, 0, 0, 1] cost 1760, regret (rec) 0.0601, acq 106.4 s, fit 32.8 s
+  pkgfn/fantasy seed 18 batch 9: nodes [0, 0, 0, 0, 0, 0, 1, 3, 3, 3, 2, 1] cost 1955, regret (rec) 0.0601, acq 100.3 s, fit 42.9 s
+  pkgfn/fantasy seed 18 batch 10: nodes [0, 0, 0, 2, 0, 2, 2, 0, 2, 2, 0, 0] cost 2040, regret (rec) 0.0601, acq 104.4 s, fit 27.1 s
+  pkgfn/fantasy seed 18 batch 11: nodes [2, 0, 1, 0, 0, 2, 2, 3, 1, 0, 1, 3] cost 2210, regret (rec) 0.0601, acq 74.6 s, fit 45.2 s
+  pkgfn/fantasy seed 18 batch 12: nodes [0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 1, 3] cost 2325, regret (rec) 0.0601, acq 78.5 s, fit 45.6 s
+wrote pkgfn/q12/fantasy_seed18.json in 1518 s (peak RSS 3814 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family pkgfn --method fantasy --q 12 --nodes saas --seed 18 --no-wilson"
+	User time (seconds): 980.08
+	System time (seconds): 529.78
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 25:33.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3905864
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 262694240
+	Voluntary context switches: 8387
+	Involuntary context switches: 2063
+	Swaps: 0
+	File system inputs: 360
+	File system outputs: 136
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

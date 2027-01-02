@@ -1,0 +1,36 @@
+  lpbf eifn/fantasy seed 28 batch 1: regret 0.0519 (rec 0.0519), acq 194.2 s, fit 123.2 s
+  lpbf eifn/fantasy seed 28 batch 2: regret 0.0513 (rec 0.0106), acq 350.3 s, fit 100.4 s
+  lpbf eifn/fantasy seed 28 batch 3: regret 0.0081 (rec 0.0081), acq 381.3 s, fit 111.2 s
+  lpbf eifn/fantasy seed 28 batch 4: regret 0.0081 (rec 0.0229), acq 449.6 s, fit 116.0 s
+  lpbf eifn/fantasy seed 28 batch 5: regret 0.0081 (rec 0.0137), acq 523.9 s, fit 112.2 s
+  lpbf eifn/fantasy seed 28 batch 6: regret 0.0047 (rec 0.0063), acq 710.5 s, fit 97.0 s
+  lpbf eifn/fantasy seed 28 batch 7: regret 0.0047 (rec 0.0063), acq 482.6 s, fit 100.6 s
+  lpbf eifn/fantasy seed 28 batch 8: regret 0.0047 (rec 0.0155), acq 493.6 s, fit 91.1 s
+  lpbf eifn/fantasy seed 28 batch 9: regret 0.0047 (rec 0.0155), acq 566.7 s, fit 84.1 s
+  lpbf eifn/fantasy seed 28 batch 10: regret 0.0047 (rec 0.0080), acq 564.7 s, fit 87.4 s
+  lpbf eifn/fantasy seed 28 batch 11: regret 0.0047 (rec 0.0080), acq 651.5 s, fit 85.8 s
+  lpbf eifn/fantasy seed 28 batch 12: regret 0.0047 (rec 0.0193), acq 635.0 s, fit 90.2 s
+wrote eifn/q2/fantasy_local_seed28.json in 7325 s (peak RSS 13323 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method fantasy --q 2 --nodes saas --seed 28 --tag _local --problem lpbf --n-init 16 --local-starts --no-wilson --fantasy-noise fitted"
+	User time (seconds): 5387.83
+	System time (seconds): 1875.50
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:02:29
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13642320
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 604401506
+	Voluntary context switches: 7004
+	Involuntary context switches: 21264
+	Swaps: 0
+	File system inputs: 24
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

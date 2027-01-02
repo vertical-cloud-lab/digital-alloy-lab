@@ -1,0 +1,65 @@
+  pkgfn/fantasy seed 24 batch 1: nodes [2, 0, 2, 0] cost 590, regret (rec) 0.2406, acq 27.1 s, fit 16.1 s
+  pkgfn/fantasy seed 24 batch 2: nodes [2, 0, 2, 2] cost 625, regret (rec) 0.1144, acq 25.2 s, fit 16.7 s
+  pkgfn/fantasy seed 24 batch 3: nodes [0, 0, 0, 0] cost 645, regret (rec) 0.1144, acq 23.1 s, fit 10.6 s
+  pkgfn/fantasy seed 24 batch 4: nodes [0, 2, 0, 2] cost 675, regret (rec) 0.0601, acq 26.8 s, fit 19.2 s
+  pkgfn/fantasy seed 24 batch 5: nodes [0, 0, 0, 0] cost 695, regret (rec) 0.1144, acq 29.7 s, fit 9.5 s
+  pkgfn/fantasy seed 24 batch 6: nodes [0, 0, 3, 0] cost 755, regret (rec) 0.0601, acq 28.7 s, fit 16.4 s
+  pkgfn/fantasy seed 24 batch 7: nodes [0, 0, 1, 1] cost 785, regret (rec) 0.0601, acq 32.4 s, fit 18.8 s
+  pkgfn/fantasy seed 24 batch 8: nodes [0, 2, 0, 1] cost 815, regret (rec) 0.0601, acq 36.2 s, fit 31.5 s
+  pkgfn/fantasy seed 24 batch 9: nodes [3, 3, 1, 0] cost 920, regret (rec) 0.0601, acq 24.1 s, fit 28.1 s
+  pkgfn/fantasy seed 24 batch 10: nodes [0, 0, 0, 0] cost 940, regret (rec) 0.0601, acq 32.1 s, fit 11.2 s
+  pkgfn/fantasy seed 24 batch 11: nodes [0, 1, 0, 3] cost 1005, regret (rec) 0.0601, acq 28.0 s, fit 29.1 s
+  pkgfn/fantasy seed 24 batch 12: nodes [2, 3, 2, 2] cost 1080, regret (rec) 0.0601, acq 22.9 s, fit 19.0 s
+  pkgfn/fantasy seed 24 batch 13: nodes [0, 2, 2, 0] cost 1110, regret (rec) 0.0601, acq 33.8 s, fit 24.7 s
+  pkgfn/fantasy seed 24 batch 14: nodes [0, 1, 0, 0] cost 1135, regret (rec) 0.0601, acq 32.2 s, fit 24.2 s
+  pkgfn/fantasy seed 24 batch 15: nodes [0, 1, 0, 0] cost 1160, regret (rec) 0.0601, acq 31.1 s, fit 25.4 s
+  pkgfn/fantasy seed 24 batch 16: nodes [2, 0, 0, 0] cost 1185, regret (rec) 0.0601, acq 34.4 s, fit 27.1 s
+  pkgfn/fantasy seed 24 batch 17: nodes [0, 0, 0, 2] cost 1210, regret (rec) 0.0601, acq 35.4 s, fit 27.7 s
+  pkgfn/fantasy seed 24 batch 18: nodes [0, 3, 0, 3] cost 1310, regret (rec) 0.0601, acq 36.4 s, fit 21.4 s
+  pkgfn/fantasy seed 24 batch 19: nodes [0, 0, 2, 0] cost 1335, regret (rec) 0.0601, acq 40.5 s, fit 23.6 s
+  pkgfn/fantasy seed 24 batch 20: nodes [0, 1, 0, 2] cost 1365, regret (rec) 0.0601, acq 43.0 s, fit 38.0 s
+  pkgfn/fantasy seed 24 batch 21: nodes [2, 3, 2, 0] cost 1435, regret (rec) 0.0601, acq 30.0 s, fit 38.0 s
+  pkgfn/fantasy seed 24 batch 22: nodes [0, 0, 0, 1] cost 1460, regret (rec) 0.0601, acq 43.1 s, fit 26.8 s
+  pkgfn/fantasy seed 24 batch 23: nodes [0, 0, 0, 0] cost 1480, regret (rec) 0.0601, acq 41.1 s, fit 16.6 s
+  pkgfn/fantasy seed 24 batch 24: nodes [1, 2, 3, 3] cost 1590, regret (rec) 0.0601, acq 30.3 s, fit 30.1 s
+  pkgfn/fantasy seed 24 batch 25: nodes [0, 0, 1, 2] cost 1620, regret (rec) 0.0601, acq 37.9 s, fit 39.8 s
+  pkgfn/fantasy seed 24 batch 26: nodes [0, 2, 2, 2] cost 1655, regret (rec) 0.0601, acq 38.9 s, fit 26.1 s
+  pkgfn/fantasy seed 24 batch 27: nodes [0, 0, 3, 0] cost 1715, regret (rec) 0.0601, acq 38.8 s, fit 22.7 s
+  pkgfn/fantasy seed 24 batch 28: nodes [0, 0, 0, 0] cost 1735, regret (rec) 0.0601, acq 41.9 s, fit 16.9 s
+  pkgfn/fantasy seed 24 batch 29: nodes [0, 0, 2, 3] cost 1800, regret (rec) 0.0601, acq 46.8 s, fit 36.8 s
+  pkgfn/fantasy seed 24 batch 30: nodes [0, 1, 0, 0] cost 1825, regret (rec) 0.0601, acq 49.9 s, fit 25.9 s
+  pkgfn/fantasy seed 24 batch 31: nodes [0, 2, 2, 0] cost 1855, regret (rec) 0.0601, acq 55.7 s, fit 27.9 s
+  pkgfn/fantasy seed 24 batch 32: nodes [0, 0, 0, 0] cost 1875, regret (rec) 0.0601, acq 51.4 s, fit 17.5 s
+  pkgfn/fantasy seed 24 batch 33: nodes [0, 1, 3, 0] cost 1940, regret (rec) 0.0601, acq 54.3 s, fit 35.5 s
+  pkgfn/fantasy seed 24 batch 34: nodes [2, 2, 0, 3] cost 2010, regret (rec) 0.0601, acq 37.1 s, fit 38.2 s
+  pkgfn/fantasy seed 24 batch 35: nodes [0, 0, 2, 0] cost 2035, regret (rec) 0.0601, acq 57.1 s, fit 31.9 s
+  pkgfn/fantasy seed 24 batch 36: nodes [0, 0, 0, 0] cost 2055, regret (rec) 0.0601, acq 50.8 s, fit 17.6 s
+  pkgfn/fantasy seed 24 batch 37: nodes [2, 0, 0, 2] cost 2085, regret (rec) 0.0601, acq 48.2 s, fit 29.9 s
+  pkgfn/fantasy seed 24 batch 38: nodes [2, 2, 2, 2] cost 2125, regret (rec) 0.0601, acq 35.2 s, fit 12.0 s
+  pkgfn/fantasy seed 24 batch 39: nodes [0, 0, 2, 0] cost 2150, regret (rec) 0.0601, acq 58.8 s, fit 28.1 s
+  pkgfn/fantasy seed 24 batch 40: nodes [0, 3, 0, 0] cost 2210, regret (rec) 0.0601, acq 55.6 s, fit 24.4 s
+  pkgfn/fantasy seed 24 batch 41: nodes [2, 0, 2, 2] cost 2245, regret (rec) 0.0601, acq 57.0 s, fit 30.0 s
+wrote pkgfn/q4/fantasy_seed24.json in 2688 s (peak RSS 7346 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family pkgfn --method fantasy --q 4 --nodes saas --seed 24"
+	User time (seconds): 1798.99
+	System time (seconds): 871.75
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 45:06.36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7522704
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 405918891
+	Voluntary context switches: 8215
+	Involuntary context switches: 4349
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 392
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

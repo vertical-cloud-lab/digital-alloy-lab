@@ -1,0 +1,25 @@
+  eifn/fantasy seed 3 batch 1: regret 0.0027 (rec 0.0027), acq 603.4 s, fit 38.1 s
+wrote eifn/q24/fantasy_local_seed3.json in 647 s (peak RSS 19240 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/b_qlarge --family eifn --method fantasy --q 24 --nodes saas --seed 3 --tag _local --local-starts --no-wilson"
+	User time (seconds): 291.20
+	System time (seconds): 354.27
+	Percent of CPU this job got: 92%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:34.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 19702208
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 770
+	Minor (reclaiming a frame) page faults: 148802374
+	Voluntary context switches: 7206
+	Involuntary context switches: 1493
+	Swaps: 0
+	File system inputs: 46552
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

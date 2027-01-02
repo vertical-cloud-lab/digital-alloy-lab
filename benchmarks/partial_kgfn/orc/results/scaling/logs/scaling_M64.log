@@ -1,0 +1,25 @@
+{"mode": "aligned", "K": 2, "M": 64, "b": 32, "n_mc": 128, "configs": 64, "seconds": 2.2891868260048795, "peak_rss_increase_mb": 1571.6953125, "threads": 1, "cell_wall_seconds": 29.824591883982066}
+{"mode": "per_sample", "K": 2, "M": 64, "b": 32, "n_mc": 128, "configs": 128, "seconds": 0.024235240009147674, "peak_rss_increase_mb": 70.30078125, "threads": 1, "cell_wall_seconds": 11.91592506901361}
+{"mode": "moment", "K": 2, "M": 64, "b": 32, "n_mc": 128, "configs": 1, "seconds": 1.8461087710165884, "peak_rss_increase_mb": 1389.8359375, "threads": 1, "cell_wall_seconds": 21.483606886002235}
+{"mode": "point", "K": 2, "M": 64, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.017195377993630245, "peak_rss_increase_mb": 28.76953125, "threads": 1, "cell_wall_seconds": 14.967401121975854}
+{"mode": "outer", "K": 2, "M": 64, "b": 32, "n_mc": 128, "configs": 4096, "seconds": 225.72874683400732, "peak_rss_increase_mb": 92130.54296875, "threads": 1, "cell_wall_seconds": 934.5171531320084}
+{"mode": "aligned", "K": 3, "M": 64, "b": 32, "n_mc": 128, "configs": 64, "seconds": 5.616026813979261, "peak_rss_increase_mb": 2954.2734375, "threads": 1, "cell_wall_seconds": 39.68153928499669}
+{"mode": "per_sample", "K": 3, "M": 64, "b": 32, "n_mc": 128, "configs": 128, "seconds": 0.05195083300350234, "peak_rss_increase_mb": 118.1953125, "threads": 1, "cell_wall_seconds": 13.63480277400231}
+{"mode": "moment", "K": 3, "M": 64, "b": 32, "n_mc": 128, "configs": 1, "seconds": 4.874298254988389, "peak_rss_increase_mb": 2679.52734375, "threads": 1, "cell_wall_seconds": 34.591211124003166}
+{"mode": "point", "K": 3, "M": 64, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.03068606200395152, "peak_rss_increase_mb": 40.75390625, "threads": 1, "cell_wall_seconds": 15.017151605978142}
+{"mode": "outer", "K": 3, "M": 64, "configs": 262144, "skipped": "M**K > 32768"}
+{"mode": "aligned", "K": 4, "M": 64, "b": 32, "n_mc": 128, "configs": 64, "seconds": 8.777933634002693, "peak_rss_increase_mb": 4358.23828125, "threads": 1, "cell_wall_seconds": 49.2998278879968}
+{"mode": "per_sample", "K": 4, "M": 64, "b": 32, "n_mc": 128, "configs": 128, "seconds": 0.08218268500058912, "peak_rss_increase_mb": 162.8046875, "threads": 1, "cell_wall_seconds": 15.70407296801568}
+{"mode": "moment", "K": 4, "M": 64, "b": 32, "n_mc": 128, "configs": 1, "seconds": 8.178476400004001, "peak_rss_increase_mb": 3956.4765625, "threads": 1, "cell_wall_seconds": 43.59379123800318}
+{"mode": "point", "K": 4, "M": 64, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.0419917399995029, "peak_rss_increase_mb": 57.61328125, "threads": 1, "cell_wall_seconds": 13.085926587984432}
+{"mode": "outer", "K": 4, "M": 64, "configs": 16777216, "skipped": "M**K > 32768"}
+{"mode": "aligned", "K": 5, "M": 64, "b": 32, "n_mc": 128, "configs": 64, "seconds": 11.910233408008935, "peak_rss_increase_mb": 5744.1953125, "threads": 1, "cell_wall_seconds": 59.497806511993986}
+{"mode": "per_sample", "K": 5, "M": 64, "b": 32, "n_mc": 128, "configs": 128, "seconds": 0.11266221001278609, "peak_rss_increase_mb": 200.72265625, "threads": 1, "cell_wall_seconds": 15.418981004011584}
+{"mode": "moment", "K": 5, "M": 64, "b": 32, "n_mc": 128, "configs": 1, "seconds": 7.942411964992061, "peak_rss_increase_mb": 5207.3984375, "threads": 1, "cell_wall_seconds": 45.85053619300015}
+{"mode": "point", "K": 5, "M": 64, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.061351447977358475, "peak_rss_increase_mb": 56.984375, "threads": 1, "cell_wall_seconds": 15.172194995975588}
+{"mode": "outer", "K": 5, "M": 64, "configs": 1073741824, "skipped": "M**K > 32768"}
+{"mode": "aligned", "K": 6, "M": 64, "b": 32, "n_mc": 128, "configs": 64, "seconds": 15.437193271005526, "peak_rss_increase_mb": 7134.07421875, "threads": 1, "cell_wall_seconds": 72.36706233699806}
+{"mode": "per_sample", "K": 6, "M": 64, "b": 32, "n_mc": 128, "configs": 128, "seconds": 0.12181297698407434, "peak_rss_increase_mb": 225.98046875, "threads": 1, "cell_wall_seconds": 18.339863108994905}
+{"mode": "moment", "K": 6, "M": 64, "b": 32, "n_mc": 128, "configs": 1, "seconds": 11.026553485979093, "peak_rss_increase_mb": 6513.1953125, "threads": 1, "cell_wall_seconds": 58.56047956601833}
+{"mode": "point", "K": 6, "M": 64, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.07048506999853998, "peak_rss_increase_mb": 94.66015625, "threads": 1, "cell_wall_seconds": 16.301171568018617}
+{"mode": "outer", "K": 6, "M": 64, "configs": 68719476736, "skipped": "M**K > 32768"}

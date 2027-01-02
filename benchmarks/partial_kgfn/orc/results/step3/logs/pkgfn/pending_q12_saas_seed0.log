@@ -1,0 +1,35 @@
+  pkgfn/pending seed 0 batch 1: nodes [2, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0] cost 635, regret (rec) 0.2406, acq 13.2 s, fit 16.0 s
+  pkgfn/pending seed 0 batch 2: nodes [0, 0, 2, 2, 0, 2, 3, 3, 1, 3, 3, 0] cost 875, regret (rec) 0.0601, acq 14.4 s, fit 36.8 s
+  pkgfn/pending seed 0 batch 3: nodes [2, 0, 2, 0, 0, 0, 0, 0, 0, 2, 2, 0] cost 955, regret (rec) 0.0601, acq 17.0 s, fit 23.8 s
+  pkgfn/pending seed 0 batch 4: nodes [0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 3, 2] cost 1105, regret (rec) 0.0601, acq 27.0 s, fit 36.7 s
+  pkgfn/pending seed 0 batch 5: nodes [1, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0] cost 1180, regret (rec) 0.0601, acq 22.4 s, fit 40.7 s
+  pkgfn/pending seed 0 batch 6: nodes [2, 2, 0, 3, 2, 2, 0, 0, 3, 3, 0, 3] cost 1420, regret (rec) 0.0601, acq 32.9 s, fit 35.7 s
+  pkgfn/pending seed 0 batch 7: nodes [2, 2, 0, 3, 3, 3, 0, 0, 0, 0, 3, 3] cost 1690, regret (rec) 0.0601, acq 26.4 s, fit 38.7 s
+  pkgfn/pending seed 0 batch 8: nodes [0, 0, 0, 0, 2, 3, 2, 0, 0, 2, 2, 2] cost 1815, regret (rec) 0.0601, acq 20.7 s, fit 39.2 s
+  pkgfn/pending seed 0 batch 9: nodes [0, 0, 0, 0, 0, 1, 2, 1, 1, 1, 1, 1] cost 1910, regret (rec) 0.0601, acq 34.9 s, fit 41.7 s
+  pkgfn/pending seed 0 batch 10: nodes [1, 0, 0, 0, 3, 3, 2, 0, 3, 1, 1, 2] cost 2115, regret (rec) 0.0601, acq 41.7 s, fit 51.4 s
+  pkgfn/pending seed 0 batch 11: nodes [0, 1, 2, 0, 0, 0, 3, 3, 0, 0, 0, 3] cost 2305, regret (rec) 0.0601, acq 30.6 s, fit 51.5 s
+wrote pkgfn/q12/pending_seed0.json in 726 s (peak RSS 2203 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family pkgfn --method pending --q 12 --nodes saas --seed 0 --no-wilson"
+	User time (seconds): 646.36
+	System time (seconds): 77.41
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 12:25.21
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2256068
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 26
+	Minor (reclaiming a frame) page faults: 32197317
+	Voluntary context switches: 7422
+	Involuntary context switches: 1083
+	Swaps: 0
+	File system inputs: 3504
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

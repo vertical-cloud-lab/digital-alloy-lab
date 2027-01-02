@@ -1,0 +1,48 @@
+  eifn/pending seed 3 batch 1: regret 0.2883 (rec 0.2883), acq 0.4 s, fit 79.1 s
+  eifn/pending seed 3 batch 2: regret 0.2157 (rec 0.2157), acq 0.6 s, fit 81.8 s
+  eifn/pending seed 3 batch 3: regret 0.2157 (rec 0.2157), acq 0.5 s, fit 77.4 s
+  eifn/pending seed 3 batch 4: regret 0.2157 (rec 0.2157), acq 0.7 s, fit 80.9 s
+  eifn/pending seed 3 batch 5: regret 0.2157 (rec 0.2157), acq 0.7 s, fit 80.3 s
+  eifn/pending seed 3 batch 6: regret 0.2128 (rec 0.2128), acq 1.2 s, fit 78.7 s
+  eifn/pending seed 3 batch 7: regret 0.2128 (rec 0.2157), acq 0.8 s, fit 78.8 s
+  eifn/pending seed 3 batch 8: regret 0.2128 (rec 0.2128), acq 0.7 s, fit 83.3 s
+  eifn/pending seed 3 batch 9: regret 0.1800 (rec 0.1800), acq 1.1 s, fit 88.3 s
+  eifn/pending seed 3 batch 10: regret 0.1800 (rec 0.1800), acq 1.3 s, fit 81.3 s
+  eifn/pending seed 3 batch 11: regret 0.1800 (rec 0.2128), acq 2.7 s, fit 76.6 s
+  eifn/pending seed 3 batch 12: regret 0.1762 (rec 0.1762), acq 1.7 s, fit 76.2 s
+  eifn/pending seed 3 batch 13: regret 0.1762 (rec 0.1762), acq 1.3 s, fit 74.8 s
+  eifn/pending seed 3 batch 14: regret 0.1762 (rec 0.1762), acq 1.0 s, fit 74.1 s
+  eifn/pending seed 3 batch 15: regret 0.1762 (rec 0.1762), acq 1.4 s, fit 71.4 s
+  eifn/pending seed 3 batch 16: regret 0.1762 (rec 0.1762), acq 1.5 s, fit 73.2 s
+  eifn/pending seed 3 batch 17: regret 0.1762 (rec 0.1762), acq 1.3 s, fit 82.6 s
+  eifn/pending seed 3 batch 18: regret 0.1742 (rec 0.1742), acq 1.3 s, fit 79.9 s
+  eifn/pending seed 3 batch 19: regret 0.1742 (rec 0.1742), acq 1.8 s, fit 77.8 s
+  eifn/pending seed 3 batch 20: regret 0.1742 (rec 0.1742), acq 1.6 s, fit 77.4 s
+  eifn/pending seed 3 batch 21: regret 0.1742 (rec 0.1742), acq 1.4 s, fit 93.0 s
+  eifn/pending seed 3 batch 22: regret 0.1742 (rec 0.1742), acq 1.5 s, fit 108.5 s
+  eifn/pending seed 3 batch 23: regret 0.1742 (rec 0.1742), acq 1.5 s, fit 89.9 s
+  eifn/pending seed 3 batch 24: regret 0.0380 (rec 0.0380), acq 1.5 s, fit 107.1 s
+wrote eifn/q1/pending_point_seed3.json in 2005 s (peak RSS 545 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/d_m32_hd8 --family eifn --method pending --q 1 --nodes point --seed 3 --dummies 8 --warmup 256 --samples 256 --thinning 8 --no-wilson"
+	User time (seconds): 1987.02
+	System time (seconds): 2.49
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 34:02.49
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 561796
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 527
+	Minor (reclaiming a frame) page faults: 1430049
+	Voluntary context switches: 7107
+	Involuntary context switches: 6151
+	Swaps: 0
+	File system inputs: 46680
+	File system outputs: 224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

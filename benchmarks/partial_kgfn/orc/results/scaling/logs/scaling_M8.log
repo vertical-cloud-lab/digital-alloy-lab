@@ -1,0 +1,25 @@
+{"mode": "aligned", "K": 2, "M": 8, "b": 32, "n_mc": 128, "configs": 8, "seconds": 0.17201323399785906, "peak_rss_increase_mb": 245.4921875, "threads": 1, "cell_wall_seconds": 23.062432645994704}
+{"mode": "per_sample", "K": 2, "M": 8, "b": 32, "n_mc": 128, "configs": 128, "seconds": 0.032406874001026154, "peak_rss_increase_mb": 75.11328125, "threads": 1, "cell_wall_seconds": 14.94774216398946}
+{"mode": "moment", "K": 2, "M": 8, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.2752991160086822, "peak_rss_increase_mb": 191.4453125, "threads": 1, "cell_wall_seconds": 15.956056541006546}
+{"mode": "point", "K": 2, "M": 8, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.01635503300349228, "peak_rss_increase_mb": 26.0703125, "threads": 1, "cell_wall_seconds": 15.940882066002814}
+{"mode": "outer", "K": 2, "M": 8, "b": 32, "n_mc": 128, "configs": 64, "seconds": 3.8526195170124993, "peak_rss_increase_mb": 1566.859375, "threads": 1, "cell_wall_seconds": 32.42356001501321}
+{"mode": "aligned", "K": 3, "M": 8, "b": 32, "n_mc": 128, "configs": 8, "seconds": 0.3613393959822133, "peak_rss_increase_mb": 491.26953125, "threads": 1, "cell_wall_seconds": 15.28371267899638}
+{"mode": "per_sample", "K": 3, "M": 8, "b": 32, "n_mc": 128, "configs": 128, "seconds": 0.06325110999750905, "peak_rss_increase_mb": 105.25390625, "threads": 1, "cell_wall_seconds": 14.027184120001039}
+{"mode": "moment", "K": 3, "M": 8, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.2923344020091463, "peak_rss_increase_mb": 438.98046875, "threads": 1, "cell_wall_seconds": 14.842552424990572}
+{"mode": "point", "K": 3, "M": 8, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.03301870700670406, "peak_rss_increase_mb": 44.05859375, "threads": 1, "cell_wall_seconds": 13.772740667016478}
+{"mode": "outer", "K": 3, "M": 8, "b": 32, "n_mc": 128, "configs": 512, "seconds": 43.240835614007665, "peak_rss_increase_mb": 23550.14453125, "threads": 1, "cell_wall_seconds": 188.6227443109965}
+{"mode": "aligned", "K": 4, "M": 8, "b": 32, "n_mc": 128, "configs": 8, "seconds": 0.522749516996555, "peak_rss_increase_mb": 769.33203125, "threads": 1, "cell_wall_seconds": 20.17258228600258}
+{"mode": "per_sample", "K": 4, "M": 8, "b": 32, "n_mc": 128, "configs": 128, "seconds": 0.06594114299514331, "peak_rss_increase_mb": 147.95703125, "threads": 1, "cell_wall_seconds": 14.316306780005107}
+{"mode": "moment", "K": 4, "M": 8, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.46673114300938323, "peak_rss_increase_mb": 733.88671875, "threads": 1, "cell_wall_seconds": 15.336055438005133}
+{"mode": "point", "K": 4, "M": 8, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.04435985200689174, "peak_rss_increase_mb": 60.2109375, "threads": 1, "cell_wall_seconds": 13.65362870800891}
+{"mode": "outer", "K": 4, "M": 8, "failed": "exit 1: RuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 2684354560 bytes. Error code 12 (Cannot allocate memory)", "memory_cap_gb": 112.0, "threads": 1, "cell_wall_seconds": 160.47174131602515}
+{"mode": "aligned", "K": 5, "M": 8, "b": 32, "n_mc": 128, "configs": 8, "seconds": 1.230389929987723, "peak_rss_increase_mb": 866.95703125, "threads": 1, "cell_wall_seconds": 23.16188547501224}
+{"mode": "per_sample", "K": 5, "M": 8, "b": 32, "n_mc": 128, "configs": 128, "seconds": 0.15243244500015862, "peak_rss_increase_mb": 205.00390625, "threads": 1, "cell_wall_seconds": 16.324824340990745}
+{"mode": "moment", "K": 5, "M": 8, "b": 32, "n_mc": 128, "configs": 1, "seconds": 1.0259776120074093, "peak_rss_increase_mb": 974.7734375, "threads": 1, "cell_wall_seconds": 19.157284650980728}
+{"mode": "point", "K": 5, "M": 8, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.05555928099784069, "peak_rss_increase_mb": 63.8828125, "threads": 1, "cell_wall_seconds": 13.515075806993991}
+{"mode": "outer", "K": 5, "M": 8, "failed": "exit 1: RuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 42949672960 bytes. Error code 12 (Cannot allocate memory)", "memory_cap_gb": 112.0, "threads": 1, "cell_wall_seconds": 107.60277317799046}
+{"mode": "aligned", "K": 6, "M": 8, "b": 32, "n_mc": 128, "configs": 8, "seconds": 0.7720759260118939, "peak_rss_increase_mb": 1253.39453125, "threads": 1, "cell_wall_seconds": 19.694024314987473}
+{"mode": "per_sample", "K": 6, "M": 8, "b": 32, "n_mc": 128, "configs": 128, "seconds": 0.10710588897927664, "peak_rss_increase_mb": 242.25, "threads": 1, "cell_wall_seconds": 14.30276372100343}
+{"mode": "moment", "K": 6, "M": 8, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.8223647190025076, "peak_rss_increase_mb": 891.34375, "threads": 1, "cell_wall_seconds": 16.47481952299131}
+{"mode": "point", "K": 6, "M": 8, "b": 32, "n_mc": 128, "configs": 1, "seconds": 0.07147642999188974, "peak_rss_increase_mb": 97.59375, "threads": 1, "cell_wall_seconds": 13.176088405016344}
+{"mode": "outer", "K": 6, "M": 8, "configs": 262144, "skipped": "M**K > 32768"}

@@ -1,0 +1,34 @@
+  pkgfn/fantasy seed 0 batch 1: nodes [2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2] cost 635, regret (rec) 0.1144, acq 77.1 s, fit 21.6 s
+  pkgfn/fantasy seed 0 batch 2: nodes [0, 0, 2, 0, 2, 0, 0, 3, 0, 3, 0, 2] cost 790, regret (rec) 0.1144, acq 99.2 s, fit 31.0 s
+  pkgfn/fantasy seed 0 batch 3: nodes [2, 0, 3, 3, 1, 2, 0, 0, 2, 0, 2, 0] cost 955, regret (rec) 0.0601, acq 120.9 s, fit 41.6 s
+  pkgfn/fantasy seed 0 batch 4: nodes [0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 3] cost 1135, regret (rec) 0.0601, acq 92.9 s, fit 24.1 s
+  pkgfn/fantasy seed 0 batch 5: nodes [1, 0, 2, 0, 1, 0, 1, 1, 0, 1, 2, 2] cost 1235, regret (rec) 0.0601, acq 126.4 s, fit 38.6 s
+  pkgfn/fantasy seed 0 batch 6: nodes [2, 0, 0, 0, 0, 2, 2, 0, 3, 0, 0, 1] cost 1355, regret (rec) 0.0601, acq 103.6 s, fit 69.5 s
+  pkgfn/fantasy seed 0 batch 7: nodes [3, 1, 0, 2, 0, 0, 3, 3, 3, 0, 3, 3] cost 1665, regret (rec) 0.0601, acq 153.2 s, fit 80.6 s
+  pkgfn/fantasy seed 0 batch 8: nodes [0, 0, 1, 0, 3, 2, 2, 1, 2, 3, 2, 2] cost 1840, regret (rec) 0.0601, acq 189.0 s, fit 73.3 s
+  pkgfn/fantasy seed 0 batch 9: nodes [0, 2, 0, 0, 2, 2, 0, 3, 2, 0, 3, 1] cost 2005, regret (rec) 0.0601, acq 186.3 s, fit 77.4 s
+  pkgfn/fantasy seed 0 batch 10: nodes [0, 1, 3, 0, 3, 0, 3, 0, 0, 3, 3, 2] cost 2275, regret (rec) 0.0601, acq 121.9 s, fit 85.9 s
+wrote pkgfn/q12/fantasy_seed0.json in 1843 s (peak RSS 4388 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family pkgfn --method fantasy --q 12 --nodes saas --seed 0 --no-wilson"
+	User time (seconds): 1259.62
+	System time (seconds): 570.01
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 31:03.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4493116
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 212667058
+	Voluntary context switches: 9363
+	Involuntary context switches: 3674
+	Swaps: 0
+	File system inputs: 384
+	File system outputs: 112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

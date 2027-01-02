@@ -1,0 +1,29 @@
+seed 3 q 2 pending: grad < 1e-5 at 0.00 of raw points, median move 0.140, qEI pair 8.166e-04
+seed 3 q 2 fantasy: grad < 1e-5 at 0.00 of raw points, median move 0.421, qEI pair 8.467e-04
+~/dal_hpc/runs/343-48943363625/code/6434351d60cb/benchmarks/partial_kgfn/orc/grad_check.py:91: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=prob.bounds[0], upper_bounds=prob.bounds[1],
+seed 3 q 2: batch qEI pending 512 MC 7.891e-04, pending local starts 9.038e-04
+wrote out/grad_check2/q2_seed3.json
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.grad_check --root out/step3 --out out/grad_check2 --seed 3 --q 2"
+	User time (seconds): 93.01
+	System time (seconds): 17.62
+	Percent of CPU this job got: 85%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:08.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8631852
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 9136611
+	Voluntary context switches: 7121
+	Involuntary context switches: 351
+	Swaps: 0
+	File system inputs: 208
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

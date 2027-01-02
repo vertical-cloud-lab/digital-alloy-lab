@@ -1,0 +1,89 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16424501",
+  "SLURM_ARRAY_JOB_ID": "16424331",
+  "SLURM_ARRAY_TASK_ID": "19",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "3",
+  "SLURM_MEM_PER_NODE": "12288",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-eifn"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-15T20:39:28Z",
+ "utc_end": "2026-12-15T21:26:29Z",
+ "commit": "c0747d50c6ef6431494e679405df97712f773acc",
+ "code_snapshot": "code/c0747d50c6ef",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method pending --q 1 --nodes saas --seed 19  --problem lpbf --n-init 16 --no-wilson",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method pending --q 1 --nodes point --seed 19  --problem lpbf --n-init 16 --no-wilson",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method pending --q 1 --nodes map --seed 19  --problem lpbf --n-init 16 --no-wilson"
+ ],
+ "exit_codes": [
+  0,
+  0,
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/c_lpbf/init/seed19.json",
+   "bytes": 11274,
+   "sha256": "3fbe9f1cbefa9b6aeafdb42451e26b22f633009db801d48e71aafaf2a0806806"
+  },
+  {
+   "path": "out/c_lpbf/optimum.json",
+   "bytes": 945,
+   "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/c_lpbf/eifn/q1/pending_map_seed19.json",
+   "bytes": 17772,
+   "sha256": "64820954de7b0fc1b2f9934f35b756f4ead1e0dc535d607ecab6d09fe610cad5"
+  },
+  {
+   "path": "out/c_lpbf/eifn/q1/pending_point_seed19.json",
+   "bytes": 17700,
+   "sha256": "2942c3a7fa57da404dfc13347f188174a4528e9be2ad0c9cfbee8cb7ca52d337"
+  },
+  {
+   "path": "out/c_lpbf/eifn/q1/pending_seed19.json",
+   "bytes": 16392,
+   "sha256": "9674c44e6b3b850cc3740e525de50feff51626ecb1e2ac24ec32e8cef5a00166"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/c_lpbf/logs/eifn/pending_q1_map_seed19.log",
+   "bytes": 3039,
+   "sha256": "7880cca20b19dd287abd58d2a3e4621c870ee4f2c1304141654194b551f435ab"
+  },
+  {
+   "path": "out/c_lpbf/logs/eifn/pending_q1_point_seed19.log",
+   "bytes": 3070,
+   "sha256": "e68519cc5cb5dbf3b6fddbd19dcb55138bd13227fe81b3f4ebb9fdd49e87bf2b"
+  },
+  {
+   "path": "out/c_lpbf/logs/eifn/pending_q1_saas_seed19.log",
+   "bytes": 3089,
+   "sha256": "b59c24fd098ad91a279c0556d2ca8799c9a405f5e2a92b341f3c918e2c72c78c"
+  }
+ ]
+}

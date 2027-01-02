@@ -1,0 +1,32 @@
+wrote pkgfn_rec/q1/pending_map_seed47.json: regret 3.92e-02 (grid 0.1144), grid matches the run at 7 of 7 checkpoints, 8 s
+wrote pkgfn_rec/q4/fantasy_seed47.json: regret 5.21e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 230 s
+wrote pkgfn_rec/q8/pending_seed47.json: regret 5.19e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 218 s
+wrote pkgfn_rec/q2/pending_seed47.json: regret 3.58e-05 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 248 s
+wrote pkgfn_rec/q8/fantasy_seed47.json: regret 5.14e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 247 s
+wrote pkgfn_rec/q1/pending_point_seed47.json: regret 5.15e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 249 s
+wrote pkgfn_rec/q1/pending_seed47.json: regret 3.22e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 249 s
+wrote pkgfn_rec/q4/pending_seed47.json: regret 5.14e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 254 s
+wrote pkgfn_rec/q2/fantasy_seed47.json: regret 5.15e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 264 s
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.pkgfn_rec --root out/step3 --seed 47 --workers 8"
+	User time (seconds): 1917.85
+	System time (seconds): 89.16
+	Percent of CPU this job got: 663%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:02.58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 750064
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 40407497
+	Voluntary context switches: 103972
+	Involuntary context switches: 9458
+	Swaps: 0
+	File system inputs: 1392
+	File system outputs: 144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
