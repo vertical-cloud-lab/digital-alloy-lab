@@ -15,18 +15,18 @@ MCMC draws.
 
 | # | file | lines | what it does |
 |---|---|---|---|
-| 1 | [`lpbf_problem.py`](lpbf_problem.py) | 288 | The test network: 13 inputs in [0, 1], 10 nodes, the noise, and the objective (yield strength minus the process-window violation). Read [`LPBFNetwork`](lpbf_problem.py#L156-L219), and [`violation` and `window_objective`](lpbf_problem.py#L109-L123). |
+| 1 | [`lpbf_problem.py`](lpbf_problem.py) | 288 | The test network: 13 inputs in [0, 1], 10 nodes, the noise, and the objective (yield strength minus the process-window violation). The node functions are those of `benchmarks/bofn_expanded_demo.py`, and the graph is a `dag.DAG`. Read [`LPBFNetwork`](lpbf_problem.py#L156-L219), and [`violation` and `window_objective`](lpbf_problem.py#L109-L123). |
 | 2 | [`saas_network.py`](saas_network.py) | 268 | One SAAS GP per node, fitted with NUTS. Samples of the network with aligned draws, their log expected improvement, and the recommendation. |
 | 3 | [`eifn_lpbf.py`](eifn_lpbf.py) | 338 | EIFN, one evaluation at a time, in three arms: a new powder every time (`new`), one of the 16 design powders (`reuse`), or whichever is better per dollar (`choice`). |
 | 4 | [`pkgfn_lpbf.py`](pkgfn_lpbf.py) | 563 | pKGFN: each step runs the one group of experiments with the largest knowledge gradient per unit cost. |
-| 5 | [`test_eifn_lpbf.py`](test_eifn_lpbf.py), [`test_pkgfn_lpbf.py`](test_pkgfn_lpbf.py), [`test_lpbf_problem.py`](test_lpbf_problem.py) | 752 | What each piece is expected to do, on small settings. Some tests in `test_pkgfn_lpbf.py` use the batch code in `batch/` (as a reference, or to test it) or test `orc/step3.py`'s file writing; skip those at first. |
+| 5 | [`test_eifn_lpbf.py`](test_eifn_lpbf.py), [`test_pkgfn_lpbf.py`](test_pkgfn_lpbf.py), [`test_lpbf_problem.py`](test_lpbf_problem.py) | 755 | What each piece is expected to do, on small settings. The last two also import the batch code in `batch/`. Some of their tests use it as a reference; others test it, `orc/lpbf.py` or `orc/step3.py`'s file writing rather than the modules above. Skip those at first. |
 
 **Running them.** EIFN's command line is
 `python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm new|reuse|choice --seed S --out OUT`, with
 the settings in `eifn_lpbf.SETTINGS`.
 
-pKGFN runs through `orc/step3.py`. It reaches `run_pkgfn_lpbf` via
-[`orc/lpbf.py`'s `install_lpbf`](orc/lpbf.py#L161-L163). The stored runs used:
+pKGFN runs through `orc/step3.py`, which hands it to `run_pkgfn_lpbf` through
+[`orc/lpbf.py`'s `install_lpbf`](orc/lpbf.py#L140-L163) (its last three lines). The stored runs used:
 
 ```
 python -m benchmarks.partial_kgfn.orc.step3 run --out OUT --problem lpbf --n-init 16 --no-wilson \
@@ -35,6 +35,10 @@ python -m benchmarks.partial_kgfn.orc.step3 run --out OUT --problem lpbf --n-ini
 ```
 
 `OUT` must hold `init/seed{S}.json` and `optimum.json`, copied from `orc/results_followup/c_lpbf/`.
+Everything else is `step3.py`'s default: 8 fantasies, a budget of 16 + 24 full evaluations' cost
+(`--evals 24`), NUTS with 128 warmup steps and 64 samples thinned by 8, and 3 starts for the
+recommendation. On this path `--method` and `--q` only name the result file, and `--no-wilson`
+does nothing (Wilson's check is for batch EIFN).
 
 ## The key lines
 
@@ -49,16 +53,16 @@ python -m benchmarks.partial_kgfn.orc.step3 run --out OUT --problem lpbf --n-ini
   - fixed Sobol normals (L203), objective samples (L204);
   - the smoothed log improvement (L205), and a smoothed maximum over the q points (L206);
   - the mean over samples and configurations, taken in log space (L207-L208).
-- [`incumbent`](saas_network.py#L243-L246) and [`refine_recommendation`](saas_network.py#L249-L268) score points by the objective of the plug-in node means ([`plugin_means`](saas_network.py#L216-L227)), averaged over the configurations.
+- [`incumbent`](saas_network.py#L243-L246) and [`refine_recommendation`](saas_network.py#L249-L268) score points with [`plugin_objective`](saas_network.py#L230-L235): the objective of the plug-in node means ([`plugin_means`](saas_network.py#L216-L227)), averaged over the configurations.
 
 **EIFN, new and reused powder** ([`eifn_lpbf.py`](eifn_lpbf.py))
 - There are two networks. [`full_network`](eifn_lpbf.py#L80-L82) has all 13 inputs. [`powder_network`](eifn_lpbf.py#L85-L87) has only the six nodes downstream of the powder, with its measured D50 and apparent density as inputs. Its wiring is at [L75-L77](eifn_lpbf.py#L75-L77).
 - [`search_new`](eifn_lpbf.py#L108-L120) runs BoTorch's `optimize_acqf` over all 13 inputs, with raw samples around the best points.
 - [`search_reuse`](eifn_lpbf.py#L123-L173) searches over the powders already made:
   - raw process points for every powder, scored by the log EI (L133-L146);
-  - one L-BFGS-B start per powder, plus the 4 best raw points overall (L148-L154);
+  - one L-BFGS-B start per powder (its best raw point), plus the 4 best of the other raw points (L148-L154);
   - BoTorch's `FixedFeatureAcquisitionFunction`, which holds each start's powder fixed while the process inputs move (L156-L160).
-- [`next_evaluation`](eifn_lpbf.py#L222-L242) runs the searches the arm can afford. `choice` takes the larger log EI minus log cost ([L237-L241](eifn_lpbf.py#L237-L241)).
+- [`next_evaluation`](eifn_lpbf.py#L222-L242) runs the searches the arm can afford. When both can be afforded, `choice` takes the larger log EI minus log cost ([L237-L239](eifn_lpbf.py#L237-L239)); otherwise it takes the one it can afford (L240-L241).
 - [`run`](eifn_lpbf.py#L245-L338) is the loop:
   - a reuse keeps the powder's readings from when it was made ([L278-L280](eifn_lpbf.py#L278-L280)), and only the downstream nodes get new rows (L284-L292);
   - the nodes that got a row are refitted ([L311-L313](eifn_lpbf.py#L311-L313)).
@@ -68,11 +72,11 @@ python -m benchmarks.partial_kgfn.orc.step3 run --out OUT --problem lpbf --n-ini
 **pKGFN** ([`pkgfn_lpbf.py`](pkgfn_lpbf.py))
 - The groups, their nodes and new inputs are at [L63-L68](pkgfn_lpbf.py#L63-L68), and their costs come from [`group_costs`](pkgfn_lpbf.py#L71-L75). The module docstring has them as a table.
 - [`Lineages`](pkgfn_lpbf.py#L83-L180) holds every partial evaluation as a record whose parent is the record that made its material. [`node_input`](pkgfn_lpbf.py#L139-L145) builds a GP input from the parent's lineage.
-- [`group_candidates`](pkgfn_lpbf.py#L196-L235) gives each group's candidates, half global and half local. [`inner_set`](pkgfn_lpbf.py#L238-L255) is the discrete set over which the inner maximum is taken.
+- [`group_candidates`](pkgfn_lpbf.py#L196-L235) gives each group's candidates: half global and half local for the groups with new inputs, and for density and mech (no new inputs) the best records of the previous group that have no child there yet. [`inner_set`](pkgfn_lpbf.py#L238-L255) is the discrete set over which the inner maximum is taken.
 - The inner value: [`propagate_mean_var`](pkgfn_lpbf.py#L272-L300) gives every node's plug-in mean at the inner set, and the variance of melt-pool width and depth. [`expected_objective`](pkgfn_lpbf.py#L303-L320) is yield strength minus the window violation, averaged over draws of width and depth.
 - [`lpbf_group_kg`](pkgfn_lpbf.py#L350-L378) is the heart of pKGFN:
   - the current value is the configuration-averaged objective, maximized over the inner set (L360-L361);
-  - the group's nodes are conditioned on fantasies (L367-L370, [`mixture_fantasy_condition`](pkgfn_lpbf.py#L323-L347)); fantasy f is drawn from configuration f mod C (L337);
+  - the group's nodes are conditioned on fantasies (L367-L370, [`mixture_fantasy_condition`](pkgfn_lpbf.py#L323-L347)); fantasy f is drawn from configuration f mod C ([L397](pkgfn_lpbf.py#L397), used at L337);
   - only the nodes downstream of the group are propagated again; the others keep their current means (L362-L363, L371);
   - each fantasy's inner maximum (L376) is averaged over the fantasies (L377), and the current value is subtracted to give the knowledge gradient (L378).
 - [`pkgfn_step`](pkgfn_lpbf.py#L386-L425):

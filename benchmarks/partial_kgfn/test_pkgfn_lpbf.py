@@ -449,6 +449,9 @@ def test_fantasy_log_density_is_each_configurations_predictive():
     # and the conditioned model passes the fantasy to every configuration
     fm0 = mixture_fantasy_condition(models[k], P, z, cf)
     assert torch.equal(fm.train_targets, fm0.train_targets)
+    # pKGFN's own copy gives the same fantasies and log densities
+    fm1, ll1 = pl.mixture_fantasy_condition(models[k], P, z, cf)
+    assert torch.equal(fm1.train_targets, fm.train_targets) and torch.allclose(ll1, ll, atol=1e-12)
 
 
 def test_expected_window_reduces_to_the_plug_in_window():
