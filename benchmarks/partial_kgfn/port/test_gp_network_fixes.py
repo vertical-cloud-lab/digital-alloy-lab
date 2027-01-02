@@ -12,13 +12,13 @@ from pathlib import Path
 import pytest
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from botorch.utils.sampling import draw_sobol_samples  # noqa: E402
 
-from benchmarks.partial_kgfn.gp_network import GaussianProcessNetwork, fit_gp_network  # noqa: E402
-from benchmarks.partial_kgfn.manufacturing_problem import ManufacturingGPNetwork  # noqa: E402
-from benchmarks.partial_kgfn.partial_kgfn import PartialKnowledgeGradientFN  # noqa: E402
+from benchmarks.partial_kgfn.port.gp_network import GaussianProcessNetwork, fit_gp_network  # noqa: E402
+from benchmarks.partial_kgfn.batch.manufacturing_problem import ManufacturingGPNetwork  # noqa: E402
+from benchmarks.partial_kgfn.port.partial_kgfn import PartialKnowledgeGradientFN  # noqa: E402
 from benchmarks.partial_kgfn.utils import construct_obs_set  # noqa: E402
 
 torch.set_default_dtype(torch.double)

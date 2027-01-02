@@ -80,7 +80,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from benchmarks.partial_kgfn import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
+from benchmarks.partial_kgfn.batch import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
 
 HERE = Path(__file__).resolve().parent
 C_LPBF = HERE / "results_followup" / "c_lpbf"
@@ -164,8 +164,8 @@ class StepState:
     def __init__(self, models, lin, x_rec: torch.Tensor, costs, args, seed: int):
         from botorch.utils.sampling import draw_sobol_normal_samples
 
-        from benchmarks.partial_kgfn.mcmc_network import num_draws
-        from benchmarks.partial_kgfn.orc.lpbf import _plugin_objective
+        from benchmarks.partial_kgfn.batch.mcmc_network import num_draws
+        from benchmarks.partial_kgfn.saas_network import plugin_objective
         from benchmarks.partial_kgfn.pkgfn_lpbf import expected_objective, inner_set
 
         prob = lin.prob
@@ -179,7 +179,7 @@ class StepState:
         self.xi = draw_sobol_normal_samples(d=2, n=S, dtype=torch.double, seed=seed + 41) if S > 0 else None
         X_base = lin.completions(x_rec)
         with torch.no_grad():
-            self.score = _plugin_objective(models, prob, X_base)
+            self.score = plugin_objective(models, prob, X_base)
         self.X_inner = inner_set(models, prob, X_base, x_rec, args.grid, args.inner_local, args.sab_sigma,
                                  seed + 17)
         with torch.no_grad():
@@ -228,7 +228,7 @@ def propagate_mean_var_fant(models, prob, X: torch.Tensor, known: dict, fant: di
     group's nodes (``fant``: node -> ``(P, z, cf)``) conditioned by ``fantasy_mean_var``
     instead of fantasy models. The group's nodes have no parents inside the group."""
 
-    from benchmarks.partial_kgfn.mcmc_network import topological_order
+    from benchmarks.partial_kgfn.batch.mcmc_network import topological_order
     from benchmarks.partial_kgfn.pkgfn_lpbf import WINDOW_NODES
 
     batch_ndim = 3
@@ -312,7 +312,7 @@ def node_mean_var(model, x_in: torch.Tensor, want_var: bool):
 
 def propagate_mean_var(models, prob, X: torch.Tensor, batch_ndim: int, known: dict | None = None):
     """``pkgfn_lpbf.propagate_mean_var`` with each node's posterior from ``node_mean_var``."""
-    from benchmarks.partial_kgfn.mcmc_network import topological_order
+    from benchmarks.partial_kgfn.batch.mcmc_network import topological_order
     from benchmarks.partial_kgfn.pkgfn_lpbf import WINDOW_NODES
 
     known = known or {}
@@ -375,7 +375,7 @@ class GroupKG:
 
     def kg_of_inputs(self, inputs: dict[int, torch.Tensor]) -> torch.Tensor:
         """The loop body of ``lpbf_group_kg`` for one chunk (equal weights, as the runs)."""
-        from benchmarks.partial_kgfn.mcmc_network import mixture_fantasy_condition
+        from benchmarks.partial_kgfn.batch.mcmc_network import mixture_fantasy_condition
         from benchmarks.partial_kgfn.pkgfn_lpbf import expected_objective
 
         st = self.st
@@ -749,7 +749,7 @@ def run_full_search(seed: int, args, opts: dict, max_seconds: float, out_path: P
     budget or after ``max_seconds``; the partial run is written every ``every`` steps."""
     from botorch.utils.sampling import draw_sobol_samples
 
-    from benchmarks.partial_kgfn.orc.lpbf import _plugin_objective, refine_recommendation_obj
+    from benchmarks.partial_kgfn.saas_network import plugin_objective, refine_recommendation
     from benchmarks.partial_kgfn.pkgfn_lpbf import GROUP_NODES, GROUPS, Lineages, fit_group, group_costs
 
     t_start = time.perf_counter()
@@ -770,9 +770,9 @@ def run_full_search(seed: int, args, opts: dict, max_seconds: float, out_path: P
         Xc = lin.complete_inputs()
         X_rec = torch.cat([X_rec_grid, Xc])
         with torch.no_grad():
-            x_grid = X_rec[_plugin_objective(models, prob, X_rec).argmax()]
+            x_grid = X_rec[plugin_objective(models, prob, X_rec).argmax()]
         starts = X_rec if state["x_rec"] is None else torch.cat([X_rec, state["x_rec"].unsqueeze(0)])
-        x_ref = refine_recommendation_obj(models, prob, starts, n_starts=args.rec_starts)
+        x_ref = refine_recommendation(models, prob, starts, n_starts=args.rec_starts)
         state["x_rec"] = x_ref
         with torch.no_grad():
             yc = prob.objective_true(Xc)

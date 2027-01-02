@@ -47,13 +47,11 @@ from botorch.utils.safe_math import logmeanexp
 from botorch.utils.sampling import draw_sobol_samples
 from botorch.utils.transforms import t_batch_mode_transform
 
-from benchmarks.partial_kgfn import mcmc_batch as mb
-from benchmarks.partial_kgfn import mcmc_network as mn
+from benchmarks.partial_kgfn.batch import mcmc_batch as mb
+from benchmarks.partial_kgfn.batch import mcmc_network as mn
 from benchmarks.partial_kgfn.lpbf_problem import LPBFNetwork, lpbf_optimum, window_objective
-from benchmarks.partial_kgfn.mcmc_network import propagate
-from benchmarks.partial_kgfn.saas_network import incumbent, plugin_objective, recommend, refine_recommendation
-
-WINDOW = {"on": True}  # set by install_lpbf
+from benchmarks.partial_kgfn.batch.mcmc_network import propagate
+from benchmarks.partial_kgfn.saas_network import incumbent, recommend, refine_recommendation
 
 
 def true_final(prob: LPBFNetwork, X: torch.Tensor) -> torch.Tensor:
@@ -89,12 +87,6 @@ class WindowFantasyLogEI(mn.FantasyNetworkLogEI):
         return logmeanexp(log_imp, dim=-1)
 
 
-# the plug-in objective, recommendation and incumbent are saas_network's (the reviewed EIFN and
-# pKGFN use the same functions); the old names are kept for the batch runs and the analysis scripts
-_plugin_objective = plugin_objective
-refine_recommendation_obj = refine_recommendation
-
-
 def run_eifn_noisy(seed: int, method: str, args, opt: dict) -> dict:
     prob = mb.problem()
     X, Y, models, fit0 = mb.initial_fit(prob, seed, args)
@@ -114,8 +106,8 @@ def run_eifn_noisy(seed: int, method: str, args, opt: dict) -> dict:
              "feasible_evaluated": int((prob.objective_true(X) == prob.evaluate_true(X)[:, 9]).sum())}
         if getattr(args, "refine_rec", False):
             # the recommendation refined with L-BFGS-B, as pKGFN's runs record it (issue 464)
-            x_ref = refine_recommendation_obj(models, prob, torch.cat([X_rec_grid, X]),
-                                              n_starts=getattr(args, "rec_starts", 3))
+            x_ref = refine_recommendation(models, prob, torch.cat([X_rec_grid, X]),
+                                          n_starts=getattr(args, "rec_starts", 3))
             e["regret_refined"] = f_star - float(true_final(prob, x_ref.unsqueeze(0)))
             e["x_refined"] = x_ref.tolist()
         if Xb is not None:
@@ -148,7 +140,6 @@ def run_eifn_noisy(seed: int, method: str, args, opt: dict) -> dict:
 def install_lpbf(window: bool = True) -> None:
     """Point ``mcmc_batch`` at the LPBF network: EIFN, and pKGFN with evaluation groups,
     lineages and the shared atomization cost (``pkgfn_lpbf.py``, issue 464)."""
-    WINDOW["on"] = window
     mb.problem = lambda: LPBFNetwork(window=window)
     mb.true_final = true_final
     mb.optimum = lambda prob: lpbf_optimum(mb.OUT / "optimum.json", window=window)

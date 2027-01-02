@@ -2,7 +2,7 @@
 
 Run from the repo root::
 
-    python benchmarks/partial_kgfn/mcmc_shapes_probe.py | tee benchmarks/partial_kgfn/mcmc_shapes_probe_output.txt
+    python benchmarks/partial_kgfn/extras/mcmc_shapes_probe.py | tee benchmarks/partial_kgfn/extras/mcmc_shapes_probe_output.txt
 
 Every model here is fitted with NUTS (``fit_fully_bayesian_model_nuts``), so the
 numbers come from real hyperparameter posteriors, not synthetic draws. The probe
@@ -32,7 +32,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 warnings.filterwarnings("ignore")
 torch.set_default_dtype(torch.double)
@@ -50,8 +50,8 @@ from botorch.sampling import SobolQMCNormalSampler  # noqa: E402
 from botorch.utils.safe_math import fatmax, log_fatplus, logmeanexp  # noqa: E402
 
 from benchmarks.partial_kgfn.dag import DAG  # noqa: E402
-from benchmarks.partial_kgfn.gp_network import GaussianProcessNetwork  # noqa: E402
-from benchmarks.partial_kgfn.mcmc_network import (  # noqa: E402
+from benchmarks.partial_kgfn.port.gp_network import GaussianProcessNetwork  # noqa: E402
+from benchmarks.partial_kgfn.batch.mcmc_network import (  # noqa: E402
     fantasize_fully_bayesian,
     fit_saas_node,
 )
@@ -192,7 +192,7 @@ def main() -> None:
     # Reference: condition the GP of draw m on its own fantasy, one at a time.
     Yf = sam_f(saas.posterior(Xf, observation_noise=True))  # F x b x M x q x 1
     f_idx, b_idx, m_idx = 2, 1, M - 1
-    from benchmarks.partial_kgfn.mcmc_network import subset_draws
+    from benchmarks.partial_kgfn.batch.mcmc_network import subset_draws
 
     one = subset_draws(saas, torch.tensor([m_idx]))
     _ = one.posterior(Xf[b_idx])  # gpytorch needs the prediction caches before conditioning

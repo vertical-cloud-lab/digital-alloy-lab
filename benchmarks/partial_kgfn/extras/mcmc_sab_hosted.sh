@@ -14,7 +14,7 @@
 # can be restarted. A tag must not be _local or _logmax, which name ORC's runs in mcmc_sab.py.
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-cd "$here/../.."
+cd "$here/../../.."
 PY="${PY:-python}"
 OUT=benchmarks/partial_kgfn/results/mcmc_batch/sample_around_best
 : "${SEEDS:?set SEEDS}"
@@ -28,7 +28,7 @@ if [ "${MODE:-runs}" = state ]; then
         for q in ${QS:-2 4 8}; do
             [ -f "$OUT/state/q${q}_seed$s.json" ] && continue
             systemd-run --user --scope -q -p MemoryMax="${MEM:-6G}" nice -n 10 timeout "${TIMEOUT:-3600}" \
-                "$PY" -m benchmarks.partial_kgfn.mcmc_sab_state --seed "$s" --q "$q" \
+                "$PY" -m benchmarks.partial_kgfn.extras.mcmc_sab_state --seed "$s" --q "$q" \
                 > "$OUT/logs/state_q${q}_seed$s.log" 2>&1
             echo "$(date -u +%H:%M:%S) state seed $s q $q: exit $?"
         done

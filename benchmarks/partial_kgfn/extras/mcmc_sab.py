@@ -22,7 +22,7 @@ every method, paired differences per seed, and two-sided sign-flip permutation p
 q = 1, run later with sigma = 0.025 only, pairs with ORC's q = 1 runs (default starts, and local
 starts for every point) and keeps raw p-values. Run from the repo root::
 
-    python -m benchmarks.partial_kgfn.mcmc_sab
+    python -m benchmarks.partial_kgfn.extras.mcmc_sab
 
 It also summarizes the same-state check (``mcmc_sab_state.py``, ``results/mcmc_batch/
 sample_around_best/state/``): the four ways of starting the search at one late state per seed,
@@ -38,13 +38,13 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from benchmarks.partial_kgfn import mcmc_fixed_fantasy as FF  # noqa: E402
-from benchmarks.partial_kgfn.mcmc_holm import holm, sign_flip_p  # noqa: E402
+from benchmarks.partial_kgfn.extras import mcmc_fixed_fantasy as FF  # noqa: E402
+from benchmarks.partial_kgfn.extras.mcmc_holm import holm, sign_flip_p  # noqa: E402
 from benchmarks.partial_kgfn.orc import analyze as A  # noqa: E402
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # benchmarks/partial_kgfn, one up from extras/
 SAB = HERE / "results" / "mcmc_batch" / "sample_around_best"
 ORC = HERE / "orc" / "results" / "step3"
 FIG = HERE / "figures"

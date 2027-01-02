@@ -1,5 +1,11 @@
 # Carrying SAASBO's MCMC dimension through a BOFN network (issue 343)
 
+> **Code moved 2027-01-02 (PR 468's refactor).** Option (a), the one EIFN and pKGFN use, is now
+> [`saas_network.py`](saas_network.py), with EIFN in [`eifn_lpbf.py`](eifn_lpbf.py) and pKGFN in
+> [`pkgfn_lpbf.py`](pkgfn_lpbf.py); [`READING_GUIDE.md`](READING_GUIDE.md) says how to read them. They
+> give the same numbers as before. The other options and the batch runs are in [`batch/`](batch/), and
+> the probes and plots this page cites are in [`extras/`](extras/).
+
 > **Updated 2026-12-27 (PR 468's reuse arms).** An EIFN that prints only on the seed's 16 design
 > powders, at $750 an evaluation instead of $1,051, ran on the 48 seeds. About half of pKGFN's
 > lead over EIFN is left: over 12 to 24 full evaluations pKGFN (a)'s regret is 1.35 times lower
@@ -46,12 +52,12 @@ has the ORC runs in full: every table, the diagnostics, the Slurm jobs and the d
 behind this note, with line citations at `v0.17.2`, are in
 [`BOTORCH_MCMC_INTERNALS.md`](BOTORCH_MCMC_INTERNALS.md).
 
-The code: [`mcmc_network.py`](mcmc_network.py) (the options, fantasy networks, acquisition
-functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
-[`mcmc_batch.py`](mcmc_batch.py) (step 3 and its checks), [`mcmc_plots.py`](mcmc_plots.py) and
-[`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py) (the exact-fantasy tables and figure),
-[`mcmc_holm.py`](mcmc_holm.py) (their correction for multiple comparisons),
-[`mcmc_sab.py`](mcmc_sab.py) and [`mcmc_sab_state.py`](mcmc_sab_state.py) (BoTorch's
+The code: [`batch/mcmc_network.py`](batch/mcmc_network.py) (the options, fantasy networks, acquisition
+functions, local starts), [`batch/mcmc_compare.py`](batch/mcmc_compare.py) (step 2),
+[`batch/mcmc_batch.py`](batch/mcmc_batch.py) (step 3 and its checks), [`extras/mcmc_plots.py`](extras/mcmc_plots.py) and
+[`extras/mcmc_fixed_fantasy.py`](extras/mcmc_fixed_fantasy.py) (the exact-fantasy tables and figure),
+[`extras/mcmc_holm.py`](extras/mcmc_holm.py) (their correction for multiple comparisons),
+[`extras/mcmc_sab.py`](extras/mcmc_sab.py) and [`extras/mcmc_sab_state.py`](extras/mcmc_sab_state.py) (BoTorch's
 `sample_around_best` against the local starts), [`lpbf_problem.py`](lpbf_problem.py) (the lab's
 LPBF network as a noisy test problem, from `bofn_expanded_demo.py`),
 [`pkgfn_lpbf.py`](pkgfn_lpbf.py) (pKGFN for that network: evaluation groups, lineages, the shared
@@ -224,7 +230,7 @@ atomization cost; issue 464), and [`orc/`](orc/) (the ORC jobs and their analysi
 ## Using it
 
 ```python
-from benchmarks.partial_kgfn.mcmc_network import (
+from benchmarks.partial_kgfn.batch.mcmc_network import (
     FullyBayesianNetwork, NetworkQLogEI, fit_saas_node, greedy_batch_local_starts)
 
 # one SAAS GP per node, all with the same number of draws (num_samples // thinning = 8)
@@ -248,7 +254,7 @@ For fantasy models instead (the better choice for EIFN batches of 12 or more; se
 
 ```python
 import torch
-from benchmarks.partial_kgfn.mcmc_network import FantasyNetworkLogEI, fantasize_network
+from benchmarks.partial_kgfn.batch.mcmc_network import FantasyNetworkLogEI, fantasize_network
 
 def acq_for(X_pending):                    # q = 1 LogEI averaged over exactly conditioned fantasy networks
     if X_pending is None:
@@ -468,7 +474,7 @@ A GitHub runner ran the EIFN MC-pending arm with the option in place of the loca
 BoTorch's sequential greedy with the option at every step, each batch's first point included, and
 4 restarts from 128 raw samples. It used σ = 1e-3 (BoTorch's default) and σ = 0.025 (the local
 starts' sd) at q = 2, 4 and 8 on seeds 0-11, from the same designs and initial NUTS fits as ORC's
-runs ([`mcmc_sab_hosted.sh`](mcmc_sab_hosted.sh) and [`mcmc_sab.py`](mcmc_sab.py); every table is
+runs ([`extras/mcmc_sab_hosted.sh`](extras/mcmc_sab_hosted.sh) and [`extras/mcmc_sab.py`](extras/mcmc_sab.py); every table is
 in [`results/sab_tables.md`](results/sab_tables.md)). Each run pairs with ORC's local-start and
 default-start runs of its seed.
 
@@ -494,7 +500,7 @@ intervals and two-sided sign-flip p-values; bold intervals exclude 0. The defaul
   are on these seeds (-0.68, -1.08 and -1.10).
 - **Within a batch it finds about what the local starts find.** At one late state per seed (after
   16 evaluations), all four start methods built the next batch on one machine
-  ([`mcmc_sab_state.py`](mcmc_sab_state.py), 18 seeds). σ = 0.025's batches have 1.06
+  ([`extras/mcmc_sab_state.py`](extras/mcmc_sab_state.py), 18 seeds). σ = 0.025's batches have 1.06
   [1.00, 1.14], 0.88 [0.83, 0.93] and 0.96 [0.92, 1.02] times the local starts' qEI at q = 2, 4
   and 8, and σ = 1e-3's have 0.94, 0.93 and 0.96. The default starts' have 0.43, 0.31 and 0.28.
   These late states are the runner's own: the refit drifts across machines, so the run's own batch
@@ -531,7 +537,7 @@ and environment lock, from the same designs and initial NUTS fits; only the cond
 Each run pairs with the first session's MC-pending and fitted-noise fantasy runs of the same seed.
 Two controls reran those two arms at the new commit for seeds 0-7, and all 48 control runs picked
 exactly the recorded points in every batch, so the differences come from the conditioning alone
-([`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py); every table is in
+([`extras/mcmc_fixed_fantasy.py`](extras/mcmc_fixed_fantasy.py); every table is in
 [`results/fixed_fantasy_tables.md`](results/fixed_fantasy_tables.md), the session in
 [`orc/RESULTS.md`](orc/RESULTS.md#eifn-fantasy-models-conditioned-exactly-second-session-48-seeds)).
 
@@ -573,7 +579,7 @@ intervals exclude 0. Compute: the time to spend the budget, one core per run.)
 #### Correcting for the nine comparisons
 
 The session made nine paired comparisons: three pairs of methods at each of three q. With nine,
-one interval excluding 0 by chance is not unlikely. [`mcmc_holm.py`](mcmc_holm.py) gives each a
+one interval excluding 0 by chance is not unlikely. [`extras/mcmc_holm.py`](extras/mcmc_holm.py) gives each a
 two-sided sign-flip permutation p-value for the mean paired difference (the statistic the intervals
 are for) and adjusts the nine with Holm's step-down method
 ([`results/holm_tables.md`](results/holm_tables.md)):
@@ -627,7 +633,7 @@ and still 1.9 times lower at 2240, an interval including 0 ([the audit](https://
 finding 8).
 
 **Joint and nested fantasies give the same knowledge gradient, and joint is far cheaper** (hosted,
-[`mcmc_batch.py kg-check`](mcmc_batch.py)). On each seed's initial fit, with the best node-0
+[`batch/mcmc_batch.py kg-check`](batch/mcmc_batch.py)). On each seed's initial fit, with the best node-0
 evaluation pending, the knowledge gradient of every node-0 and node-2 candidate was computed both
 ways. At 64 fantasies per candidate the two estimates correlate at 0.98 (median of 12 seeds) and
 pick the same candidate in 10 of 12 seeds; at the runs' 8 and 4 fantasies, 0.87 and 11 of 12. The
@@ -847,17 +853,17 @@ post = gp.condition_on_observations(x, y, noise=torch.full_like(y, 1e-8)).poster
 # mean 0.3812, sd 6.6e-05: confidently away from 2.0. With SingleTaskGP(X, Y, train_Yvar=...): 2.0000
 ```
 
-**The fix** ([`mcmc_network.condition_noiseless`](mcmc_network.py)): condition with `noise` 1e-6,
+**The fix** ([`mcmc_network.condition_noiseless`](batch/mcmc_network.py)): condition with `noise` 1e-6,
 then give the conditioned model a `FixedNoiseGaussianLikelihood` with one noise per point (the
 fitted noise for the training data, 1e-6 for the fantasies) and rebuild its caches, so the mean
 and covariance agree. `fantasize_network` uses it by default (`noise=None` restores the old
-conditioning). Tests in [`test_mcmc_network.py`](test_mcmc_network.py): the conditioned mean
+conditioning). Tests in [`batch/test_mcmc_network.py`](batch/test_mcmc_network.py): the conditioned mean
 matches the exact GP formula to 1e-8, every node of a fantasy network passes through its fantasy
 (the largest miss on seed 0 fell from 0.17 to 5e-5), and next to a pending point the fantasy EI
 now differs from the joint qEI by `EI(x_p)`.
 
 **With the fix, the tower property holds next to the pending point too**
-([`mcmc_batch.py tower-check`](mcmc_batch.py), 4 seeds; table in
+([`batch/mcmc_batch.py tower-check`](batch/mcmc_batch.py), 4 seeds; table in
 [`results/fixed_fantasy_tables.md`](results/fixed_fantasy_tables.md)). On each seed's initial fit,
 `x_p` is the first point of the runs' first batch. For `x` at distances 0 to 0.4 from `x_p` (5
 random directions each) and at 40 Sobol points, the check compares `qEI([x, x_p])` (8192 QMC
@@ -1216,30 +1222,30 @@ Everything hosted reruns from the repo root; ORC's jobs, their settings and the 
 
 ```bash
 # step 2, the knowledge-gradient and Sobol checks, and their figures
-python -m benchmarks.partial_kgfn.mcmc_compare fit && python -m benchmarks.partial_kgfn.mcmc_compare compare
-python -m benchmarks.partial_kgfn.mcmc_compare scaling --draws 4 8 16 32 64 --nodes 1 2 3 4 6 8 --max-outer 4096
-python -m benchmarks.partial_kgfn.mcmc_batch kg-check && python -m benchmarks.partial_kgfn.mcmc_batch sobol-check
-python -m benchmarks.partial_kgfn.mcmc_plots
+python -m benchmarks.partial_kgfn.batch.mcmc_compare fit && python -m benchmarks.partial_kgfn.batch.mcmc_compare compare
+python -m benchmarks.partial_kgfn.batch.mcmc_compare scaling --draws 4 8 16 32 64 --nodes 1 2 3 4 6 8 --max-outer 4096
+python -m benchmarks.partial_kgfn.batch.mcmc_batch kg-check && python -m benchmarks.partial_kgfn.batch.mcmc_batch sobol-check
+python -m benchmarks.partial_kgfn.extras.mcmc_plots
 # the fantasy conditioning: tower check and timing on the initial fits
-python -m benchmarks.partial_kgfn.mcmc_batch tower-check --seeds 0 1 2 3
-python -m benchmarks.partial_kgfn.mcmc_batch fantasy-timing --seeds 0 1 2 3
+python -m benchmarks.partial_kgfn.batch.mcmc_batch tower-check --seeds 0 1 2 3
+python -m benchmarks.partial_kgfn.batch.mcmc_batch fantasy-timing --seeds 0 1 2 3
 # the hosted rerun (seeds 0-14, q = 2 and 4) reads the committed initial fits and optimum from its output folder
 R=benchmarks/partial_kgfn/results/mcmc_batch/fixed_fantasy
 mkdir -p $R/init && cp benchmarks/partial_kgfn/results/mcmc_batch/init/seed*.json benchmarks/partial_kgfn/orc/results/step3/init/seed*.json $R/init/
 cp benchmarks/partial_kgfn/orc/results/step3/optimum.json $R/
 python -m benchmarks.partial_kgfn.orc.step3 run --out $R --family eifn --method fantasy --q 2 --seed 0 \
     --local-starts --no-wilson --tag _local          # each q in 2 4 and seed
-python -m benchmarks.partial_kgfn.mcmc_fixed_fantasy
-python -m benchmarks.partial_kgfn.mcmc_holm          # Holm's adjustment of the nine comparisons
+python -m benchmarks.partial_kgfn.extras.mcmc_fixed_fantasy
+python -m benchmarks.partial_kgfn.extras.mcmc_holm          # Holm's adjustment of the nine comparisons
 # sample_around_best: runs paired with ORC's (QS="1" for q = 1), the same-state check, the analysis
-ARM="--sample-around-best --sab-sigma 0.025" TAG=_sab_s025 SEEDS="0 1 2" bash benchmarks/partial_kgfn/mcmc_sab_hosted.sh
-MODE=state SEEDS="0 1 2" bash benchmarks/partial_kgfn/mcmc_sab_hosted.sh
-python -m benchmarks.partial_kgfn.mcmc_sab
+ARM="--sample-around-best --sab-sigma 0.025" TAG=_sab_s025 SEEDS="0 1 2" bash benchmarks/partial_kgfn/extras/mcmc_sab_hosted.sh
+MODE=state SEEDS="0 1 2" bash benchmarks/partial_kgfn/extras/mcmc_sab_hosted.sh
+python -m benchmarks.partial_kgfn.extras.mcmc_sab
 # the third ORC session: the LPBF network's tests and optimum, and the analysis of the fetched runs
 python -m pytest benchmarks/partial_kgfn/test_lpbf_problem.py
 python -c "from benchmarks.partial_kgfn.lpbf_problem import lpbf_optimum; print(lpbf_optimum()['f'])"   # 0.7282
 python -m benchmarks.partial_kgfn.orc.followup_analyze
-python -m pytest benchmarks/partial_kgfn/test_mcmc_network.py benchmarks/partial_kgfn/test_gp_network_fixes.py
+python -m pytest benchmarks/partial_kgfn/batch/test_mcmc_network.py benchmarks/partial_kgfn/port/test_gp_network_fixes.py
 # issue 464: pKGFN on the LPBF network, its tests, and the analysis of the fetched runs
 python -m pytest benchmarks/partial_kgfn/test_pkgfn_lpbf.py
 python -m benchmarks.partial_kgfn.orc.pkgfn_analyze

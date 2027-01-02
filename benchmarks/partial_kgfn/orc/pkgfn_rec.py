@@ -47,7 +47,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from benchmarks.partial_kgfn import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
+from benchmarks.partial_kgfn.batch import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
 from benchmarks.partial_kgfn.orc import step3  # noqa: E402
 
 CHECK_COSTS = list(range(560, 2241, 280))

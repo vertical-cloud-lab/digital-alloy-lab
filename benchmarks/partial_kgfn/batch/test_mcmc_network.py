@@ -12,10 +12,10 @@ from pathlib import Path
 import pytest
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from benchmarks.partial_kgfn.dag import DAG  # noqa: E402
-from benchmarks.partial_kgfn.mcmc_network import (  # noqa: E402
+from benchmarks.partial_kgfn.batch.mcmc_network import (  # noqa: E402
     MODES,
     FullyBayesianNetwork,
     NetworkQLogEI,
@@ -208,7 +208,7 @@ def test_duplicating_a_pending_point_adds_nothing():
 
 def _noisy_root(models, noise=(0.3, 0.1, 0.05, 0.2)):
     """Give the root node the large fitted noise of Manu's root nodes (standardized units)."""
-    from benchmarks.partial_kgfn.mcmc_network import get_mcmc_samples, model_from_mcmc_samples
+    from benchmarks.partial_kgfn.batch.mcmc_network import get_mcmc_samples, model_from_mcmc_samples
 
     s = get_mcmc_samples(models[0])
     s["noise"] = torch.tensor(noise[: s["noise"].shape[0]])
@@ -219,7 +219,7 @@ def _exact_mean(model, draw, x_new, y_new, new_noise, x_eval):
     """Posterior mean of one draw at ``x_eval`` after observing ``y_new`` at ``x_new``
     with noise ``new_noise`` (the training data keep the draw's fitted noise), from the GP
     formulas (Matern-5/2 ARD, constant mean). Raw input and output units."""
-    from benchmarks.partial_kgfn.mcmc_network import get_mcmc_samples
+    from benchmarks.partial_kgfn.batch.mcmc_network import get_mcmc_samples
 
     s = {k: v[draw] for k, v in get_mcmc_samples(model).items()}
     tf, of = model.transform_inputs, model.outcome_transform
@@ -240,7 +240,7 @@ def _exact_mean(model, draw, x_new, y_new, new_noise, x_eval):
 def test_condition_noiseless_passes_through_the_observations():
     """``condition_noiseless`` gives the new points their own noise. The fitted-noise
     conditioning it replaces, and GPyTorch's ``noise`` argument, do not (see its docstring)."""
-    from benchmarks.partial_kgfn.mcmc_network import condition_noiseless
+    from benchmarks.partial_kgfn.batch.mcmc_network import condition_noiseless
     from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
 
     dag, aii, models = _chain(K=2, M=4)
@@ -275,7 +275,7 @@ def test_condition_noiseless_passes_through_the_observations():
 
 
 def test_fantasize_network_conditions_every_node_on_its_fantasy():
-    from benchmarks.partial_kgfn.mcmc_network import config_batch_shape, fantasize_network
+    from benchmarks.partial_kgfn.batch.mcmc_network import config_batch_shape, fantasize_network
     from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
 
     dag, aii, models = _chain(K=3, M=4)
@@ -301,7 +301,7 @@ def test_fantasize_network_conditions_every_node_on_its_fantasy():
 def test_pending_points_and_fantasy_models_differ_by_a_constant():
     """Tower property for EI: qEI([x, x_p]) - E_fantasies[EI(x)] = EI(x_p) for every x,
     including x next to x_p, where conditioning with the fitted noise breaks it."""
-    from benchmarks.partial_kgfn.mcmc_network import (
+    from benchmarks.partial_kgfn.batch.mcmc_network import (
         fantasize_network,
         network_qei_value,
         propagate,
@@ -338,7 +338,7 @@ def test_pending_points_and_fantasy_models_differ_by_a_constant():
 
 
 def test_fantasy_network_logei_is_differentiable():
-    from benchmarks.partial_kgfn.mcmc_network import FantasyNetworkLogEI, fantasize_network
+    from benchmarks.partial_kgfn.batch.mcmc_network import FantasyNetworkLogEI, fantasize_network
 
     dag, aii, models = _chain(K=3, M=4)
     fm, s = fantasize_network(models, dag, aii, torch.rand(2, 3), num_fantasies=4, seed=0)
@@ -354,7 +354,7 @@ def test_fantasy_network_logei_is_differentiable():
 
 
 def test_mixture_fantasies_condition_every_configuration_on_one_value():
-    from benchmarks.partial_kgfn.mcmc_network import (
+    from benchmarks.partial_kgfn.batch.mcmc_network import (
         config_batch_shape,
         grid_value,
         mixture_fantasy_condition,
@@ -387,7 +387,7 @@ def test_fantasy_normals_are_uncorrelated_across_nodes():
     different nodes in an earlier version of the pKGFN batch code."""
     from botorch.utils.sampling import draw_sobol_normal_samples
 
-    from benchmarks.partial_kgfn.mcmc_batch import fantasy_normals
+    from benchmarks.partial_kgfn.batch.mcmc_batch import fantasy_normals
 
     z = fantasy_normals(64, 3, 4, seed=0)
     first = torch.stack([z[k][:, 0] for k in range(4)])
@@ -404,7 +404,7 @@ def test_fantasy_normals_are_uncorrelated_across_nodes():
 
 
 def test_local_raw_samples_layout():
-    from benchmarks.partial_kgfn.mcmc_network import local_raw_samples
+    from benchmarks.partial_kgfn.batch.mcmc_network import local_raw_samples
     from botorch.utils.sampling import draw_sobol_samples
 
     bounds = torch.tensor([[-1.0, -1.0, -1.0], [1.0, 1.0, 1.0]])
@@ -425,7 +425,7 @@ def test_greedy_batch_local_starts_matches_the_orc_runs():
     ``pending_local`` (``orc/grad_check.py``), so it picks the same batch."""
     from types import SimpleNamespace
 
-    from benchmarks.partial_kgfn.mcmc_network import greedy_batch_local_starts
+    from benchmarks.partial_kgfn.batch.mcmc_network import greedy_batch_local_starts
     from benchmarks.partial_kgfn.orc.grad_check import pending_local
 
     dag, aii, models = _chain(K=2, M=3)
@@ -454,7 +454,7 @@ def test_local_starts_find_a_narrow_peak_next_to_a_center():
     from botorch.optim import optimize_acqf
     from botorch.utils.transforms import t_batch_mode_transform
 
-    from benchmarks.partial_kgfn.mcmc_network import greedy_batch_local_starts
+    from benchmarks.partial_kgfn.batch.mcmc_network import greedy_batch_local_starts
 
     peak = torch.tensor([0.61, 0.27, 0.43, 0.88])
 

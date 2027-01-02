@@ -237,7 +237,7 @@ For why these results came out as they did and what would settle the questions t
 ## Setup
 
 - **Benchmark.** Manu (`ManufacturingGPNetwork` in
-  [`../manufacturing_problem.py`](../manufacturing_problem.py)): four nodes, 0 -> 1 -> 3 <- 2,
+  [`../batch/manufacturing_problem.py`](../batch/manufacturing_problem.py)): four nodes, 0 -> 1 -> 3 <- 2,
   inputs x1, x2 at node 0 and x3, x4 at node 2, node costs 5 / 10 / 10 / 45 (a full
   evaluation costs 70), noiseless, maximum f* = 1.2417 at x = (-0.555, 0.085, 1, -0.955).
 - **Budget.** Every method starts from the same 8-point Sobol design per seed (cost 560) and
@@ -450,7 +450,7 @@ Two controls reran those two arms at d145a879 for seeds 0-7 (jobs 16340056 and 1
 48 control runs picked exactly the recorded points in every batch, so the differences below come
 from the conditioning alone. The tables are in
 [`../results/fixed_fantasy_tables.md`](../results/fixed_fantasy_tables.md) (from
-[`../mcmc_fixed_fantasy.py`](../mcmc_fixed_fantasy.py)) and the data in
+[`../extras/mcmc_fixed_fantasy.py`](../extras/mcmc_fixed_fantasy.py)) and the data in
 [`results_fixed_fantasy/`](results_fixed_fantasy/).
 
 ![EIFN regret with the exact fantasy conditioning, q = 2, 4 and 8, 48 seeds](../figures/mcmc_fixed_fantasy.png)
@@ -488,7 +488,7 @@ exclude 0. Compute: the time to spend the budget, one core per run.)
   at the budget.
 - **Corrected for the nine comparisons, none survives** (hosted analysis, PR 381, 5fa0d632). The
   session made nine paired comparisons (three pairs at three q).
-  [`../mcmc_holm.py`](../mcmc_holm.py) gives each a two-sided sign-flip permutation p-value for the
+  [`../extras/mcmc_holm.py`](../extras/mcmc_holm.py) gives each a two-sided sign-flip permutation p-value for the
   mean paired difference and adjusts the nine with Holm's method
   ([`../results/holm_tables.md`](../results/holm_tables.md)):
 
@@ -1007,7 +1007,8 @@ recommendation. Each group gets 16 candidates, half Sobol and half the recommend
 (as they are and perturbed with σ = 0.025) on the best-scoring parent records. After each step
 the group's nodes are refitted with C's NUTS settings. Regret is the recommendation's, scored two
 ways: by C's rule (the best plug-in objective over a fixed 1024-point Sobol set and the completely
-evaluated points) and refined with L-BFGS-B from there (`refine_recommendation_obj`). The refined
+evaluated points) and refined with L-BFGS-B from there (`refine_recommendation_obj`, now
+`saas_network.refine_recommendation`). The refined
 recommendation is the fairer score for pKGFN, which completes few new points, but not a neutral
 one: before 16 full evaluations EIFN's refined regret is 12 to 23% above its own C's-rule regret,
 so early comparisons are read with each arm on the rule that suits it (item 1).
@@ -1881,8 +1882,9 @@ reuse-or-new seed took a median 2.1 hours (7430 s, at most 3.1 h): 143 s of acqu
 evaluation (up to 625 s), since it searches for a new powder as well as over the powders already
 made, and 51 s of refits. Its memory peaked at 3.2 GB (at most 3.4 GB).
 
-**The arms** ([`reuse_eifn.py`](reuse_eifn.py), 7 tests in
-[`../test_reuse_eifn.py`](../test_reuse_eifn.py)). Both start from the SAAS arm pKGFN is compared
+**The arms** ([`reuse_eifn.py`](reuse_eifn.py) at the time; since PR 468's refactor the loop is
+[`../eifn_lpbf.py`](../eifn_lpbf.py), with `reuse_eifn.py` as its command line, and the 7 tests are in
+[`../test_eifn_lpbf.py`](../test_eifn_lpbf.py)). Both start from the SAAS arm pKGFN is compared
 with, EIFN with `sample_around_best` (16439780), and keep everything of it but which powder an
 evaluation prints on and what it is charged: seeds 0 to 47, C's 16-point design and initial NUTS
 fits, the noise, the incumbent, network qLogEI with 64 MC samples, the NUTS settings and seeds
@@ -2108,7 +2110,7 @@ Scripts (all in this folder, run from the repo root):
 | file | what it does |
 |---|---|
 | [`orc.sh`](orc.sh) | login-node helper: the pinned Python environment, code snapshots, job submission, status |
-| [`step3.py`](step3.py), [`step3.sbatch`](step3.sbatch) | one (family, method, q, seed, node variant) run of `../mcmc_batch.py`, and the controls (`--tau-max`, `--local-starts`, `--local-first`); one seed per array task, every run on its own core |
+| [`step3.py`](step3.py), [`step3.sbatch`](step3.sbatch) | one (family, method, q, seed, node variant) run of `../batch/mcmc_batch.py`, and the controls (`--tau-max`, `--local-starts`, `--local-first`); one seed per array task, every run on its own core |
 | [`highdim.py`](highdim.py) | the 20-input Manu (8 irrelevant inputs per root node) |
 | [`pkgfn_rec.py`](pkgfn_rec.py), [`pkgfn_rec.sbatch`](pkgfn_rec.sbatch) | rebuilds pKGFN runs and rescores their recommendations every 280 of cost |
 | [`floor_check.py`](floor_check.py) | the regret floor of the 1024-point recommendation grid |
@@ -2218,9 +2220,10 @@ Issue 464 (2026-12-16):
 | [`pkgfn_analyze.py`](pkgfn_analyze.py) | the tables ([`results_pkgfn/tables.md`](results_pkgfn/tables.md), `summary.json`) and the two figures; checks every rerun's log against the died logs |
 | [`pkgfn_probe.py`](pkgfn_probe.py) | the knowledge-gradient probe against the base runs ([`results_pkgfn/followup/probe_tables.md`](results_pkgfn/followup/probe_tables.md), `probe_summary.json`) |
 
-It also changed `../mcmc_batch.py` (`group_kg_values`, which `kg_values` now calls),
-`../mcmc_network.py` (an objective and marginal means in `grid_value`, the fantasies' log
-density), [`lpbf.py`](lpbf.py) (`refine_recommendation_obj`, EIFN's refined recommendation,
+It also changed `../batch/mcmc_batch.py` (`group_kg_values`, which `kg_values` now calls),
+`../batch/mcmc_network.py` (an objective and marginal means in `grid_value`, the fantasies' log
+density), [`lpbf.py`](lpbf.py) (`refine_recommendation_obj`, now `saas_network.refine_recommendation`,
+EIFN's refined recommendation,
 pKGFN installed for `--problem lpbf`), `step3.py` (the new options; the follow-ups added
 `--replay-log` and `--quota-safe`) and `step3.sbatch` (`THREADS`).
 
@@ -2288,7 +2291,7 @@ versions ([`results_pkgfn/env/`](results_pkgfn/env/)), not on ORC:
 | file | what it does |
 |---|---|
 | [`random_lpbf.py`](random_lpbf.py) | the two random-search arms (whole passes; single steps), from the stored design and fits, scored at 2 to 24 full evaluations |
-| [`pkgfn_search.py`](pkgfn_search.py), [`../test_pkgfn_search.py`](../test_pkgfn_search.py) | pKGFN's full candidate search (every eligible parent, gradient-refined inputs), states rebuilt from the stored runs (`same-state`) and whole runs (`run`), and its 13 tests; the memory-light posterior (`PKGFN_LIGHT`, `PKGFN_PIECE`) |
+| [`pkgfn_search.py`](pkgfn_search.py), [`test_pkgfn_search.py`](test_pkgfn_search.py) | pKGFN's full candidate search (every eligible parent, gradient-refined inputs), states rebuilt from the stored runs (`same-state`) and whole runs (`run`), and its 13 tests; the memory-light posterior (`PKGFN_LIGHT`, `PKGFN_PIECE`) |
 | [`search_analyze.py`](search_analyze.py) | the tables ([`results_search/tables.md`](results_search/tables.md), `summary.json`) |
 
 ```bash
@@ -2306,7 +2309,7 @@ OMP_NUM_THREADS=1 python -m benchmarks.partial_kgfn.orc.pkgfn_search run --seed 
   --n-raw 1 --n-raw-calphad 32 --calphad-starts 3 --refine-top 3 --parts s16 all full \
   --max-seconds <s>
 python -m benchmarks.partial_kgfn.orc.search_analyze
-python -m pytest benchmarks/partial_kgfn/test_pkgfn_search.py
+python -m pytest benchmarks/partial_kgfn/orc/test_pkgfn_search.py
 ```
 
 PR 468's reuse arms (2026-12-27), on ORC (`~/dal_hpc/runs/468-51898553838`), from the code
@@ -2315,7 +2318,7 @@ snapshot at `32633244` and the venv of issue 464's session (the same pins, plus 
 
 | file | what it does |
 |---|---|
-| [`reuse_eifn.py`](reuse_eifn.py), [`../test_reuse_eifn.py`](../test_reuse_eifn.py) | the reuse arms (`reuse`, `choice`) and the stored arm through the same loop (`new`), resumable from their steps files, and their 7 tests |
+| [`reuse_eifn.py`](reuse_eifn.py), [`../eifn_lpbf.py`](../eifn_lpbf.py), [`../test_eifn_lpbf.py`](../test_eifn_lpbf.py) | the reuse arms (`reuse`, `choice`) and the stored arm through the same loop (`new`), resumable from their steps files, and their 7 tests (the loop has been in `eifn_lpbf.py` since PR 468's refactor; `reuse_eifn.py` is its command line) |
 | [`reuse_eifn.sbatch`](reuse_eifn.sbatch), [`reuse_eifn.sh`](reuse_eifn.sh) | one seed per array task (1 core, 16 GB, `zen3`); the pilot and the 48-seed arrays |
 | [`reuse_analyze.py`](reuse_analyze.py) | the analysis, fixed before the arrays ran: [`results_reuse/tables.md`](results_reuse/tables.md), `summary.json` and [`figures/reuse_eifn_regret.png`](figures/reuse_eifn_regret.png) |
 | [`reuse_repro_check.py`](reuse_repro_check.py) | why `--arm new` repeats the stored arm only up to rounding: every node's third refit with the node data strided and contiguous, and the loop with the stored layout, record by record |
@@ -2337,7 +2340,7 @@ RUN=~/dal_hpc/runs/<thread>-<run id> bash code/<sha12>/benchmarks/partial_kgfn/o
 RUN_REMOTE=dal_hpc/runs/468-51898553838 bash benchmarks/partial_kgfn/orc/fetch_reuse.sh
 python -m benchmarks.partial_kgfn.orc.reuse_analyze
 OMP_NUM_THREADS=1 python -m benchmarks.partial_kgfn.orc.reuse_repro_check --seed 1 --evals 6 --out <file>
-python -m pytest benchmarks/partial_kgfn/test_reuse_eifn.py
+python -m pytest benchmarks/partial_kgfn/test_eifn_lpbf.py
 ```
 
 ## Data

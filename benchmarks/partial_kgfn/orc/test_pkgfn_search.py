@@ -1,7 +1,7 @@
 """Tests for pKGFN's full candidate search and the random-search arms on the LPBF network
 (``orc/pkgfn_search.py``, ``orc/random_lpbf.py``; PR 468).
 
-Run from the repo root: ``python -m pytest benchmarks/partial_kgfn/test_pkgfn_search.py``.
+Run from the repo root: ``python -m pytest benchmarks/partial_kgfn/orc/test_pkgfn_search.py``.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from botorch.utils.sampling import draw_sobol_samples
 
 from benchmarks.partial_kgfn import pkgfn_lpbf as pl
 from benchmarks.partial_kgfn.lpbf_problem import LPBFNetwork
-from benchmarks.partial_kgfn.mcmc_network import synthetic_saas_model
+from benchmarks.partial_kgfn.batch.mcmc_network import synthetic_saas_model
 from benchmarks.partial_kgfn.orc import pkgfn_search as ps
 from benchmarks.partial_kgfn.orc import random_lpbf as rl
 from benchmarks.partial_kgfn.utils import construct_obs_set

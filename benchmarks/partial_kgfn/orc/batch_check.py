@@ -42,8 +42,8 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from benchmarks.partial_kgfn import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
-from benchmarks.partial_kgfn.mcmc_network import (  # noqa: E402
+from benchmarks.partial_kgfn.batch import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
+from benchmarks.partial_kgfn.batch.mcmc_network import (  # noqa: E402
     FullyBayesianNetwork,
     draw_base_samples,
     network_qei_value,

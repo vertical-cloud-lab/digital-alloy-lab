@@ -47,7 +47,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from benchmarks.partial_kgfn import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
+from benchmarks.partial_kgfn.batch import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
 
 HERE = Path(__file__).resolve().parent
 C_LPBF = HERE / "results_followup" / "c_lpbf"  # C's initial fits and optimum.json
@@ -67,11 +67,11 @@ def _setup():
 def _score(models, prob, X_rec: torch.Tensor, f_star: float, extra_start: torch.Tensor | None):
     """Regret of C's rule (the best plug-in objective over ``X_rec``) and of its L-BFGS-B
     refinement (from ``X_rec``'s 3 best points, plus ``extra_start`` if given)."""
-    from benchmarks.partial_kgfn.orc.lpbf import recommend, refine_recommendation_obj
+    from benchmarks.partial_kgfn.saas_network import recommend, refine_recommendation
 
     x_grid = recommend(models, prob, X_rec)
     starts = X_rec if extra_start is None else torch.cat([X_rec, extra_start.unsqueeze(0)])
-    x_ref = refine_recommendation_obj(models, prob, starts, n_starts=SETTINGS["rec_starts"])
+    x_ref = refine_recommendation(models, prob, starts, n_starts=SETTINGS["rec_starts"])
     with torch.no_grad():
         r_rec = f_star - float(prob.objective_true(x_grid.unsqueeze(0)))
         r_ref = f_star - float(prob.objective_true(x_ref.unsqueeze(0)))

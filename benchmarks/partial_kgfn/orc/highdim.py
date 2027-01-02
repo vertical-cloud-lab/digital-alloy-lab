@@ -12,8 +12,8 @@ from __future__ import annotations
 
 import torch
 
-from benchmarks.partial_kgfn import mcmc_batch as mb
-from benchmarks.partial_kgfn.manufacturing_problem import ManufacturingGPNetwork
+from benchmarks.partial_kgfn.batch import mcmc_batch as mb
+from benchmarks.partial_kgfn.batch.manufacturing_problem import ManufacturingGPNetwork
 from botorch.utils.sampling import draw_sobol_samples
 
 

@@ -1,17 +1,15 @@
-"""Partial KGFN — ported from frazier-lab/partial_kgfn for modern BoTorch.
+"""Bayesian optimization of function networks on the lab's LPBF network (issues 343 and 464).
 
-Port of the p-KGFN acquisition function and supporting infrastructure from
-Buathong et al. (2024) "Bayesian Optimization of Function Networks with Partial
-Evaluations" (ICML 2024) and Buathong & Frazier (2025) "Fast Bayesian
-Optimization of Function Networks with Partial Evaluations" (AutoML 2025).
+``READING_GUIDE.md`` says what to read and in what order. The code to review is at this level:
 
-Original: https://github.com/frazier-lab/partial_kgfn  (botorch==0.8.4)
-This port: botorch>=0.12.0; torch>=2.0
+- ``lpbf_problem.py``: the LPBF network, its noise and its objective;
+- ``saas_network.py``: SAAS node GPs, the network's posterior with aligned draws, its expected
+  improvement, and the recommendation;
+- ``eifn_lpbf.py``: EIFN, one evaluation at a time, on new or already made powder;
+- ``pkgfn_lpbf.py``: pKGFN, one group of experiments at a time.
 
-Key changes from the original:
-  - FixedNoiseGP replaced with SingleTaskGP (FixedNoiseGP removed in botorch 0.12)
-  - fit_gpytorch_model → fit_gpytorch_mll
-  - get_gp_samples replaced with get_matheron_path_model
-    (botorch.sampling.pathwise); migration complete as of this port
-  - Type annotations updated for Python 3.10+
+The subfolders are not needed to follow the methods: ``batch/`` is the batch (q > 1) benchmark
+and the other ways of handling the MCMC draws, ``port/`` the port of frazier-lab/partial_kgfn to
+current BoTorch, ``extras/`` probes and plots, ``orc/`` the supercomputer runs, their command
+lines, analyses and results, and ``video/`` the video.
 """

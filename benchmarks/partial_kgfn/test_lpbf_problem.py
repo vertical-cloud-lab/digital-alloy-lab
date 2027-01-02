@@ -9,7 +9,7 @@ import torch
 from botorch.utils.sampling import draw_sobol_samples
 
 from benchmarks.partial_kgfn import lpbf_problem as L
-from benchmarks.partial_kgfn.mcmc_compare import saas_from_draws
+from benchmarks.partial_kgfn.batch.mcmc_compare import saas_from_draws
 from benchmarks.partial_kgfn.utils import construct_obs_set
 
 torch.set_default_dtype(torch.double)
@@ -81,7 +81,7 @@ def _fake_models(prob, X, Y, M=3, seed=0):
 
 
 def test_window_network_appends_the_objective():
-    from benchmarks.partial_kgfn.mcmc_network import draw_base_samples
+    from benchmarks.partial_kgfn.batch.mcmc_network import draw_base_samples
     from benchmarks.partial_kgfn.orc import lpbf as LO
 
     prob, X = _X(12, seed=1)

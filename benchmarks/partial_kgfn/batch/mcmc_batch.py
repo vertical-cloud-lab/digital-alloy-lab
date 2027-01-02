@@ -29,7 +29,7 @@ costs 5, 10, 10, 45). Every method and seed starts from the same ``n_init`` Sobo
 evaluations and the same initial NUTS fit. Results go to ``results/mcmc_batch/`` as one
 JSON file per (family, method, seed), written when the run ends. Run from the repo root::
 
-    python -m benchmarks.partial_kgfn.mcmc_batch run --seeds 0 1 2 --families eifn pkgfn
+    python -m benchmarks.partial_kgfn.batch.mcmc_batch run --seeds 0 1 2 --families eifn pkgfn
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 warnings.filterwarnings("ignore")
 torch.set_default_dtype(torch.double)
 torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "2")))
@@ -54,9 +54,9 @@ torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "2")))
 from botorch.optim import optimize_acqf  # noqa: E402
 from botorch.utils.sampling import draw_sobol_samples  # noqa: E402
 
-from benchmarks.partial_kgfn.manufacturing_problem import ManufacturingGPNetwork  # noqa: E402
-from benchmarks.partial_kgfn.mcmc_compare import saas_from_draws  # noqa: E402
-from benchmarks.partial_kgfn.mcmc_network import (  # noqa: E402
+from benchmarks.partial_kgfn.batch.manufacturing_problem import ManufacturingGPNetwork  # noqa: E402
+from benchmarks.partial_kgfn.batch.mcmc_compare import saas_from_draws  # noqa: E402
+from benchmarks.partial_kgfn.batch.mcmc_network import (  # noqa: E402
     FANTASY_NOISE,
     FantasyNetworkLogEI,
     FullyBayesianNetwork,
@@ -73,7 +73,7 @@ from benchmarks.partial_kgfn.mcmc_network import (  # noqa: E402
 )
 from benchmarks.partial_kgfn.utils import construct_obs_set  # noqa: E402
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # benchmarks/partial_kgfn, one up from batch/
 OUT = HERE / "results" / "mcmc_batch"
 NODE_COSTS = [5, 10, 10, 45]
 FULL_COST = sum(NODE_COSTS)
@@ -276,7 +276,7 @@ def eifn_equivalence(net, fm, inc, Xp, prob, best_f, args, seed) -> dict:
         z = draw_base_samples(512, 2, K, seed=seed + 5)
         joint = network_qei_value(net, torch.cat([Xr, Xp.expand(128, 1, -1)], dim=-2), best_f, z)
         zf = draw_base_samples(512, 1, K, seed=seed + 6).reshape(512, 1, 1, 1, 1, K)
-        from benchmarks.partial_kgfn.mcmc_network import propagate
+        from benchmarks.partial_kgfn.batch.mcmc_network import propagate
 
         s = propagate(fm, prob.dag, prob.active_input_indices, Xr, zf, model_batch_ndim=2)
         fant = (s[..., 0, -1] - inc).clamp_min(0).mean(dim=(0, 2, 3))
@@ -584,7 +584,7 @@ def stage_tower_check(args: argparse.Namespace) -> None:
     the fantasy networks pass through their fantasies; conditioning with the fitted noise
     (the runs before the fix) leaves a spurious improvement next to ``x_p``.
     """
-    from benchmarks.partial_kgfn.mcmc_network import propagate
+    from benchmarks.partial_kgfn.batch.mcmc_network import propagate
 
     prob = problem()
     K, dag, aii = prob.n_nodes, prob.dag, prob.active_input_indices

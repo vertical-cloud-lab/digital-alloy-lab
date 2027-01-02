@@ -57,7 +57,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from benchmarks.partial_kgfn import mcmc_holm as H  # noqa: E402
+from benchmarks.partial_kgfn.extras import mcmc_holm as H  # noqa: E402
 from benchmarks.partial_kgfn.orc import analyze as A  # noqa: E402
 
 HERE = Path(__file__).resolve().parent

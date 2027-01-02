@@ -18,7 +18,7 @@ Statistics follow ``orc/analyze.py``: log10 regret averaged over seeds (a geomet
 95% percentile bootstrap intervals that resample the same seeds for every method, paired
 differences per seed. Run from the repo root::
 
-    python -m benchmarks.partial_kgfn.mcmc_fixed_fantasy
+    python -m benchmarks.partial_kgfn.extras.mcmc_fixed_fantasy
 
 Writes ``results/fixed_fantasy_tables.md``, ``figures/mcmc_fixed_fantasy.png`` and
 ``figures/mcmc_tower_check.png``.
@@ -32,11 +32,11 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from benchmarks.partial_kgfn.orc import analyze as A  # noqa: E402
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # benchmarks/partial_kgfn, one up from extras/
 ORC = HERE / "orc" / "results" / "step3"
 ORC2 = HERE / "orc" / "results_fixed_fantasy" / "step3"
 FIXED = HERE / "results" / "mcmc_batch" / "fixed_fantasy"

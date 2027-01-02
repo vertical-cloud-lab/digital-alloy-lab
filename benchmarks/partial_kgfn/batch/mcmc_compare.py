@@ -6,9 +6,9 @@ by NUTS on the synthetic BOFN benchmark (``ManufacturingGPNetwork``: the four-no
 "Manu" problem of Buathong et al. 2024, nodes 0 -> 1 -> 3 <- 2). Run from the repo root,
 one stage at a time (each writes its results to disk as it goes)::
 
-    python -m benchmarks.partial_kgfn.mcmc_compare fit       # NUTS fits -> results/mcmc_compare/fits/*.json
-    python -m benchmarks.partial_kgfn.mcmc_compare compare   # metrics   -> results/mcmc_compare/compare/*.json
-    python -m benchmarks.partial_kgfn.mcmc_compare scaling   # runtime and memory (synthetic draws)
+    python -m benchmarks.partial_kgfn.batch.mcmc_compare fit       # NUTS fits -> results/mcmc_compare/fits/*.json
+    python -m benchmarks.partial_kgfn.batch.mcmc_compare compare   # metrics   -> results/mcmc_compare/compare/*.json
+    python -m benchmarks.partial_kgfn.batch.mcmc_compare scaling   # runtime and memory (synthetic draws)
 
 The fits store the hyperparameter draws and the training data, so the later stages
 rebuild the exact models without running NUTS again.
@@ -29,7 +29,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 warnings.filterwarnings("ignore")
 torch.set_default_dtype(torch.double)
 torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "2")))
@@ -39,8 +39,8 @@ from botorch.models.transforms.input import Normalize  # noqa: E402
 from botorch.models.transforms.outcome import Standardize  # noqa: E402
 from botorch.utils.sampling import draw_sobol_samples  # noqa: E402
 
-from benchmarks.partial_kgfn.manufacturing_problem import ManufacturingGPNetwork  # noqa: E402
-from benchmarks.partial_kgfn.mcmc_network import (  # noqa: E402
+from benchmarks.partial_kgfn.batch.manufacturing_problem import ManufacturingGPNetwork  # noqa: E402
+from benchmarks.partial_kgfn.batch.mcmc_network import (  # noqa: E402
     FullyBayesianNetwork,
     draw_base_samples,
     fit_saas_node,
@@ -50,7 +50,7 @@ from benchmarks.partial_kgfn.mcmc_network import (  # noqa: E402
 from benchmarks.partial_kgfn.dag import DAG  # noqa: E402
 from benchmarks.partial_kgfn.utils import construct_obs_set  # noqa: E402
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # benchmarks/partial_kgfn, one up from batch/
 OUT = HERE / "results" / "mcmc_compare"
 NODE_COSTS = [5, 10, 10, 45]
 PROBLEM_SEED = 0
@@ -158,7 +158,7 @@ def pooled_final_independent(net: FullyBayesianNetwork, X: torch.Tensor, n_mc: i
     makes a coarse reference distribution. Independent normals per configuration give
     ``n_mc * C`` i.i.d. draws from the equal-weight mixture over all configurations.
     """
-    from benchmarks.partial_kgfn.mcmc_network import propagate
+    from benchmarks.partial_kgfn.batch.mcmc_network import propagate
 
     g = torch.Generator().manual_seed(seed)
     K = net.n_nodes
@@ -241,7 +241,7 @@ def acquisition_metrics(ei: torch.Tensor, ei_ref: torch.Tensor) -> dict[str, flo
 def stage_compare(args: argparse.Namespace) -> None:
     from botorch.optim import optimize_acqf
 
-    from benchmarks.partial_kgfn.mcmc_network import NetworkQLogEI
+    from benchmarks.partial_kgfn.batch.mcmc_network import NetworkQLogEI
 
     out = OUT / "compare"
     out.mkdir(parents=True, exist_ok=True)
@@ -405,7 +405,7 @@ def _chain(K: int, M: int, n: int = 20, seed: int = 0):
 
 def scaling_cell(mode: str, K: int, M: int, b: int, n_mc: int, reps: int) -> dict:
     """Forward + backward time of the network qEI and the peak RSS increase."""
-    from benchmarks.partial_kgfn.mcmc_network import NetworkQLogEI
+    from benchmarks.partial_kgfn.batch.mcmc_network import NetworkQLogEI
 
     dag, aii, models = _chain(K, M)
     X = torch.rand(b, 1, K)
@@ -446,7 +446,7 @@ def stage_scaling(args: argparse.Namespace) -> None:
                     prefix = (["systemd-run", "--user", "--scope", "-p", f"MemoryMax={args.cell_mem}",
                                "-p", "MemorySwapMax=0", "--quiet"]
                               if args.cell_mem and shutil.which("systemd-run") else [])
-                    cmd = prefix + [sys.executable, "-m", "benchmarks.partial_kgfn.mcmc_compare",
+                    cmd = prefix + [sys.executable, "-m", "benchmarks.partial_kgfn.batch.mcmc_compare",
                                     "scaling-cell", "--mode", mode, "--K", str(K), "--M", str(M),
                                     "--b", str(args.b), "--n-mc", str(args.n_mc)]
                     try:

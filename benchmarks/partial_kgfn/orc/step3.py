@@ -1,7 +1,7 @@
 """Step 3 of issue 343 at full scale on ORC: q-batches for EIFN and pKGFN with SAAS nodes.
 
 One call runs one (family, method, q, seed, nodes) combination of the batch benchmark in
-``../mcmc_batch.py`` and writes one JSON file. The Slurm array task for a seed
+``../batch/mcmc_batch.py`` and writes one JSON file. The Slurm array task for a seed
 (``step3.sbatch``) starts one call per combination, each on its own core.
 
 What it adds to ``mcmc_batch.py``:
@@ -51,9 +51,9 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from benchmarks.partial_kgfn import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
-from benchmarks.partial_kgfn.mcmc_compare import saas_from_draws  # noqa: E402
-from benchmarks.partial_kgfn.mcmc_network import get_mcmc_samples, point_estimate_model  # noqa: E402
+from benchmarks.partial_kgfn.batch import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
+from benchmarks.partial_kgfn.batch.mcmc_compare import saas_from_draws  # noqa: E402
+from benchmarks.partial_kgfn.batch.mcmc_network import get_mcmc_samples, point_estimate_model  # noqa: E402
 
 FULL_COST = mb.FULL_COST
 

@@ -20,7 +20,7 @@ across machines. ``--early-only`` adds that check to a record written without it
 
 Run from the repo root (reads the initial fits copied by ``mcmc_sab_hosted.sh``)::
 
-    python -m benchmarks.partial_kgfn.mcmc_sab_state --seed 0 --q 4
+    python -m benchmarks.partial_kgfn.extras.mcmc_sab_state --seed 0 --q 4
 """
 
 from __future__ import annotations
@@ -36,16 +36,16 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from benchmarks.partial_kgfn import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
-from benchmarks.partial_kgfn.mcmc_network import (  # noqa: E402
+from benchmarks.partial_kgfn.batch import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
+from benchmarks.partial_kgfn.batch.mcmc_network import (  # noqa: E402
     FullyBayesianNetwork,
     draw_base_samples,
     network_qei_value,
 )
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # benchmarks/partial_kgfn, one up from extras/
 ORC = HERE / "orc" / "results"
 ROOT = HERE / "results" / "mcmc_batch" / "sample_around_best"
 EVALS_LATE = 16

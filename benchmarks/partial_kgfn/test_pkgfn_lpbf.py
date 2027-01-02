@@ -12,11 +12,11 @@ import pytest
 import torch
 from botorch.utils.sampling import draw_sobol_samples
 
-from benchmarks.partial_kgfn import mcmc_batch as mb
+from benchmarks.partial_kgfn.batch import mcmc_batch as mb
 from benchmarks.partial_kgfn import pkgfn_lpbf as pl
 from benchmarks.partial_kgfn.lpbf_problem import LPBFNetwork, demo
-from benchmarks.partial_kgfn.manufacturing_problem import ManufacturingGPNetwork
-from benchmarks.partial_kgfn.mcmc_network import (
+from benchmarks.partial_kgfn.batch.manufacturing_problem import ManufacturingGPNetwork
+from benchmarks.partial_kgfn.batch.mcmc_network import (
     grid_value,
     mixture_fantasy_condition,
     synthetic_saas_model,
@@ -410,7 +410,7 @@ def _lpbf_setup(n=6, seed=0):
 
 
 def test_marginal_means_match_the_joint_evaluation():
-    from benchmarks.partial_kgfn.mcmc_network import propagate_mean
+    from benchmarks.partial_kgfn.batch.mcmc_network import propagate_mean
 
     prob, X, Y, models, lin = _lpbf_setup()
     G = draw_sobol_samples(bounds=prob.bounds, n=24, q=1, seed=3).squeeze(-2)

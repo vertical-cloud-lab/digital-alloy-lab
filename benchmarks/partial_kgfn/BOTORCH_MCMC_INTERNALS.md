@@ -2,8 +2,8 @@
 
 Part of issue 343. Every claim below cites BoTorch at the `v0.17.2` tag (the version installed for
 this work, with GPyTorch 1.15.2 and Pyro 1.9.2); the line numbers were checked against the tag. The
-claims are checked by [`mcmc_shapes_probe.py`](mcmc_shapes_probe.py), whose output is committed in
-[`mcmc_shapes_probe_output.txt`](mcmc_shapes_probe_output.txt) (sections A to F below refer to it).
+claims are checked by [`extras/mcmc_shapes_probe.py`](extras/mcmc_shapes_probe.py), whose output is committed in
+[`extras/mcmc_shapes_probe_output.txt`](extras/mcmc_shapes_probe_output.txt) (sections A to F below refer to it).
 `MCMC_DIMENSION.md` uses this note to answer the question in issue 343.
 
 Shorthand: `M` MCMC draws, `n` MC samples, `b` t-batch (candidates), `q` points per candidate batch,
@@ -118,7 +118,7 @@ calls each model's `fantasize` and raises `AttributeError` on a SAAS model. Call
 `X.repeat(*(Y.shape[:-2] + (1, 1)))`
 ([`models/fully_bayesian.py:1045-1048`](https://github.com/meta-pytorch/botorch/blob/v0.17.2/botorch/models/fully_bayesian.py#L1045-L1048)),
 which multiplies `b` by `M` instead of inserting a draw dimension. `fantasize_fully_bayesian` in
-[`mcmc_network.py`](mcmc_network.py) inserts it (`X.unsqueeze(MCMC_DIM)` expanded to `Y`'s shape),
+[`batch/mcmc_network.py`](batch/mcmc_network.py) inserts it (`X.unsqueeze(MCMC_DIM)` expanded to `Y`'s shape),
 conditions draw `m` on the fantasies drawn from draw `m`, and matches conditioning each draw by
 hand (probe D).
 
@@ -150,8 +150,8 @@ gets equal weight), but its size grows as `M` to the number of nodes.
 
 Two more problems in our port's `MultivariateNormalNetwork.rsample_from_base_samples` (probe E): it
 passes `base_samples[..., [k]]`, one trailing dimension too many, at the root nodes
-([`gp_network.py:286-289`](gp_network.py#L286-L289)), which raises; and it draws non-root nodes with
-`rsample()`, ignoring the base samples ([`gp_network.py:304-306`](gp_network.py#L304-L306)), so the
+([`port/gp_network.py:286-289`](port/gp_network.py#L286-L289)), which raises; and it draws non-root nodes with
+`rsample()`, ignoring the base samples ([`port/gp_network.py:304-306`](port/gp_network.py#L304-L306)), so the
 network's samples are not a deterministic function of `X` even when the root is fixed. (The probe
 output cites these lines as they were before this PR's fix to `condition_on_observations`, 281-284
 and 299-301.) `mcmc_network.propagate` uses `base_samples[..., k]` at every node.
@@ -196,6 +196,6 @@ for two default `SobolQMCNormalSampler`s, against 0.013 between two coordinates 
 
 `GaussianProcessNetwork.fantasize(X, samplers, evaluation_mask)` takes one sampler per fantasized
 node and pairs their fantasies by index
-([`gp_network.py:147-173`](gp_network.py#L147-L173)), so fantasizing more than one node at once, as
+([`port/gp_network.py:147-173`](port/gp_network.py#L147-L173)), so fantasizing more than one node at once, as
 a pKGFN batch with pending evaluations at other nodes would, gives correlated fantasies. Draw the normals for all nodes from one sequence instead
 (`mcmc_network.draw_base_samples`, `mcmc_batch.fantasy_normals`).

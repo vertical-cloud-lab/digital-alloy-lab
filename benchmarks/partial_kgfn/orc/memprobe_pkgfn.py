@@ -63,7 +63,7 @@ def main() -> None:
     ap.add_argument("--steps", type=int, default=12)
     ap.add_argument("--chunk", type=int, default=8)
     a = ap.parse_args()
-    for n in ("fit_group", "pkgfn_step", "refine_recommendation_obj"):
+    for n in ("fit_group", "pkgfn_step", "refine_recommendation"):
         wrap(n)
     from benchmarks.partial_kgfn.orc import step3
 

@@ -2,7 +2,7 @@
 
 Reads the JSON results written by ``mcmc_compare.py`` and ``mcmc_batch.py`` and writes
 PNG figures to ``figures/`` and markdown tables to ``results/tables.md``. Run from the repo
-root: ``python -m benchmarks.partial_kgfn.mcmc_plots``.
+root: ``python -m benchmarks.partial_kgfn.extras.mcmc_plots``.
 """
 
 from __future__ import annotations
@@ -18,9 +18,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # benchmarks/partial_kgfn, one up from extras/
 RES = HERE / "results"
 FIG = HERE / "figures"
 

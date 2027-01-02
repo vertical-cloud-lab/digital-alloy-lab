@@ -22,7 +22,7 @@ comparisons:
 
 Run from the repo root::
 
-    python -m benchmarks.partial_kgfn.mcmc_holm
+    python -m benchmarks.partial_kgfn.extras.mcmc_holm
 
 Writes ``results/holm_tables.md`` and ``results/holm.json``.
 """
@@ -36,12 +36,12 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from benchmarks.partial_kgfn import mcmc_fixed_fantasy as FF  # noqa: E402
+from benchmarks.partial_kgfn.extras import mcmc_fixed_fantasy as FF  # noqa: E402
 from benchmarks.partial_kgfn.orc import analyze as A  # noqa: E402
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # benchmarks/partial_kgfn, one up from extras/
 OUT_MD = HERE / "results" / "holm_tables.md"
 OUT_JSON = HERE / "results" / "holm.json"
 BUDGET = 2240.0

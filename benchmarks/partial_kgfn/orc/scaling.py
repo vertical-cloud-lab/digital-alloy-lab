@@ -26,7 +26,7 @@ MODES = ["aligned", "per_sample", "moment", "point", "outer"]
 
 
 def run_cell(mode: str, K: int, M: int, args) -> dict:
-    cmd = [sys.executable, "-m", "benchmarks.partial_kgfn.mcmc_compare", "scaling-cell", "--mode", mode,
+    cmd = [sys.executable, "-m", "benchmarks.partial_kgfn.batch.mcmc_compare", "scaling-cell", "--mode", mode,
            "--K", str(K), "--M", str(M), "--b", str(args.b), "--n-mc", str(args.n_mc), "--reps", str(args.reps)]
     cap = int(args.cell_mem_gb * 2**30)
 
