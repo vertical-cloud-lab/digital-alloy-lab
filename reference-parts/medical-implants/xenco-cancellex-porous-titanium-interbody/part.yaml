@@ -1,0 +1,132 @@
+slug: xenco-cancellex-porous-titanium-interbody
+part: CancelleX cervical 15 x 13 x 8 mm; modeled 15 x 13 mm, 8 mm tall, 6 deg (3D-printed Ti-6Al-4V ELI)
+catalog_id: xenco-cancellex-porous-titanium-interbody
+generated_utc: '2026-12-18T00:09:29Z'
+fidelity:
+  grade: C
+  reason: part of the envelope is stated (L, W, H); the rest is typical
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K243673: Xenco Medical CancelleX Cervical Interbody System'
+    org: US FDA (applicant Xenco Medical, LLC)
+    date: '2025-01-29'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K243673.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Xenco%20Medical%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S3:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22CancelleX%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 15
+    unit: mm
+    source: S3 GUDID 'CancelleX 15mm x 13mm x 8mm Cervical Interbody' (stated)
+    uncertainty: exact
+  W:
+    value: 13
+    unit: mm
+    source: S3 (stated)
+    uncertainty: exact
+  lordosis:
+    value: 6
+    unit: deg
+    source: 'est.: a typical cervical lordosis'
+    uncertainty: +-4
+  H:
+    value: 8
+    unit: mm
+    source: S3 (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 15 (S3 GUDID 'CancelleX 15mm x 13mm x 8mm Cervical Interbody' (stated))
+- W 13 (S3 (stated))
+- H 8 (S3 (stated))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+- lordosis
+model:
+  bbox_mm:
+  - 15.0
+  - 13.0
+  - 8.0
+  volume_mm3: 1028.9
+  valid_solid: true
+  mass_g_in_original_material: 4.6
+  mass_g_in_AlSi10Mg: 2.7
+  stl_triangles: 1104
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 15.0
+      - 13.0
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.875
+      up_axis: z
+      footprint_dia_mm: 17.73
+      height_mm: 8.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.1735
+      up_axis: z
+      footprint_dia_mm: 17.73
+      height_mm: 8.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: xenco-cancellex-porous-titanium-interbody.step
+  stl: xenco-cancellex-porous-titanium-interbody.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K243673 (2025-01)
+  site: spine
+  status: production; FDA cleared 2025-01 [S1]

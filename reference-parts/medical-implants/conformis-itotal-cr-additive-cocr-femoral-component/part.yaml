@@ -1,0 +1,175 @@
+slug: conformis-itotal-cr-additive-cocr-femoral-component
+part: Conformis iTotal CR patient-specific femoral component, typical medium (about 66 x 60 mm, est.; AM CoCr, K133560)
+catalog_id: conformis-itotal-cr-additive-cocr-femoral-component
+generated_utc: '2026-12-18T02:32:27Z'
+fidelity:
+  grade: D
+  reason: 'patient-specific: S1 gives the material, process and design type but no size, so every millimeter is
+    a typical medium CR femoral component'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing from CoCr alloy powder (S1; machine and energy source not named)
+material: CoCr alloy
+sources:
+  S1:
+    title: '510(k) summary K133560, iTotal Cruciate Retaining Knee Replacement System (modified: additive manufacturing)'
+    org: US FDA (510(k) summary)
+    date: '2014-03-28'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf13/K133560.pdf
+    license: US-gov public record
+    used_for: femoral components additively manufactured from CoCr powder; patient-specific, cemented, cruciate-retaining,
+      faceted cuts
+  S2:
+    title: openFDA 510(k) record K133560
+    org: US FDA (openFDA)
+    date: '2014-03-28'
+    url: https://api.fda.gov/device/510k.json?search=k_number:K133560
+    license: US-gov public record
+    used_for: decision date and product code
+dimensions:
+  ML:
+    value: 66.0
+    unit: mm
+    source: 'est.: a typical medium femoral component width (patient-specific; S1 states no size)'
+    uncertainty: +-6
+  AP:
+    value: 60.0
+    unit: mm
+    source: 'est.: anteroposterior size from the posterior condyles to the anterior flange (about 0.9 of ML)'
+    uncertainty: +-5
+  t_distal:
+    value: 9.0
+    unit: mm
+    source: 'est.: distal condyle thickness, the usual 9 mm distal resection'
+    uncertainty: +-1
+  t_post:
+    value: 8.5
+    unit: mm
+    source: 'est.: posterior condyle thickness'
+    uncertainty: +-1
+  t_ant:
+    value: 5.5
+    unit: mm
+    source: 'est.: anterior flange thickness'
+    uncertainty: +-1
+  flange_h:
+    value: 44.0
+    unit: mm
+    source: 'est.: height of the anterior flange above the distal cut'
+    uncertainty: +-5
+  post_h:
+    value: 35.0
+    unit: mm
+    source: 'est.: height of the posterior condyles above the distal cut'
+    uncertainty: +-4
+  chamfer:
+    value: 9.5
+    unit: mm
+    source: 'est.: size of the 45 deg anterior and posterior chamfer cuts'
+    uncertainty: +-2
+  notch_w:
+    value: 18.0
+    unit: mm
+    source: 'est.: intercondylar notch width (cruciate-retaining shape)'
+    uncertainty: +-3
+  notch_front:
+    value: 6.0
+    unit: mm
+    source: 'est.: the notch runs forward to about the front of the distal cut (center of its rounded end)'
+    uncertainty: +-4
+  groove_depth:
+    value: 2.0
+    unit: mm
+    source: 'est.: trochlear groove depth on the anterior flange'
+    uncertainty: +-1
+  groove_r:
+    value: 14.0
+    unit: mm
+    source: 'est.: trochlear groove radius'
+    uncertainty: +-4
+  edge_r:
+    value: 8.0
+    unit: mm
+    source: 'est.: coronal rounding of the outer condyle edges'
+    uncertainty: +-3
+  peg_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: fixation peg diameter'
+    uncertainty: +-1
+  peg_len:
+    value: 10.0
+    unit: mm
+    source: 'est.: fixation peg length above the distal cut'
+    uncertainty: +-3
+  peg_x:
+    value: 20.0
+    unit: mm
+    source: 'est.: pegs centered on each condyle'
+    uncertainty: +-3
+plausible_features:
+- 66 x 60 mm envelope of a medium femoral component
+- J-shaped sagittal profile over the bone cuts
+- cruciate-retaining intercondylar notch
+- trochlear groove
+- two fixation pegs
+- cemented bone face drawn plain
+pins_down:
+- patient-specific, cemented, cruciate-retaining femoral component made by additive manufacturing from CoCr powder
+  (S1)
+- cleared 2014-03-28 as a modification of the iTotal CR (S2)
+still_guessed:
+- every millimeter dimension (each implant is made to one patient's CT)
+- the patient-specific faceted bone cuts (drawn as five cuts)
+- the articular curvature
+- peg layout
+model:
+  bbox_mm:
+  - 66.0
+  - 60.557
+  - 53.25
+  volume_mm3: 44301.5
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 118.3
+  stl_triangles: 2822
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2066
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 66.0
+      - 60.56
+      height_mm: 53.25
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2817
+      up_axis: z
+      footprint_dia_mm: 82.17
+      height_mm: 53.25
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2531
+      up_axis: z
+      footprint_dia_mm: 82.17
+      height_mm: 53.25
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2817
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.282x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: conformis-itotal-cr-additive-cocr-femoral-component.step
+  stl: conformis-itotal-cr-additive-cocr-femoral-component.stl
+  render: render.png
+section_suggestion: the lowest 10.9 mm (both distal condyles), cut flat, fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K133560 (2014-03-28)
+  site: knee
+  status: cleared 2014

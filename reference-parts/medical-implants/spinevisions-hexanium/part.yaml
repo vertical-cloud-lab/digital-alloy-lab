@@ -1,0 +1,161 @@
+slug: spinevisions-hexanium
+part: Hexanium TLIF small footprint 28 x 9 mm, 10 mm tall, 5 deg; modeled 28 x 9 mm, 10 mm tall, 5 deg (3D-printed
+  Ti-6Al-4V ELI)
+catalog_id: spinevisions-hexanium
+generated_utc: '2026-12-18T00:10:39Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K180437: Hexanium® TLIF'
+    org: US FDA (applicant Spinevision, S.A.S.)
+    date: '2018-05-04'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K180437.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K193000: Hexanium® ACIF'
+    org: US FDA (applicant Spinevision, S.A.S.)
+    date: '2020-10-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K193000.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K210359: Hexanium TLIF'
+    org: US FDA (applicant Spinevision, S.A.S.)
+    date: '2021-03-10'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K210359.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: '510(k) summary K221578: Hexanium ACIF'
+    org: US FDA (applicant Spinevision, S.A.S.)
+    date: '2022-11-14'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221578.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: '510(k) summary K223251: Hexanium PLIF'
+    org: US FDA (applicant Spinevision, S.A.S.)
+    date: '2022-12-16'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223251.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Spinevision%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Hexanium%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 28
+    unit: mm
+    source: S1 (stated small footprint 28 x 9 mm)
+    uncertainty: exact
+  W:
+    value: 9
+    unit: mm
+    source: S1 (stated)
+    uncertainty: exact
+  lordosis:
+    value: 5
+    unit: deg
+    source: S1 (stated)
+    uncertainty: exact
+  H:
+    value: 10
+    unit: mm
+    source: S1 (stated 7-16 mm; 10 chosen)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 28 (S1 (stated small footprint 28 x 9 mm))
+- W 9 (S1 (stated))
+- lordosis 5 (S1 (stated))
+- H 10 (S1 (stated 7-16 mm; 10 chosen))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 28.0
+  - 9.0
+  - 10.0
+  volume_mm3: 1461.6
+  valid_solid: true
+  mass_g_in_original_material: 6.5
+  mass_g_in_AlSi10Mg: 3.9
+  stl_triangles: 1048
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.2222
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 28.0
+      - 10.0
+      height_mm: 9.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.2427
+      up_axis: z
+      footprint_dia_mm: 28.81
+      height_mm: 10.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.722
+      up_axis: z
+      footprint_dia_mm: 28.81
+      height_mm: 10.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: spinevisions-hexanium.step
+  stl: spinevisions-hexanium.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K180437 (2018-05); K193000 (2020-10); K210359 (2021-03); K221578 (2022-11) and 1 more
+  site: spine
+  status: production; FDA cleared 2018-05 [S1], latest listed clearance 2022-12 [S5]

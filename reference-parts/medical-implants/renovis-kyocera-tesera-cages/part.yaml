@@ -1,0 +1,160 @@
+slug: renovis-kyocera-tesera-cages
+part: Renovis Tesera X lateral cage, 50 x 18 mm, 20 mm, 7 deg (AM Ti-6Al-4V)
+catalog_id: renovis-kyocera-tesera-cages
+generated_utc: '2026-12-17T23:49:53Z'
+fidelity:
+  grade: B
+  reason: length, width, height and lordosis are one listed implant's stated size (GUDID 1081-501-820, S6); the
+    endplates are drawn flat (the record says convex); windows and teeth are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM, then machined; S1, S2)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Renovis Tesera SC Stand-alone ACF 510(k) summary
+    org: US FDA
+    date: '2016-03-16'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf15/K153250.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S2:
+    title: Tesera SA ALIF 510(k) summary
+    org: US FDA
+    date: '2020-02-04'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K193320.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S3:
+    title: Tesera-k PL and XL 510(k) summary
+    org: US FDA
+    date: '2025-03-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242771.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S4:
+    title: GUDID device descriptions, Tesera (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Tesera%22&limit=100
+    license: US-gov public record
+    used_for: Tesera X sizes (company search)
+  S5:
+    title: openFDA 510(k) database record for K153250 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K153250%22
+    license: US-gov public record
+    used_for: decision date and applicant
+  S6:
+    title: 'GUDID record catalog 1081-501-820: Tesera X Cage, 50mm x 18mm x 20mm, Convex 7°, T3 (sterile; K181655)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=catalog_number:%221081-501-820%22
+    license: US-gov public record
+    used_for: length 50 mm, width 18 mm, height 20 mm and 7 deg lordosis of the modeled size
+dimensions:
+  L:
+    value: 50.0
+    unit: mm
+    source: 'S6 GUDID 1081-501-820 (stated: 50mm, the first number; Tesera X trials in S4 keep 60 x 22 mm and step
+      only the third number, so the order is length x width x height)'
+    uncertainty: exact
+  W:
+    value: 18.0
+    unit: mm
+    source: 'S6 GUDID 1081-501-820 (stated: 18mm)'
+    uncertainty: exact
+  H:
+    value: 20.0
+    unit: mm
+    source: 'S6 GUDID 1081-501-820 (stated: 20mm); taken as the tall (anterior) side, est.'
+    uncertainty: exact
+  lordosis:
+    value: 7.0
+    unit: deg
+    source: 'S6 GUDID 1081-501-820 (stated: 7 deg)'
+    uncertainty: exact
+  window_l:
+    value: 27.5
+    unit: mm
+    source: 'est.: central graft window, about 55 % of the length'
+    uncertainty: +-3
+  window_w:
+    value: 9.9
+    unit: mm
+    source: 'est.: about 55 % of the width'
+    uncertainty: +-1
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- rounded-rectangle outline
+- two graft windows merged into one
+- teeth
+pins_down:
+- 50 x 18 mm footprint, 20 mm height, 7 deg (S6, GUDID 1081-501-820)
+still_guessed:
+- whether 20 mm is the anterior or the posterior height
+- the convex endplate curvature (drawn flat)
+- window layout
+- corner radius
+- teeth
+- porous structure
+model:
+  bbox_mm:
+  - 50.0
+  - 18.0
+  - 20.0
+  volume_mm3: 11121.3
+  valid_solid: true
+  mass_g_in_original_material: 49.3
+  mass_g_in_AlSi10Mg: 29.7
+  stl_triangles: 964
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6111
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 50.0
+      - 20.0
+      height_mm: 18.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7048
+      up_axis: z
+      footprint_dia_mm: 50.79
+      height_mm: 20.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4095
+      up_axis: z
+      footprint_dia_mm: 50.79
+      height_mm: 20.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.7048
+  fine_features:
+  - 'smallest wall 0.352 mm at 0.705 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.705 mm at 0.705 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.705x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: renovis-kyocera-tesera-cages.step
+  stl: renovis-kyocera-tesera-cages.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K153250 (2016-03); K182007 (2018-12); K193320 (2020-02)
+  site: spine
+  status: production; FDA cleared 2016-03 [S1]

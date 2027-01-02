@@ -1,0 +1,165 @@
+slug: medtronic-titan-endoskeleton-am
+part: 'ENDOSKELETON® TL: Interbody Fusion Device 12 Degree 55 (M/L) 26 (A/P) 12 mm; modeled 55 x 26 mm, 12 mm tall,
+  12 deg (3D-printed Ti-6Al-4V ELI)'
+catalog_id: medtronic-titan-endoskeleton-am
+generated_utc: '2026-12-18T00:08:31Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Powder bed fusion additive manufacturing (laser or electron beam not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K170399: Endoskeleton TO Interbody Fusion Device (IBD)'
+    org: US FDA (applicant Titan Spine, LLC)
+    date: '2017-07-06'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170399.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K191581: Endoskeleton TL Interbody Fusion Device, Endoskeleton TL Hyperlordotic Interbody
+      Fusion Device'
+    org: US FDA (applicant Titan Spine, Inc.)
+    date: '2020-01-08'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191581.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K211258: Endoskeleton TC Interbody System, Endoskeleton TCS Interbody System, Endoskeleton
+      TA Interbody System, Endoskeleton TAS '
+    org: US FDA (applicant Medtronic Sofamor Danek USA, Inc.)
+    date: '2021-05-26'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211258.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: "510(k) summary K251444: Endoskeleton\x99 Interbody Systems"
+    org: US FDA (applicant Medtronic Sofamor Danek USA, Inc.)
+    date: '2025-09-04'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K251444.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: "510(k) summary K261020: Symmetrix\x99 L Spinal System"
+    org: US FDA (applicant Medtronic Sofamor Danek USA, Inc.)
+    date: '2026-07-14'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261020.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Titan%20Spine%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Endoskeleton%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 55
+    unit: mm
+    source: S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55 (M/L) 26 (A/P) 12
+      mm' (stated)
+    uncertainty: exact
+  W:
+    value: 26
+    unit: mm
+    source: S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55 (M/L) 26 (A/P) 12
+      mm' (stated)
+    uncertainty: exact
+  lordosis:
+    value: 12
+    unit: deg
+    source: S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55 (M/L) 26 (A/P) 12
+      mm' (stated)
+    uncertainty: exact
+  H:
+    value: 12
+    unit: mm
+    source: S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55 (M/L) 26 (A/P) 12
+      mm' (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft windows and side windows
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 55 (S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55...)
+- W 26 (S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55...)
+- lordosis 12 (S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55...)
+- H 12 (S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55...)
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 55.0
+  - 26.0
+  - 12.0
+  volume_mm3: 8160.4
+  valid_solid: true
+  mass_g_in_original_material: 36.2
+  mass_g_in_AlSi10Mg: 21.8
+  stl_triangles: 3192
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9167
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 55.0
+      - 26.0
+      height_mm: 12.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6076
+      up_axis: z
+      footprint_dia_mm: 58.92
+      height_mm: 12.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3704
+      up_axis: y
+      footprint_dia_mm: 56.16
+      height_mm: 26.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.9167
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.917x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: medtronic-titan-endoskeleton-am.step
+  stl: medtronic-titan-endoskeleton-am.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K170399 (2017-07); K191581 (2020-01); K211258 (2021-05); K251444 (2025-09) and 1 more
+  site: spine
+  status: production; FDA cleared 2017-07 [S1], latest listed clearance 2026-07 [S5]

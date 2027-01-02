@@ -1,0 +1,53 @@
+1. (kutluay2026porousti6al4varchitectures pages 10-11): GE Kutluay, F Erdoğan, and YM Dinçel. Porous ti-6al-4v architectures in load-bearing orthopedic reconstruction: a critical narrative review of the translational gap across microstructure …. Unknown journal, 2026.
+
+2. (kutluay2026porousti6al4varchitectures pages 11-13): GE Kutluay, F Erdoğan, and YM Dinçel. Porous ti-6al-4v architectures in load-bearing orthopedic reconstruction: a critical narrative review of the translational gap across microstructure …. Unknown journal, 2026.
+
+3. (kutluay2026porousti6al4varchitectures pages 36-38): GE Kutluay, F Erdoğan, and YM Dinçel. Porous ti-6al-4v architectures in load-bearing orthopedic reconstruction: a critical narrative review of the translational gap across microstructure …. Unknown journal, 2026.
+
+4. (hothi2024comparativeanalysisof pages 1-2): Harry Hothi, Johann Henckel, Arya Nicum, Anna Di Laura, Klaus Schlueter-Brust, and Alister Hart. Comparative analysis of conventionally and additively manufactured acetabular shells from a single manufacturer. 3D Printing in Medicine, Sep 2024. URL: https://doi.org/10.1186/s41205-024-00233-y, doi:10.1186/s41205-024-00233-y. This article has 3 citations.
+
+5. (hothi2024comparativeanalysisof pages 7-9): Harry Hothi, Johann Henckel, Arya Nicum, Anna Di Laura, Klaus Schlueter-Brust, and Alister Hart. Comparative analysis of conventionally and additively manufactured acetabular shells from a single manufacturer. 3D Printing in Medicine, Sep 2024. URL: https://doi.org/10.1186/s41205-024-00233-y, doi:10.1186/s41205-024-00233-y. This article has 3 citations.
+
+6. (radtke2024earlyradiographicand pages 1-2): Logan Radtke, Jeffrey J. Frandsen, Alex J. Lancaster, Shanna Loughmiller, Brenna E. Blackburn, Maryam Soltanolkotabi, Lucas A. Anderson, and Jeremy M. Gililland. Early radiographic and clinical outcomes of an additive-manufactured acetabular component. Arthroplasty Today, 27:101371, Jun 2024. URL: https://doi.org/10.1016/j.artd.2024.101371, doi:10.1016/j.artd.2024.101371. This article has 2 citations.
+
+7. (dall’ava20193dprintedacetabular pages 8-11): Lorenzo Dall’Ava, Harry Hothi, Anna Di Laura, Johann Henckel, and Alister Hart. 3d printed acetabular cups for total hip arthroplasty: a review article. Metals, 9:729, Jun 2019. URL: https://doi.org/10.3390/met9070729, doi:10.3390/met9070729. This article has 127 citations.
+
+8. (perticarini2015clinicalandradiographic pages 1-2): Loris Perticarini, Giacomo Zanon, Stefano Marco Paolo Rossi, and Francesco M. Benazzo. Clinical and radiographic outcomes of a trabecular titanium™ acetabular component in hip arthroplasty: results at minimum 5 years follow-up. BMC Musculoskeletal Disorders, Dec 2015. URL: https://doi.org/10.1186/s12891-015-0822-9, doi:10.1186/s12891-015-0822-9. This article has 98 citations and is from a peer-reviewed journal.
+
+9. (perticarini2015clinicalandradiographic pages 2-4): Loris Perticarini, Giacomo Zanon, Stefano Marco Paolo Rossi, and Francesco M. Benazzo. Clinical and radiographic outcomes of a trabecular titanium™ acetabular component in hip arthroplasty: results at minimum 5 years follow-up. BMC Musculoskeletal Disorders, Dec 2015. URL: https://doi.org/10.1186/s12891-015-0822-9, doi:10.1186/s12891-015-0822-9. This article has 98 citations and is from a peer-reviewed journal.
+
+10. (almeida2025theuseof pages 10-11): Peter Richard Almeida, Gavin J. Macpherson, Philip Simpson, Paul Gaston, and Nick D. Clement. The use of highly porous 3-d-printed titanium acetabular cups in revision total hip arthroplasty: a systematic review and meta-analysis. Journal of Clinical Medicine, 14:938, Jan 2025. URL: https://doi.org/10.3390/jcm14030938, doi:10.3390/jcm14030938. This article has 16 citations.
+
+11. (cacciola2023trabeculartitaniumcups pages 1-2): Giorgio Cacciola, Fortunato Giustra, Francesco Bosco, Federico De Meo, Antongiulio Bruschetta, Ivan De Martino, Salvatore Risitano, Luigi Sabatini, Alessandro Massè, and Pietro Cavaliere. Trabecular titanium cups in hip revision surgery: a systematic review of the literature. Annals of Joint, 8:36-36, Oct 2023. URL: https://doi.org/10.21037/aoj-23-28, doi:10.21037/aoj-23-28. This article has 9 citations.
+
+12. (perticarini2021clinicalandradiological pages 1-2): Loris Perticarini, Stefano Marco Paolo Rossi, Marta Medetti, and Francesco Benazzo. Clinical and radiological outcomes of acetabular revision surgery with trabecular titanium cups in paprosky type ii and iii bone defects. Journal of Orthopaedics and Traumatology : Official Journal of the Italian Society of Orthopaedics and Traumatology, Mar 2021. URL: https://doi.org/10.1186/s10195-021-00571-1, doi:10.1186/s10195-021-00571-1. This article has 16 citations.
+
+13. (castagnini2021offtheshelf3dprinted pages 2-4): Francesco Castagnini, Filippo Caternicchia, Federico Biondi, Claudio Masetti, Cesare Faldini, and Francesco Traina. Off-the-shelf 3d printed titanium cups in primary total hip arthroplasty. World Journal of Orthopedics, 12:376-385, Jun 2021. URL: https://doi.org/10.5312/wjo.v12.i6.376, doi:10.5312/wjo.v12.i6.376. This article has 16 citations and is from a peer-reviewed journal.
+
+14. (castagnini2021offtheshelf3dprinted pages 4-5): Francesco Castagnini, Filippo Caternicchia, Federico Biondi, Claudio Masetti, Cesare Faldini, and Francesco Traina. Off-the-shelf 3d printed titanium cups in primary total hip arthroplasty. World Journal of Orthopedics, 12:376-385, Jun 2021. URL: https://doi.org/10.5312/wjo.v12.i6.376, doi:10.5312/wjo.v12.i6.376. This article has 16 citations and is from a peer-reviewed journal.
+
+15. (dall’ava20193dprintedacetabular pages 18-18): Lorenzo Dall’Ava, Harry Hothi, Anna Di Laura, Johann Henckel, and Alister Hart. 3d printed acetabular cups for total hip arthroplasty: a review article. Metals, 9:729, Jun 2019. URL: https://doi.org/10.3390/met9070729, doi:10.3390/met9070729. This article has 127 citations.
+
+16. (ziranu2024stressshieldinginaseptic pages 5-7): A Ziranu, A Bove, and GT Germani. Stress-shielding in aseptic loosening on the 3d printed acetabular cup in hip arthroplasty. Unknown journal, 2024.
+
+17. (ziranu2024stressshieldinginaseptic pages 7-10): A Ziranu, A Bove, and GT Germani. Stress-shielding in aseptic loosening on the 3d printed acetabular cup in hip arthroplasty. Unknown journal, 2024.
+
+18. (dall’ava20193dprintedacetabular pages 11-12): Lorenzo Dall’Ava, Harry Hothi, Anna Di Laura, Johann Henckel, and Alister Hart. 3d printed acetabular cups for total hip arthroplasty: a review article. Metals, 9:729, Jun 2019. URL: https://doi.org/10.3390/met9070729, doi:10.3390/met9070729. This article has 127 citations.
+
+19. (marongiu2023themanagementof pages 12-13): Giuseppe Marongiu, Antonio Capone, Marco Verona, Gianluca Piovan, Claudio Zorzi, Daniel Kendoff, and Marta Bandino. The management of bone defects in revision knee arthroplasty: the role of porous metal cones and 3d-printed cones. Prosthesis, 5:1171-1183, Nov 2023. URL: https://doi.org/10.3390/prosthesis5040082, doi:10.3390/prosthesis5040082. This article has 8 citations.
+
+20. (marongiu2023themanagementof pages 7-8): Giuseppe Marongiu, Antonio Capone, Marco Verona, Gianluca Piovan, Claudio Zorzi, Daniel Kendoff, and Marta Bandino. The management of bone defects in revision knee arthroplasty: the role of porous metal cones and 3d-printed cones. Prosthesis, 5:1171-1183, Nov 2023. URL: https://doi.org/10.3390/prosthesis5040082, doi:10.3390/prosthesis5040082. This article has 8 citations.
+
+21. (godicelj2026cementedversuscementless pages 8-8): Žiga Godicelj, Matevž Uršič, and Samo Karel Fokter. Cemented versus cementless fixation in primary total knee arthroplasty: a systematic review and narrative synthesis of randomized controlled trials. Journal of Clinical Medicine, 15:8929, Nov 2026. URL: https://doi.org/10.3390/jcm15228929, doi:10.3390/jcm15228929. This article has 0 citations.
+
+22. (radtke2024earlyradiographicand pages 4-5): Logan Radtke, Jeffrey J. Frandsen, Alex J. Lancaster, Shanna Loughmiller, Brenna E. Blackburn, Maryam Soltanolkotabi, Lucas A. Anderson, and Jeremy M. Gililland. Early radiographic and clinical outcomes of an additive-manufactured acetabular component. Arthroplasty Today, 27:101371, Jun 2024. URL: https://doi.org/10.1016/j.artd.2024.101371, doi:10.1016/j.artd.2024.101371. This article has 2 citations.
+
+23. (ziranu2024stressshieldinginaseptica pages 5-7): A Ziranu, A Bove, and GT Germani. Stress-shielding in aseptic loosening on the 3d printed acetabular cup in hip arthroplasty. Unknown journal, 2024.
+
+24. (kutluay2026porousti6al4varchitectures pages 13-14): GE Kutluay, F Erdoğan, and YM Dinçel. Porous ti-6al-4v architectures in load-bearing orthopedic reconstruction: a critical narrative review of the translational gap across microstructure …. Unknown journal, 2026.
+
+25. (kutluay2026porousti6al4varchitectures pages 8-10): GE Kutluay, F Erdoğan, and YM Dinçel. Porous ti-6al-4v architectures in load-bearing orthopedic reconstruction: a critical narrative review of the translational gap across microstructure …. Unknown journal, 2026.
+
+26. (kutluay2026porousti6al4varchitectures pages 19-20): GE Kutluay, F Erdoğan, and YM Dinçel. Porous ti-6al-4v architectures in load-bearing orthopedic reconstruction: a critical narrative review of the translational gap across microstructure …. Unknown journal, 2026.
+
+27. (kutluay2026porousti6al4varchitectures pages 20-22): GE Kutluay, F Erdoğan, and YM Dinçel. Porous ti-6al-4v architectures in load-bearing orthopedic reconstruction: a critical narrative review of the translational gap across microstructure …. Unknown journal, 2026.

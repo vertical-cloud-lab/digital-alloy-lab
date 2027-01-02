@@ -1,0 +1,139 @@
+slug: medacta-mectalif-3d-metal
+part: MectaLIF Posterior 3D 11 x 22 x 10 mm, 10 deg; modeled 22 x 11 mm, 10 mm tall, 10 deg (3D-printed Ti-6Al-4V)
+catalog_id: medacta-mectalif-3d-metal
+generated_utc: '2026-12-18T00:08:18Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (direct metal laser sintering)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: '510(k) summary K251016: MectaLIF 3D Metal'
+    org: US FDA (applicant Medacta International S.A.)
+    date: '2025-07-17'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K251016.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K254202: MectaLIF 3D Metal Anterior'
+    org: US FDA (applicant Medacta International S.A.)
+    date: '2026-05-05'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K254202.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Medacta%20International%20S.A.%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S4:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22MectaLIF 3D%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 22
+    unit: mm
+    source: S4 (stated)
+    uncertainty: exact
+  W:
+    value: 11
+    unit: mm
+    source: S4 GUDID 'MectaLIF Posterior 3D 11x22x10 L10 deg' (stated; width x length x height order est.)
+    uncertainty: exact
+  lordosis:
+    value: 10
+    unit: deg
+    source: S4 (stated)
+    uncertainty: exact
+  H:
+    value: 10
+    unit: mm
+    source: S4 (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 22 (S4 (stated))
+- W 11 (S4 GUDID 'MectaLIF Posterior 3D 11x22x10 L10 deg' (stated; width x length x height...)
+- lordosis 10 (S4 (stated))
+- H 10 (S4 (stated))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 22.0
+  - 11.0
+  - 10.0
+  volume_mm3: 1173.9
+  valid_solid: true
+  mass_g_in_original_material: 5.2
+  mass_g_in_AlSi10Mg: 3.1
+  stl_triangles: 950
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 22.0
+      - 11.0
+      height_mm: 10.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.5
+      up_axis: z
+      footprint_dia_mm: 23.52
+      height_mm: 10.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8843
+      up_axis: y
+      footprint_dia_mm: 23.52
+      height_mm: 11.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: medacta-mectalif-3d-metal.step
+  stl: medacta-mectalif-3d-metal.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K251016 (2025-07); K254202 (2026-05)
+  site: spine
+  status: production; FDA cleared 2025-07 [S1], latest listed clearance 2026-05 [S2]

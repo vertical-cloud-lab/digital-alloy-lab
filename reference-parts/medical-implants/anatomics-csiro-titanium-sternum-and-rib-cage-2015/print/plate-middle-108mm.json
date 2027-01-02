@@ -1,0 +1,30 @@
+{
+ "slug": "anatomics-csiro-titanium-sternum-and-rib-cage-2015",
+ "piece": "plate-middle-108mm",
+ "scale": 1.0,
+ "tests": "the middle 108 mm of the sternal body at full size, with the roots of the rib rods cut flat",
+ "extent_mm": [
+  47.0,
+  108.0,
+  4.1
+ ],
+ "volume_mm3": 13180.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -23.5,
+  "x1": 23.5,
+  "y0": -54.0,
+  "y1": 54.0,
+  "z0": -8.95,
+  "z1": 2.05
+ }
+}

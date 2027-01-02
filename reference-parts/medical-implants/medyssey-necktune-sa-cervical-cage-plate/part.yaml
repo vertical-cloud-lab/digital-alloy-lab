@@ -1,0 +1,140 @@
+slug: medyssey-necktune-sa-cervical-cage-plate
+part: Medyssey NeckTune SA cervical cage plate, about 15 x 8 mm (Ti-6Al-4V ELI, ASTM F3001; PEEK spacer not modeled)
+catalog_id: medyssey-necktune-sa-cervical-cage-plate
+generated_utc: '2026-12-18T02:22:06Z'
+fidelity:
+  grade: D
+  reason: the printed plate is stated (S1) but no dimension is public; sized from typical cervical stand-alone cages
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (ASTM F3001; method not stated)
+material: Ti-6Al-4V ELI (ASTM F3001)
+sources:
+  S1:
+    title: NeckTune SA Cervical Cage 510(k) summary (K262726)
+    org: US FDA
+    date: '2026-09-29'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K262726.pdf
+    license: US-gov public record
+    used_for: printed Ti-6Al-4V ELI plate (ASTM F3001) on a PEEK spacer; two screws
+dimensions:
+  W:
+    value: 15.0
+    unit: mm
+    source: 'est.: typical cervical stand-alone cage width (14 to 18 mm)'
+    uncertainty: +-2
+  H:
+    value: 8.0
+    unit: mm
+    source: 'est.: plate height for a mid-size cage (cages 5 to 12 mm tall)'
+    uncertainty: +-2
+  T:
+    value: 3.5
+    unit: mm
+    source: 'est.: anterior plate thickness'
+    uncertainty: +-1
+  corner_r:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  screws:
+    value: 2
+    unit: count
+    source: 'S1 (stated: two fixation screws)'
+    uncertainty: exact
+  screw_hole_d:
+    value: 4.3
+    unit: mm
+    source: 'est.: hole for a 4.0 mm cervical screw'
+    uncertainty: +-0.5
+  screw_x:
+    value: 3.8
+    unit: mm
+    source: 'est.: hole offset from the midline'
+    uncertainty: +-1
+  screw_angle:
+    value: 35.0
+    unit: deg
+    source: 'est.: one screw up and one down, from the plate normal'
+    uncertainty: +-10
+  lock_seat_d:
+    value: 5.5
+    unit: mm
+    source: 'est.: seat for the locking plate'
+    uncertainty: +-1
+  lock_seat_depth:
+    value: 1.0
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  lock_hole_d:
+    value: 2.2
+    unit: mm
+    source: 'est.: hole for the locking plate''s post'
+    uncertainty: +-0.5
+plausible_features:
+- rounded rectangular anterior plate
+- two screw holes, one angled up and one down
+- central seat for the locking plate
+pins_down:
+- plate and locking plate are Ti-6Al-4V ELI to ASTM F3001 on a PEEK spacer (S1)
+- two fixation screws (S1)
+still_guessed:
+- every dimension
+- plate outline and how it attaches to the spacer
+- screw hole angles
+- locking plate form
+- the PEEK spacer, the locking plate and the screws are not modeled
+model:
+  bbox_mm:
+  - 15.0
+  - 8.0
+  - 3.5
+  volume_mm3: 248.4
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 0.7
+  stl_triangles: 1354
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 3.1429
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 15.0
+      - 8.0
+      height_mm: 3.5
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 2.3186
+      up_axis: z
+      footprint_dia_mm: 15.44
+      height_mm: 3.5
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.3504
+      up_axis: y
+      footprint_dia_mm: 15.4
+      height_mm: 8.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: medyssey-necktune-sa-cervical-cage-plate.step
+  stl: medyssey-necktune-sa-cervical-cage-plate.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K262726 (2026-09)
+  site: spine
+  status: cleared 2026-09 [S1]

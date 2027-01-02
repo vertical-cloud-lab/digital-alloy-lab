@@ -1,0 +1,30 @@
+{
+ "slug": "stryker-triathlon-gold-femoral-component",
+ "piece": "lower-slab-11mm",
+ "scale": 1.0,
+ "tests": "the lowest 10.9 mm of the femoral component as modeled, at full size, cut flat and trimmed to the T3 plate: both distal condyles' outer surface and the bone face behind them",
+ "extent_mm": [
+  68.0,
+  46.8,
+  10.8
+ ],
+ "volume_mm3": 18855.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -34.5,
+  "x1": 34.5,
+  "y0": -22.88,
+  "y1": 23.92,
+  "z0": -9.35,
+  "z1": 1.55
+ }
+}

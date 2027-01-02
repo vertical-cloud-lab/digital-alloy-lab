@@ -1,0 +1,106 @@
+slug: bioarchitects-patient-specific-cranial-craniofacial-plate
+part: BioArchitects-type cranial plate, 80 x 60 x 2 mm, skull curvature (representative)
+catalog_id: bioarchitects-patient-specific-cranial-craniofacial-plate
+generated_utc: '2026-12-17T23:48:46Z'
+fidelity:
+  grade: D
+  reason: the plate is patient specific and no dimension is published; a typical envelope is drawn
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (electron beam melting)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K151692
+    org: FDA
+    date: '2015-11-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf15/K151692.pdf
+    license: US-gov public record
+    used_for: EBM Ti-6Al-4V ELI per ASTM F3001
+dimensions:
+  a:
+    value: 40.0
+    unit: mm
+    source: 'est.: half length of a typical cranial defect plate; patient specific'
+    uncertainty: +-20
+  b:
+    value: 30.0
+    unit: mm
+    source: 'est.: half width'
+    uncertainty: +-15
+  thick:
+    value: 2.0
+    unit: mm
+    source: 'est.: typical cranioplasty plate thickness; not published'
+    uncertainty: +-1
+  R:
+    value: 85.0
+    unit: mm
+    source: 'est.: outer skull radius of curvature, adult head about 85 mm'
+    uncertainty: +-15
+  hole_d:
+    value: 2.0
+    unit: mm
+    source: 'est.: fixation screw hole'
+    uncertainty: +-0.3
+plausible_features:
+- elliptical outline
+- uniform thickness
+- ten perimeter screw holes
+pins_down:
+- EBM Ti-6Al-4V ELI (S1)
+still_guessed:
+- outline
+- thickness
+- curvature
+- hole positions
+model:
+  bbox_mm:
+  - 80.0
+  - 60.0
+  - 12.274
+  volume_mm3: 7825.8
+  valid_solid: true
+  mass_g_in_original_material: 34.7
+  mass_g_in_AlSi10Mg: 20.9
+  stl_triangles: 4676
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7838
+      up_axis: z
+      turn_deg: 2.0
+      footprint_mm:
+      - 79.95
+      - 59.96
+      height_mm: 12.27
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4475
+      up_axis: z
+      footprint_dia_mm: 80.0
+      height_mm: 12.27
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.26
+      up_axis: z
+      footprint_dia_mm: 80.0
+      height_mm: 12.27
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7838
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.784x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: bioarchitects-patient-specific-cranial-craniofacial-plate.step
+  stl: bioarchitects-patient-specific-cranial-craniofacial-plate.stl
+  render: render.png
+section_suggestion: a 47 x 60 mm strip across the middle fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K151692 (2015-11-20)
+  site: cranial
+  status: production; FDA cleared 2015-11-20 [S1]

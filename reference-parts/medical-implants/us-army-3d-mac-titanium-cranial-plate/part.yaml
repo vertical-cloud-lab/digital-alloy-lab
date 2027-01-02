@@ -1,0 +1,117 @@
+slug: us-army-3d-mac-titanium-cranial-plate
+part: 3D MAC TCP-type cranial plate, 100 x 80 x 2 mm, skull curvature (representative)
+catalog_id: us-army-3d-mac-titanium-cranial-plate
+generated_utc: '2026-12-18T02:04:44Z'
+fidelity:
+  grade: D
+  reason: the implant is individually sized and no dimension is published (S1); a typical cranioplasty envelope
+    is drawn
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (electron beam melting)
+material: Ti-6Al-4V (ASTM F2924)
+sources:
+  S1:
+    title: 3D MAC Titanium Cranial Plate (TCP) System 510(k) summary (K253116)
+    org: US FDA
+    date: '2026-06-18'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253116.pdf
+    license: US-gov public record
+    used_for: EBM Ti6Al4V (ASTM F2924), individually sized, non-alterable, screw fixation
+dimensions:
+  a:
+    value: 50.0
+    unit: mm
+    source: 'est.: half length of a typical cranioplasty plate; S1 gives no size (individually sized)'
+    uncertainty: +-25
+  b:
+    value: 40.0
+    unit: mm
+    source: 'est.: half width'
+    uncertainty: +-20
+  thick:
+    value: 2.0
+    unit: mm
+    source: 'est.: typical solid cranioplasty plate thickness; not published'
+    uncertainty: +-1
+  R:
+    value: 85.0
+    unit: mm
+    source: 'est.: outer skull radius of curvature, adult head about 85 mm'
+    uncertainty: +-15
+  hole_d:
+    value: 1.8
+    unit: mm
+    source: 'est.: hole for a commercially available cranial screw (S1 names no system)'
+    uncertainty: +-0.3
+  n_holes:
+    value: 12
+    unit: count
+    source: 'est.: perimeter fixation holes'
+    uncertainty: +-4
+  edge:
+    value: 5.0
+    unit: mm
+    source: 'est.: hole inset from the plate edge'
+    uncertainty: +-2
+plausible_features:
+- elliptical outline
+- uniform thickness on a skull-radius sphere
+- perimeter screw holes
+pins_down:
+- EBM Ti6Al4V per ASTM F2924, non-load bearing, non-alterable, screw fixation (S1)
+still_guessed:
+- outline and size
+- thickness
+- curvature
+- hole count and positions
+model:
+  bbox_mm:
+  - 100.0
+  - 80.0
+  - 18.75
+  volume_mm3: 13559.7
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 36.2
+  stl_triangles: 5598
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5867
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 100.0
+      - 80.0
+      height_mm: 18.75
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.358
+      up_axis: z
+      footprint_dia_mm: 100.0
+      height_mm: 18.75
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.208
+      up_axis: z
+      footprint_dia_mm: 100.0
+      height_mm: 18.75
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5867
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.587x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: us-army-3d-mac-titanium-cranial-plate.step
+  stl: us-army-3d-mac-titanium-cranial-plate.stl
+  render: render.png
+section_suggestion: the end-rim-11mm piece (one end of the plate, 30 x 47 x 10.8 mm) fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K253116 (2026-06)
+  site: cranial
+  status: cleared 2026-06 [S1]

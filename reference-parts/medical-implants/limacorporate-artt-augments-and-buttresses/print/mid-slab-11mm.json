@@ -1,0 +1,30 @@
+{
+ "slug": "limacorporate-artt-augments-and-buttresses",
+ "piece": "mid-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the middle of the augment at full size: the crescent and both screw holes",
+ "extent_mm": [
+  29.8,
+  57.9,
+  10.9
+ ],
+ "volume_mm3": 7941.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 12.0,
+  "x1": 44.5,
+  "y0": -29.5,
+  "y1": 29.5,
+  "z0": -5.45,
+  "z1": 5.45
+ }
+}

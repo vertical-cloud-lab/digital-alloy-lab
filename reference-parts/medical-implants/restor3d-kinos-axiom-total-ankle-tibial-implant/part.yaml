@@ -1,0 +1,157 @@
+slug: restor3d-kinos-axiom-total-ankle-tibial-implant
+part: restor3d Kinos Axiom total ankle, X-Stem tibial implant 1834-0130, tall, size 3, 38 x 28 mm (AM Ti-6Al-4V)
+catalog_id: restor3d-kinos-axiom-total-ankle-tibial-implant
+generated_utc: '2026-12-18T00:01:12Z'
+fidelity:
+  grade: B
+  reason: restor3d's technique guide (S4) tabulates the size 3 implant's AP and ML lengths (38 x 28 mm); the tray
+    thickness and the X-stem's height, span and arm thickness are est.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K232595 Kinos Axiom Total Ankle System
+    org: FDA
+    date: '2023-11-28'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K232595.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: Ti-6Al-4V F2924, additive manufacturing, modified stem'
+  S2:
+    title: 510(k) summary K241482 Kinos Total Ankle System
+    org: FDA
+    date: '2024-07-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241482.pdf
+    license: US-gov public record
+    used_for: later clearance
+  S3:
+    title: 'GUDID record 1834-0130: X-Stem Implant, Tall, Size 3, with Tidal Technology (Kinos Axiom Total Ankle
+      Replacement, K232595)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%221834-0130%22
+    license: US-gov public record
+    used_for: 'the tibial implant''s stem is an ''X-Stem'', in standard and tall heights; modeled: size 3, tall'
+  S4:
+    title: 'Kinos Total Ankle, X-Stem Tall, surgical technique guide (ordering information: tibial implants)'
+    org: restor3d
+    date: '2024'
+    url: https://www.restor3d.com/wp-content/uploads/2024/07/Kinos-X-Stem-Tall-Total-Ankle-Replacement-System-Surgical-Technique-Guide.pdf
+    license: copyrighted, cited only
+    used_for: AP 38 mm and ML 28 mm for 1834-0130 (size 3) from the ordering table; stem prepared through the four
+      corners and the center of the X-Stem drill plate, then X-Stem starter and finish broaches
+dimensions:
+  AP:
+    value: 38.0
+    unit: mm
+    source: 'S4 ordering table, 1834-0130 (stated: AP length 38)'
+    uncertainty: exact
+  ML:
+    value: 28.0
+    unit: mm
+    source: 'S4 ordering table, 1834-0130 (stated: ML length 28); taken as the anterior (widest) width'
+    uncertainty: exact
+  ML_post:
+    value: 24.0
+    unit: mm
+    source: 'est.: posterior width (ankle trays narrow toward the back)'
+    uncertainty: +-3
+  t:
+    value: 4.0
+    unit: mm
+    source: 'est.: tray thickness'
+    uncertainty: +-1
+  corner_r:
+    value: 5.0
+    unit: mm
+    source: 'est.: corner radius'
+    uncertainty: +-2
+  stem_h:
+    value: 14.0
+    unit: mm
+    source: 'est.: height of the tall X-stem above the tray (S3, S4 give no mm)'
+    uncertainty: +-4
+  span_root:
+    value: 20.0
+    unit: mm
+    source: 'est.: tip-to-tip span of each arm of the X at the tray (S4: broached through the four corners of the
+      drill plate)'
+    uncertainty: +-4
+  span_tip:
+    value: 11.0
+    unit: mm
+    source: 'est.: span of each arm at the top of the stem (tapered)'
+    uncertainty: +-3
+  fin_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: arm thickness'
+    uncertainty: +-1
+  core_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: round core at the center (S4: a center hole is drilled and broached)'
+    uncertainty: +-2
+plausible_features:
+- trapezoidal tray narrowing toward the back
+- 'X-shaped stem: two crossed tapered arms on a round core'
+- stem height, span and arm thickness
+- porous bone-contacting surface left out
+pins_down:
+- Ti-6Al-4V (ASTM F2924), additively manufactured, a modified tibial stem, cemented (S1)
+- the stem is the 'X-Stem', in standard and tall heights; sizes 1-5 with long and extra-long trays (S3)
+- size 3 footprint 38 mm AP by 28 mm ML; the stem is prepared through four corners and a center hole (S4)
+still_guessed:
+- tray thickness and posterior width
+- the X-stem's height, span, arm thickness and orientation
+model:
+  bbox_mm:
+  - 27.991
+  - 38.0
+  - 18.0
+  volume_mm3: 5159.0
+  valid_solid: true
+  mass_g_in_original_material: 22.9
+  mass_g_in_AlSi10Mg: 13.8
+  stl_triangles: 988
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6111
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 27.99
+      - 38.0
+      height_mm: 18.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.8333
+      up_axis: z
+      footprint_dia_mm: 42.56
+      height_mm: 18.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5359
+      up_axis: x
+      footprint_dia_mm: 38.21
+      height_mm: 27.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.8333
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.833x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: restor3d-kinos-axiom-total-ankle-tibial-implant.step
+  stl: restor3d-kinos-axiom-total-ankle-tibial-implant.stl
+  render: render.png
+section_suggestion: The tray with the root of the X-stem, cut 11 mm tall, printed flat with the stem up.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K232595 (2023-11-28); K241482 (2024-07-22)
+  site: foot-ankle
+  status: production; FDA cleared 2023-11-28 [S1]

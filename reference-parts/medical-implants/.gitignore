@@ -1,0 +1,4 @@
+# STEP and STL files go into the draft release zip (reference-parts-medical-implants), not git.
+*.step
+*.stl
+*.zip

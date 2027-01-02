@@ -1,0 +1,183 @@
+slug: limacorporate-physica-tt-tibial-plate
+part: 'LimaCorporate Physica TT Tibial Plate, size #5 (about 70 x 46 mm, EBM Ti-6Al-4V, two pegs and a spike; estimated
+  envelope)'
+catalog_id: limacorporate-physica-tt-tibial-plate
+generated_utc: '2026-12-17T23:54:53Z'
+fidelity:
+  grade: D
+  reason: the peg and spike count and the absence of a keel are stated (S2), but no dimensions are published; the
+    envelope is a typical mid-size tray
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (Trabecular Titanium)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K201084, Physica system (TT Tibial Plate and crosslinked vitamin E liners and patellae)
+    org: US FDA (510(k) summary)
+    date: '2020-12-14'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201084.pdf
+    license: US-gov public record
+    used_for: uncemented TT plate, indications, predicates (no dimensions)
+  S2:
+    title: Physica TT Tibial Plate
+    org: LimaCorporate
+    date: '2026'
+    url: https://limacorporate.com/en/product-detail/298/physica-tt-tibial-plate.html
+    license: copyrighted, cited only
+    used_for: 'layout: two pegs and one spike, no keel; Trabecular Titanium bone interface'
+  S3:
+    title: GUDID records for PHYSICA TT (openFDA UDI API)
+    org: US FDA / NLM GUDID
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:"PHYSICA TT"
+    license: US-gov public record
+    used_for: 'ten sizes #1-#10 and the material entry Ti6Al4V EBM'
+  S4:
+    title: LimaCorporate Announces 1st Surgery Using Physica System Trabecular Titanium Tibial Plate
+    org: LimaCorporate via PR Newswire
+    date: '2021-05-13'
+    url: https://prnewswire.com/news-releases/limacorporate-announces-1st-surgery-using-physica-system-trabecular-titanium-tibial-plate-301290202.html
+    license: copyrighted, cited only
+    used_for: first surgery (context only)
+dimensions:
+  ML:
+    value: 70.0
+    unit: mm
+    source: 'est.: mediolateral width of size #5 of 10 (adult trays run about 60-82 mm); no size table is published'
+    uncertainty: +-6
+  AP:
+    value: 46.0
+    unit: mm
+    source: 'est.: anteroposterior depth, about 0.66 of ML'
+    uncertainty: +-5
+  t_plate:
+    value: 4.0
+    unit: mm
+    source: 'est.: plate thickness including the Trabecular Titanium underside'
+    uncertainty: +-1
+  rim_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: peripheral rim that locks the liner'
+    uncertainty: +-1
+  rim_w:
+    value: 1.5
+    unit: mm
+    source: 'est.: rim wall'
+    uncertainty: +-0.5
+  notch_w:
+    value: 14.0
+    unit: mm
+    source: 'est.: posterior notch for the PCL'
+    uncertainty: +-4
+  notch_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: notch depth'
+    uncertainty: +-3
+  n_pegs:
+    value: 2
+    unit: count
+    source: 'S2 (stated: two pegs)'
+    uncertainty: exact
+  peg_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: peg root diameter'
+    uncertainty: +-2
+  peg_len:
+    value: 12.0
+    unit: mm
+    source: 'est.: peg length below the plate'
+    uncertainty: +-3
+  peg_x:
+    value: 19.0
+    unit: mm
+    source: 'est.: pegs under the centers of the medial and lateral plateaus'
+    uncertainty: +-4
+  n_spikes:
+    value: 1
+    unit: count
+    source: 'S2 (stated: one spike)'
+    uncertainty: exact
+  spike_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: spike root diameter'
+    uncertainty: +-1.5
+  spike_len:
+    value: 9.0
+    unit: mm
+    source: 'est.: spike length below the plate'
+    uncertainty: +-3
+  spike_y:
+    value: 10.0
+    unit: mm
+    source: 'est.: spike on the midline, in front of the plate center'
+    uncertainty: +-4
+plausible_features:
+- outline about 70 x 46 mm with a PCL notch
+- 4 mm plate, 3 mm locking rim
+- 8 mm pegs under each plateau
+- spike on the midline toward the front
+- the Trabecular Titanium underside is drawn solid
+pins_down:
+- two pegs, one spike and no keel (S2)
+- ten sizes (S3)
+- EBM Ti-6Al-4V (S3)
+still_guessed:
+- every dimension
+- peg and spike positions and shapes
+- the lattice depth and cell (TT numbers are published for other Lima products, not this plate)
+model:
+  bbox_mm:
+  - 70.0
+  - 45.17
+  - 18.99
+  volume_mm3: 11602.8
+  valid_solid: true
+  mass_g_in_original_material: 51.4
+  mass_g_in_AlSi10Mg: 31.0
+  stl_triangles: 2480
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5793
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 45.17
+      height_mm: 18.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5114
+      up_axis: z
+      footprint_dia_mm: 70.0
+      height_mm: 18.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2971
+      up_axis: z
+      footprint_dia_mm: 70.0
+      height_mm: 18.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5793
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.579x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: limacorporate-physica-tt-tibial-plate.step
+  stl: limacorporate-physica-tt-tibial-plate.stl
+  render: render.png
+section_suggestion: the plate cut 4 mm below its underside (plate, rim, peg and spike roots, about 70 x 46 x 11
+  mm) fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K201084 (2020-12-14)
+  site: knee
+  status: production; FDA cleared 2020-12, first surgery 2021-05 [S1][S4]

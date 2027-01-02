@@ -1,0 +1,195 @@
+slug: stryker-tornier-perform-patient-matched-reversed-glenoid-shoulder-id
+part: 'Stryker Tornier Perform Patient-Matched Primary Reversed Glenoid (Shoulder iD), typical case: 25 mm baseplate,
+  centered 15 mm post, 5 mm Adaptis augment (3D printed titanium alloy, K211359)'
+catalog_id: stryker-tornier-perform-patient-matched-reversed-glenoid-shoulder-id
+generated_utc: '2026-12-18T00:12:41Z'
+fidelity:
+  grade: B
+  reason: the diameter (25 mm), post length (15 mm) and augment thickness (5 mm) that set the envelope are stated
+    options (S2, S3); the augment's surface is patient specific and drawn as a typical case
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 3D printed (S3); standard Perform baseplates are DMLS (S4)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K211359, Tornier Perform Patient-Matched Primary Reversed Glenoid and BLUEPRINT Patient
+      Specific Instrumentation
+    org: US FDA (510(k) summary)
+    date: '2021-11-12'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211359.pdf
+    license: US-gov public record
+    used_for: a CT scan is used to create the implant; baseplate with a press-fit post, peripheral screws and a
+      glenosphere; porous structure tests
+  S2:
+    title: Tornier Perform Patient-Matched operative technique
+    org: Stryker
+    date: '2023'
+    url: https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/shoulder-id/Tornier%20Perform%20Patient-Matched%20Op%20Tech.pdf
+    license: copyrighted, cited only
+    used_for: patient-matched augmentation uses Adaptis; centered (15, 25, 35 mm) and offset (25, 35 mm) press-fit
+      posts; at least 10 mm of post engagement in the vault
+  S3:
+    title: Shoulder iD brochure
+    org: Stryker
+    date: '2024'
+    url: https://stryker.com/content/dam/stryker/trauma-and-extremeties/products/shoulder-id/Shoulder%20iD%20brochure.pdf
+    license: copyrighted, cited only
+    used_for: the 3D printed implant; 25 and 29 mm diameters; post options; lateralization by augment thickness
+      5 or 10 mm
+  S4:
+    title: 510(k) summary K161742, Aequalis PerFORM Reversed and PerFORM+ Reversed Glenoid
+    org: US FDA (510(k) summary)
+    date: '2016-11-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf16/K161742.pdf
+    license: US-gov public record
+    used_for: standard Perform baseplates are DMLS (the process family)
+  S5:
+    title: 510(k) summary K241491, Blueprint Patient-Specific Instrumentation; Shoulder iD Primary Reversed Glenoid
+    org: US FDA (510(k) summary)
+    date: '2024-10-10'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241491.pdf
+    license: US-gov public record
+    used_for: later clearance under the Shoulder iD name; nothing taken
+  S6:
+    title: Stryker announces first patient case using new Tornier Perform Patient-Matched Primary Reversed Glenoid
+    org: Stryker
+    date: 2022-01
+    url: https://www.stryker.com/us/en/about/news/2022/stryker-announces-first-patient-case-using--new-tornier-perform-.html
+    license: copyrighted, cited only
+    used_for: first case; nothing taken
+dimensions:
+  plate_d:
+    value: 25.0
+    unit: mm
+    source: 'S3 (stated: 25 and 29 mm diameters)'
+    uncertainty: exact
+  plate_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: baseplate thickness above the augment'
+    uncertainty: +-1.5
+  aug_max:
+    value: 5.0
+    unit: mm
+    source: 'S3 (stated option: augment 5 or 10 mm thick); taken as its depth at the posterior rim'
+    uncertainty: exact
+  aug_min:
+    value: 1.0
+    unit: mm
+    source: 'est.: augment depth at the anterior rim (patient specific)'
+    uncertainty: +-1
+  aug_R:
+    value: 32.0
+    unit: mm
+    source: 'est.: radius of the convex back that stands in for the worn glenoid face (patient specific)'
+    uncertainty: +-15
+  post_len:
+    value: 15.0
+    unit: mm
+    source: 'S2, S3 (stated: centered 15 mm post, the shortest option), measured from the plate''s underside'
+    uncertainty: exact
+  post_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: press-fit post diameter'
+    uncertainty: +-1.5
+  nose_len:
+    value: 3.0
+    unit: mm
+    source: 'est.: blunt conical nose'
+    uncertainty: +-1
+  screw_n:
+    value: 4
+    unit: count
+    source: 'est.: four peripheral screw holes (S1 names peripheral screws, not their count)'
+    uncertainty: +-1
+  hole_d:
+    value: 4.2
+    unit: mm
+    source: 'est.: peripheral screw clearance hole'
+    uncertainty: +-0.5
+  hole_pcd:
+    value: 17.0
+    unit: mm
+    source: 'est.: pitch circle (1.9 mm of metal to the rim)'
+    uncertainty: +-1.5
+  taper_d:
+    value: 9.6
+    unit: mm
+    source: 'est.: taper recess for the glenosphere'
+    uncertainty: +-1
+  taper_depth:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+plausible_features:
+- a convex spherical back, 5 mm deep posteriorly and 1 mm anteriorly, for a posteriorly worn glenoid
+- 4 mm plate thickness
+- post integral with the baseplate, 8 mm across with a blunt conical nose
+- four 4.2 mm peripheral holes
+- a taper recess for the glenosphere
+- the Adaptis porous back is drawn solid
+- the alloy is taken as Ti-6Al-4V (the sources say titanium alloy)
+pins_down:
+- 25 mm diameter (S3)
+- centered 15 mm post option (S2, S3)
+- 5 mm augment option (S3)
+- patient-matched Adaptis augmentation, made from the patient's CT (S1, S2)
+still_guessed:
+- the augment's surface (patient specific)
+- whether the post is integral or a separate press-fit part
+- plate thickness, hole count, size and angles
+- the glenosphere taper
+model:
+  bbox_mm:
+  - 24.994
+  - 24.995
+  - 19.0
+  volume_mm3: 3858.0
+  valid_solid: true
+  mass_g_in_original_material: 17.1
+  mass_g_in_AlSi10Mg: 10.3
+  stl_triangles: 4993
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5789
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 24.99
+      - 25.0
+      height_mm: 19.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7895
+      up_axis: z
+      footprint_dia_mm: 25.0
+      height_mm: 19.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7895
+      up_axis: z
+      footprint_dia_mm: 25.0
+      height_mm: 19.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.7895
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.789x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: stryker-tornier-perform-patient-matched-reversed-glenoid-shoulder-id.step
+  stl: stryker-tornier-perform-patient-matched-reversed-glenoid-shoulder-id.stl
+  render: render.png
+section_suggestion: the plate and augment with the post cut off at the augment's deepest point (25 mm across, 9
+  mm tall) fit D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K211359 (2021-11-12); K241491 (2024-10-10)
+  site: shoulder
+  status: production; FDA cleared 2021-11 [S1]

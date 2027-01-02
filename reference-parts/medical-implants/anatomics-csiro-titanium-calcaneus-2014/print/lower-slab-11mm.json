@@ -1,0 +1,30 @@
+{
+ "slug": "anatomics-csiro-titanium-calcaneus-2014",
+ "piece": "lower-slab-11mm",
+ "scale": 1.0,
+ "tests": "the bottom 10.9 mm of the calcaneus at full size, printed flat (heel to front)",
+ "extent_mm": [
+  47.8,
+  29.9,
+  10.0
+ ],
+ "volume_mm3": 4238.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -0.5,
+  "x1": 80.5,
+  "y0": -17.14,
+  "y1": 25.74,
+  "z0": -22.84,
+  "z1": -11.94
+ }
+}

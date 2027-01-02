@@ -1,0 +1,160 @@
+slug: maxx-freedom-metaphyseal-cones
+part: Maxx Freedom tibial metaphyseal cone, smallest size (25 x 29 x 30 mm stepped ellipse, printed Ti-6Al-4V ELI)
+catalog_id: maxx-freedom-metaphyseal-cones
+generated_utc: '2026-12-18T00:02:45Z'
+fidelity:
+  grade: B
+  reason: the ML and AP widths and the 30 mm length are stated (S1), as are the stepped design, the 12 mm slots
+    and the 1 mm scaffold; the step heights, bore, slot depth and pockets are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named), no machining afterwards
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K252777, Freedom Knee Metaphyseal Cone Implants
+    org: US FDA (510(k) summary)
+    date: '2025-10-31'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252777.pdf
+    license: US-gov public record
+    used_for: elliptical stepped cone, ML 25-60 mm, AP 29-36 mm, 30 mm long, large internal bore with cement pockets,
+      12 mm wide relief slots for the baseplate fins/keel, 1 mm scaffold on the AP and ML faces, Ti-6Al-4V ELI F3001,
+      no machining
+dimensions:
+  ML:
+    value: 25.0
+    unit: mm
+    source: 'S1 (stated: smallest ML of the 25-60 mm range); the top (widest) step'
+    uncertainty: +-0.5
+  AP:
+    value: 29.0
+    unit: mm
+    source: 'S1 (stated: smallest AP of the 29-36 mm range), paired with the 25 mm ML as the smallest size (est.:
+      AP grows with ML)'
+    uncertainty: +-0.5
+  height:
+    value: 30.0
+    unit: mm
+    source: 'S1 (stated: all cones 30 mm long)'
+    uncertainty: +-0.5
+  n_steps:
+    value: 3
+    unit: count
+    source: 'est.: S1 states a stepped design, not the step count'
+    uncertainty: +-1
+  step_in:
+    value: 1.0
+    unit: mm
+    source: 'est.: each step sets the outside in by 1 mm per side'
+    uncertainty: +-0.5
+  bore_top_ML:
+    value: 19.0
+    unit: mm
+    source: 'est.: bore at the top, leaving a 3 mm wall (S1: a large internal bore for the stemmed baseplate and
+      stem)'
+    uncertainty: +-2
+  bore_top_AP:
+    value: 23.0
+    unit: mm
+    source: 'est.: as above'
+    uncertainty: +-2
+  bore_bot_ML:
+    value: 15.0
+    unit: mm
+    source: 'est.: bore at the bottom, still wider than a 12-14 mm stem extension'
+    uncertainty: +-2
+  bore_bot_AP:
+    value: 19.0
+    unit: mm
+    source: 'est.: as above'
+    uncertainty: +-2
+  slot_w:
+    value: 12.0
+    unit: mm
+    source: 'S1 (stated: 12 mm wide relief slots for the baseplate fins/keel)'
+    uncertainty: +-0.5
+  slot_depth:
+    value: 12.0
+    unit: mm
+    source: 'est.: slot depth from the top'
+    uncertainty: +-4
+  scaffold:
+    value: 1.0
+    unit: mm
+    source: 'S1 (stated: 1 mm scaffold on the AP and ML faces; recorded only, drawn solid)'
+    uncertainty: +-0.2
+  pocket:
+    value: 0.8
+    unit: mm
+    source: 'est.: depth of the cement pockets in the bore (S1 states the pockets, not their size); 6 x 7 mm each,
+      two on each AP wall'
+    uncertainty: +-0.4
+plausible_features:
+- three 10 mm steps, each 1 mm per side smaller toward the bottom
+- elliptical bore tapering from 19 x 23 to 15 x 19 mm
+- 12 mm deep slots
+- two cement pockets on each AP wall
+- the 1 mm scaffold is drawn solid
+pins_down:
+- 25 mm ML x 29 mm AP x 30 mm long (S1, the range minima)
+- stepped elliptical shape (S1)
+- 12 mm wide relief slots (S1)
+- 1 mm scaffold on the AP and ML faces (S1)
+still_guessed:
+- the pairing of the two minima as one size
+- step count and heights
+- bore size
+- slot depth
+- pocket size and number
+- the scaffold's pore size and porosity
+model:
+  bbox_mm:
+  - 22.996
+  - 28.999
+  - 30.0
+  volume_mm3: 5126.1
+  valid_solid: true
+  mass_g_in_original_material: 22.7
+  mass_g_in_AlSi10Mg: 13.7
+  stl_triangles: 1766
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4783
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 29.0
+      - 30.0
+      height_mm: 23.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6523
+      up_axis: x
+      footprint_dia_mm: 40.45
+      height_mm: 23.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5173
+      up_axis: y
+      footprint_dia_mm: 37.15
+      height_mm: 29.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6523
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.652x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: maxx-freedom-metaphyseal-cones.step
+  stl: maxx-freedom-metaphyseal-cones.stl
+  render: render.png
+section_suggestion: 'the bottom 15 mm of the cone (about 23 x 27 x 15 mm: the lowest step and half the next) fits
+  D40 at full size'
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K252777 (2025-10-31)
+  site: knee
+  status: production; FDA cleared 2025-10 [S1]

@@ -1,0 +1,130 @@
+slug: depuy-synthes-attune-cementless-tibial-base-affixium-3dp
+part: DePuy Synthes ATTUNE cementless tibial base with AFFIXIUM 3DP (estimated envelope)
+catalog_id: depuy-synthes-attune-cementless-tibial-base-affixium-3dp
+generated_utc: '2026-12-17T23:49:01Z'
+fidelity:
+  grade: D
+  reason: the maker publishes no dimensions; only the presence of 3D printed porous fixation features is stated
+    (S1)
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 3D printing of the fixation features (machine not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K213781, ATTUNE Porous Fixed Bearing Tibial Base with AFFIXIUM 3DP Technology
+    org: US FDA (510(k) summary)
+    date: '2022-01-18'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K213781.pdf
+    license: US-gov public record
+    used_for: 3D printed fixation features, porous and solid geometry
+  S2:
+    title: 510(k) summary K240678, ATTUNE Porous FB Tibial Base with AFFIXIUM 3DP
+    org: US FDA (510(k) summary)
+    date: '2024-06-18'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240678.pdf
+    license: US-gov public record
+    used_for: grade 5 chemistry
+dimensions:
+  ML:
+    value: 70.0
+    unit: mm
+    source: 'est.: typical mid-size tibial tray; no size published for this product'
+    uncertainty: +-5
+  AP:
+    value: 46.0
+    unit: mm
+    source: 'est.: typical mid-size tibial tray; no size published for this product'
+    uncertainty: +-5
+  t_plate:
+    value: 3.0
+    unit: mm
+    source: 'est.: tray plate thickness; trays are 2-4 mm at the plate'
+    uncertainty: +-1
+  rim_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: insert locking rim height'
+    uncertainty: +-1
+  keel_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: keel root diameter; typical for a stemmed tray'
+    uncertainty: +-3
+  keel_len:
+    value: 25.0
+    unit: mm
+    source: 'est.: keel length below the plate'
+    uncertainty: +-5
+  peg_d:
+    value: 7.0
+    unit: mm
+    source: 'est.: peg root diameter'
+    uncertainty: +-1.5
+  peg_len:
+    value: 14.0
+    unit: mm
+    source: 'est.: peg length'
+    uncertainty: +-4
+plausible_features:
+- short keel
+- four pegs
+- plate thickness
+- rim
+pins_down:
+- porous and solid regions in one printed part (S1)
+still_guessed:
+- every dimension
+- pore structure (a controlled distribution, not published)
+model:
+  bbox_mm:
+  - 70.0
+  - 45.558
+  - 31.0
+  volume_mm3: 12439.5
+  valid_solid: true
+  mass_g_in_original_material: 55.1
+  mass_g_in_AlSi10Mg: 33.2
+  stl_triangles: 4008
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3548
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 45.56
+      height_mm: 31.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4839
+      up_axis: z
+      footprint_dia_mm: 70.0
+      height_mm: 31.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2971
+      up_axis: z
+      footprint_dia_mm: 70.0
+      height_mm: 31.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4839
+  fine_features:
+  - 'smallest wall 0.242 mm at 0.484 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.194 mm at 0.484 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.484x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: depuy-synthes-attune-cementless-tibial-base-affixium-3dp.step
+  stl: depuy-synthes-attune-cementless-tibial-base-affixium-3dp.stl
+  render: render.png
+section_suggestion: a 36 x 30 mm window of the plate with a peg fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K202194 (2020-11-25); K213781 (2022-01-18); K240678 (2024-06-18)
+  site: knee
+  status: production; FDA cleared 2020-11 [S1][S2]

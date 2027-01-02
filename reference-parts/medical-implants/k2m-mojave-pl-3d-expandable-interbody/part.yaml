@@ -1,0 +1,182 @@
+slug: k2m-mojave-pl-3d-expandable-interbody
+part: K2M MOJAVE PL 3D expandable cage, 11 x 24 mm, 9 mm collapsed (3D-printed Ti, ASTM F3001)
+catalog_id: k2m-mojave-pl-3d-expandable-interbody
+generated_utc: '2026-12-18T01:35:00Z'
+fidelity:
+  grade: B
+  reason: 11 x 24 mm and the 9 mm collapsed / 12 mm expanded heights are stated in the GUDID record (S5); the outline
+    details and the expansion mechanism are not public.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (Lamellar 3D Titanium Technology)
+material: Ti-6Al-4V ELI (ASTM F3001)
+sources:
+  S1:
+    title: MOJAVE Expandable Interbody System 510(k) summary (K171097)
+    org: US FDA
+    date: '2017-05-10'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171097.pdf
+    license: US-gov public record
+    used_for: materials (ASTM F3001)
+  S2:
+    title: MOJAVE Expandable Interbody System 510(k) summary (K163364)
+    org: US FDA
+    date: '2017-03-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf16/K163364.pdf
+    license: US-gov public record
+    used_for: original clearance, same materials
+  S3:
+    title: K2M Launches MOJAVE 3D-Printed Expandable Posterior Lumbar Interbody
+    org: ORTHOWORLD
+    date: '2017-06-22'
+    url: https://www.orthoworld.com/k2m-launches-mojave-3d-printed-expandable-posterior-lumbar-interb
+    license: copyrighted, cited only
+    used_for: 3D printing
+  S4:
+    title: K2M Launches MOJAVE PL 3D Expandable Interbody
+    org: ORTHOWORLD
+    date: '2018-05-16'
+    url: https://www.orthoworld.com/k2m-launches-mojave-pl-3d-expandable-interbody
+    license: copyrighted, cited only
+    used_for: US launch
+  S5:
+    title: FDA GUDID device record 7012-2112409C-G3, MOJAVE Expandable Interbody with Set Screw, Size 11x24x9-12
+      mm (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%227012-2112409C-G3%22
+    license: US-gov public record
+    used_for: 11 x 24 mm, 9 mm collapsed, 12 mm expanded
+  S6:
+    title: MOJAVE Expandable Interbody System 510(k) summary (K193203)
+    org: US FDA
+    date: '2020-02-18'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K193203.pdf
+    license: US-gov public record
+    used_for: later clearance, same materials
+dimensions:
+  L:
+    value: 24.0
+    unit: mm
+    source: S5 GUDID (stated length)
+    uncertainty: exact
+  W:
+    value: 11.0
+    unit: mm
+    source: S5 GUDID (stated width)
+    uncertainty: exact
+  H:
+    value: 9.0
+    unit: mm
+    source: S5 GUDID (stated collapsed height; 12 mm expanded)
+    uncertainty: exact
+  nose:
+    value: 6.0
+    unit: mm
+    source: 'est.: bullet nose length'
+    uncertainty: +-2
+  tip_w:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  window_l:
+    value: 9.0
+    unit: mm
+    source: 'est.: central graft window'
+    uncertainty: +-3
+  window_w:
+    value: 4.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  side_window_l:
+    value: 7.0
+    unit: mm
+    source: 'est.: lateral window'
+    uncertainty: +-2
+  side_window_h:
+    value: 3.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+  inserter_d:
+    value: 4.0
+    unit: mm
+    source: 'est.: inserter and expansion-driver hole at the trailing end'
+    uncertainty: +-0.5
+plausible_features:
+- bullet nose
+- graft and side windows
+- teeth
+- inserter hole
+- 'the expansion wedge and set screw are not modeled: the cage is in its collapsed state'
+pins_down:
+- 11 x 24 mm footprint; 9 mm collapsed and 12 mm expanded (S5)
+- ASTM F3001 titanium (S1)
+still_guessed:
+- nose, windows and teeth
+- the split into printed endplates and machined mechanism parts
+- the Lamellar porous structure, which has no published pore size
+model:
+  bbox_mm:
+  - 24.0
+  - 11.0
+  - 9.0
+  volume_mm3: 1505.3
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 4.0
+  stl_triangles: 1480
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.2222
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 24.0
+      - 11.0
+      height_mm: 9.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.4089
+      up_axis: z
+      footprint_dia_mm: 25.41
+      height_mm: 9.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8186
+      up_axis: z
+      footprint_dia_mm: 25.41
+      height_mm: 9.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest wall 0.3 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: k2m-mojave-pl-3d-expandable-interbody.step
+  stl: k2m-mojave-pl-3d-expandable-interbody.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K163364 (2017-03); K171097 (2017-05); K193203 (2020-02)
+  site: spine
+  status: production; cleared 2017 and launched in the US in May 2018 [S3][S4]

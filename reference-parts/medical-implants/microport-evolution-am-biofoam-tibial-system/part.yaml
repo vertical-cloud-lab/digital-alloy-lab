@@ -1,0 +1,175 @@
+slug: microport-evolution-am-biofoam-tibial-system
+part: MicroPort EVOLUTION AM BIOFOAM tibial base, size 4 without screw holes (one piece with keel, printed Ti-6Al-4V;
+  estimated envelope)
+catalog_id: microport-evolution-am-biofoam-tibial-system
+generated_utc: '2026-12-18T02:20:39Z'
+fidelity:
+  grade: D
+  reason: S1 gives only the size range and the one-piece tray-plus-keel layout; the size-4 envelope, keel and spikes
+    are typical values
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K253728, EVOLUTION AM BIOFOAM Tibial System
+    org: US FDA (510(k) summary)
+    date: '2026-08-21'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253728.pdf
+    license: US-gov public record
+    used_for: additive manufacturing of Ti-6Al-4V, one-piece tray with integrated keel, 11 sizes left and right,
+      with and without screw holes, fixation spikes, no dimensions
+dimensions:
+  ML:
+    value: 70.0
+    unit: mm
+    source: 'est.: mediolateral width of size 4 of 11 (adult trays run about 60-82 mm); no size table is published'
+    uncertainty: +-6
+  AP_med:
+    value: 46.0
+    unit: mm
+    source: 'est.: depth of the medial plateau'
+    uncertainty: +-5
+  AP_lat:
+    value: 44.0
+    unit: mm
+    source: 'est.: depth of the lateral plateau; S1 does not say whether the tray is symmetric, so the two sides
+      differ only slightly'
+    uncertainty: +-5
+  t_plate:
+    value: 4.0
+    unit: mm
+    source: 'est.: plate thickness including the BIOFOAM porous underside'
+    uncertainty: +-1
+  porous_layer:
+    value: 1.5
+    unit: mm
+    source: 'est.: BIOFOAM porous depth on the underside (recorded only; drawn solid)'
+    uncertainty: +-0.7
+  rim_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: peripheral rim that locks the tibial insert'
+    uncertainty: +-1
+  rim_w:
+    value: 1.5
+    unit: mm
+    source: 'est.: rim wall'
+    uncertainty: +-0.5
+  notch_w:
+    value: 16.0
+    unit: mm
+    source: 'est.: posterior notch for the PCL'
+    uncertainty: +-4
+  notch_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: notch depth'
+    uncertainty: +-3
+  keel_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: keel diameter at the plate'
+    uncertainty: +-3
+  keel_len:
+    value: 35.0
+    unit: mm
+    source: 'est.: integrated keel length below the plate'
+    uncertainty: +-8
+  wing_span:
+    value: 40.0
+    unit: mm
+    source: 'est.: span of the two keel fins at the plate'
+    uncertainty: +-8
+  wing_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: fin thickness'
+    uncertainty: +-1
+  spike_d:
+    value: 4.0
+    unit: mm
+    source: 'est.: fixation spike diameter at the plate (S1 names spikes, not their size)'
+    uncertainty: +-1.5
+  spike_len:
+    value: 7.0
+    unit: mm
+    source: 'est.: fixation spike length'
+    uncertainty: +-3
+  spike_x:
+    value: 20.0
+    unit: mm
+    source: 'est.: spike offset from the midline, one per plateau'
+    uncertainty: +-5
+  spike_y:
+    value: 10.0
+    unit: mm
+    source: 'est.: spike offset front and back of the keel axis'
+    uncertainty: +-5
+plausible_features:
+- tray 70 mm wide and about 46 mm deep, PCL notch
+- 4 mm plate, 3 mm locking rim
+- integrated tapered keel with two fins and four short spikes
+- the BIOFOAM porous underside is drawn solid
+pins_down:
+- 11 sizes (1-8, 2+, 6+, 8+), left and right, with and without screw holes (S1)
+- 'one printed piece: tray plus integrated keel, same geometry as the predicate''s assembled base and keel (S1)'
+- Ti-6Al-4V, additively manufactured, with fixation spikes (S1)
+still_guessed:
+- every dimension
+- keel, fin and spike geometry
+- whether the outline is symmetric
+- BIOFOAM pore size and porosity
+- the insert locking detail
+model:
+  bbox_mm:
+  - 70.0
+  - 45.321
+  - 42.0
+  volume_mm3: 16563.4
+  valid_solid: true
+  mass_g_in_original_material: 73.4
+  mass_g_in_AlSi10Mg: 44.2
+  stl_triangles: 4388
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2619
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 45.32
+      height_mm: 42.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3571
+      up_axis: z
+      footprint_dia_mm: 70.14
+      height_mm: 42.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2966
+      up_axis: z
+      footprint_dia_mm: 70.14
+      height_mm: 42.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3571
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.357x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: microport-evolution-am-biofoam-tibial-system.step
+  stl: microport-evolution-am-biofoam-tibial-system.stl
+  render: render.png
+section_suggestion: the tray cut 3.9 mm below its underside (plate, rim and the roots of the keel and spikes, 70
+  x 45 x 10.9 mm) fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K253728 (2026-08)
+  site: knee
+  status: FDA cleared 2026-08 [S1]

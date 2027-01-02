@@ -1,0 +1,131 @@
+slug: joimax-endolif-delta-doublewedge-cage
+part: EndoLIF Delta-Cage size 08, 8 deg; modeled 26 x 10 mm, 8 mm tall, 8 deg (3D-printed Ti-6Al-4V ELI)
+catalog_id: joimax-endolif-delta-doublewedge-cage
+generated_utc: '2026-12-18T00:10:22Z'
+fidelity:
+  grade: C
+  reason: part of the envelope is stated (lordosis, H); the rest is typical
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (electron beam melting)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K203014: EndoLIF Delta-Cage and DoubleWedge-Cage'
+    org: US FDA (applicant Joimax GmbH)
+    date: '2021-09-01'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K203014.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Joimax%20GmbH%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S3:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22EndoLIF%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 26
+    unit: mm
+    source: 'est.: a typical bullet footprint'
+    uncertainty: +-20 %
+  W:
+    value: 10
+    unit: mm
+    source: 'est.: a typical bullet footprint'
+    uncertainty: +-20 %
+  lordosis:
+    value: 8
+    unit: deg
+    source: S3 (stated)
+    uncertainty: exact
+  H:
+    value: 8
+    unit: mm
+    source: S3 GUDID 'EndoLIF Delta-Cage 08 8 deg' (size number read as height, est.)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- lordosis 8 (S3 (stated))
+- H 8 (S3 GUDID 'EndoLIF Delta-Cage 08 8 deg' (size number read as height, est.))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+- L
+- W
+model:
+  bbox_mm:
+  - 26.0
+  - 10.0
+  - 8.0
+  volume_mm3: 1044.2
+  valid_solid: true
+  mass_g_in_original_material: 4.6
+  mass_g_in_AlSi10Mg: 2.8
+  stl_triangles: 688
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 26.0
+      - 10.0
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.3364
+      up_axis: y
+      footprint_dia_mm: 26.79
+      height_mm: 10.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7764
+      up_axis: y
+      footprint_dia_mm: 26.79
+      height_mm: 10.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: joimax-endolif-delta-doublewedge-cage.step
+  stl: joimax-endolif-delta-doublewedge-cage.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K203014 (2021-09)
+  site: spine
+  status: production; FDA cleared 2021-09 [S1]

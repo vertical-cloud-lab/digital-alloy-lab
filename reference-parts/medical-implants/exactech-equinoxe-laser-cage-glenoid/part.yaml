@@ -1,0 +1,179 @@
+slug: exactech-equinoxe-laser-cage-glenoid
+part: Exactech Equinoxe Laser Cage Glenoid, printed central cage and three peripheral pegs of a medium glenoid (DMP
+  Ti-6Al-4V, K212356; polyethylene not modeled)
+catalog_id: exactech-equinoxe-laser-cage-glenoid
+generated_utc: '2026-12-17T23:50:50Z'
+fidelity:
+  grade: D
+  reason: the summaries give the build (one central cage, three peripheral pegs, all printed porous titanium) but
+    no dimensions; every size and position is an estimate
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: direct metal printing (DMP, a laser powder bed fusion family; S1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K212356, Exactech Equinoxe Laser Cage Glenoid
+    org: US FDA (510(k) summary)
+    date: '2022-03-04'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212356.pdf
+    license: US-gov public record
+    used_for: central cage and peripheral pegs made by direct metal printing (DMP); four sizes and four augment
+      options; porous-structure and peg tests
+  S2:
+    title: Shoulder Surgeons Perform First U.S. Surgeries Using Exactech's Next Generation Cage Glenoid (Business
+      Wire release)
+    org: Exactech via BioSpace
+    date: '2022-05-24'
+    url: https://www.biospace.com/shoulder-surgeons-perform-first-u-s-surgeries-using-exactech-s-next-generation-cage-glenoid
+    license: copyrighted, cited only
+    used_for: one central cage and three peripheral cage pegs, each titanium, porous and 3D printed; polyethylene
+      molded onto them with no separate locking part
+  S3:
+    title: GUDID records for Equinoxe Laser Cage instruments (openFDA UDI API)
+    org: US FDA / NLM GUDID
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:"Equinoxe"+AND+device_description:"Laser Cage"
+    license: US-gov public record
+    used_for: separate trephine drills for the central cage and the peripheral pegs (both are pegs that go into
+      drilled holes)
+  S4:
+    title: Equinoxe Laser Cage Glenoid operative technique (00-0002686 Rev A)
+    org: Exactech
+    date: 2023-05
+    url: https://www.exac.com/wp-content/uploads/2023/05/00-0002686-RevA-Equinoxe_Laser_Cage_Glenoid_Legacy_Instrument_Operative_Technique_US.pdf
+    license: copyrighted, cited only
+    used_for: not read; listed only
+dimensions:
+  glenoid_si:
+    value: 40.0
+    unit: mm
+    source: 'est.: superior-inferior height of a medium pear-shaped anatomic glenoid (four sizes, S1); sets the
+      peg pattern only'
+    uncertainty: +-4
+  cage_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: central cage diameter (no dimensions published)'
+    uncertainty: +-2
+  cage_len:
+    value: 10.0
+    unit: mm
+    source: 'est.: central cage length below the polyethylene''s back face'
+    uncertainty: +-3
+  cage_wall:
+    value: 1.2
+    unit: mm
+    source: 'est.: wall of the hollow cage around its graft chamber'
+    uncertainty: +-0.4
+  cage_window_w:
+    value: 2.4
+    unit: mm
+    source: 'est.: width of the cage''s side windows (four around, two rows)'
+    uncertainty: +-0.8
+  peg_n:
+    value: 3
+    unit: count
+    source: 'S2 (stated: three peripheral cage pegs)'
+    uncertainty: exact
+  peg_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: peripheral peg diameter'
+    uncertainty: +-1
+  peg_len:
+    value: 6.0
+    unit: mm
+    source: 'est.: peripheral peg length below the polyethylene'
+    uncertainty: +-2
+  head_extra:
+    value: 1.5
+    unit: mm
+    source: 'est.: each piece''s head flange is this much wider (radius) than its peg; the polyethylene is molded
+      around it (S2: no separate locking part)'
+    uncertainty: +-0.5
+  head_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: head flange thickness, embedded in the polyethylene'
+    uncertainty: +-0.5
+  sup_peg_y:
+    value: 11.0
+    unit: mm
+    source: 'est.: superior peg distance above the central cage'
+    uncertainty: +-3
+  inf_peg_x:
+    value: 7.5
+    unit: mm
+    source: 'est.: inferior pegs'' half spacing, anterior and posterior'
+    uncertainty: +-2
+  inf_peg_y:
+    value: -8.5
+    unit: mm
+    source: 'est.: inferior pegs'' distance below the central cage'
+    uncertainty: +-3
+plausible_features:
+- a hollow central cage about 8 x 10 mm with two rows of side windows
+- three 5 x 6 mm peripheral pegs, one superior and two inferior, as on Exactech's pegged glenoids
+- a head flange on each piece that the polyethylene is molded around
+- the porous structure is drawn solid
+pins_down:
+- 'four separate printed titanium pieces: one central cage and three peripheral cage pegs (S2)'
+- made by direct metal printing (S1)
+- polyethylene molded straight onto them (S2)
+still_guessed:
+- every dimension and peg position
+- the porous structure (not published)
+- the head shape inside the polyethylene
+- augmented versions (posterior wedge, S1) are not modeled
+model:
+  bbox_mm:
+  - 22.995
+  - 27.498
+  - 11.5
+  volume_mm3: 895.2
+  valid_solid: true
+  mass_g_in_original_material: 4.0
+  mass_g_in_AlSi10Mg: 2.4
+  stl_triangles: 6108
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9565
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 23.0
+      - 27.5
+      height_mm: 11.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.1783
+      up_axis: z
+      footprint_dia_mm: 30.38
+      height_mm: 11.5
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6846
+      up_axis: z
+      footprint_dia_mm: 30.38
+      height_mm: 11.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall)
+files:
+  step: exactech-equinoxe-laser-cage-glenoid.step
+  stl: exactech-equinoxe-laser-cage-glenoid.stl
+  render: render.png
+section_suggestion: the whole part (four pieces) is small enough to print at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K212356 (2022-03-04)
+  site: shoulder
+  status: production; FDA cleared 2022-03, first surgeries 2022-05 [S1][S2]

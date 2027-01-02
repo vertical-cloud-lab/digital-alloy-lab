@@ -1,0 +1,172 @@
+slug: mirus-3d-printed-interbody-family
+part: ANTARES 3DR stand-alone ALIF W40 x D30 x H14 mm, 12 deg; modeled 40 x 30 mm, 14 mm tall, 12 deg (3D-printed
+  Ti-6Al-4V ELI)
+catalog_id: mirus-3d-printed-interbody-family
+generated_utc: '2026-12-18T00:08:31Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K191906: MiRus 3D Printed Lumbar Interbody Fusion Systems consisting of the Callisto
+      3D Printed PLIF, HYPERION 3D Printed TLIF, C'
+    org: US FDA (applicant MiRus, LLC)
+    date: '2020-05-18'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191906.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K200685: RIGEL 3DR Anterior Cervical Interbody Fusion System'
+    org: US FDA (applicant MiRus, LLC)
+    date: '2020-06-11'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200685.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K220115: ANTARES 3DR Standalone Anterior Lumbar Interbody Fusion System'
+    org: US FDA (applicant MiRus, LLC)
+    date: '2022-05-13'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K220115.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: '510(k) summary K232154: MiRus 3DR Lateral Lumbar Interbody Fusion System with Integrated Plate Fixation'
+    org: US FDA (applicant MiRus, LLC)
+    date: '2023-09-11'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K232154.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: "510(k) summary K232348: RIGEL\x99 3DR Standalone Anterior Cervical Interbody Fusion System"
+    org: US FDA (applicant MiRus, LLC)
+    date: '2023-10-27'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K232348.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22MiRus%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22ANTARES%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 40
+    unit: mm
+    source: S7 GUDID 'ANTARES W40 X D30 X H14 mm, 12 deg SA ALIF' (stated)
+    uncertainty: exact
+  W:
+    value: 30
+    unit: mm
+    source: S7 (stated)
+    uncertainty: exact
+  lordosis:
+    value: 12
+    unit: deg
+    source: S7 (stated; 8-25 deg listed)
+    uncertainty: exact
+  H:
+    value: 14
+    unit: mm
+    source: S7 (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+  screws:
+    value: 3
+    unit: count
+    source: 'est.: the modeled size is the stand-alone (integrated fixation) version; hole count typical'
+    uncertainty: +-1
+  screw_hole_d:
+    value: 5.5
+    unit: mm
+    source: 'est.: a typical integrated-screw size'
+    uncertainty: +-0.5
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- integrated screw holes
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 40 (S7 GUDID 'ANTARES W40 X D30 X H14 mm, 12 deg SA ALIF' (stated))
+- W 30 (S7 (stated))
+- lordosis 12 (S7 (stated; 8-25 deg listed))
+- H 14 (S7 (stated))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+- screw angles and positions
+model:
+  bbox_mm:
+  - 40.0
+  - 30.0
+  - 14.0
+  volume_mm3: 7149.6
+  valid_solid: true
+  mass_g_in_original_material: 31.7
+  mass_g_in_AlSi10Mg: 19.1
+  stl_triangles: 2502
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7857
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 40.0
+      - 30.0
+      height_mm: 14.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.8262
+      up_axis: z
+      footprint_dia_mm: 43.33
+      height_mm: 14.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5
+      up_axis: y
+      footprint_dia_mm: 40.8
+      height_mm: 30.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.8262
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.826x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: mirus-3d-printed-interbody-family.step
+  stl: mirus-3d-printed-interbody-family.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K191906 (2020-05); K200685 (2020-06); K220115 (2022-05); K232154 (2023-09) and 1 more
+  site: spine
+  status: production; FDA cleared 2020-05 [S1], latest listed clearance 2023-10 [S5]

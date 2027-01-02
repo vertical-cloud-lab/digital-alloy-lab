@@ -1,0 +1,128 @@
+slug: medtronic-anteralign-tl-ls-am-cages
+part: Medtronic Anteralign TL cage, 20 x 50 mm, 14 mm, 6 deg (additively manufactured titanium)
+catalog_id: medtronic-anteralign-tl-ls-am-cages
+generated_utc: '2026-12-18T01:53:48Z'
+fidelity:
+  grade: B
+  reason: width, height, length and lordosis are stated in the GUDID record (S3); windows and teeth are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (method not stated)
+material: titanium (alloy not stated; Ti-6Al-4V assumed for the FT-1 mass)
+sources:
+  S1:
+    title: Anteralign Spinal System with Titan nanoLOCK Surface Technology 510(k) summary (K214010)
+    org: US FDA
+    date: '2022-04-12'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K214010.pdf
+    license: US-gov public record
+    used_for: printed titanium
+  S2:
+    title: Anteralign Spinal System with Titan nanoLOCK Surface Technology 510(k) summary (K212524)
+    org: US FDA
+    date: '2021-12-08'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212524.pdf
+    license: US-gov public record
+    used_for: TL cage is printed
+  S3:
+    title: FDA GUDID device record 46361450, Anteralign NANO SPACER TI 6DG 20W 14X50MM (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%2246361450%22
+    license: US-gov public record
+    used_for: 20 mm wide, 14 mm tall, 50 mm long, 6 deg
+dimensions:
+  L:
+    value: 50
+    unit: mm
+    source: S3 GUDID (stated length)
+    uncertainty: exact
+  W:
+    value: 20
+    unit: mm
+    source: S3 GUDID (stated width)
+    uncertainty: exact
+  H:
+    value: 14
+    unit: mm
+    source: S3 GUDID (stated height; taken as the tallest, anterior height)
+    uncertainty: exact
+  lordosis:
+    value: 6
+    unit: deg
+    source: S3 GUDID (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.6
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- rectangular lateral outline
+- two graft windows and side windows
+- endplate teeth
+- inserter hole
+- the nanoLOCK surface texture is not modeled
+pins_down:
+- 20 x 50 mm footprint, 14 mm tall, 6 deg (S3)
+- additive manufactured titanium (S1, S2)
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- the LS (oval) cage is not modeled
+model:
+  bbox_mm:
+  - 50.0
+  - 20.0
+  - 14.0
+  volume_mm3: 7918.8
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 21.1
+  stl_triangles: 3068
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7857
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 50.0
+      - 20.0
+      height_mm: 14.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6906
+      up_axis: y
+      footprint_dia_mm: 51.84
+      height_mm: 20.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4012
+      up_axis: y
+      footprint_dia_mm: 51.84
+      height_mm: 20.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7857
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.786x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: medtronic-anteralign-tl-ls-am-cages.step
+  stl: medtronic-anteralign-tl-ls-am-cages.stl
+  render: render.png
+section_suggestion: the lower 10.9 mm of the cage over its whole 50 x 20 mm footprint fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K212524 (2021-12); K214010 (2022-04)
+  site: spine
+  status: production; GUDID records in commercial distribution [S3]

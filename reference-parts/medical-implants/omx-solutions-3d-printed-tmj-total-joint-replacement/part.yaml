@@ -1,0 +1,151 @@
+slug: omx-solutions-3d-printed-tmj-total-joint-replacement
+part: OMX Solutions 3D printed TMJ total joint replacement, condylar component, typical adult case (taken as Ti-6Al-4V)
+catalog_id: omx-solutions-3d-printed-tmj-total-joint-replacement
+generated_utc: '2026-12-18T00:12:46Z'
+fidelity:
+  grade: D
+  reason: the component is patient matched or custom and the papers read give no dimensions or material; this is
+    a typical condylar component of its class
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 3D printing (S1-S3; process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'A personalized 3D-printed prosthetic joint replacement for the human temporomandibular joint: From implant
+      design to implantation (Ackland DC, Robinson D, Redhead M, et al.)'
+    org: Journal of the Mechanical Behavior of Biomedical Materials 69:404-411
+    date: 2017-05
+    url: https://doi.org/10.1016/j.jmbbm.2017.01.048
+    license: copyrighted, cited only
+    used_for: 'personalized 3D printed TMJ prosthesis: design, chewing-load stresses in the condylar component and
+      screws, first implantation'
+  S2:
+    title: Design and clinical outcome of a novel 3D-printed prosthetic joint replacement for the human temporomandibular
+      joint (Ackland D, Robinson D, Lee PVS, Dimitroulis G)
+    org: Clinical Biomechanics 56:52-60
+    date: 2018-07
+    url: https://doi.org/10.1016/j.clinbiomech.2018.05.006
+    license: copyrighted, cited only
+    used_for: condyle geometry studied (neck length, thickness, head shape); 3D printed and implanted
+  S3:
+    title: 'A new three-dimensional, print-on-demand temporomandibular prosthetic total joint replacement system:
+      Preliminary outcomes (Dimitroulis G, Austin S, Sin Lee PV, Ackland D)'
+    org: Journal of Cranio-Maxillofacial Surgery 46(8):1192-1198
+    date: 2018-08
+    url: https://doi.org/10.1016/j.jcms.2018.05.028
+    license: copyrighted, cited only
+    used_for: 50 devices in 38 patients; patient-matched (80 %) or fully customized (20 %); screws placed to avoid
+      the mandibular nerve
+dimensions:
+  plate_len:
+    value: 55.0
+    unit: mm
+    source: 'est.: ramus plate length below the neck'
+    uncertainty: +-10
+  plate_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: plate thickness'
+    uncertainty: +-1
+  w_bottom:
+    value: 16.0
+    unit: mm
+    source: 'est.: plate width near the angle of the mandible'
+    uncertainty: +-4
+  w_top:
+    value: 9.0
+    unit: mm
+    source: 'est.: plate width under the neck'
+    uncertainty: +-2
+  neck_len:
+    value: 9.0
+    unit: mm
+    source: 'est.: neck length (S2 studied it as a design variable)'
+    uncertainty: +-3
+  neck_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: neck diameter'
+    uncertainty: +-1.5
+  head_d:
+    value: 9.0
+    unit: mm
+    source: 'est.: condylar head diameter'
+    uncertainty: +-2
+  hole_n:
+    value: 7
+    unit: count
+    source: 'est.: screw holes'
+    uncertainty: +-2
+  hole_d:
+    value: 2.2
+    unit: mm
+    source: 'est.: clearance for 2.0 mm screws'
+    uncertainty: +-0.3
+plausible_features:
+- a 55 mm ramus plate, 3 mm thick, widening from 9 to 16 mm toward the angle
+- seven 2.2 mm screw holes kept toward the posterior border
+- a 6 mm neck and an integral 9 mm round condylar head
+- the alloy (Ti-6Al-4V is the usual choice; not named in the abstracts)
+pins_down:
+- 3D printed, patient-matched or custom TMJ prosthesis with a condylar component screwed to the ramus (S1, S3)
+- screws placed to avoid the mandibular nerve (S3)
+- neck length, thickness and head shape are design variables (S2)
+still_guessed:
+- every dimension and the material
+- the head's shape (S2 studied sphericity)
+- hole count and positions
+- whether the head is integral or a separate part
+model:
+  bbox_mm:
+  - 15.435
+  - 8.975
+  - 72.0
+  volume_mm3: 2384.7
+  valid_solid: true
+  mass_g_in_original_material: 10.6
+  mass_g_in_AlSi10Mg: 6.4
+  stl_triangles: 4017
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.2257
+      up_axis: y
+      turn_deg: 63.0
+      footprint_mm:
+      - 68.74
+      - 38.29
+      height_mm: 8.97
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.497
+      up_axis: x
+      footprint_dia_mm: 72.03
+      height_mm: 15.43
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2888
+      up_axis: x
+      footprint_dia_mm: 72.03
+      height_mm: 15.43
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: omx-solutions-3d-printed-tmj-total-joint-replacement.step
+  stl: omx-solutions-3d-printed-tmj-total-joint-replacement.stl
+  render: render.png
+section_suggestion: the whole component fits T3 at full size laid flat
+field:
+  field: medical-implants
+  regulator: Australia (TGA/ARTG status not verified in a primary source)
+  site: cmf
+  status: in service; 50 devices in 38 patients implanted May 2015 to April 2017, mean follow-up 15.3 months, no
+    device failures [S3]

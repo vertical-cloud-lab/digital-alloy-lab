@@ -1,0 +1,194 @@
+slug: ak-medical-3d-act-acetabular-cup
+part: AK Medical 3D ACT acetabular cup, 58 mm (EBM titanium alloy)
+catalog_id: ak-medical-3d-act-acetabular-cup
+generated_utc: '2026-12-17T22:28:20Z'
+fidelity:
+  grade: D
+  reason: only the size range and porous layer are stated (S1); the 58 mm size, wall and holes are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'A new 3D printing porous trabecular titanium metal acetabular cup for primary total hip arthroplasty:
+      a minimum 2-year follow-up of 92 consecutive patients'
+    org: Geng X, Li Y, Li F, Wang X, Zhang K, Liu Z, Tian H; J Orthop Surg Res 15:383
+    date: '2020'
+    url: https://doi.org/10.1186/s13018-020-01913-1
+    license: CC BY 4.0
+    used_for: sizes 40-70 mm in 2 mm steps, 1.5 mm porous layer, pores 600-800 um, EBM
+  S2:
+    title: AK Medical Holdings Limited Obtains the Certification for Acetabular Component of Hip Prosthesis Class
+      III
+    org: MarketScreener (company announcement)
+    date: 2023-12
+    url: https://marketscreener.com/quote/stock/AK-MEDICAL-HOLDINGS-LIMIT-45567288/news/AK-Medical-Holdings-Limited-Obtains-the-Certification-for-Acetabular-Component-of-Hip-Prosthesis-Cla-45523042
+    license: copyrighted, cited only
+    used_for: certification
+dimensions:
+  od:
+    value: 58.0
+    unit: mm
+    source: 'est.: middle of S1''s 40-70 mm range (16 sizes, 2 mm steps)'
+    uncertainty: +-12
+  wall:
+    value: 5.5
+    unit: mm
+    source: 'est.: 1.5 mm porous layer (S1) over a solid wall like the other EBM cups (4.6-4.9 mm)'
+    uncertainty: +-1
+  porous_layer:
+    value: 1.5
+    unit: mm
+    source: S1 (stated porous layer thickness)
+    uncertainty: +-0.2
+  n_holes:
+    value: 3
+    unit: count
+    source: 'est.: three-hole variant'
+    uncertainty: +-2
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm bone screws'
+    uncertainty: +-0.3
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: apical hole for the introducer, typical of the cup family'
+    uncertainty: +-1.5
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 0
+    unit: count
+    source: 'est.: none modeled'
+    uncertainty: +-4
+plausible_features:
+- 58 mm OD (mid of the range), 5.5 mm wall, three holes
+- liner taper band
+pins_down:
+- 40-70 mm size range, 1.5 mm porous layer, 600-800 um pores (S1)
+still_guessed:
+- wall, hole layout, alloy grade
+model:
+  bbox_mm:
+  - 57.964
+  - 57.982
+  - 28.844
+  volume_mm3: 22846.5
+  valid_solid: true
+  mass_g_in_original_material: 101.2
+  mass_g_in_AlSi10Mg: 61.0
+  stl_triangles: 3480
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3814
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 57.96
+      - 57.98
+      height_mm: 28.84
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.52
+      up_axis: z
+      footprint_dia_mm: 58.0
+      height_mm: 28.84
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3586
+      up_axis: z
+      footprint_dia_mm: 58.0
+      height_mm: 28.84
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.52
+  fine_features:
+  - 'smallest wall 0.3 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.156 mm at 0.52 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.6 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.312 mm at 0.52 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.52x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ak-medical-3d-act-acetabular-cup.step
+  stl: ak-medical-3d-act-acetabular-cup.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: NMPA Class III
+  site: hip
+  status: production; NMPA [S2]
+lattice:
+  cell_type: voronoi
+  why_this_cell: 'S1: trabecular (irregular) structure; a periodic Voronoi foam stands in'
+  sourced:
+    pore_um:
+      value: 700
+      source: S1 (600-800 um, midpoint, est.)
+    porosity_pct:
+      value: 80
+      source: S1 (about 80 %)
+    porous_layer_mm:
+      value: 1.5
+      source: S1
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 2.438
+    - 2.438
+    - 2.438
+    strut_dia_mm: 0.2913
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 79.9
+      pore_mean_local_thickness_um: 697.0
+      pore_max_sphere_um: 1199.0
+      pore_mean_intercept_um: 1216.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 20.0
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: ak-medical-3d-act-acetabular-cup
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (2.44 mm cell, 0.291 mm struts) on a 4.0 mm solid base
+    extent_mm:
+    - 10.0
+    - 10.0
+    - 5.5
+    volume_mm3: 337.9
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.291 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.697 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 10.0
+      height: 5.5
+      base: 4.0

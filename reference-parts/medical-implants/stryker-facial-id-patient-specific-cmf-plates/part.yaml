@@ -1,0 +1,129 @@
+slug: stryker-facial-id-patient-specific-cmf-plates
+part: Stryker Facial iD-type midface L-plate, two 20 mm bars, 4.0 mm wide, 1.2 mm thick (representative)
+catalog_id: stryker-facial-id-patient-specific-cmf-plates
+generated_utc: '2026-12-18T02:03:11Z'
+fidelity:
+  grade: C
+  reason: S1 states the plate shapes, the maximum bar length and the bar width and thickness ranges; the patient-specific
+    layout, hole positions and curvature are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named in S1-S3)
+material: CP Ti
+sources:
+  S1:
+    title: Stryker Facial iD Plating System 510(k) summary (K182305)
+    org: US FDA
+    date: '2019-01-07'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K182305.pdf
+    license: US-gov public record
+    used_for: AM statement; plate shapes, 20 mm maximum bar length, midface bar width 2.5-4.5 mm and profile height
+      0.8-1.5 mm, 1.7/2.0 mm screws
+  S2:
+    title: Stryker Facial iD Plating System 510(k) summary (K193143)
+    org: US FDA
+    date: '2020-03-26'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K193143.pdf
+    license: US-gov public record
+    used_for: AM statement (software update, plates unchanged)
+  S3:
+    title: Stryker Facial iD System 510(k) summary (K232350)
+    org: US FDA
+    date: '2024-01-13'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K232350.pdf
+    license: US-gov public record
+    used_for: AM statement for the orbital implants (not modeled)
+dimensions:
+  bar_len:
+    value: 20.0
+    unit: mm
+    source: 'S1 (stated): 20 mm maximum bar length; the maximum is drawn for both bars'
+    uncertainty: range
+  bar_w:
+    value: 4.0
+    unit: mm
+    source: 'S1 (stated): midface bar widths 2.5-4.5 mm; value inside the range'
+    uncertainty: range
+  thick:
+    value: 1.2
+    unit: mm
+    source: 'S1 (stated): midface plate profile height 0.8-1.5 mm; value inside the range'
+    uncertainty: range
+  hole_d:
+    value: 1.8
+    unit: mm
+    source: 'est.: clearance for the stated 1.7 mm screw system (S1)'
+    uncertainty: +-0.2
+  n_holes_bar:
+    value: 4
+    unit: count
+    source: 'est.: four holes per bar, the corner hole shared'
+    uncertainty: +-1
+  R:
+    value: 60.0
+    unit: mm
+    source: 'est.: anterior maxilla curvature; patient specific'
+    uncertainty: +-25
+plausible_features:
+- L-plate is one of the stated shapes (S1)
+- bars at the stated 20 mm maximum length
+- uniform bar width with in-line screw holes
+pins_down:
+- 20 mm maximum bar length, midface bars 2.5-4.5 mm wide and 0.8-1.5 mm thick, 1.7/2.0 mm screws (S1)
+still_guessed:
+- plate layout (patient specific)
+- hole count and positions
+- curvature
+- hole diameter
+model:
+  bbox_mm:
+  - 24.0
+  - 23.999
+  - 5.464
+  volume_mm3: 189.0
+  valid_solid: true
+  mass_g_in_original_material: 0.9
+  mass_g_in_AlSi10Mg: 0.5
+  stl_triangles: 2706
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 2.0132
+      up_axis: z
+      turn_deg: 15.0
+      footprint_mm:
+      - 28.49
+      - 23.32
+      height_mm: 5.46
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.1089
+      up_axis: z
+      footprint_dia_mm: 32.28
+      height_mm: 5.46
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6443
+      up_axis: z
+      footprint_dia_mm: 32.28
+      height_mm: 5.46
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: stryker-facial-id-patient-specific-cmf-plates.step
+  stl: stryker-facial-id-patient-specific-cmf-plates.stl
+  render: render.png
+section_suggestion: the whole plate fits FT-1
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K182305 (2019-01); K193143 (2020-03); K232350 (2024-01)
+  site: cmf
+  status: production; cleared 2019-01, 2020-03 and 2024-01 [S1][S2][S3]

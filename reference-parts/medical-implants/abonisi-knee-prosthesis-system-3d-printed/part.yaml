@@ -1,0 +1,148 @@
+slug: abonisi-knee-prosthesis-system-3d-printed
+part: Abonisi printed tibial tray with trabecular porous underside, mid size (about 70 x 46 mm; estimated envelope)
+catalog_id: abonisi-knee-prosthesis-system-3d-printed
+generated_utc: '2026-12-17T23:55:15Z'
+fidelity:
+  grade: D
+  reason: the NMPA notice (S1) states only that the trays are printed with a trabecular porous interface; no dimensions
+    or alloy are published, so the envelope is a typical mid-size tray
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Knee Prosthesis System approved
+    org: NMPA (English site)
+    date: '2025-02-19'
+    url: https://english.nmpa.gov.cn/2025-02/19/c_1073670.htm
+    license: government public notice, cited only
+    used_for: printed femoral condyles and tibial trays with a trabecular porous bone interface; primary TKA indication
+      (no dimensions or alloy)
+dimensions:
+  ML:
+    value: 70.0
+    unit: mm
+    source: 'est.: mediolateral width of a mid-size tray (adult trays run about 60-82 mm); no sizes are published'
+    uncertainty: +-6
+  AP:
+    value: 46.0
+    unit: mm
+    source: 'est.: anteroposterior depth, about 0.66 of ML'
+    uncertainty: +-5
+  t_plate:
+    value: 4.0
+    unit: mm
+    source: 'est.: plate thickness including the trabecular underside'
+    uncertainty: +-1
+  porous_layer:
+    value: 1.0
+    unit: mm
+    source: 'est.: depth of the trabecular layer (recorded only; drawn solid)'
+    uncertainty: +-0.5
+  rim_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: peripheral rim that locks the polyethylene insert'
+    uncertainty: +-1
+  rim_w:
+    value: 1.5
+    unit: mm
+    source: 'est.: rim wall'
+    uncertainty: +-0.5
+  notch_w:
+    value: 14.0
+    unit: mm
+    source: 'est.: posterior notch for the PCL'
+    uncertainty: +-4
+  notch_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: notch depth'
+    uncertainty: +-3
+  keel_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: keel diameter at the plate'
+    uncertainty: +-3
+  keel_len:
+    value: 30.0
+    unit: mm
+    source: 'est.: keel length below the plate'
+    uncertainty: +-8
+  wing_span:
+    value: 34.0
+    unit: mm
+    source: 'est.: span of the two keel wings at the plate'
+    uncertainty: +-8
+  wing_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: wing thickness'
+    uncertainty: +-1
+plausible_features:
+- symmetric outline about 70 x 46 mm with a PCL notch
+- 4 mm plate, 3 mm locking rim
+- central keel with two wings
+- the trabecular underside is drawn solid
+- Ti-6Al-4V (est.; the alloy is not published)
+pins_down:
+- the tibial tray is printed with a trabecular porous bone interface (S1)
+- primary total knee, cementless biological fixation (S1)
+still_guessed:
+- every dimension
+- the alloy
+- keel or peg layout
+- the trabecular structure
+- the printed femoral condyle (not modeled)
+model:
+  bbox_mm:
+  - 70.0
+  - 45.17
+  - 37.0
+  volume_mm3: 14335.7
+  valid_solid: true
+  mass_g_in_original_material: 63.5
+  mass_g_in_AlSi10Mg: 38.3
+  stl_triangles: 1324
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2973
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 45.17
+      height_mm: 37.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4054
+      up_axis: z
+      footprint_dia_mm: 70.0
+      height_mm: 37.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2971
+      up_axis: z
+      footprint_dia_mm: 70.0
+      height_mm: 37.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4054
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.405x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: abonisi-knee-prosthesis-system-3d-printed.step
+  stl: abonisi-knee-prosthesis-system-3d-printed.stl
+  render: render.png
+section_suggestion: the tray cut 4 mm below the plate (plate, rim and keel root, about 70 x 46 x 11 mm) fits T3
+  at full size
+field:
+  field: medical-implants
+  regulator: NMPA (China) Class III, 2025
+  site: knee
+  status: production; NMPA approved 2025 [S1]

@@ -1,0 +1,127 @@
+slug: additive-orthopaedics-bunion-system
+part: Additive Orthopaedics Bunion System plate (the one size, typical shape; AM Ti-6Al-4V ELI)
+catalog_id: additive-orthopaedics-bunion-system
+generated_utc: '2026-12-18T00:12:58Z'
+fidelity:
+  grade: D
+  reason: S1 gives no dimensions or drawing; the envelope is a typical first-metatarsal osteotomy plate and the
+    shape a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K163593, Additive Orthopaedics Bunion System
+    org: US FDA (510(k) summary)
+    date: '2017-06-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf16/K163593.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: AM Ti-6Al-4V ELI plate in one size; locking and non-locking screws in four lengths'
+dimensions:
+  L:
+    value: 35.0
+    unit: mm
+    source: 'est.: typical first-metatarsal osteotomy plate length (research hints)'
+    uncertainty: +-8
+  W:
+    value: 10.0
+    unit: mm
+    source: 'est.: lobe width (research hints)'
+    uncertainty: +-3
+  t:
+    value: 1.6
+    unit: mm
+    source: 'est.: low-profile foot plate thickness (research hints)'
+    uncertainty: +-0.5
+  waist:
+    value: 6.0
+    unit: mm
+    source: 'est.: width between the lobes'
+    uncertainty: +-2
+  n_holes:
+    value: 4
+    unit: count
+    source: 'est.: two screws each side of the osteotomy (research hints)'
+    uncertainty: +-1
+  hole_d:
+    value: 2.8
+    unit: mm
+    source: 'est.: hole for a 2.5-2.7 mm screw'
+    uncertainty: +-0.3
+  csk_d:
+    value: 4.6
+    unit: mm
+    source: 'est.: countersink for the screw head'
+    uncertainty: +-0.5
+  gap:
+    value: 10.0
+    unit: mm
+    source: 'est.: spacing of the two middle holes, which straddle the osteotomy'
+    uncertainty: +-3
+  R:
+    value: 12.0
+    unit: mm
+    source: 'est.: radius the plate is curved to across its width (medial first-metatarsal surface)'
+    uncertainty: +-4
+plausible_features:
+- four-hole lobed outline
+- curvature across the width
+- hole and countersink sizes
+- all dimensions
+pins_down:
+- one plate size, locking and non-locking screws in four lengths, AM Ti-6Al-4V ELI plate (S1)
+still_guessed:
+- the plate's outline, length, thickness, hole count and layout
+model:
+  bbox_mm:
+  - 35.0
+  - 10.0
+  - 2.881
+  volume_mm3: 434.1
+  valid_solid: true
+  mass_g_in_original_material: 1.9
+  mass_g_in_AlSi10Mg: 1.2
+  stl_triangles: 3268
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 3.1268
+      up_axis: z
+      turn_deg: 169.0
+      footprint_mm:
+      - 34.54
+      - 14.77
+      height_mm: 2.88
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.0229
+      up_axis: z
+      footprint_dia_mm: 35.0
+      height_mm: 2.88
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5943
+      up_axis: z
+      footprint_dia_mm: 35.0
+      height_mm: 2.88
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: additive-orthopaedics-bunion-system.step
+  stl: additive-orthopaedics-bunion-system.stl
+  render: render.png
+section_suggestion: The whole plate.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K163593 (2017-06-20)
+  site: foot-ankle
+  status: production; FDA cleared 2017-06 [S1]

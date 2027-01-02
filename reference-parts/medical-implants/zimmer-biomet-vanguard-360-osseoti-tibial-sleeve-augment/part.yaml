@@ -1,0 +1,174 @@
+slug: zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment
+part: Zimmer Biomet Vanguard 360 OsseoTi tibial sleeve (estimated envelope)
+catalog_id: zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment
+generated_utc: '2026-12-17T23:54:57Z'
+fidelity:
+  grade: D
+  reason: no dimensions are published; the shape is a class estimate
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (OsseoTi)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K140883, Vanguard 360 OsseoTi Tibial Sleeve Augments
+    org: US FDA (510(k) summary)
+    date: '2014-07-30'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf14/K140883.pdf
+    license: US-gov public record
+    used_for: additive OsseoTi sleeves, Morse taper mount, half and full sleeves
+  S2:
+    title: OsseoTi Porous Metal Technology
+    org: Zimmer Biomet
+    date: '2024'
+    url: https://www.zimmerbiomet.com/medical-professionals/common/our-science/osseoti-porous-metal.html
+    license: copyrighted, cited only
+    used_for: pore 475 um, porosity 70 %
+dimensions:
+  a_top:
+    value: 19.0
+    unit: mm
+    source: 'est.: typical tibial sleeve (about 38 x 32 mm top, 32 mm tall); no size published'
+    uncertainty: +-6
+  b_top:
+    value: 16.0
+    unit: mm
+    source: 'est.: typical tibial sleeve (about 38 x 32 mm top, 32 mm tall); no size published'
+    uncertainty: +-6
+  a_bot:
+    value: 14.0
+    unit: mm
+    source: 'est.: typical tibial sleeve (about 38 x 32 mm top, 32 mm tall); no size published'
+    uncertainty: +-6
+  b_bot:
+    value: 12.0
+    unit: mm
+    source: 'est.: typical tibial sleeve (about 38 x 32 mm top, 32 mm tall); no size published'
+    uncertainty: +-6
+  height:
+    value: 32.0
+    unit: mm
+    source: 'est.: typical tibial sleeve (about 38 x 32 mm top, 32 mm tall); no size published'
+    uncertainty: +-6
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: dense wall plus porous layer; typical cone wall'
+    uncertainty: +-1.5
+plausible_features:
+- a gently tapered elliptical tube
+- no flutes or half-sleeve cut
+pins_down:
+- porous structure pore 475 um, porosity 70 % (S2)
+still_guessed:
+- every envelope dimension
+- the Morse taper bore profile
+model:
+  bbox_mm:
+  - 37.988
+  - 31.991
+  - 32.0
+  volume_mm3: 10675.4
+  valid_solid: true
+  mass_g_in_original_material: 47.3
+  mass_g_in_AlSi10Mg: 28.5
+  stl_triangles: 654
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3438
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 37.99
+      - 32.0
+      height_mm: 31.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4689
+      up_axis: y
+      footprint_dia_mm: 46.52
+      height_mm: 31.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4688
+      up_axis: z
+      footprint_dia_mm: 38.0
+      height_mm: 32.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4689
+  fine_features:
+  - 'smallest wall 0.188 mm at 0.469 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.188 mm at 0.469 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.469x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment.step
+  stl: zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment.stl
+  render: render.png
+section_suggestion: an 11 mm ring sliced from the bottom of the sleeve fits T3 and D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K140883 (2014-07-30)
+  site: knee
+  status: production; FDA cleared 2014-07 [S1]
+lattice:
+  cell_type: voronoi
+  why_this_cell: OsseoTi is stochastic (S2); a Voronoi foam stands in
+  sourced:
+    pore_um:
+      value: 475
+      source: S2 stated (average pore)
+    porosity_pct:
+      value: 70
+      source: S2 stated
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 1.8476
+    - 1.8476
+    - 1.8476
+    strut_dia_mm: 0.2826
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 70.1
+      pore_mean_local_thickness_um: 476.0
+      pore_max_sphere_um: 840.0
+      pore_mean_intercept_um: 809.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 29.8
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (1.85 mm cell, 0.283 mm struts) on a 0.8 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 4.0
+    volume_mm3: 87.5
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.283 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.476 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 4.0
+      base: 0.8

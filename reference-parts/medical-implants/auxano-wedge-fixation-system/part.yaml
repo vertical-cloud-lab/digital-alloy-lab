@@ -1,0 +1,145 @@
+slug: auxano-wedge-fixation-system
+part: Auxano ARKEO Evans wedge 02-12008, 20 x 20 x 8 mm (AM Ti-6Al-4V ELI)
+catalog_id: auxano-wedge-fixation-system
+generated_utc: '2026-12-18T00:13:54Z'
+fidelity:
+  grade: B
+  reason: the footprint and height are a stated catalog size (S1 list, S2 GUDID 02-12008); the thin end, wall and
+    fenestrations are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (ASTM F3001)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K251791, Auxano Wedge Fixation System
+    org: US FDA (510(k) summary)
+    date: '2025-09-25'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K251791.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: Ti-6Al-4V ELI per ASTM F3001; footprints 16 x 11 to 22 x 22 mm and heights 4.5-12
+      mm; hollow, fenestrated, open proximal face, packed with graft'
+  S2:
+    title: 'GUDID record 02-12008: ARKEO Evan''s Wedge, 20x20x08'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%2202-12008%22
+    license: US-gov public record
+    used_for: 'the modeled size: 20 x 20 mm footprint, 8 mm height (the brand name in GUDID is ARKEO, Wedge Fixation
+      System)'
+dimensions:
+  L:
+    value: 20.0
+    unit: mm
+    source: S2 GUDID 02-12008 (stated 20x20x08); S1 lists 20 x 20 mm; taken as the depth along the taper
+    uncertainty: exact
+  W:
+    value: 20.0
+    unit: mm
+    source: S2 GUDID 02-12008 (stated); S1
+    uncertainty: exact
+  t_big:
+    value: 8.0
+    unit: mm
+    source: S2 GUDID 02-12008 (stated 8 mm height, taken at the thick end); S1 lists 8 mm
+    uncertainty: exact
+  t_small:
+    value: 3.0
+    unit: mm
+    source: 'est.: thin (medial) end of an Evans wedge'
+    uncertainty: +-1
+  wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: shell wall of the hollow wedge (research hints)'
+    uncertainty: +-0.5
+  fen:
+    value: 5.0
+    unit: mm
+    source: 'est.: square fenestrations in the bone faces'
+    uncertainty: +-1.5
+  fen_pitch:
+    value: 8.0
+    unit: mm
+    source: 'est.: fenestration spacing (leaves a 3 mm web)'
+    uncertainty: +-2
+  side_fen_l:
+    value: 5.0
+    unit: mm
+    source: 'est.: side-wall fenestration length'
+    uncertainty: +-2
+  side_fen_h:
+    value: 2.5
+    unit: mm
+    source: 'est.: side-wall fenestration height'
+    uncertainty: +-1
+  corner_r:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+plausible_features:
+- 3 mm thin end
+- 1 mm wall
+- fenestration sizes and layout
+- the open end being the thick end
+pins_down:
+- 20 x 20 mm footprint, 8 mm height (S1, S2)
+- hollow and fenestrated with an unenclosed proximal face, Ti-6Al-4V ELI per ASTM F3001 (S1)
+still_guessed:
+- thin-end height
+- wall thickness
+- fenestrations
+- whether the 8 mm is the thick-end height
+model:
+  bbox_mm:
+  - 20.0
+  - 20.0
+  - 8.0
+  volume_mm3: 705.1
+  valid_solid: true
+  mass_g_in_original_material: 3.1
+  mass_g_in_AlSi10Mg: 1.9
+  stl_triangles: 3940
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 20.0
+      - 20.0
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.3445
+      up_axis: z
+      footprint_dia_mm: 26.63
+      height_mm: 8.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7812
+      up_axis: z
+      footprint_dia_mm: 26.63
+      height_mm: 8.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: auxano-wedge-fixation-system.step
+  stl: auxano-wedge-fixation-system.stl
+  render: render.png
+section_suggestion: The whole wedge, lying on one bone face.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K251791 (2025-09-25)
+  site: foot-ankle
+  status: production; FDA cleared 2025-09 [S1]

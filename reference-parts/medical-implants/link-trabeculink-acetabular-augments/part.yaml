@@ -1,0 +1,127 @@
+slug: link-trabeculink-acetabular-augments
+part: LINK TrabecuLink acetabular augment, typical 54 x 15 mm (AM Ti6Al4V, K241636)
+catalog_id: link-trabeculink-acetabular-augments
+generated_utc: '2026-12-18T01:42:18Z'
+fidelity:
+  grade: D
+  reason: no dimension is stated; the 54 mm shell diameter and 15 mm thickness are read from a GUDID catalog number
+    (S2), and the arc span, height and holes are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (method not stated)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: MobileLink Acetabular Cup System - Line Extension 510(k) summary (K241636)
+    org: US FDA
+    date: '2024-11-08'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241636.pdf
+    license: US-gov public record
+    used_for: additively manufactured Ti6Al4V, wedge-shaped, conforms to the shell, porous bone face
+  S2:
+    title: FDA GUDID device records, brand TrabecuLink Augments (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22TrabecuLink%20Augments%22&limit=100
+    license: US-gov public record
+    used_for: catalog numbers 185-044/10 to 185-074/15 (no sizes); '3D-printed'
+  S3:
+    title: openFDA 510(k) database record for K241636 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K241636%22
+    license: US-gov public record
+    used_for: decision date and applicant
+dimensions:
+  shell_d:
+    value: 54.0
+    unit: mm
+    source: 'est.: read from catalog number 185-054/15 (S2) as the shell diameter; not stated'
+    uncertainty: +-10
+  thickness:
+    value: 15.0
+    unit: mm
+    source: 'est.: read from catalog number 185-054/15 (S2) as the thickness; not stated'
+    uncertainty: +-5
+  arc_span:
+    value: 100.0
+    unit: deg
+    source: 'est.: arc of a typical acetabular augment'
+    uncertainty: +-30
+  polar_min:
+    value: 25.0
+    unit: deg
+    source: 'est.: the augment stops short of the dome''s pole'
+    uncertainty: +-10
+  n_holes:
+    value: 3
+    unit: count
+    source: 'est.: screw holes through the thickness (count not stated)'
+    uncertainty: +-1
+  hole_d:
+    value: 7.0
+    unit: mm
+    source: 'est.: clearance for the 6.5 mm MobileLink screws (S1 also allows 4.5 mm screws)'
+    uncertainty: +-0.5
+plausible_features:
+- a thick hemispherical-shell segment spanning 100 deg, from the rim plane to 25 deg off the pole
+- three radial screw holes
+- 'drawn solid: the real augment has a porous TrabecuLink bone face (S1)'
+pins_down:
+- wedge-shaped, conforming to the shell (S1)
+- additively manufactured Ti6Al4V (S1, S2)
+still_guessed:
+- every dimension
+- the reading of the catalog numbers as diameter and thickness
+- hole count and positions
+- which faces are porous
+model:
+  bbox_mm:
+  - 34.665
+  - 64.348
+  - 38.065
+  volume_mm3: 26949.5
+  valid_solid: true
+  mass_g_in_original_material: 119.4
+  mass_g_in_AlSi10Mg: 72.0
+  stl_triangles: 1544
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3173
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 64.35
+      - 38.06
+      height_mm: 34.67
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4327
+      up_axis: x
+      footprint_dia_mm: 66.24
+      height_mm: 34.67
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3232
+      up_axis: z
+      footprint_dia_mm: 64.35
+      height_mm: 38.06
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4327
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.433x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: link-trabeculink-acetabular-augments.step
+  stl: link-trabeculink-acetabular-augments.stl
+  render: render.png
+section_suggestion: the lower 10.9 mm of the augment, cut flat, fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K241636 (2024-11)
+  site: hip
+  status: production; GUDID records in commercial distribution [S2]

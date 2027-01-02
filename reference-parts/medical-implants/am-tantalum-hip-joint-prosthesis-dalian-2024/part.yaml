@@ -1,0 +1,122 @@
+slug: am-tantalum-hip-joint-prosthesis-dalian-2024
+part: Additively manufactured porous tantalum acetabular cup, 50 mm (SLM, Dalian 2024)
+catalog_id: am-tantalum-hip-joint-prosthesis-dalian-2024
+generated_utc: '2026-12-17T22:30:33Z'
+fidelity:
+  grade: D
+  reason: only the process parameters are stated (S1); the cup envelope is typical of the class
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF), 30 um layers
+material: Ta
+sources:
+  S1:
+    title: Design, fabrication and clinical characterization of additively manufactured tantalum hip joint prosthesis
+    org: Regenerative Biomaterials (Zhao et al.)
+    date: '2024-06-03'
+    url: https://academic.oup.com/rb/article/doi/10.1093/rb/rbae057/7687072
+    license: copyrighted, cited only
+    used_for: pure tantalum powder 15-53 um, SLM 30 um layers, 65 um hatch, 260 W; porous cup
+dimensions:
+  od:
+    value: 50.0
+    unit: mm
+    source: 'est.: typical adult cup; the paper does not give the cup dimensions'
+    uncertainty: +-8
+  wall:
+    value: 5.0
+    unit: mm
+    source: 'est.: porous tantalum cups are typically 4-6 mm'
+    uncertainty: +-1.5
+  n_holes:
+    value: 2
+    unit: count
+    source: 'est.: two screw holes'
+    uncertainty: +-1
+  layer_um:
+    value: 30
+    unit: um
+    source: S1 (stated SLM layer thickness)
+    uncertainty: exact
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm bone screws'
+    uncertainty: +-0.3
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: apical hole for the introducer, typical of the cup family'
+    uncertainty: +-1.5
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 0
+    unit: count
+    source: 'est.: none modeled'
+    uncertainty: +-4
+plausible_features:
+- 50 mm OD, 5 mm wall, two holes
+pins_down:
+- pure Ta powder, SLM 30 um layers, 65 um hatch, 260 W (S1)
+still_guessed:
+- every dimension
+- pore size
+model:
+  bbox_mm:
+  - 49.969
+  - 49.984
+  - 24.819
+  volume_mm3: 15195.8
+  valid_solid: true
+  mass_g_in_original_material: 252.3
+  mass_g_in_AlSi10Mg: 40.6
+  stl_triangles: 3184
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4432
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 49.97
+      - 49.98
+      height_mm: 24.82
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6044
+      up_axis: z
+      footprint_dia_mm: 50.0
+      height_mm: 24.82
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.416
+      up_axis: z
+      footprint_dia_mm: 50.0
+      height_mm: 24.82
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6044
+  fine_features:
+  - 'smallest channel/hole 0.604 mm at 0.604 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.604x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: am-tantalum-hip-joint-prosthesis-dalian-2024.step
+  stl: am-tantalum-hip-joint-prosthesis-dalian-2024.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: none stated (ethics approval ChiCTR-ONC-17012274)
+  site: hip
+  status: tested; clinical study [S1]

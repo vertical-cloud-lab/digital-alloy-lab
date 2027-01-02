@@ -1,0 +1,158 @@
+slug: nextstep-arthropedix-insitu-acetabular-cup
+part: NextStep Arthropedix iNSitu acetabular cup 10-32-0054, 54 mm, 3-holed (AM titanium alloy, K161184)
+catalog_id: nextstep-arthropedix-insitu-acetabular-cup
+generated_utc: '2026-12-18T02:02:11Z'
+fidelity:
+  grade: B
+  reason: the outer diameter of the modeled size (54 mm) is stated in its GUDID record (S4) and the holed family
+    has three holes (S3); the wall, hole positions, liner seat and porous structure are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (the summaries name no machine or energy source)
+material: titanium alloy (Ti-6Al-4V assumed)
+sources:
+  S1:
+    title: iNSitu Total Hip System 510(k) summary (K161184)
+    org: US FDA
+    date: '2016-10-14'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf16/K161184.pdf
+    license: US-gov public record
+    used_for: additively manufactured cups with porous structured surface, screw-hole and apical hole covers
+  S2:
+    title: iNSitu Total Hip System 510(k) summary (K172501, added stem sizes)
+    org: US FDA
+    date: '2017-09-21'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K172501.pdf
+    license: US-gov public record
+    used_for: cups additively manufactured from Ti
+  S3:
+    title: iNSitu Total Hip System 510(k) summary (K191936, multi-holed acetabular cup)
+    org: US FDA
+    date: '2019-08-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191936.pdf
+    license: US-gov public record
+    used_for: 'cup families: solid, 3-holed and multi-holed'
+  S4:
+    title: FDA GUDID device record 10-32-0054, Acetabular Cup, Size 54, Holed, Anodized (InSitu Hip System; openFDA
+      UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22iNSitu%22+AND+device_description:cup&limit=100
+    license: US-gov public record
+    used_for: 54 mm outer diameter of 10-32-0054 (holed series 46-68 mm)
+dimensions:
+  od:
+    value: 54.0
+    unit: mm
+    source: 'S4 GUDID 10-32-0054 (stated: Outer Diameter 54 Millimeter; Acetabular Cup, Size 54, Holed)'
+    uncertainty: exact
+  n_holes:
+    value: 3
+    unit: count
+    source: 'S3 (stated: the holed family is 3-holed)'
+    uncertainty: exact
+  wall:
+    value: 5.0
+    unit: mm
+    source: 'est.: comparable additive shells measure 5-6.4 mm overall (Trident II 4.96 mm, Delta TT 5.97 mm)'
+    uncertainty: +-1
+  hole_polar:
+    value: 38.0
+    unit: deg
+    source: 'est.: polar angle of the three holes from the pole; layout not published'
+    uncertainty: +-10
+  hole_spread:
+    value: 40.0
+    unit: deg
+    source: 'est.: azimuth between neighboring holes, grouped in the superior dome'
+    uncertainty: +-20
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm bone screws (S1 names acetabular bone screws)'
+    uncertainty: +-0.5
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: apical hole with a cover (S1 names apical hole covers); size not stated'
+    uncertainty: +-1.5
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: polyethylene liner seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner seat half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 12
+    unit: count
+    source: 'est.: anti-rotation scallops for the polyethylene liner'
+    uncertainty: +-4
+plausible_features:
+- 5 mm wall
+- three screw holes grouped in the superior dome, at least 2.4 mm of metal between neighbors at the inner surface
+- an apical hole (it takes a cover)
+- liner seat band and anti-rotation scallops
+- porous structured surface drawn solid in the envelope
+pins_down:
+- OD 54 mm (S4 GUDID 10-32-0054)
+- three holes in the holed family (S3)
+- additively manufactured titanium (S1, S2)
+still_guessed:
+- wall and porous-layer thickness
+- hole positions
+- apical hole size, liner seat and scallops
+- the exact titanium alloy grade (the summaries say titanium alloy)
+model:
+  bbox_mm:
+  - 53.966
+  - 53.983
+  - 26.833
+  volume_mm3: 17819.3
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 47.6
+  stl_triangles: 3820
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4099
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 53.97
+      - 53.98
+      height_mm: 26.83
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.559
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3852
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.559
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.559x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nextstep-arthropedix-insitu-acetabular-cup.step
+  stl: nextstep-arthropedix-insitu-acetabular-cup.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.7 mm circle, 14.8 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K161184 (2016-10)
+  site: hip
+  status: production; GUDID records in commercial distribution [S4]

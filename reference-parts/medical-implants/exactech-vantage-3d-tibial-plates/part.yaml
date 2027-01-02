@@ -1,0 +1,150 @@
+slug: exactech-vantage-3d-tibial-plates
+part: Exactech Vantage 3D+ tibial plate 03-PML-10-0001, size 1 left, 25 x 33 mm, 10 mm cage (AM Ti-6Al-4V ELI)
+catalog_id: exactech-vantage-3d-tibial-plates
+generated_utc: '2026-12-18T00:12:48Z'
+fidelity:
+  grade: B
+  reason: width, length and cage height are one GUDID record's stated size (S2); the outline's taper, the plate
+    thickness, the cage's diameter and windows and the bearing rails are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K230717, Exactech Vantage Total Ankle System (3D and 3D+ Tibial Plates, locking clips)
+    org: US FDA (510(k) summary)
+    date: '2023-10-12'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K230717.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: AM tibial plates (Ti-6Al-4V ELI per ASTM F3001 or F136) with a porous bone interface
+      and a central cage; locking clip for the bearing'
+  S2:
+    title: GUDID records for Vantage (openFDA UDI API)
+    org: US FDA / NLM GUDID
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:"Vantage"
+    license: US-gov public record
+    used_for: 'GUDID 03-PML-10-0001 (3D+ Tibia, Left, Size 1): width 25 mm, length 33 mm, 10 mm cage height; the
+      brand''s other records list sizes 1-6 and cage heights 10-30 mm'
+dimensions:
+  W:
+    value: 25.0
+    unit: mm
+    source: S2 GUDID 03-PML-10-0001 (stated width 25 mm, medial-lateral at the front)
+    uncertainty: exact
+  L:
+    value: 33.0
+    unit: mm
+    source: S2 GUDID 03-PML-10-0001 (stated length 33 mm, anterior-posterior)
+    uncertainty: exact
+  cage_h:
+    value: 10.0
+    unit: mm
+    source: S2 GUDID 03-PML-10-0001 (stated 10 mm cage height), above the bone face
+    uncertainty: exact
+  W_post:
+    value: 21.0
+    unit: mm
+    source: 'est.: the plate narrows toward the back, like the talar dome it covers'
+    uncertainty: +-2
+  t:
+    value: 4.0
+    unit: mm
+    source: 'est.: plate thickness (research hints)'
+    uncertainty: +-1
+  corner_r:
+    value: 3.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  cage_od:
+    value: 12.0
+    unit: mm
+    source: 'est.: cage diameter (research hints 10 +-3; GUDID lists 12-13 mm reamers, read as est.)'
+    uncertainty: +-3
+  cage_wall:
+    value: 2.0
+    unit: mm
+    source: 'est.: cage wall'
+    uncertainty: +-0.5
+  win_w:
+    value: 4.0
+    unit: mm
+    source: 'est.: four windows through the cage wall'
+    uncertainty: +-1.5
+  rail_h:
+    value: 1.5
+    unit: mm
+    source: 'est.: rails under the plate that hold the bearing'
+    uncertainty: +-0.5
+  rail_w:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+plausible_features:
+- trapezoidal outline
+- 4 mm plate
+- 12 mm hollow cage with four windows
+- bearing rails and stop
+- the porous bone face is drawn solid in the envelope
+pins_down:
+- 25 x 33 mm, 10 mm cage height, size 1 left (S2)
+- printed plate with a porous bone interface and a central cage, bearing held by a locking clip (S1)
+still_guessed:
+- outline taper
+- plate thickness
+- cage diameter and windows
+- the bearing lock
+- GUDID also lists a peripheral peg punch, so the plate may carry small pegs that are not modeled
+model:
+  bbox_mm:
+  - 24.998
+  - 33.0
+  - 15.49
+  volume_mm3: 3707.8
+  valid_solid: true
+  mass_g_in_original_material: 16.4
+  mass_g_in_AlSi10Mg: 9.9
+  stl_triangles: 2232
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7101
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 25.0
+      - 33.0
+      height_mm: 15.49
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9423
+      up_axis: z
+      footprint_dia_mm: 37.99
+      height_mm: 15.49
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6
+      up_axis: x
+      footprint_dia_mm: 33.24
+      height_mm: 25.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.9423
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.942x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: exactech-vantage-3d-tibial-plates.step
+  stl: exactech-vantage-3d-tibial-plates.stl
+  render: render.png
+section_suggestion: The plate with the cage cut 5 mm above the bone face, rails down.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K230717 (2023-10-12)
+  site: foot-ankle
+  status: production; FDA cleared 2023-10 [S1]

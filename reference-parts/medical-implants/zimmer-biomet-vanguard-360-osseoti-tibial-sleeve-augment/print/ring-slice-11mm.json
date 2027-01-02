@@ -1,0 +1,31 @@
+{
+ "slug": "zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment",
+ "piece": "ring-slice-11mm",
+ "scale": 1.0,
+ "tests": "the sleeve's bottom 10.9 mm ring at full size: the porous outer wall and the stem bore",
+ "extent_mm": [
+  31.4,
+  26.7,
+  10.8
+ ],
+ "volume_mm3": 3135.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.4 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -19.5,
+  "x1": 19.5,
+  "y0": -16.5,
+  "y1": 16.5,
+  "z0": -0.1,
+  "z1": 10.8
+ }
+}

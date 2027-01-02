@@ -1,0 +1,160 @@
+slug: clariance-idys-3dti-cages
+part: Idys ALIF 3DTi 26 mm wide x 24 mm deep x 14 mm tall, 10 deg; modeled 26 x 24 mm, 14 mm tall, 10 deg (3D-printed
+  Ti-6Al-4V ELI)
+catalog_id: clariance-idys-3dti-cages
+generated_utc: '2026-12-18T00:05:15Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: "510(k) summary K172465: Idys\x99 TLIF 3DTi Cages"
+    org: US FDA (applicant Clariance, Sas)
+    date: '2017-12-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K172465.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K202032: Idys LLIF 3DTi'
+    org: US FDA (applicant Clariance, Sas)
+    date: '2021-04-01'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202032.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K200919: Idys ALIF 3DTi'
+    org: US FDA (applicant Clariance)
+    date: '2021-04-12'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200919.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: '510(k) summary K212562: Idys-C ZP 3DTi'
+    org: US FDA (applicant Clariance, SA)
+    date: '2021-10-12'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212562.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: '510(k) summary K240715: Idys® C ZP 3DTi'
+    org: US FDA (applicant Clariance)
+    date: '2024-03-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240715.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Clariance%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Idys%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 26
+    unit: mm
+    source: S7 GUDID device_sizes, Idys-ALIF 3DTi 03700780631308 (stated)
+    uncertainty: exact
+  W:
+    value: 24
+    unit: mm
+    source: S7 (stated)
+    uncertainty: exact
+  lordosis:
+    value: 10
+    unit: deg
+    source: S7 (stated)
+    uncertainty: exact
+  H:
+    value: 14
+    unit: mm
+    source: S7 (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 26 (S7 GUDID device_sizes, Idys-ALIF 3DTi 03700780631308 (stated))
+- W 24 (S7 (stated))
+- lordosis 10 (S7 (stated))
+- H 14 (S7 (stated))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 26.0
+  - 24.0
+  - 14.0
+  volume_mm3: 4501.9
+  valid_solid: true
+  mass_g_in_original_material: 19.9
+  mass_g_in_AlSi10Mg: 12.0
+  stl_triangles: 1160
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7857
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 26.0
+      - 24.0
+      height_mm: 14.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.0714
+      up_axis: z
+      footprint_dia_mm: 31.04
+      height_mm: 14.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6701
+      up_axis: z
+      footprint_dia_mm: 31.04
+      height_mm: 14.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall)
+files:
+  step: clariance-idys-3dti-cages.step
+  stl: clariance-idys-3dti-cages.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K172465 (2017-12); K192168 (2019-11); K200920 (2020-05); K202032 (2021-04) and 3 more
+  site: spine
+  status: production; FDA cleared 2017-12 [S1], latest listed clearance 2024-03 [S5]

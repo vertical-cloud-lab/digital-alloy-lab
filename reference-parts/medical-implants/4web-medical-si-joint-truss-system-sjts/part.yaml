@@ -1,0 +1,190 @@
+slug: 4web-medical-si-joint-truss-system-sjts
+part: 4WEB SI Joint Truss System screw, printed truss shell, 12 x 50 mm (sizes read from catalog numbers; Ti6Al4V,
+  K252834)
+catalog_id: 4web-medical-si-joint-truss-system-sjts
+generated_utc: '2026-12-18T01:11:45Z'
+fidelity:
+  grade: D
+  reason: no size is stated in a public source; diameter and length are read from a GUDID catalog number (S5) and
+    the rest is scaled from the maker's rendering (S2) or estimated
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM; process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K252834, Sacroiliac Joint Truss System (SJTS)
+    org: US FDA (510(k) summary)
+    date: '2026-01-28'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252834.pdf
+    license: US-gov public record
+    used_for: cannulated, fenestrated Ti6Al4V screws; fully threaded design with compression threads on the proximal
+      head; three diameters
+  S2:
+    title: SI Joint Truss System product page
+    org: 4WEB Medical
+    date: '2026'
+    url: https://4webmedical.com/product/si-joint-truss-system
+    license: copyrighted, cited only
+    used_for: 3D printed shell with titanium core; dual pitch threads; truss fenestrations; self-harvesting; the
+      rendering the proportions are scaled from
+  S3:
+    title: 4WEB Medical Receives 510(k) Clearance to Market its New SI Joint Truss System
+    org: 4WEB Medical (PR Newswire)
+    date: '2026-02-25'
+    url: https://www.prnewswire.com/news-releases/4web-medical-receives-510k-clearance-to-market-its-new-si-joint-truss-system-302697510.html
+    license: copyrighted, cited only
+    used_for: two designs, three diameters each; 4WEB's 3D printing history
+  S4:
+    title: openFDA 510(k) record K252834
+    org: US FDA (openFDA)
+    date: '2026-12-18'
+    url: https://api.fda.gov/device/510k.json?search=k_number:K252834
+    license: US-gov public record
+    used_for: decision date 2026-01-28, applicant 4Web Medical, product code OUR, traditional 510(k)
+  S5:
+    title: GUDID records, 4WEB Medical SJTS screws (21 records, product code OUR)
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:SJTS*&limit=100
+    license: US-gov public record
+    used_for: catalog number SJTS-S-1250-SP (read as 12 x 50 mm, est.)
+dimensions:
+  major_d:
+    value: 12.0
+    unit: mm
+    source: 'est.: read from GUDID catalog number SJTS-S-1250-SP (S5; the record states no size)'
+    uncertainty: +-1
+  length:
+    value: 50.0
+    unit: mm
+    source: 'est.: read from GUDID catalog number SJTS-S-1250-SP (S5; the record states no size)'
+    uncertainty: +-5
+  shell_od:
+    value: 10.0
+    unit: mm
+    source: 'est.: thread fins about 1 mm high on the shell (S2 rendering)'
+    uncertainty: +-1
+  bore_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: bore for the titanium core, about 0.6 of the shell OD in S2''s rendering'
+    uncertainty: +-1
+  pitch:
+    value: 5.0
+    unit: mm
+    source: 'est.: fin spacing in S2''s rendering, about 0.4 of the diameter'
+    uncertainty: +-1.5
+  head_pitch:
+    value: 2.5
+    unit: mm
+    source: 'est.: finer compression thread on the head (S1 and S2 state compression threads / dual pitch; value
+      not stated)'
+    uncertainty: +-1
+  head_len:
+    value: 10.0
+    unit: mm
+    source: 'est.: proximal head thread length'
+    uncertainty: +-3
+  tip_len:
+    value: 6.0
+    unit: mm
+    source: 'est.: tapered self-harvesting tip'
+    uncertainty: +-2
+  fin_base:
+    value: 1.4
+    unit: mm
+    source: 'est.: thread fin width at the root'
+    uncertainty: +-0.4
+  n_around:
+    value: 6
+    unit: count
+    source: 'est.: truss units around the circumference (S2 rendering shows about three per visible side)'
+    uncertainty: +-2
+  window_scale:
+    value: 0.68
+    unit: ratio
+    source: 'est.: window size as a fraction of its truss triangle, leaving struts about 1 mm wide'
+    uncertainty: +-0.1
+  slot_w:
+    value: 2.5
+    unit: mm
+    source: 'est.: drive slot width'
+    uncertainty: +-1
+  slot_d:
+    value: 3.0
+    unit: mm
+    source: 'est.: drive slot depth'
+    uncertainty: +-1
+  flute_w:
+    value: 1.5
+    unit: mm
+    source: 'est.: self-harvesting flute width (S2 names the feature)'
+    uncertainty: +-0.5
+plausible_features:
+- a printed truss shell with triangulated windows between thread bands (S2 rendering)
+- ring fins standing in for the helical shaft thread and a finer-pitch head thread (the stated dual pitch)
+- a tapered tip with three self-harvesting flutes
+- a slotted drive end
+- the titanium core (S2) is a separate part and is not modeled; its bore is left open
+pins_down:
+- three diameters and a range of lengths exist (S1, S3)
+- cannulated and fenestrated Ti6Al4V (S1)
+- printed shell with titanium core, dual pitch threads, truss fenestrations (S2)
+still_guessed:
+- diameter and length (catalog-number reading)
+- shell, bore and fin sizes
+- truss window layout
+- thread pitches
+- tip and drive geometry
+- how the core is joined to the shell
+model:
+  bbox_mm:
+  - 12.0
+  - 11.996
+  - 50.0
+  volume_mm3: 2239.9
+  valid_solid: true
+  mass_g_in_original_material: 9.9
+  mass_g_in_AlSi10Mg: 6.0
+  stl_triangles: 10462
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.917
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 12.0
+      - 50.0
+      height_mm: 12.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7056
+      up_axis: x
+      footprint_dia_mm: 50.74
+      height_mm: 12.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4099
+      up_axis: x
+      footprint_dia_mm: 50.74
+      height_mm: 12.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.917
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.917x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: 4web-medical-si-joint-truss-system-sjts.step
+  stl: 4web-medical-si-joint-truss-system-sjts.stl
+  render: render.png
+section_suggestion: a 30 mm long piece through the truss section (about 30 x 12 x 12 mm) lies on D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K252834 (2026-01-28)
+  site: sacroiliac
+  status: production; FDA cleared 2026-01 [S1]; clearance announced 2026-02-25 [S3]

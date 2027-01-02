@@ -1,0 +1,126 @@
+slug: chest-wall-dynamic-titanium-copy-prosthesis-aragon
+part: Aragon dynamic titanium chest-wall copy prosthesis (sternal hemiplate and three rib arms, 147 x 180 x 128
+  mm)
+catalog_id: chest-wall-dynamic-titanium-copy-prosthesis-aragon
+generated_utc: '2026-12-17T22:34:41Z'
+fidelity:
+  grade: D
+  reason: 'the overall envelope is stated (S1: 147.36 x 180.14 x 128.30 mm) but the shape was read from the case
+    description only, so the envelope is pinned and the details are guessed'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (electron beam melting)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 'Dynamic 3D printed titanium copy prosthesis: a novel design for large chest wall resection and reconstruction'
+    org: J Thorac Dis (Aragon, Perez Mendez)
+    date: '2016'
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4885975
+    license: copyrighted, cited only
+    used_for: 'case report: envelope 147.36 x 180.14 x 128.30 mm, ribs 4-6 and hemisternum, EBM'
+  S2:
+    title: 'Custom-made dynamic 3-dimensional-printed prostheses for chest wall reconstruction: A multicenter study'
+    org: JTCVS Techniques (Cano et al.)
+    date: '2025-09-19'
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12683048/
+    license: copyrighted, cited only
+    used_for: 'multicenter series: Ti-6Al-4V ELI'
+dimensions:
+  X:
+    value: 147.36
+    unit: mm
+    source: 'S1 (stated): final implant, first axis (taken as the lateral reach)'
+    uncertainty: exact
+  Y:
+    value: 180.14
+    unit: mm
+    source: 'S1 (stated): second axis (taken as the cranio-caudal height)'
+    uncertainty: exact
+  Z:
+    value: 128.3
+    unit: mm
+    source: 'S1 (stated): third axis (taken as the depth the ribs wrap back)'
+    uncertainty: exact
+  plate_w:
+    value: 32.0
+    unit: mm
+    source: 'est.: hemisternal plate width'
+    uncertainty: +-8
+  plate_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: plate thickness'
+    uncertainty: +-1
+  rod_d:
+    value: 7.0
+    unit: mm
+    source: 'est.: rib rod diameter'
+    uncertainty: +-2
+  n_ribs:
+    value: 3
+    unit: count
+    source: 'S1 (stated): ribs 4-6'
+    uncertainty: exact
+plausible_features:
+- plate and rod thicknesses
+- 'the shape: hemiplate with three rib arms curving back'
+- ball joints in place of the dynamic spring articulations
+- plate perforations
+pins_down:
+- overall envelope 147.36 x 180.14 x 128.30 mm (S1)
+- three ribs (4-6) and a hemisternum (S1)
+- EBM (S1), Ti-6Al-4V ELI in the later series (S2)
+still_guessed:
+- rod and plate sizes, rib curvature, articulation design
+model:
+  bbox_mm:
+  - 147.36
+  - 180.14
+  - 128.3
+  volume_mm3: 38721.0
+  valid_solid: true
+  mass_g_in_original_material: 171.5
+  mass_g_in_AlSi10Mg: 103.4
+  stl_triangles: 15277
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0857
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 147.36
+      - 180.14
+      height_mm: 128.3
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1169
+      up_axis: z
+      footprint_dia_mm: 227.77
+      height_mm: 128.3
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.095
+      up_axis: x
+      footprint_dia_mm: 218.84
+      height_mm: 147.36
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1169
+  fine_features:
+  - 'smallest wall 0.351 mm at 0.117 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.351 mm at 0.117 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.117x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: chest-wall-dynamic-titanium-copy-prosthesis-aragon.step
+  stl: chest-wall-dynamic-titanium-copy-prosthesis-aragon.stl
+  render: render.png
+section_suggestion: The plate end with the first 40 mm of one rib arm, flat.
+field:
+  field: medical-implants
+  regulator: custom-made device exemption (Spain)
+  site: thorax
+  status: in service; implanted 2016 case and series 2016-2023 [S1][S2]

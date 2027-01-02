@@ -1,0 +1,173 @@
+slug: medyssey-medussa-pl-and-necktune-3d
+part: 'Medussa-PL Cage MP42711CS: posterior lumbar (PLIF) cage, 27 x 10 mm, 11 mm tall, 4 deg (3D-printed Ti-6Al-4V
+  ELI)'
+catalog_id: medyssey-medussa-pl-and-necktune-3d
+generated_utc: '2026-12-18T00:57:36Z'
+fidelity:
+  grade: B
+  reason: 'the modeled size''s length, width, height and lordosis are stated in its GUDID record (S8, MP42711CS:
+    Medussa-PL Cage, 3D Porous matrix, 4°, L27, W10, H11); windows, teeth, holes and the porous matrix are plausible.
+    The build models the Medussa-PL posterior lumbar cage, the row''s additively made cage (S1); GUDID has no NeckTune
+    3D or Triton titanium record with a size'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K170341: Medussa-PL Cage'
+    org: US FDA (applicant Medyssey USA, Inc.)
+    date: '2017-11-02'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170341.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K183407: Triton Cage'
+    org: US FDA (applicant Medyssey USA, Inc.)
+    date: '2019-08-30'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183407.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K200283: Medussa-PL Cage'
+    org: US FDA (applicant Medyssey USA, Inc.)
+    date: '2020-06-18'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200283.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: '510(k) summary K223654: Medussa-PL Cage'
+    org: US FDA (applicant Medyssey USA, Inc.)
+    date: '2022-12-28'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223654.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: "510(k) summary K260036: NeckTune\x99 3D SA Cervical Cage"
+    org: US FDA (applicant Medyssey Co, Ltd.)
+    date: '2026-06-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260036.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Medyssey%20USA%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Medussa%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+  S8:
+    title: 'GUDID record MP42711CS: Medussa-PL Cage, sterile (gamma), posterior lumbar interbody fusion cage, 3D
+      Porous matrix, (Angle)4°, (L)27mm, (W)10mm, (H)11mm'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22MP42711CS%22
+    license: US-gov public record
+    used_for: length (27 mm), width (10 mm), height (11 mm) and lordosis (4 deg) of the modeled size; the record
+      is filed under K170341 (S1), the Medussa-PL Cage, and names the 3D porous matrix (the printed titanium version)
+dimensions:
+  L:
+    value: 27
+    unit: mm
+    source: 'S8 GUDID MP42711CS (stated: (L)27mm)'
+    uncertainty: exact
+  W:
+    value: 10
+    unit: mm
+    source: 'S8 GUDID MP42711CS (stated: (W)10mm)'
+    uncertainty: exact
+  lordosis:
+    value: 4
+    unit: deg
+    source: 'S8 GUDID MP42711CS (stated: (Angle)4°)'
+    uncertainty: exact
+  H:
+    value: 11
+    unit: mm
+    source: 'S8 GUDID MP42711CS (stated: (H)11mm; drawn as the tallest height)'
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth of a lumbar cage'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- 'L 27 and W 10 (S8 GUDID MP42711CS: (L)27mm, (W)10mm)'
+- 'H 11 (S8: (H)11mm)'
+- 'lordosis 4 deg (S8: (Angle)4°)'
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous matrix (drawn solid)
+- nose shape
+- whether 11 mm is the anterior (tallest) height
+model:
+  bbox_mm:
+  - 27.0
+  - 10.0
+  - 11.0
+  volume_mm3: 1794.5
+  valid_solid: true
+  mass_g_in_original_material: 7.9
+  mass_g_in_AlSi10Mg: 4.8
+  stl_triangles: 1014
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 27.0
+      - 11.0
+      height_mm: 10.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.2771
+      up_axis: z
+      footprint_dia_mm: 28.03
+      height_mm: 11.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.742
+      up_axis: z
+      footprint_dia_mm: 28.03
+      height_mm: 11.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: medyssey-medussa-pl-and-necktune-3d.step
+  stl: medyssey-medussa-pl-and-necktune-3d.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K170341 (2017-11); K183407 (2019-08); K200283 (2020-06); K223654 (2022-12) and 1 more
+  site: spine
+  status: production; FDA cleared 2017-11 [S1], latest listed clearance 2026-06 [S5]

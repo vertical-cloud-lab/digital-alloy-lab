@@ -1,0 +1,157 @@
+slug: elevation-spine-saber
+part: 'SABER-C Body (PT) CBT-4767-P: cervical interbody spacer, 14 x 17 mm, 7 mm tall, 6 deg (3D-printed porous
+  Ti-6Al-4V ELI)'
+catalog_id: elevation-spine-saber
+generated_utc: '2026-12-18T01:04:22Z'
+fidelity:
+  grade: B
+  reason: 'the modeled size''s width, depth, height and lordosis are stated in its GUDID record (S5, CBT-4767-P:
+    Saber-C Body (PT), 14x17x7 6 deg.); windows, teeth and the porous lattice are plausible. The build models the
+    SABER-C porous 3D-printed titanium spacer (S2); the SABER-XA expandable lumbar cage (S1) has no GUDID record'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K261408: SABER-XA System'
+    org: US FDA (applicant Elevation Spine)
+    date: '2026-08-03'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261408.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K263049: SABER-C System'
+    org: US FDA (applicant Elevation Spine)
+    date: '2026-09-23'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K263049.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Elevation%20Spine%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S4:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22SABER%22+AND+company_name:%22Elevation%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+  S5:
+    title: 'GUDID record CBT-4767-P: Saber-C Body (PT), 14x17x7 6 deg. (sterile)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22CBT-4767-P%22
+    license: US-gov public record
+    used_for: width (14 mm), depth (17 mm), height (7 mm) and lordosis (6 deg) of the modeled size. (PT) is read
+      as the porous 3D-printed titanium spacer that S2 describes, beside the (P) PEEK and (T) solid titanium bodies;
+      the matching (T) records' brand reads 14 (w) X 17 (d), which gives the order of width and depth. The record
+      lists no 510(k) number
+dimensions:
+  L:
+    value: 14
+    unit: mm
+    source: 'S5 GUDID CBT-4767-P (stated: 14x17x7; 14 is the width, as in the matching (T) records'' brand 14 (w)
+      X 17 (d))'
+    uncertainty: exact
+  W:
+    value: 17
+    unit: mm
+    source: 'S5 GUDID CBT-4767-P (stated: 14x17x7; 17 is the front-to-back depth, drawn along the lordosis axis)'
+    uncertainty: exact
+  lordosis:
+    value: 6
+    unit: deg
+    source: 'S5 GUDID CBT-4767-P (stated: 6 deg.)'
+    uncertainty: exact
+  H:
+    value: 7
+    unit: mm
+    source: 'S5 GUDID CBT-4767-P (stated: 14x17x7; 7 is the height, drawn as the tallest height)'
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: endplate teeth of a cervical spacer'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+- the spike or screw fixation is not modeled
+pins_down:
+- 'L 14 (width) and W 17 (depth) (S5 GUDID CBT-4767-P: 14x17x7)'
+- H 7 (S5)
+- 'lordosis 6 deg (S5: 6 deg.)'
+- porous 3D-printed titanium spacer, footprints 12 x 15 to 15 x 18 mm, heights 5-10 mm (S2)
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+- the spike or screw fixation
+- that (PT) means the porous printed titanium spacer
+- whether 7 mm is the anterior (tallest) height
+model:
+  bbox_mm:
+  - 14.0
+  - 17.0
+  - 7.0
+  volume_mm3: 1023.0
+  valid_solid: true
+  mass_g_in_original_material: 4.5
+  mass_g_in_AlSi10Mg: 2.7
+  stl_triangles: 1192
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.5714
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 14.0
+      - 17.0
+      height_mm: 7.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.8117
+      up_axis: z
+      footprint_dia_mm: 19.76
+      height_mm: 7.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.0714
+      up_axis: x
+      footprint_dia_mm: 18.09
+      height_mm: 14.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: elevation-spine-saber.step
+  stl: elevation-spine-saber.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K261408 (2026-08); K263049 (2026-09)
+  site: spine
+  status: production; FDA cleared 2026-08 [S1], latest listed clearance 2026-09 [S2]

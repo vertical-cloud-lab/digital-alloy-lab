@@ -1,0 +1,195 @@
+slug: onkos-surgical-eleos-biogrip-proximal-tibia
+part: Onkos ELEOS BIOGRIP proximal tibia, 87 mm resection (AM Ti6Al4V, porous surface)
+catalog_id: onkos-surgical-eleos-biogrip-proximal-tibia
+generated_utc: '2026-12-18T02:10:26Z'
+fidelity:
+  grade: C
+  reason: the 87 mm resection is stated for the plasma-sprayed predicate (S4), which S1 says differs only in process,
+    porous surface and suture holes; the plateau, body, bores and suture ridge are estimated
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'additive manufacturing (S1: printed Ti6Al4V; laser or electron beam not named)'
+material: Ti6Al4V
+sources:
+  S1:
+    title: ELEOS Limb Salvage System with BIOGRIP 510(k) summary (K203090)
+    org: US FDA
+    date: '2020-12-11'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K203090.pdf
+    license: US-gov public record
+    used_for: printed Ti6Al4V proximal tibia, additive porous surface in place of plasma spray, added suture holes;
+      otherwise the predicate design
+  S2:
+    title: ELEOS Limb Salvage System with BioGrip 510(k) summary (K203815)
+    org: US FDA
+    date: '2021-06-09'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K203815.pdf
+    license: US-gov public record
+    used_for: additively manufactured porous modular collars
+  S3:
+    title: FDA GUDID device record PT-20000-02M, ELEOS segmental proximal tibia with BIOGRIP porous technology (openFDA
+      UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22PT-20000-02M%22
+    license: US-gov public record
+    used_for: the BIOGRIP proximal tibia record (no size)
+  S4:
+    title: FDA GUDID device record 25002200E, ELEOS proximal tibia with plasma, 87 mm resection (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%2225002200E%22
+    license: US-gov public record
+    used_for: 87 mm resection of the plasma-sprayed predicate proximal tibia, taken as the modeled size
+  S5:
+    title: FDA GUDID records HB-2400R-03M to HB-4000R-03M, ELEOS modular porous BIOGRIP collars (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=company_name:%22Onkos%22+AND+device_description:biogrip&limit=100
+    license: US-gov public record
+    used_for: collar outer diameters 24, 28, 32, 36 and 40 mm
+dimensions:
+  resection:
+    value: 87.0
+    unit: mm
+    source: 'S4 (stated): resection length of the predicate proximal tibia 25002200E'
+    uncertainty: exact for the predicate
+  bearing:
+    value: 14.0
+    unit: mm
+    source: 'est.: height of the tibial hinge component and poly spacer above the metal body, inside the resection'
+    uncertainty: +-4
+  ML:
+    value: 66.0
+    unit: mm
+    source: 'est.: mediolateral width of the proximal plateau, a mid adult tibia'
+    uncertainty: +-6
+  AP:
+    value: 44.0
+    unit: mm
+    source: 'est.: anteroposterior depth of the plateau'
+    uncertainty: +-5
+  t_plate:
+    value: 8.0
+    unit: mm
+    source: 'est.: straight-walled plateau block under the bearing'
+    uncertainty: +-2
+  taper_len:
+    value: 30.0
+    unit: mm
+    source: 'est.: length over which the body narrows from the plateau to the shaft'
+    uncertainty: +-8
+  shaft_d:
+    value: 30.0
+    unit: mm
+    source: 'est.: shaft diameter at the distal end, near the 28-32 mm collars of S5'
+    uncertainty: +-4
+  post_bore_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: central bore for the hinge component post'
+    uncertainty: +-3
+  post_bore_depth:
+    value: 30.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+  stem_bore_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: female taper for the stem extension at the distal end'
+    uncertainty: +-2
+  stem_bore_depth:
+    value: 24.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  ridge_w:
+    value: 18.0
+    unit: mm
+    source: 'est.: width of the anterior suture ridge (tibial tubercle region)'
+    uncertainty: +-4
+  ridge_proj:
+    value: 5.0
+    unit: mm
+    source: 'est.: how far the ridge stands off the body'
+    uncertainty: +-2
+  ridge_h:
+    value: 28.0
+    unit: mm
+    source: 'est.: height of the ridge'
+    uncertainty: +-6
+  suture_d:
+    value: 2.5
+    unit: mm
+    source: 'est.: suture hole diameter'
+    uncertainty: +-0.5
+  n_sutures:
+    value: 4
+    unit: mm
+    source: 'est.: number of suture holes through the ridge'
+    uncertainty: +-2
+plausible_features:
+- 66 x 44 mm oval plateau
+- body tapering to a 30 mm shaft
+- anterior suture ridge with four holes
+- porous surface drawn solid
+pins_down:
+- printed Ti6Al4V proximal tibia with an additive porous surface and added suture holes (S1)
+- 87 mm resection for the predicate (S4)
+still_guessed:
+- plateau outline and size
+- bearing height inside the resection
+- shaft and bore sizes
+- number and layout of suture holes
+- extent of the porous surface
+model:
+  bbox_mm:
+  - 65.997
+  - 44.986
+  - 73.0
+  volume_mm3: 77239.9
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 206.2
+  stl_triangles: 2774
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2445
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 66.0
+      - 73.0
+      height_mm: 44.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3334
+      up_axis: y
+      footprint_dia_mm: 89.98
+      height_mm: 44.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2312
+      up_axis: y
+      footprint_dia_mm: 89.98
+      height_mm: 44.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3334
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.333x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: onkos-surgical-eleos-biogrip-proximal-tibia.step
+  stl: onkos-surgical-eleos-biogrip-proximal-tibia.stl
+  render: render.png
+section_suggestion: the top 10.9 mm (plateau with the hinge-post bore), cut flat, fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K203090 (2020-12); K203815 (2021-06)
+  site: limb-salvage
+  status: production; GUDID record PT-20000-02M published 2021-01-04 [S3]

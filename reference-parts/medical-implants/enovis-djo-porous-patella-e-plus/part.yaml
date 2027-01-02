@@ -1,0 +1,136 @@
+slug: enovis-djo-porous-patella-e-plus
+part: 'Enovis (DJO) Porous Patella e+, 35 mm: printed Ti-6Al-4V backing with three pegs (polyethylene dome not modeled)'
+catalog_id: enovis-djo-porous-patella-e-plus
+generated_utc: '2026-12-17T23:56:39Z'
+fidelity:
+  grade: B
+  reason: the 35 mm diameter is a stated catalog size (S2) and the three pegs are stated (S1); backing thickness
+    and peg size are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named), backing and lattice in one build; UHMWPE overmolded afterwards
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K212941, Porous Patella e+
+    org: US FDA (510(k) summary)
+    date: '2022-01-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212941.pdf
+    license: US-gov public record
+    used_for: printed Ti-6Al-4V (F2924) backing with a randomized stochastic lattice, three pegs, five sizes 29-41
+      mm in diameter and 8-11 mm thick (with the polyethylene)
+  S2:
+    title: 'GUDID record 110-03-735: PATELLA, AM POROUS METAL BACKED, 35mm, E-PLUS'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22110-03-735%22
+    license: US-gov public record
+    used_for: the 35 mm size of the AM porous metal-backed patella (29, 35 and 38 mm records seen); the record lists
+      no other dimension
+dimensions:
+  dia:
+    value: 35.0
+    unit: mm
+    source: 'S2 (stated: GUDID 110-03-735, 35 mm), inside S1''s 29-41 mm range; taken as the backing''s diameter
+      (est.: the polyethylene dome is the same diameter or slightly larger)'
+    uncertainty: +-0.5
+  t_back:
+    value: 3.0
+    unit: mm
+    source: 'est.: backing plate including the porous face; the whole patella is 8-11 mm thick with the polyethylene
+      (S1)'
+    uncertainty: +-1
+  porous_layer:
+    value: 1.0
+    unit: mm
+    source: 'est.: lattice depth on the bone side (recorded only; drawn solid)'
+    uncertainty: +-0.4
+  n_pegs:
+    value: 3
+    unit: count
+    source: 'S1 (stated: three pegs)'
+    uncertainty: exact
+  peg_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: peg root diameter'
+    uncertainty: +-1
+  peg_len:
+    value: 6.0
+    unit: mm
+    source: 'est.: peg length below the backing (typical tri-peg patellae 5-7 mm)'
+    uncertainty: +-2
+  peg_r:
+    value: 9.5
+    unit: mm
+    source: 'est.: radius of the peg circle'
+    uncertainty: +-2
+  edge_chamfer:
+    value: 0.6
+    unit: mm
+    source: 'est.: edge break on the backing rim'
+    uncertainty: +-0.3
+plausible_features:
+- 3 mm backing thickness
+- 5 mm pegs, 6 mm long, on a 9.5 mm radius at 120 deg
+- the porous bone side is drawn solid
+pins_down:
+- 35 mm diameter (S2)
+- three pegs (S1)
+- printed Ti-6Al-4V backing with an integral stochastic lattice (S1)
+still_guessed:
+- backing thickness and the polyethylene interlock on its front
+- peg size and spacing (S1 says they differ from the predicate's)
+- lattice pore size and porosity
+model:
+  bbox_mm:
+  - 34.978
+  - 34.989
+  - 8.99
+  volume_mm3: 3122.0
+  valid_solid: true
+  mass_g_in_original_material: 13.8
+  mass_g_in_AlSi10Mg: 8.3
+  stl_triangles: 2216
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.2236
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 34.98
+      - 34.99
+      height_mm: 8.99
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.0228
+      up_axis: z
+      footprint_dia_mm: 35.0
+      height_mm: 8.99
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5943
+      up_axis: z
+      footprint_dia_mm: 35.0
+      height_mm: 8.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: enovis-djo-porous-patella-e-plus.step
+  stl: enovis-djo-porous-patella-e-plus.stl
+  render: render.png
+section_suggestion: 'none needed: the whole backing fits FT-1 at full size'
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K212941 (2022-01-20)
+  site: knee
+  status: production; FDA cleared 2022-01 [S1]

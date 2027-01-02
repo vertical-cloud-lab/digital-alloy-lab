@@ -1,0 +1,212 @@
+slug: limacorporate-delta-tt-acetabular-cup
+part: LimaCorporate Delta TT acetabular cup, 58 mm (EBM Ti-6Al-4V, K112898)
+catalog_id: limacorporate-delta-tt-acetabular-cup
+generated_utc: '2026-12-17T22:19:25Z'
+fidelity:
+  grade: B
+  reason: OD, overall, solid and lattice wall thicknesses and the hole count are stated (S1, S2); hole positions,
+    liner seat are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K112898, Delta TT Cups, Delta TT Liners, Bone Screws
+    org: US FDA (510(k) summary)
+    date: '2012-12-21'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf11/K112898.pdf
+    license: US-gov public record
+    used_for: Ti-6Al-4V, one polar threaded hole and three lateral holes, 6.5 mm screws, EBM
+  S2:
+    title: Comparative analysis of current 3D printed acetabular titanium implants
+    org: Dall'Ava L, Hothi H, Henckel J, Di Laura A, Shearing P, Hart A; 3D Printing in Medicine 5:15
+    date: '2019'
+    url: https://doi.org/10.1186/s41205-019-0052-0
+    license: CC BY 4.0
+    used_for: '58 mm cup: wall 5.973 mm, solid 4.626 mm, lattice 1.347 mm; porosity 72.3 %, pore 0.841 mm, strut
+      472 um'
+  S3:
+    title: 510(k) summary K141395, Delta TT Acetabular System (new sizes)
+    org: US FDA (510(k) summary)
+    date: '2014-06-30'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf14/K141395.pdf
+    license: US-gov public record
+    used_for: size range 44-64 mm
+  S4:
+    title: The 10-year Follow-up of the Delta-TT Trial (NCT06864897)
+    org: ClinicalTrials.gov
+    date: '2025'
+    url: https://clinicaltrials.gov/study/NCT06864897
+    license: public record
+    used_for: Registered 10-year RSA follow-up
+dimensions:
+  od:
+    value: 58.0
+    unit: mm
+    source: 'S2 (stated: the 58 mm cup measured)'
+    uncertainty: +-0.1
+  wall:
+    value: 5.973
+    unit: mm
+    source: S2 Table 2 (overall wall, solid + lattice)
+    uncertainty: +-0.3
+  dense_wall:
+    value: 4.626
+    unit: mm
+    source: S2 Table 2 (solid wall)
+    uncertainty: +-0.3
+  porous_layer:
+    value: 1.347
+    unit: mm
+    source: S2 Table 2 (lattice thickness)
+    uncertainty: +-0.1
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm bone screws'
+    uncertainty: +-0.3
+  apex_hole_d:
+    value: 6.5
+    unit: mm
+    source: S1 (one polar threaded hole; diameter est. from the 6.5 mm screw size)
+    uncertainty: +-1
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 0
+    unit: count
+    source: 'est.: none modeled'
+    uncertainty: +-4
+plausible_features:
+- lateral hole positions (38 deg from the pole, 120 deg apart)
+- liner taper band
+- the porous layer is drawn solid in the envelope
+pins_down:
+- 58 mm OD, 5.97 mm wall = 4.63 solid + 1.35 lattice (S2)
+- one polar and three lateral threaded holes (S1)
+- 72 % porosity, 0.84 mm pores (S2)
+still_guessed:
+- hole positions
+- liner locking geometry
+model:
+  bbox_mm:
+  - 57.964
+  - 57.982
+  - 28.817
+  volume_mm3: 24361.6
+  valid_solid: true
+  mass_g_in_original_material: 107.9
+  mass_g_in_AlSi10Mg: 65.0
+  stl_triangles: 3492
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3817
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 57.96
+      - 57.98
+      height_mm: 28.82
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5205
+      up_axis: z
+      footprint_dia_mm: 58.0
+      height_mm: 28.82
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3586
+      up_axis: z
+      footprint_dia_mm: 58.0
+      height_mm: 28.82
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5205
+  fine_features:
+  - 'smallest wall 0.245 mm at 0.52 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.437 mm at 0.52 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.52x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: limacorporate-delta-tt-acetabular-cup.step
+  stl: limacorporate-delta-tt-acetabular-cup.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K112898 (2012-12-21); K141395 (2014-06-30)
+  site: hip
+  status: production; FDA cleared 2012-12 [S1]
+lattice:
+  cell_type: hexagonal
+  why_this_cell: S2 describes regular hexagon-like unit cells
+  sourced:
+    pore_um:
+      value: 841
+      source: S2 Table 1
+    strut_um:
+      value: 472
+      source: S2 Table 1
+    porosity_pct:
+      value: 72.3
+      source: S2 Table 1
+    porous_layer_mm:
+      value: 1.347
+      source: S2 Table 2
+  model:
+    cell_type: hexagonal
+    cell_mm:
+    - 1.2993
+    - 2.2505
+    - 1.2993
+    strut_dia_mm: 0.4375
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 70.9
+      pore_mean_local_thickness_um: 841.0
+      pore_max_sphere_um: 1066.0
+      pore_mean_intercept_um: 867.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 29.1
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: limacorporate-delta-tt-acetabular-cup
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the hexagonal lattice at full scale (1.3 mm cell, 0.438 mm struts) on a 4.626 mm solid base
+    extent_mm:
+    - 10.0
+    - 10.0
+    - 5.97
+    volume_mm3: 394.0
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - none flagged
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 10.0
+      height: 5.97
+      base: 4.626

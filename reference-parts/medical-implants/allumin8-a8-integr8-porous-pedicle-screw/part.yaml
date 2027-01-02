@@ -1,0 +1,142 @@
+slug: allumin8-a8-integr8-porous-pedicle-screw
+part: Allumin8 A8 INTEGR8 porous pedicle screw, 5.5 x 50 mm (AM Ti-6Al-4V ELI, ASTM F3001)
+catalog_id: allumin8-a8-integr8-porous-pedicle-screw
+generated_utc: '2026-12-18T01:53:30Z'
+fidelity:
+  grade: B
+  reason: diameter and length are stated in the GUDID record (S2); thread, head and porous zone are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (porous AM screw, ASTM F3001)
+material: Ti-6Al-4V ELI (ASTM F3001)
+sources:
+  S1:
+    title: A8 INTEGR8 Porous Pedicle Screw System 510(k) summary (K242827)
+    org: US FDA
+    date: '2025-10-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242827.pdf
+    license: US-gov public record
+    used_for: process and material
+  S2:
+    title: FDA GUDID device record A8-55-0050-1, A8 INTEGR8 Cannulated Fenestrated Porous Pedicle Screw Ø5.5x50mm
+      (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22A8-55-0050-1%22
+    license: US-gov public record
+    used_for: sizes
+dimensions:
+  d:
+    value: 5.5
+    unit: mm
+    source: S2 GUDID A8-55-0050-1 (stated diameter)
+    uncertainty: exact
+  L:
+    value: 50
+    unit: mm
+    source: S2 GUDID A8-55-0050-1 (stated length)
+    uncertainty: exact
+  pitch:
+    value: 2.6
+    unit: mm
+    source: 'est.: thread pitch'
+    uncertainty: +-0.5
+  tip:
+    value: 5.0
+    unit: mm
+    source: 'est.: tapered tip length'
+    uncertainty: +-2
+  cannula:
+    value: 2.2
+    unit: mm
+    source: 'est.: guidewire cannula'
+    uncertainty: +-0.4
+  fen_n:
+    value: 2
+    unit: count
+    source: 'est.: cross fenestrations near the tip'
+    uncertainty: +-2
+  fen_d:
+    value: 1.8
+    unit: mm
+    source: est.
+    uncertainty: +-0.4
+  head_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: spherical head that seats in the polyaxial tulip'
+    uncertainty: +-1
+  neck_d:
+    value: 4.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  drive_af:
+    value: 3.5
+    unit: mm
+    source: 'est.: hex drive across flats'
+    uncertainty: +-0.5
+plausible_features:
+- ring teeth stand in for the helical thread
+- tapered tip
+- spherical head with a flat top and hex drive
+- cannula
+- the tulip, set screw and rod are machined and not modeled
+pins_down:
+- 5.5 mm diameter, 50 mm long, cannulated and fenestrated (S2)
+- porous AM screw, Ti-6Al-4V ELI per ASTM F3001 (S1)
+still_guessed:
+- thread pitch and form
+- head size and drive
+- which zone is porous
+- fenestration count
+model:
+  bbox_mm:
+  - 7.998
+  - 7.991
+  - 57.143
+  volume_mm3: 827.4
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 2.2
+  stl_triangles: 14042
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.3765
+      up_axis: y
+      turn_deg: 58.0
+      footprint_mm:
+      - 50.56
+      - 33.73
+      height_mm: 7.99
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6247
+      up_axis: y
+      footprint_dia_mm: 57.31
+      height_mm: 7.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.363
+      up_axis: y
+      footprint_dia_mm: 57.31
+      height_mm: 7.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: allumin8-a8-integr8-porous-pedicle-screw.step
+  stl: allumin8-a8-integr8-porous-pedicle-screw.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K242827 (2025-10)
+  site: spine
+  status: production; GUDID records [S2]

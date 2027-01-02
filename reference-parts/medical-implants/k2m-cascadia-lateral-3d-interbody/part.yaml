@@ -1,0 +1,233 @@
+slug: k2m-cascadia-lateral-3d-interbody
+part: K2M Cascadia Lateral 3D interbody, 22 x 55 mm, 15 mm, 8 deg (AM titanium alloy)
+catalog_id: k2m-cascadia-lateral-3d-interbody
+generated_utc: '2026-12-18T00:02:54Z'
+fidelity:
+  grade: B
+  reason: 22 x 55 mm, 15 mm and 8 deg are stated GUDID values (S7); windows, corner radius and teeth are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM; process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Cascadia Interbody System 510(k) summary
+    org: US FDA
+    date: '2015-08-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf15/K150481.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S2:
+    title: Cascadia TL 3D Interbody System sell sheet
+    org: Stryker (K2M)
+    date: '2021'
+    url: https://www.stryker.com/content/dam/stryker/spine/products/cascadiatl/resources/CASCADIA%20TL%20Sell%20Sheet.pdf
+    license: copyrighted, cited only
+    used_for: channel width
+  S3:
+    title: CASCADIA Lateral 3D Interbody System sell sheet
+    org: Stryker (K2M)
+    date: '2020'
+    url: https://www.stryker.com/content/dam/stryker/spine/campaigns/niagara/resources/CASCADIA-Lateral-3D-Sell-Sheet.pdf
+    license: copyrighted, cited only
+    used_for: sell sheet
+  S4:
+    title: CASCADIA AN 3D Interbody System sell sheet
+    org: Stryker (K2M)
+    date: '2021'
+    url: https://www.stryker.com/content/dam/stryker/spine/products/cascadia-an-3d/resources/CASCADIA%20AN%203D%20Sell%20Sheet.pdf
+    license: copyrighted, cited only
+    used_for: AN footprints and heights
+  S5:
+    title: Cascadia TL 3D page (EMEA)
+    org: Stryker
+    date: '2021'
+    url: https://stryker.com/pl/en/spine/products/cascadia-tl/index-emea.html
+    license: copyrighted, cited only
+    used_for: about 70 % porosity
+  S6:
+    title: CASCADIA Interbody System 510(k) summary
+    org: US FDA
+    date: '2018-02-12'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K172941.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S7:
+    title: FDA GUDID device records, brand Cascadia (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Cascadia%22&limit=100
+    license: US-gov public record
+    used_for: 'GUDID: 22 x 55 mm, 15 mm, 8 deg'
+  S8:
+    title: openFDA 510(k) database record for K150481 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K150481%22
+    license: US-gov public record
+    used_for: decision date and applicant
+dimensions:
+  L:
+    value: 55.0
+    unit: mm
+    source: S7 GUDID (stated)
+    uncertainty: exact
+  W:
+    value: 22.0
+    unit: mm
+    source: S7 GUDID (stated)
+    uncertainty: exact
+  H:
+    value: 15.0
+    unit: mm
+    source: S7 GUDID (stated); taken as the tall edge (est.)
+    uncertainty: exact
+  lordosis:
+    value: 8.0
+    unit: deg
+    source: S3, S7 (stated)
+    uncertainty: exact
+  corner_r:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  win_l:
+    value: 20.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  win_w:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  tooth_pitch:
+    value: 1.6
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- corner radius
+- two windows with a central bridge
+- teeth
+- hourglass and channels not drawn
+pins_down:
+- 22 x 55 mm, 15 mm, 8 deg (S7)
+- channels and porosity (S2, S5)
+still_guessed:
+- window layout
+- corner radius
+model:
+  bbox_mm:
+  - 55.0
+  - 22.0
+  - 15.0
+  volume_mm3: 9347.1
+  valid_solid: true
+  mass_g_in_original_material: 41.4
+  mass_g_in_AlSi10Mg: 25.0
+  stl_triangles: 1348
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7333
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 55.0
+      - 22.0
+      height_mm: 15.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6328
+      up_axis: z
+      footprint_dia_mm: 56.57
+      height_mm: 15.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3677
+      up_axis: z
+      footprint_dia_mm: 56.57
+      height_mm: 15.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7333
+  fine_features:
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.293 mm at 0.733 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.733x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: k2m-cascadia-lateral-3d-interbody.step
+  stl: k2m-cascadia-lateral-3d-interbody.stl
+  render: render.png
+section_suggestion: Half-length section (22 x 27 mm) at full size on T3.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K150481 (2015-08); K160547 (2016-03); K172009 (2017-12); K172941 (2018-02)
+  site: spine
+  status: production; FDA cleared 2015-08 (K150481) [S1]
+lattice:
+  cell_type: cubic
+  why_this_cell: orthogonal channels crossed by windows; simple cubic cell is the nearest regular cell (est.)
+  sourced:
+    pore_um:
+      value: 400
+      source: 'S2 sell sheet: 300-500 um channel width (a channel, not a measured pore)'
+    porosity_pct:
+      value: 70
+      source: S5 regional page (about 70 %)
+  model:
+    cell_type: cubic
+    cell_mm:
+    - 0.4632
+    - 0.4632
+    - 0.4632
+    strut_dia_mm: 0.19
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 70.1
+      pore_mean_local_thickness_um: 399.0
+      pore_max_sphere_um: 462.0
+      pore_mean_intercept_um: 315.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 29.0
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: k2m-cascadia-lateral-3d-interbody
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the cubic lattice at full scale (0.463 mm cell, 0.19 mm struts) on a 0.8 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 4.0
+    volume_mm3: 87.8
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.19 mm full size: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+    - 'smallest channel/hole 0.399 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 4.0
+      base: 0.8

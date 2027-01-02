@@ -1,0 +1,158 @@
+slug: adler-ortho-pantheon-proximal-femur-reconstruction-system
+part: Adler Pantheon PFR proximal body, Smooth L50 Medium (AM Ti6Al4V, K241059)
+catalog_id: adler-ortho-pantheon-proximal-femur-reconstruction-system
+generated_utc: '2026-12-18T02:07:59Z'
+fidelity:
+  grade: C
+  reason: the 50 mm body length (S2, S1) and the 12/14 head taper (S1) are stated; the body section, neck angle
+    and length, and the bores are estimated
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (S1; laser or electron beam not named)
+material: Ti6Al4V
+sources:
+  S1:
+    title: Pantheon Proximal Femur Reconstruction (PFR) System 510(k) summary (K241059)
+    org: US FDA
+    date: '2025-01-13'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241059.pdf
+    license: US-gov public record
+    used_for: AM Ti6Al4V proximal body; 12/14 head taper, female conical taper for the shaft or stem, locking-screw
+      through-hole; L50 and L70, Medium and Long
+  S2:
+    title: FDA GUDID device record 08050880237586, Pantheon Proximal Body - Smooth - L50mm (Medium), catalog 0200320
+      (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=identifiers.id:%2208050880237586%22
+    license: US-gov public record
+    used_for: 'the modeled body: Smooth, L50mm, Medium, length 50 mm'
+dimensions:
+  L:
+    value: 50.0
+    unit: mm
+    source: 'S2 (stated): GUDID length of the Smooth L50mm (Medium) body; also S1'
+    uncertainty: exact
+  d_distal:
+    value: 26.0
+    unit: mm
+    source: 'est.: round distal end, matching a 26-30 mm shaft'
+    uncertainty: +-4
+  w_top:
+    value: 34.0
+    unit: mm
+    source: 'est.: mediolateral width of the shoulder'
+    uncertainty: +-5
+  t_top:
+    value: 26.0
+    unit: mm
+    source: 'est.: anteroposterior depth of the shoulder'
+    uncertainty: +-4
+  neck_angle:
+    value: 135.0
+    unit: mm
+    source: 'est.: neck-shaft angle, usual for proximal femoral replacements'
+    uncertainty: +-5
+  neck_d:
+    value: 13.0
+    unit: mm
+    source: 'est.: neck diameter below the trunnion'
+    uncertainty: +-2
+  neck_len:
+    value: 22.0
+    unit: mm
+    source: 'est.: neck length from the body to the taper base (Medium offset)'
+    uncertainty: +-6
+  taper_d_base:
+    value: 14.0
+    unit: mm
+    source: 'S1 (stated as 12/14): nominal large diameter of the head taper'
+    uncertainty: +-0.5
+  taper_d_tip:
+    value: 12.0
+    unit: mm
+    source: 'S1 (stated as 12/14): nominal small diameter of the head taper'
+    uncertainty: +-0.5
+  taper_len:
+    value: 15.0
+    unit: mm
+    source: 'est.: trunnion length'
+    uncertainty: +-3
+  bore_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: female conical taper for the Pantheon shaft or salvage stem (drawn straight)'
+    uncertainty: +-3
+  bore_depth:
+    value: 28.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  screw_d:
+    value: 6.5
+    unit: mm
+    source: 'est.: axial through-hole for the locking screw'
+    uncertainty: +-1.5
+plausible_features:
+- round 26 mm distal end widening to a 34 x 26 mm shoulder
+- 135 degree neck with a 12/14 trunnion
+- distal bore and axial locking-screw hole
+- surface texture or porous zones not drawn
+pins_down:
+- AM Ti6Al4V proximal body, 50 mm long, Smooth, Medium (S1, S2)
+- 12/14 head taper, female taper and locking-screw hole (S1)
+still_guessed:
+- body section and shape
+- neck angle, length and offset
+- bore and taper sizes
+- any porous or textured zones on the printed body
+model:
+  bbox_mm:
+  - 50.4
+  - 25.997
+  - 70.406
+  volume_mm3: 27441.3
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 73.3
+  stl_triangles: 2374
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4231
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 50.4
+      - 70.41
+      height_mm: 26.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4396
+      up_axis: y
+      footprint_dia_mm: 81.43
+      height_mm: 26.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2857
+      up_axis: x
+      footprint_dia_mm: 72.8
+      height_mm: 50.4
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4396
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.44x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: adler-ortho-pantheon-proximal-femur-reconstruction-system.step
+  stl: adler-ortho-pantheon-proximal-femur-reconstruction-system.stl
+  render: render.png
+section_suggestion: the distal 10.9 mm of the body (ring around the shaft taper), cut flat, fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K241059 (2025-01)
+  site: limb-salvage
+  status: production; GUDID records published 2025-02 [S2]

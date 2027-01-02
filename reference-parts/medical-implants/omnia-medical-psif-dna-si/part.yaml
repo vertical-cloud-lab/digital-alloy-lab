@@ -1,0 +1,122 @@
+slug: omnia-medical-psif-dna-si
+part: 'PsiF DNA Screw 11-0P-0001-38: SI joint fusion screw, 11 mm (est.) x 38 mm (3D-printed Ti-6Al-4V ELI)'
+catalog_id: omnia-medical-psif-dna-si
+generated_utc: '2026-12-18T00:54:48Z'
+fidelity:
+  grade: C
+  reason: the modeled screw's length is stated in its GUDID record (S4, 11-0P-0001-38), but not its diameter (S1
+    says there is one diameter without giving it); thread, tip, drive, barrel window and fenestrations are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'powder bed fusion (inferred: the material is specified to ASTM F3001/F2924, the PBF Ti-6Al-4V standards)'
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: "510(k) summary K242431: Omnia Medical PsiF DNA\x99 System"
+    org: US FDA (applicant Omnia Medical, LLC)
+    date: '2025-06-06'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242431.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Omnia%20Medical%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S3:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22PsiF%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+  S4:
+    title: 'GUDID record 11-0P-0001-38: Omnia Medical PSiFDNA, PsiF DNA Screw, 38mm (supplied nonsterile, steam
+      sterilized before use; K242431)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%2211-0P-0001-38%22
+    license: US-gov public record
+    used_for: length (38 mm) of the modeled screw, from the record's description (its structured size field reads
+      Length 28 mm on all three PsiF DNA screw records, 28, 38 and 44 mm, so it is taken as a filing error); the
+      record states no diameter, and S1 says the screws come in one diameter
+dimensions:
+  major_d:
+    value: 11
+    unit: mm
+    source: 'est.: diameter not in the GUDID record (S1: one diameter, not stated); a typical SI fusion screw diameter
+      (10-12.5 mm across cleared systems)'
+    uncertainty: +-20 %
+  length:
+    value: 38
+    unit: mm
+    source: 'S4 GUDID 11-0P-0001-38 (stated: PsiF DNA Screw, 38mm)'
+    uncertainty: exact
+plausible_features:
+- ring teeth in place of a helical thread
+- tip taper
+- cannula
+- hex drive
+- cross fenestrations
+- the porous region is drawn solid in the envelope
+pins_down:
+- 'length 38 (S4 GUDID 11-0P-0001-38: PsiF DNA Screw, 38mm)'
+- one screw diameter across the lengths (S1)
+still_guessed:
+- major_d
+- thread pitch and depth
+- tip, drive and fenestrations
+- 'the graft barrel (S1: bone graft is placed in the barrel of the implant), drawn as the cannula'
+- porous region
+model:
+  bbox_mm:
+  - 11.0
+  - 11.0
+  - 38.0
+  volume_mm3: 1893.7
+  valid_solid: true
+  mass_g_in_original_material: 8.4
+  mass_g_in_AlSi10Mg: 5.1
+  stl_triangles: 10042
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 11.0
+      - 38.0
+      height_mm: 11.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9227
+      up_axis: y
+      footprint_dia_mm: 38.8
+      height_mm: 11.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5361
+      up_axis: y
+      footprint_dia_mm: 38.8
+      height_mm: 11.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: omnia-medical-psif-dna-si.step
+  stl: omnia-medical-psif-dna-si.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K242431 (2025-06)
+  site: sacroiliac
+  status: production; FDA cleared 2025-06 [S1]

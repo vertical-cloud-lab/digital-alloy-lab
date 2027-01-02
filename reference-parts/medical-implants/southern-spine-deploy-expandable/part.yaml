@@ -1,0 +1,147 @@
+slug: southern-spine-deploy-expandable
+part: 'Deploy Expandable Cage D-081228: lumbar cage with a deploying arm, 28 x 11 mm (width est.), 12 mm tall, 8
+  deg (3D-printed Ti-6Al-4V ELI)'
+catalog_id: southern-spine-deploy-expandable
+generated_utc: '2026-12-18T00:55:47Z'
+fidelity:
+  grade: C
+  reason: the modeled size's length, height and lordosis are stated in its GUDID record (S4, D-081228), but not
+    its width; windows, ridges, holes and the deploying arm are plausible or not modeled
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'powder bed fusion (inferred: the material is specified to ASTM F3001/F2924, the PBF Ti-6Al-4V standards)'
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K211845: Deploy Expandable Interbody System'
+    org: US FDA (applicant Southern Spine, LLC)
+    date: '2021-11-16'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211845.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Southern%20Spine%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S3:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Deploy%22+AND+company_name:%22Southern Spine%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+  S4:
+    title: 'GUDID record D-081228: Deploy™ Expandable Interbody System, Lumbar Expandable Cage, 8 Degree, 28mm Length,
+      12mm Height (supplied nonsterile, steam sterilized before use; K211845)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22D-081228%22
+    license: US-gov public record
+    used_for: length (28 mm), height (12 mm) and lordosis (8 deg) of the modeled size, from the record's description;
+      the record states no width
+dimensions:
+  L:
+    value: 28
+    unit: mm
+    source: 'S4 GUDID D-081228 (stated: 28mm Length)'
+    uncertainty: exact
+  W:
+    value: 11
+    unit: mm
+    source: 'est.: width, not in the GUDID record; a typical posterior lumbar cage width with the arm closed'
+    uncertainty: +-20 %
+  lordosis:
+    value: 8
+    unit: deg
+    source: 'S4 GUDID D-081228 (stated: 8 Degree)'
+    uncertainty: exact
+  H:
+    value: 12
+    unit: mm
+    source: 'S4 GUDID D-081228 (stated: 12mm Height; the cage rotates in place and deploys an arm, so the height
+      does not change; drawn as the tallest height)'
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+- drawn collapsed; the expansion mechanism is not modeled
+pins_down:
+- 'L 28 (S4 GUDID D-081228: 28mm Length)'
+- 'H 12 (S4: 12mm Height)'
+- 'lordosis 8 deg (S4: 8 Degree)'
+still_guessed:
+- W
+- window sizes and positions
+- ridge form
+- inserter thread
+- porous lattice
+- 'the deploying graft-containment arm (S1: inserted, rotated in place, then the arm deploys; drawn as one closed
+  body)'
+- the lordosis direction
+model:
+  bbox_mm:
+  - 28.0
+  - 11.0
+  - 12.0
+  volume_mm3: 2580.2
+  valid_solid: true
+  mass_g_in_original_material: 11.4
+  mass_g_in_AlSi10Mg: 6.9
+  stl_triangles: 1292
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 28.0
+      - 12.0
+      height_mm: 11.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.2345
+      up_axis: z
+      footprint_dia_mm: 29.0
+      height_mm: 12.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7173
+      up_axis: z
+      footprint_dia_mm: 29.0
+      height_mm: 12.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: southern-spine-deploy-expandable.step
+  stl: southern-spine-deploy-expandable.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K211845 (2021-11)
+  site: spine
+  status: production; FDA cleared 2021-11 [S1]

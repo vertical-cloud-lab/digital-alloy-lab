@@ -1,0 +1,152 @@
+slug: additive-implants-suremax-cervical
+part: 'SureMAX-X: SureMAX-X Cervical Spacer, 14° Hyperlordotic Medium (14mm x 16mm)...; modeled 16 x 14 mm, 8 mm
+  tall, 14 deg (3D-printed Ti-6Al-4V ELI)'
+catalog_id: additive-implants-suremax-cervical
+generated_utc: '2026-12-18T00:05:50Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K182477: Cervical Spacer'
+    org: US FDA (applicant Additive Implants, LLC)
+    date: '2019-01-28'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K182477.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K193359: SureMAX Family of Cervical Spacers'
+    org: US FDA (applicant Additive Implants, Inc.)
+    date: '2020-01-03'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K193359.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K211111: SureMAX-SA Cervical Standalone System'
+    org: US FDA (applicant Additive Implants, Inc.)
+    date: '2021-07-16'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211111.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Additive%20Implants%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S5:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=company_name:%22Additive Implants%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 16
+    unit: mm
+    source: S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic Medium (14mm x 16mm)
+      x 8mm' (stated)
+    uncertainty: exact
+  W:
+    value: 14
+    unit: mm
+    source: S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic Medium (14mm x 16mm)
+      x 8mm' (stated)
+    uncertainty: exact
+  lordosis:
+    value: 14
+    unit: deg
+    source: S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic Medium (14mm x 16mm)
+      x 8mm' (stated)
+    uncertainty: exact
+  H:
+    value: 8
+    unit: mm
+    source: S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic Medium (14mm x 16mm)
+      x 8mm' (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 16 (S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic...)
+- W 14 (S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic...)
+- lordosis 14 (S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic...)
+- H 8 (S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic...)
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 16.0
+  - 14.0
+  - 8.0
+  volume_mm3: 1022.0
+  valid_solid: true
+  mass_g_in_original_material: 4.5
+  mass_g_in_AlSi10Mg: 2.7
+  stl_triangles: 840
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 16.0
+      - 14.0
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.875
+      up_axis: z
+      footprint_dia_mm: 18.97
+      height_mm: 8.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.0966
+      up_axis: z
+      footprint_dia_mm: 18.97
+      height_mm: 8.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: additive-implants-suremax-cervical.step
+  stl: additive-implants-suremax-cervical.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K182477 (2019-01); K193359 (2020-01); K211111 (2021-07)
+  site: spine
+  status: production; FDA cleared 2019-01 [S1], latest listed clearance 2021-07 [S3]

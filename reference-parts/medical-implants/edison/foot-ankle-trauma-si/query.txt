@@ -1,0 +1,33 @@
+Context. A university lab is building a small desktop laser powder bed fusion (LPBF) machine: a 400 W single-mode
+1070 nm fiber laser with a galvo scanner (76 um spot), argon, 30 um layers, a 112 x 51 mm build plate (11 mm tall
+builds) and a 40 mm diameter plate (15 mm builds); AlSi10Mg first, then 316L, titanium and others. To pick realistic
+test pieces, it is cataloging REAL medical implants and patient-specific devices that are made by metal additive
+manufacturing (LPBF/DMLS/SLM, electron beam melting (EBM), binder jetting, DED and others) and will make CAD
+reconstructions of each from public geometry (FDA 510(k) summaries, IFUs and surgical technique guides, patents,
+journal papers, company product pages, conference talks).
+
+For EVERY specific, named, commercially cleared or clinically used product (not generic test coupons or
+hypothetical designs), give:
+1. the product name, manufacturer, and who prints it (in-house or contract manufacturer), with the anatomical site;
+2. its role in the larger system (e.g. the acetabular shell in a total hip with its liner and stem; an interbody
+   cage between two vertebrae with its plate or screws) and what it connects to;
+3. process, machine model, material (Ti-6Al-4V ELI, CP Ti, tantalum, CoCr, NiTi, beta-Ti), post-processing (HIP,
+   heat treatment, powder removal, machining of bearing or taper surfaces, surface treatment);
+4. sizes offered (outer diameters, heights, footprints, lordosis angles, thicknesses), mass where published, and the
+   porous or lattice structure: unit cell type, pore size, strut size, porosity, porous layer thickness, with numbers;
+5. how many parts or steps it replaced and the savings (e.g. no plasma spray or sintered beads; patient-specific
+   instead of off-the-shelf);
+6. requirements: loads (e.g. ASTM F2077 or F1717 static and fatigue loads, ISO 7206 stem fatigue), fatigue run-out,
+   subsidence, expulsion, biocompatibility (ISO 10993), MRI compatibility, sterilization, corrosion, wear;
+7. regulation: FDA 510(k) number(s) (K-numbers), De Novo or PMA number, CE mark or notified body, date cleared,
+   predicate devices; standards used (ASTM F3001, F2924, F3184, F3302, F2077, F2346, F1147, F1160, F1044, ISO 5832,
+   ISO 13485, ISO 13314, the FDA guidance "Technical Considerations for Additive Manufactured Medical Devices" 2017);
+   clinical data (number of patients, follow-up, fusion rates, survivorship, registry data);
+8. status (cleared, launched, units implanted) with dates;
+9. sources with DOI or URL, and which figure or table in each source shows the product's geometry or dimensions.
+Prefer primary sources (FDA 510(k) summaries on accessdata.fda.gov, journal papers, patents, manufacturer technique
+guides). Say clearly when a number is not published. Be exhaustive: list as many distinct real products as you can
+find, as a table first and then a short paragraph per product. Leave out surgical instruments, dental implants and
+veterinary devices (another thread covers them).
+
+Scope: foot, ankle, sacroiliac joint and trauma: additively manufactured talus replacements (patient-specific total talus, e.g. restor3d, 4WEB, Additive Orthopaedics/Paragon 28 patient-specific talus spacer), foot osteotomy wedges (e.g. 4WEB AWT, Paragon 28, Wright/Stryker, Treace, Additive Orthopaedics Locking Lattice Plates and Bone Segments, Nextremity), total ankle components (e.g. Stryker/Wright INFINITY and INBONE with printed parts, Exactech Vantage, restor3d Kinos Axiom, Paragon 28 APEX 3D), Lapidus and arthrodesis implants, bone-void cages, sacroiliac fusion implants (SI-BONE iFuse-3D, Orthofix/others), and trauma plates or nails with printed porous sections. For each: sizes, lattice parameters, 510(k) numbers, and clinical data.
