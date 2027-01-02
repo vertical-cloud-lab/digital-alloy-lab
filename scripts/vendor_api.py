@@ -4,6 +4,8 @@
     python scripts/vendor_api.py mouser 2966171 ...
 
 Reads DIGIKEY_CLIENT_ID / DIGIKEY_CLIENT_SECRET and MOUSER_API_KEY from the environment and never prints them.
+A leading byte-order mark (U+FEFF) and surrounding whitespace are stripped: the stored secrets carry one, and
+Digi-Key answers "Invalid clientId" (HTTP 401) when it is sent.
 Prints one JSON object per part: manufacturer part number, description, stock, lead time, price breaks, URL.
 """
 import json
@@ -19,13 +21,18 @@ def _post(url, data, headers=None):
         return json.load(r)
 
 
+def _secret(name):
+    """An environment secret without a byte-order mark or surrounding whitespace."""
+    return os.environ[name].replace("\ufeff", "").strip()
+
+
 def _get(url, headers):
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
         return json.load(r)
 
 
 def digikey(parts):
-    cid, sec = os.environ["DIGIKEY_CLIENT_ID"], os.environ["DIGIKEY_CLIENT_SECRET"]
+    cid, sec = _secret("DIGIKEY_CLIENT_ID"), _secret("DIGIKEY_CLIENT_SECRET")
     tok = _post("https://api.digikey.com/v1/oauth2/token",
                 urllib.parse.urlencode({"client_id": cid, "client_secret": sec,
                                         "grant_type": "client_credentials"}).encode(),
@@ -49,7 +56,7 @@ def digikey(parts):
 
 
 def mouser(parts):
-    key = os.environ["MOUSER_API_KEY"]
+    key = _secret("MOUSER_API_KEY")
     for p in parts:
         try:
             d = _post("https://api.mouser.com/api/v1/search/partnumber?apiKey=" + urllib.parse.quote(key),
