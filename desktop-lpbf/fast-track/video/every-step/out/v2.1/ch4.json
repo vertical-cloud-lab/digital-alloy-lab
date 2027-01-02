@@ -1,0 +1,1078 @@
+{
+ "chapter": 4,
+ "title": "Wiring and gas",
+ "frames": 60444,
+ "seconds": 2014.8,
+ "beats": [
+  {
+   "id": "4.0001",
+   "heading": "Wiring and gas",
+   "section": "Chapter 4",
+   "start": 0.0,
+   "dur": 18.033,
+   "frames": 541,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0002",
+   "heading": "Where this stands",
+   "section": "Chapter 4",
+   "start": 18.033,
+   "dur": 30.133,
+   "frames": 904,
+   "visual": "list",
+   "gap": "Not reviewed yet: electrician, laser safety officer, EHS"
+  },
+  {
+   "id": "4.0003",
+   "heading": "What changed since the first cut",
+   "section": "Chapter 4",
+   "start": 48.167,
+   "dur": 25.5,
+   "frames": 765,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0004",
+   "heading": "Where everything sits",
+   "section": "Chapter 4",
+   "start": 73.667,
+   "dur": 13.7,
+   "frames": 411,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0005",
+   "heading": "The cabinet",
+   "section": "The cabinet",
+   "start": 87.367,
+   "dur": 6.2,
+   "frames": 186,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0006",
+   "heading": "The cabinet's stand",
+   "section": "The cabinet",
+   "start": 93.567,
+   "dur": 16.3,
+   "frames": 489,
+   "visual": "clip",
+   "gap": "Not drawn: the stand's joining hardware (brackets are an estimate)"
+  },
+  {
+   "id": "4.0007",
+   "heading": "Gland holes: the bottom and the right side",
+   "section": "The cabinet",
+   "start": 109.867,
+   "dur": 16.0,
+   "frames": 480,
+   "visual": "image",
+   "gap": "Backordered at AutomationDirect: the M20 6-12 mm glands (B0382)"
+  },
+  {
+   "id": "4.0008",
+   "heading": "Drill and tap the back panel",
+   "section": "The cabinet",
+   "start": 125.867,
+   "dur": 12.033,
+   "frames": 361,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0009",
+   "heading": "Four DIN rails, A to D",
+   "section": "The cabinet",
+   "start": 137.9,
+   "dur": 20.1,
+   "frames": 603,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0010",
+   "heading": "Wiring duct and covers",
+   "section": "The cabinet",
+   "start": 158.0,
+   "dur": 12.2,
+   "frames": 366,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0011",
+   "heading": "Rail A: breakers and supplies",
+   "section": "The cabinet",
+   "start": 170.2,
+   "dur": 20.733,
+   "frames": 622,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0012",
+   "heading": "The drawn opto board was wrong",
+   "section": "The cabinet",
+   "start": 190.933,
+   "dur": 30.633,
+   "frames": 919,
+   "visual": "list",
+   "gap": "Base and PR 506 disagree: C3's RS-485 input board was ordered Dec 18; PR 506 builds U10 instead"
+  },
+  {
+   "id": "4.0013",
+   "heading": "Rails C and D",
+   "section": "The cabinet",
+   "start": 221.567,
+   "dur": 18.7,
+   "frames": 561,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0014",
+   "heading": "The wire list: 191 wires",
+   "section": "The cabinet",
+   "start": 240.267,
+   "dur": 21.967,
+   "frames": 659,
+   "visual": "image",
+   "gap": "Check on arrival: X1's 14 AWG pairs in twin ferrules (PR 506 §1.2)"
+  },
+  {
+   "id": "4.0015",
+   "heading": "Wire numbers and colors",
+   "section": "The cabinet",
+   "start": 262.233,
+   "dur": 19.567,
+   "frames": 587,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0016",
+   "heading": "Protective earth first",
+   "section": "The cabinet",
+   "start": 281.8,
+   "dur": 19.333,
+   "frames": 580,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0017",
+   "heading": "Mains cord and the main breaker",
+   "section": "The cabinet",
+   "start": 301.133,
+   "dur": 21.933,
+   "frames": 658,
+   "visual": "clip",
+   "gap": "Open with Facilities: which CB 154 circuit carries B (chapter 5)"
+  },
+  {
+   "id": "4.0018",
+   "heading": "Field cables from five reels",
+   "section": "Field cables",
+   "start": 323.067,
+   "dur": 19.8,
+   "frames": 594,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0019",
+   "heading": "The field cables, each with its gland",
+   "section": "Field cables",
+   "start": 342.867,
+   "dur": 21.333,
+   "frames": 640,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0020",
+   "heading": "Shields: one end only",
+   "section": "Field cables",
+   "start": 364.2,
+   "dur": 13.933,
+   "frames": 418,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0021",
+   "heading": "The scan controller board",
+   "section": "Scan controller",
+   "start": 378.133,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0022",
+   "heading": "Three jobs on one board",
+   "section": "Scan controller",
+   "start": 389.133,
+   "dur": 22.533,
+   "frames": 676,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0023",
+   "heading": "Five boards from JLCPCB, bought Dec 18",
+   "section": "Scan controller",
+   "start": 411.667,
+   "dur": 18.867,
+   "frames": 566,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0024",
+   "heading": "The head side: RS-422 to the hurrySCAN",
+   "section": "Scan controller",
+   "start": 430.533,
+   "dur": 21.567,
+   "frames": 647,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0025",
+   "heading": "The XY2-100 frame",
+   "section": "Scan controller",
+   "start": 452.1,
+   "dur": 17.567,
+   "frames": 527,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0026",
+   "heading": "The link at 5 meters",
+   "section": "Scan controller",
+   "start": 469.667,
+   "dur": 19.767,
+   "frames": 593,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0027",
+   "heading": "The head's two cables, as the review fixed them",
+   "section": "Scan controller",
+   "start": 489.433,
+   "dur": 31.333,
+   "frames": 940,
+   "visual": "image",
+   "gap": "Not stated: the ±15 V midpoint's earth bond (decide in PR 506 before the head's cable is made)"
+  },
+  {
+   "id": "4.0028",
+   "heading": "The laser side: gate and power",
+   "section": "Scan controller",
+   "start": 520.767,
+   "dur": 17.967,
+   "frames": 539,
+   "visual": "image",
+   "gap": "Open on arrival: the 2015 laser's modulation and analog pins"
+  },
+  {
+   "id": "4.0029",
+   "heading": "Four status inputs, never in the safety chain",
+   "section": "Scan controller",
+   "start": 538.733,
+   "dur": 14.867,
+   "frames": 446,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0030",
+   "heading": "X4:27 to 32: where the cabinet meets the board",
+   "section": "Scan controller",
+   "start": 553.6,
+   "dur": 15.7,
+   "frames": 471,
+   "visual": "table",
+   "gap": "Open: the USB GPIO adapter that makes the host heartbeat (issue 549)"
+  },
+  {
+   "id": "4.0031",
+   "heading": "The gate permit",
+   "section": "Scan controller",
+   "start": 569.3,
+   "dur": 23.433,
+   "frames": 703,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0032",
+   "heading": "Two watchdogs drop the gate",
+   "section": "Scan controller",
+   "start": 592.733,
+   "dur": 18.333,
+   "frames": 550,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0033",
+   "heading": "The firmware: lists checked, never clamped",
+   "section": "Scan controller",
+   "start": 611.067,
+   "dur": 20.533,
+   "frames": 616,
+   "visual": "table",
+   "gap": "Not run on hardware yet: the firmware (open PR 556)"
+  },
+  {
+   "id": "4.0034",
+   "heading": "Flexibility at the top, limits at the bottom",
+   "section": "Scan controller",
+   "start": 631.6,
+   "dur": 18.533,
+   "frames": 556,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0035",
+   "heading": "The Hammond 1590D enclosure",
+   "section": "Scan controller",
+   "start": 650.133,
+   "dur": 22.933,
+   "frames": 688,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0036",
+   "heading": "Inside the box",
+   "section": "Scan controller",
+   "start": 673.067,
+   "dur": 12.6,
+   "frames": 378,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0037",
+   "heading": "At P3, where the PC stood",
+   "section": "Scan controller",
+   "start": 685.667,
+   "dur": 14.7,
+   "frames": 441,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0038",
+   "heading": "Noise at P3",
+   "section": "Scan controller",
+   "start": 700.367,
+   "dur": 14.067,
+   "frames": 422,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0039",
+   "heading": "The RTC4: a fallback, not bought",
+   "section": "Scan controller",
+   "start": 714.433,
+   "dur": 37.067,
+   "frames": 1112,
+   "visual": "image",
+   "gap": "Only the board can drive the head: no RTC4 or PC was bought (review §8; budget-35k row 15)"
+  },
+  {
+   "id": "4.0040",
+   "heading": "The Jan 12 bench gate, with no RTC4 to compare",
+   "section": "Scan controller",
+   "start": 751.5,
+   "dur": 40.633,
+   "frames": 1219,
+   "visual": "list",
+   "gap": "Unverified until Jan 12: the board's bench gate, now with no RTC4 to compare (PR 561, CTL-35)"
+  },
+  {
+   "id": "4.0041",
+   "heading": "The piston and hopper board",
+   "section": "Piston and hopper board",
+   "start": 792.133,
+   "dur": 6.9,
+   "frames": 207,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0042",
+   "heading": "What the board does",
+   "section": "Piston and hopper board",
+   "start": 799.033,
+   "dur": 15.1,
+   "frames": 453,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0043",
+   "heading": "Four domains, one barrier",
+   "section": "Piston and hopper board",
+   "start": 814.133,
+   "dur": 17.667,
+   "frames": 530,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0044",
+   "heading": "The Pico 2 and the driver",
+   "section": "Piston and hopper board",
+   "start": 831.8,
+   "dur": 17.9,
+   "frames": 537,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0045",
+   "heading": "A watchdog, but not a safety function",
+   "section": "Piston and hopper board",
+   "start": 849.7,
+   "dur": 18.467,
+   "frames": 554,
+   "visual": "list",
+   "gap": "Not designed yet: the piston and hopper board's layout and Gerbers"
+  },
+  {
+   "id": "4.0046",
+   "heading": "The screw drive's motor and switches",
+   "section": "Piston and hopper board",
+   "start": 868.167,
+   "dur": 16.833,
+   "frames": 505,
+   "visual": "image",
+   "gap": "Not drawn: the motor and encoder plug's pinout (PR 562 has none)"
+  },
+  {
+   "id": "4.0047",
+   "heading": "Module ID: a resistor in the plug",
+   "section": "Piston and hopper board",
+   "start": 885.0,
+   "dur": 23.667,
+   "frames": 710,
+   "visual": "image",
+   "gap": "Open PRs disagree: PR 517 also puts its box-pressure transmitter on MCC 128 ch 6"
+  },
+  {
+   "id": "4.0048",
+   "heading": "The safety chain",
+   "section": "Safety chain",
+   "start": 908.667,
+   "dur": 9.0,
+   "frames": 270,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0049",
+   "heading": "Two channels, one safety relay",
+   "section": "Safety chain",
+   "start": 917.667,
+   "dur": 18.233,
+   "frames": 547,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0050",
+   "heading": "The 24 volt ladder",
+   "section": "Safety chain",
+   "start": 935.9,
+   "dur": 13.167,
+   "frames": 395,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0051",
+   "heading": "The interlock station: 18 cores",
+   "section": "Safety chain",
+   "start": 949.067,
+   "dur": 12.733,
+   "frames": 382,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0052",
+   "heading": "Station cable, core by core",
+   "section": "Safety chain",
+   "start": 961.8,
+   "dur": 12.1,
+   "frames": 363,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0053",
+   "heading": "The stack light's plate",
+   "section": "Safety chain",
+   "start": 973.9,
+   "dur": 14.6,
+   "frames": 438,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0054",
+   "heading": "The lid switch",
+   "section": "Safety chain",
+   "start": 988.5,
+   "dur": 13.467,
+   "frames": 404,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0055",
+   "heading": "Two beam-tube switches",
+   "section": "Safety chain",
+   "start": 1001.967,
+   "dur": 15.933,
+   "frames": 478,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0056",
+   "heading": "Four 75 °C switches",
+   "section": "Safety chain",
+   "start": 1017.9,
+   "dur": 16.567,
+   "frames": 497,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0057",
+   "heading": "Bench-test the switches first",
+   "section": "Safety chain",
+   "start": 1034.467,
+   "dur": 13.633,
+   "frames": 409,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0058",
+   "heading": "One input per safety contact",
+   "section": "Safety chain",
+   "start": 1048.1,
+   "dur": 17.733,
+   "frames": 532,
+   "visual": "table",
+   "gap": "Open: KEY_ON has no free contact block on the key switch (PR 506 §2.4)"
+  },
+  {
+   "id": "4.0059",
+   "heading": "Which way LID_CLOSED reads",
+   "section": "Safety chain",
+   "start": 1065.833,
+   "dur": 17.7,
+   "frames": 531,
+   "visual": "list",
+   "gap": "Open PRs disagree: LID_CLOSED's polarity (PR 506 vs PR 510)"
+  },
+  {
+   "id": "4.0060",
+   "heading": "Performance level: PL c as drawn",
+   "section": "Safety chain",
+   "start": 1083.533,
+   "dur": 24.0,
+   "frames": 720,
+   "visual": "table",
+   "gap": "Open: PL c as drawn against PL d required (PR 500; PR 561 CTL-12)"
+  },
+  {
+   "id": "4.0061",
+   "heading": "K4: room oxygen cuts the argon",
+   "section": "Safety chain",
+   "start": 1107.533,
+   "dur": 17.333,
+   "frames": 520,
+   "visual": "image",
+   "gap": "Mismatch: the room monitor's height for argon (PR 561, GAS-29: mismatch)"
+  },
+  {
+   "id": "4.0062",
+   "heading": "Laser status, remote key and START",
+   "section": "Safety chain",
+   "start": 1124.867,
+   "dur": 23.067,
+   "frames": 692,
+   "visual": "table",
+   "gap": "Open on arrival: the 2015 laser's connector, pins and interlock wiring"
+  },
+  {
+   "id": "4.0063",
+   "heading": "The interlock cable to the laser",
+   "section": "Safety chain",
+   "start": 1147.933,
+   "dur": 30.6,
+   "frames": 918,
+   "visual": "clip",
+   "gap": "Open on arrival: the INTERLOCK and RESET M12 receptacles' coding and pin count (review §8)"
+  },
+  {
+   "id": "4.0064",
+   "heading": "The laser's rear panel: what plugs in",
+   "section": "Safety chain",
+   "start": 1178.533,
+   "dur": 31.267,
+   "frames": 938,
+   "visual": "image",
+   "gap": "Open on arrival: the laser's RS-232 gender and the M12 receptacles' coding"
+  },
+  {
+   "id": "4.0065",
+   "heading": "Thermocouples on the window and tube",
+   "section": "Safety chain",
+   "start": 1209.8,
+   "dur": 12.433,
+   "frames": 373,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0066",
+   "heading": "Heaters and the laser's 208 volt circuit",
+   "section": "Heaters and the laser circuit",
+   "start": 1222.233,
+   "dur": 9.133,
+   "frames": 274,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0067",
+   "heading": "The heater circuit",
+   "section": "Heaters and the laser circuit",
+   "start": 1231.367,
+   "dur": 18.967,
+   "frames": 569,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0068",
+   "heading": "F1: 15 amps was too small",
+   "section": "Heaters and the laser circuit",
+   "start": 1250.333,
+   "dur": 22.0,
+   "frames": 660,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0069",
+   "heading": "K1, K2 and the solid state relays",
+   "section": "Heaters and the laser circuit",
+   "start": 1272.333,
+   "dur": 14.6,
+   "frames": 438,
+   "visual": "clip",
+   "gap": "Open: bom-full's 16 AWG heater legs need 12 AWG or a 10 A breaker a zone (PR 500)"
+  },
+  {
+   "id": "4.0070",
+   "heading": "Heater harness and the bed's plug",
+   "section": "Heaters and the laser circuit",
+   "start": 1286.933,
+   "dur": 15.333,
+   "frames": 460,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0071",
+   "heading": "The laser's 208 volt circuit",
+   "section": "Heaters and the laser circuit",
+   "start": 1302.267,
+   "dur": 28.0,
+   "frames": 840,
+   "visual": "image",
+   "gap": "Open with Facilities: the 208 V circuit's date, and a 15 A or 20 A breaker (the C13 cord)"
+  },
+  {
+   "id": "4.0072",
+   "heading": "The laser's cord: a C13, rated 15 A",
+   "section": "Heaters and the laser circuit",
+   "start": 1330.267,
+   "dur": 48.367,
+   "frames": 1451,
+   "visual": "list",
+   "gap": "Open with Facilities: a 15 A two-pole + L6-15R, or the electrician's OK for a 15 A cord on 20 A"
+  },
+  {
+   "id": "4.0073",
+   "heading": "Sensors",
+   "section": "Sensors",
+   "start": 1378.633,
+   "dur": 8.9,
+   "frames": 267,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0074",
+   "heading": "Oxygen: three instruments, two now",
+   "section": "Sensors",
+   "start": 1387.533,
+   "dur": 25.467,
+   "frames": 764,
+   "visual": "table",
+   "gap": "Open on arrival: the AO3000's alarm setting"
+  },
+  {
+   "id": "4.0075",
+   "heading": "The trace analyzer's range",
+   "section": "Sensors",
+   "start": 1413.0,
+   "dur": 14.667,
+   "frames": 440,
+   "visual": "list",
+   "gap": "Mismatch: the analyzer's ±100 ppm against a 1000 ppm start (PR 561, GAS-24)"
+  },
+  {
+   "id": "4.0076",
+   "heading": "Box pressure: a gauge on the panel",
+   "section": "Sensors",
+   "start": 1427.667,
+   "dur": 16.767,
+   "frames": 503,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0077",
+   "heading": "Pressure transmitters: later",
+   "section": "Sensors",
+   "start": 1444.433,
+   "dur": 18.8,
+   "frames": 564,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0078",
+   "heading": "The cooling string: WATER_OK, on the laser's line",
+   "section": "Sensors",
+   "start": 1463.233,
+   "dur": 27.633,
+   "frames": 829,
+   "visual": "image",
+   "gap": "Not bought: the chiller (order by Wed Jan 6; chapter 5): does its alarm contact open on power loss?"
+  },
+  {
+   "id": "4.0079",
+   "heading": "The dump's flow switch: on the tap line",
+   "section": "Sensors",
+   "start": 1490.867,
+   "dur": 36.433,
+   "frames": 1093,
+   "visual": "image",
+   "gap": "Not written: ftctl reading the dump's flow switch (until then, read the flow at each power step)"
+  },
+  {
+   "id": "4.0080",
+   "heading": "Gas",
+   "section": "Gas",
+   "start": 1527.3,
+   "dur": 10.2,
+   "frames": 306,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0081",
+   "heading": "Once-through, from the cylinder",
+   "section": "Gas",
+   "start": 1537.5,
+   "dur": 22.1,
+   "frames": 663,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0082",
+   "heading": "One cylinder now",
+   "section": "Gas",
+   "start": 1559.6,
+   "dur": 18.8,
+   "frames": 564,
+   "visual": "clip",
+   "gap": "Open with EHS: a second cylinder on a manifold for the T3 bed (PR 561, EHS-19)"
+  },
+  {
+   "id": "4.0083",
+   "heading": "The argon line, re-plumbed",
+   "section": "Gas",
+   "start": 1578.4,
+   "dur": 19.833,
+   "frames": 595,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0084",
+   "heading": "Regulator locked, and a line relief",
+   "section": "Gas",
+   "start": 1598.233,
+   "dur": 15.867,
+   "frames": 476,
+   "visual": "image",
+   "gap": "Not chosen yet: the 40 psig line relief's make (PR 506)"
+  },
+  {
+   "id": "4.0085",
+   "heading": "The flow cap: an orifice after the regulator",
+   "section": "Gas",
+   "start": 1614.1,
+   "dur": 23.2,
+   "frames": 696,
+   "visual": "image",
+   "gap": "Check with O'Keefe: the part number E-81-SS is inferred from their scheme"
+  },
+  {
+   "id": "4.0086",
+   "heading": "The gas panel plate",
+   "section": "Gas",
+   "start": 1637.3,
+   "dur": 14.6,
+   "frames": 438,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0087",
+   "heading": "Why the main valve moves ahead of the meter",
+   "section": "Gas",
+   "start": 1651.9,
+   "dur": 20.3,
+   "frames": 609,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0088",
+   "heading": "Needle valves and the meter's scale",
+   "section": "Gas",
+   "start": 1672.2,
+   "dur": 17.3,
+   "frames": 519,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0089",
+   "heading": "Valve cords and junction boxes",
+   "section": "Gas",
+   "start": 1689.5,
+   "dur": 22.467,
+   "frames": 674,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0090",
+   "heading": "Feed line through the left wall",
+   "section": "Gas",
+   "start": 1711.967,
+   "dur": 10.733,
+   "frames": 322,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0091",
+   "heading": "The cross-flow nozzle and collector",
+   "section": "Gas",
+   "start": 1722.7,
+   "dur": 15.9,
+   "frames": 477,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0092",
+   "heading": "What the CFD says about the nozzle",
+   "section": "Gas",
+   "start": 1738.6,
+   "dur": 20.3,
+   "frames": 609,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0093",
+   "heading": "Fume into the collector",
+   "section": "Gas",
+   "start": 1758.9,
+   "dur": 12.8,
+   "frames": 384,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0094",
+   "heading": "Exhaust out of the box",
+   "section": "Gas",
+   "start": 1771.7,
+   "dur": 10.867,
+   "frames": 326,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0095",
+   "heading": "The HEPA's change point",
+   "section": "Gas",
+   "start": 1782.567,
+   "dur": 16.933,
+   "frames": 508,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0096",
+   "heading": "The box relief: a pallet on the door",
+   "section": "Gas",
+   "start": 1799.5,
+   "dur": 19.933,
+   "frames": 598,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0097",
+   "heading": "Why 18.5 millibar",
+   "section": "Gas",
+   "start": 1819.433,
+   "dur": 16.8,
+   "frames": 504,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0098",
+   "heading": "Setting the relief on the bench",
+   "section": "Gas",
+   "start": 1836.233,
+   "dur": 13.133,
+   "frames": 394,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0099",
+   "heading": "The door top: relief and vent",
+   "section": "Gas",
+   "start": 1849.367,
+   "dur": 15.5,
+   "frames": 465,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0100",
+   "heading": "The purge path: a diffuser low on the left wall",
+   "section": "Gas",
+   "start": 1864.867,
+   "dur": 19.1,
+   "frames": 573,
+   "visual": "image",
+   "gap": "To measure: the purge split, with the AO3000 (PR 506)"
+  },
+  {
+   "id": "4.0101",
+   "heading": "The purge time, settled",
+   "section": "Gas",
+   "start": 1883.967,
+   "dur": 20.833,
+   "frames": 625,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0102",
+   "heading": "Left open during a build",
+   "section": "Gas",
+   "start": 1904.8,
+   "dur": 17.233,
+   "frames": 517,
+   "visual": "list",
+   "gap": "Open: a limit switch on the purge valve's handle (the supervisor run's call)"
+  },
+  {
+   "id": "4.0103",
+   "heading": "The pressure-decay test",
+   "section": "Gas",
+   "start": 1922.033,
+   "dur": 20.967,
+   "frames": 629,
+   "visual": "image",
+   "gap": "Open PRs disagree on the pass mark: PR 506 ≥ 83 s, PR 510 ≤ 5 mbar in 10 min (PR 561 GAS-09)"
+  },
+  {
+   "id": "4.0104",
+   "heading": "Each PR ran the budget on its own branch",
+   "section": "Before power",
+   "start": 1943.0,
+   "dur": 28.633,
+   "frames": 859,
+   "visual": "table",
+   "gap": "Open PRs disagree: each re-ran the budget on its own branch"
+  },
+  {
+   "id": "4.0105",
+   "heading": "What's still open",
+   "section": "Before power",
+   "start": 1971.633,
+   "dur": 15.6,
+   "frames": 468,
+   "visual": "list",
+   "gap": "Open: nine items in wiring and gas, listed here"
+  },
+  {
+   "id": "4.0106",
+   "heading": "Before anything is powered",
+   "section": "Before power",
+   "start": 1987.233,
+   "dur": 15.667,
+   "frames": 470,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0107",
+   "heading": "Next: chapter 5",
+   "section": "Before power",
+   "start": 2002.9,
+   "dur": 11.9,
+   "frames": 357,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

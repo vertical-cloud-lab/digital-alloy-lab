@@ -1,0 +1,1208 @@
+{
+ "chapter": 1,
+ "title": "Ordering, receiving and incoming tests",
+ "frames": 74475,
+ "seconds": 2482.5,
+ "beats": [
+  {
+   "id": "1.0001",
+   "heading": "",
+   "section": "Chapter 1",
+   "start": 0.0,
+   "dur": 22.633,
+   "frames": 679,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0002",
+   "heading": "What changed since the first version",
+   "section": "Chapter 1",
+   "start": 22.633,
+   "dur": 40.067,
+   "frames": 1202,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0003",
+   "heading": "What this chapter rests on",
+   "section": "Chapter 1",
+   "start": 62.7,
+   "dur": 20.733,
+   "frames": 622,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0004",
+   "heading": "",
+   "section": "Bought on Dec 18",
+   "start": 83.433,
+   "dur": 15.367,
+   "frames": 461,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0005",
+   "heading": "The used one-offs, and the dump",
+   "section": "Bought on Dec 18",
+   "start": 98.8,
+   "dur": 29.967,
+   "frames": 899,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0006",
+   "heading": "The other six orders",
+   "section": "Bought on Dec 18",
+   "start": 128.767,
+   "dur": 30.333,
+   "frames": 910,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0007",
+   "heading": "Four orders not confirmed yet",
+   "section": "Bought on Dec 18",
+   "start": 159.1,
+   "dur": 22.267,
+   "frames": 668,
+   "visual": "table",
+   "gap": "Not confirmed yet: the box, the head's ±15 V supplies, the X-USBDC and the input board (check Mon Dec 21)"
+  },
+  {
+   "id": "1.0008",
+   "heading": "The cap after the Dec 18 orders: $787 under",
+   "section": "Bought on Dec 18",
+   "start": 181.367,
+   "dur": 21.733,
+   "frames": 652,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0009",
+   "heading": "What the $787 has to cover",
+   "section": "Bought on Dec 18",
+   "start": 203.1,
+   "dur": 30.433,
+   "frames": 913,
+   "visual": "list",
+   "gap": "Not decided: the chiller, and whether the plan may go about $400 over the cap"
+  },
+  {
+   "id": "1.0010",
+   "heading": "The Jan 4 list: the rest of the order",
+   "section": "Bought on Dec 18",
+   "start": 233.533,
+   "dur": 29.333,
+   "frames": 880,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0011",
+   "heading": "",
+   "section": "The $35,000 cap",
+   "start": 262.867,
+   "dur": 13.433,
+   "frames": 403,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0012",
+   "heading": "Before, now and later",
+   "section": "The $35,000 cap",
+   "start": 276.3,
+   "dur": 34.667,
+   "frames": 1040,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0013",
+   "heading": "The summary, as budget.py writes it",
+   "section": "The $35,000 cap",
+   "start": 310.967,
+   "dur": 20.7,
+   "frames": 621,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0014",
+   "heading": "The base says $49 under; PR 562 says $971",
+   "section": "The $35,000 cap",
+   "start": 331.667,
+   "dur": 27.433,
+   "frames": 823,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0015",
+   "heading": "Every open PR re-ran the budget",
+   "section": "The $35,000 cap",
+   "start": 359.1,
+   "dur": 26.067,
+   "frames": 782,
+   "visual": "image",
+   "gap": "Not computed yet: the now total with every open PR merged"
+  },
+  {
+   "id": "1.0016",
+   "heading": "Now and later, by sub-assembly",
+   "section": "The $35,000 cap",
+   "start": 385.167,
+   "dur": 16.3,
+   "frames": 489,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0017",
+   "heading": "The cuts, ranked by dollars per unit of risk",
+   "section": "The $35,000 cap",
+   "start": 401.467,
+   "dur": 27.867,
+   "frames": 836,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0018",
+   "heading": "Kept: what a safety review requires",
+   "section": "The $35,000 cap",
+   "start": 429.333,
+   "dur": 19.933,
+   "frames": 598,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0019",
+   "heading": "",
+   "section": "How BYU orders",
+   "start": 449.267,
+   "dur": 11.167,
+   "frames": 335,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0020",
+   "heading": "Three routes, three lags",
+   "section": "How BYU orders",
+   "start": 460.433,
+   "dur": 27.0,
+   "frames": 810,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0021",
+   "heading": "The lab's own records of the lag",
+   "section": "How BYU orders",
+   "start": 487.433,
+   "dur": 19.733,
+   "frames": 592,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0022",
+   "heading": "The now list, by route",
+   "section": "How BYU orders",
+   "start": 507.167,
+   "dur": 24.233,
+   "frames": 727,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0023",
+   "heading": "The office's calendar over the break",
+   "section": "How BYU orders",
+   "start": 531.4,
+   "dur": 33.067,
+   "frames": 992,
+   "visual": "image",
+   "gap": "Open with the ME office (Audrey asks Mon Dec 21): does 350 EB take in parcels Dec 21-23 and 28-30?"
+  },
+  {
+   "id": "1.0024",
+   "heading": "Approved Thursday: placed, then in hand",
+   "section": "How BYU orders",
+   "start": 564.467,
+   "dur": 27.9,
+   "frames": 837,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0025",
+   "heading": "Thursday morning, in this order",
+   "section": "How BYU orders",
+   "start": 592.367,
+   "dur": 22.467,
+   "frames": 674,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0026",
+   "heading": "Where the card changes something",
+   "section": "How BYU orders",
+   "start": 614.833,
+   "dur": 23.733,
+   "frames": 712,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0027",
+   "heading": "Freight over 70 lb: the ELLB dock",
+   "section": "How BYU orders",
+   "start": 638.567,
+   "dur": 25.533,
+   "frames": 766,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0028",
+   "heading": "",
+   "section": "The now list",
+   "start": 664.1,
+   "dur": 11.333,
+   "frames": 340,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0029",
+   "heading": "The laser: a used 400 W IPG, from OCO",
+   "section": "The now list",
+   "start": 675.433,
+   "dur": 24.6,
+   "frames": 738,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0030",
+   "heading": "The scan head: a used hurrySCAN 25",
+   "section": "The now list",
+   "start": 700.033,
+   "dur": 22.033,
+   "frames": 661,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0031",
+   "heading": "The f-theta lens: 254 mm, used",
+   "section": "The now list",
+   "start": 722.067,
+   "dur": 18.7,
+   "frames": 561,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0032",
+   "heading": "The RTC4 card: not bought, a fallback",
+   "section": "The now list",
+   "start": 740.767,
+   "dur": 23.567,
+   "frames": 707,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0033",
+   "heading": "The trace oxygen analyzer: used",
+   "section": "The now list",
+   "start": 764.333,
+   "dur": 17.567,
+   "frames": 527,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0034",
+   "heading": "The beam dump: a Kentek, not the EKSMA",
+   "section": "The now list",
+   "start": 781.9,
+   "dur": 30.967,
+   "frames": 929,
+   "visual": "list",
+   "gap": "Not drawn yet: the dump's stand and the holder for its −12 mm lens"
+  },
+  {
+   "id": "1.0035",
+   "heading": "The dump's other lines, on the Jan 4 list",
+   "section": "The now list",
+   "start": 812.867,
+   "dur": 18.267,
+   "frames": 548,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0036",
+   "heading": "The recoater: a used Zaber, from Israel",
+   "section": "The now list",
+   "start": 831.133,
+   "dur": 32.967,
+   "frames": 989,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0037",
+   "heading": "The screw piston's bought parts",
+   "section": "The now list",
+   "start": 864.1,
+   "dur": 27.7,
+   "frames": 831,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0038",
+   "heading": "The piston's lines",
+   "section": "The now list",
+   "start": 891.8,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0039",
+   "heading": "ME Orders: the vendors",
+   "section": "The now list",
+   "start": 902.8,
+   "dur": 21.067,
+   "frames": 632,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0040",
+   "heading": "The chiller: the CW-6000DN is out",
+   "section": "The now list",
+   "start": 923.867,
+   "dur": 34.933,
+   "frames": 1048,
+   "visual": "table",
+   "gap": "Not bought: the chiller (Boss's CW-6000 if Boss confirms 110 V at 10.2 A or less and the cap may go over; else the CW-5200)"
+  },
+  {
+   "id": "1.0041",
+   "heading": "The chamber window: not ordered yet",
+   "section": "The now list",
+   "start": 958.8,
+   "dur": 32.567,
+   "frames": 977,
+   "visual": "image",
+   "gap": "Not ordered yet: Edmund #29-606 (\"contact us\" on Dec 19); needed by about Jan 22"
+  },
+  {
+   "id": "1.0042",
+   "heading": "The box: a stainless NEMA 4X enclosure",
+   "section": "The now list",
+   "start": 991.367,
+   "dur": 26.6,
+   "frames": 798,
+   "visual": "image",
+   "gap": "Not confirmed yet: the Saginaw box's order and ship date"
+  },
+  {
+   "id": "1.0043",
+   "heading": "The room oxygen monitor: a Macurco OX-6",
+   "section": "The now list",
+   "start": 1017.967,
+   "dur": 14.567,
+   "frames": 437,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0044",
+   "heading": "The scan controller board: 5 from JLCPCB",
+   "section": "The now list",
+   "start": 1032.533,
+   "dur": 19.433,
+   "frames": 583,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0045",
+   "heading": "The board's enclosure: a Hammond 1590D",
+   "section": "The now list",
+   "start": 1051.967,
+   "dur": 10.267,
+   "frames": 308,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0046",
+   "heading": "AutomationDirect",
+   "section": "The now list",
+   "start": 1062.233,
+   "dur": 12.067,
+   "frames": 362,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0047",
+   "heading": "80/20 Inc.",
+   "section": "The now list",
+   "start": 1074.3,
+   "dur": 13.1,
+   "frames": 393,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0048",
+   "heading": "Xometry",
+   "section": "The now list",
+   "start": 1087.4,
+   "dur": 33.867,
+   "frames": 1016,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0049",
+   "heading": "Digi-Key",
+   "section": "The now list",
+   "start": 1121.267,
+   "dur": 20.3,
+   "frames": 609,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0050",
+   "heading": "Brennan Industries",
+   "section": "The now list",
+   "start": 1141.567,
+   "dur": 8.0,
+   "frames": 240,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0051",
+   "heading": "SendCutSend",
+   "section": "The now list",
+   "start": 1149.567,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0052",
+   "heading": "Speedy Metals",
+   "section": "The now list",
+   "start": 1160.567,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0053",
+   "heading": "McMaster-Carr",
+   "section": "The now list",
+   "start": 1171.567,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0054",
+   "heading": "Thorlabs",
+   "section": "The now list",
+   "start": 1182.567,
+   "dur": 8.4,
+   "frames": 252,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0055",
+   "heading": "Uline",
+   "section": "The now list",
+   "start": 1190.967,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0056",
+   "heading": "OSH Cut",
+   "section": "The now list",
+   "start": 1201.967,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0057",
+   "heading": "Swagelok",
+   "section": "The now list",
+   "start": 1212.967,
+   "dur": 8.0,
+   "frames": 240,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0058",
+   "heading": "MSC Industrial Supply",
+   "section": "The now list",
+   "start": 1220.967,
+   "dur": 11.7,
+   "frames": 351,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0059",
+   "heading": "No vendor chosen yet",
+   "section": "The now list",
+   "start": 1232.667,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0060",
+   "heading": "TRC Electronics",
+   "section": "The now list",
+   "start": 1243.667,
+   "dur": 22.933,
+   "frames": 688,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0061",
+   "heading": "Global Industrial",
+   "section": "The now list",
+   "start": 1266.6,
+   "dur": 7.433,
+   "frames": 223,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0062",
+   "heading": "IDEC",
+   "section": "The now list",
+   "start": 1274.033,
+   "dur": 9.633,
+   "frames": 289,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0063",
+   "heading": "Fastenal",
+   "section": "The now list",
+   "start": 1283.667,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0064",
+   "heading": "Bolt Depot",
+   "section": "The now list",
+   "start": 1294.667,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0065",
+   "heading": "Woodcraft",
+   "section": "The now list",
+   "start": 1305.667,
+   "dur": 4.0,
+   "frames": 120,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0066",
+   "heading": "Small ME Orders (1 of 2)",
+   "section": "The now list",
+   "start": 1309.667,
+   "dur": 12.8,
+   "frames": 384,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0067",
+   "heading": "Small ME Orders (2 of 2)",
+   "section": "The now list",
+   "start": 1322.467,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0068",
+   "heading": "Bought now, but on no order-list row",
+   "section": "The now list",
+   "start": 1332.467,
+   "dur": 17.133,
+   "frames": 514,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0069",
+   "heading": "",
+   "section": "What waits",
+   "start": 1349.6,
+   "dur": 13.167,
+   "frames": 395,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0070",
+   "heading": "The later list, by trigger",
+   "section": "What waits",
+   "start": 1362.767,
+   "dur": 13.1,
+   "frames": 393,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0071",
+   "heading": "Later, and when",
+   "section": "What waits",
+   "start": 1375.867,
+   "dur": 16.067,
+   "frames": 482,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0072",
+   "heading": "Owned items, each with a check first",
+   "section": "What waits",
+   "start": 1391.933,
+   "dur": 20.5,
+   "frames": 615,
+   "visual": "image",
+   "gap": "Not checked yet: the Nilfisk's nameplate and Nilfisk's written OK for AlSi10Mg"
+  },
+  {
+   "id": "1.0073",
+   "heading": "From PSC stock: the wire to pull",
+   "section": "What waits",
+   "start": 1412.433,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0074",
+   "heading": "BYU-built options",
+   "section": "What waits",
+   "start": 1423.433,
+   "dur": 20.4,
+   "frames": 612,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0075",
+   "heading": "Stock part numbers: Speedy first",
+   "section": "Stock and powder",
+   "start": 1443.833,
+   "dur": 19.1,
+   "frames": 573,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0076",
+   "heading": "The build powder, on the list now",
+   "section": "Stock and powder",
+   "start": 1462.933,
+   "dur": 29.367,
+   "frames": 881,
+   "visual": "image",
+   "gap": "Open with EHS: where 22 lb of aluminum powder may be stored"
+  },
+  {
+   "id": "1.0077",
+   "heading": "",
+   "section": "When the boxes land",
+   "start": 1492.3,
+   "dur": 12.433,
+   "frames": 373,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0078",
+   "heading": "What lands when: the Dec 18 orders",
+   "section": "When the boxes land",
+   "start": 1504.733,
+   "dur": 21.167,
+   "frames": 635,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0079",
+   "heading": "The rest lands mid-January",
+   "section": "When the boxes land",
+   "start": 1525.9,
+   "dur": 30.167,
+   "frames": 905,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0080",
+   "heading": "A missed parcel goes back, not to Jan 4",
+   "section": "When the boxes land",
+   "start": 1556.067,
+   "dur": 31.867,
+   "frames": 956,
+   "visual": "list",
+   "gap": "Open with the ME office (Audrey asks Mon Dec 21): does 350 EB take in parcels Dec 21-23 and 28-30?"
+  },
+  {
+   "id": "1.0081",
+   "heading": "Holiday closures and cut-offs",
+   "section": "When the boxes land",
+   "start": 1587.933,
+   "dur": 18.567,
+   "frames": 557,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0082",
+   "heading": "The critical path: first tracks about Jan 28",
+   "section": "When the boxes land",
+   "start": 1606.5,
+   "dur": 27.8,
+   "frames": 834,
+   "visual": "table",
+   "gap": "Not answered yet: the LSO's registration, EHS's review, Facilities' 208 V circuit (no date)"
+  },
+  {
+   "id": "1.0083",
+   "heading": "Three changes that cost nothing",
+   "section": "When the boxes land",
+   "start": 1634.3,
+   "dur": 28.333,
+   "frames": 850,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0084",
+   "heading": "",
+   "section": "Receiving",
+   "start": 1662.633,
+   "dur": 13.333,
+   "frames": 400,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0085",
+   "heading": "Where each kind of box is addressed",
+   "section": "Receiving",
+   "start": 1675.967,
+   "dur": 24.167,
+   "frames": 725,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0086",
+   "heading": "Before the first box",
+   "section": "Receiving",
+   "start": 1700.133,
+   "dur": 20.767,
+   "frames": 623,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0087",
+   "heading": "Every box: meet it, open it, count it",
+   "section": "Receiving",
+   "start": 1720.9,
+   "dur": 21.367,
+   "frames": 641,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0088",
+   "heading": "Every box: damage, log, shelve, tell",
+   "section": "Receiving",
+   "start": 1742.267,
+   "dur": 20.833,
+   "frames": 625,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0089",
+   "heading": "Who receives, and when",
+   "section": "Receiving",
+   "start": 1763.1,
+   "dur": 26.467,
+   "frames": 794,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0090",
+   "heading": "Measure on arrival",
+   "section": "Receiving",
+   "start": 1789.567,
+   "dur": 23.167,
+   "frames": 695,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0091",
+   "heading": "The laser: a 100 lb parcel",
+   "section": "Receiving",
+   "start": 1812.733,
+   "dur": 25.667,
+   "frames": 770,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0092",
+   "heading": "The scan head's box",
+   "section": "Receiving",
+   "start": 1838.4,
+   "dur": 10.6,
+   "frames": 318,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0093",
+   "heading": "The stainless box",
+   "section": "Receiving",
+   "start": 1849.0,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0094",
+   "heading": "The 80/20 lengths",
+   "section": "Receiving",
+   "start": 1859.0,
+   "dur": 10.7,
+   "frames": 321,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0095",
+   "heading": "The storage plan",
+   "section": "Receiving",
+   "start": 1869.7,
+   "dur": 19.5,
+   "frames": 585,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0096",
+   "heading": "Cylinders: a hazardous receipt",
+   "section": "Receiving",
+   "start": 1889.2,
+   "dur": 22.7,
+   "frames": 681,
+   "visual": "image",
+   "gap": "Open with EHS: where FT-1's cylinder stands, as a third in the room"
+  },
+  {
+   "id": "1.0097",
+   "heading": "",
+   "section": "Incoming tests",
+   "start": 1911.9,
+   "dur": 15.433,
+   "frames": 463,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0098",
+   "heading": "Return windows against the tests",
+   "section": "Incoming tests",
+   "start": 1927.333,
+   "dur": 27.867,
+   "frames": 836,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0099",
+   "heading": "Who pays to send it back",
+   "section": "Incoming tests",
+   "start": 1955.2,
+   "dur": 22.333,
+   "frames": 670,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0100",
+   "heading": "The laser: four steps, 30 days",
+   "section": "Incoming tests",
+   "start": 1977.533,
+   "dur": 32.267,
+   "frames": 968,
+   "visual": "image",
+   "gap": "At risk: emission inside 30 days needs the LSO, Facilities' 208 V circuit (no date), a C13 cord, the chiller (not bought) and S2's box"
+  },
+  {
+   "id": "1.0101",
+   "heading": "The laser test, step by step",
+   "section": "Incoming tests",
+   "start": 2009.8,
+   "dur": 12.0,
+   "frames": 360,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0102",
+   "heading": "The scan head: no RTC4, the board drives it",
+   "section": "Incoming tests",
+   "start": 2021.8,
+   "dur": 29.0,
+   "frames": 870,
+   "visual": "image",
+   "gap": "Not measured yet: the used head's hole pattern, thread depth and turret, and the lens's cell and thread (on arrival)"
+  },
+  {
+   "id": "1.0103",
+   "heading": "The used Zaber recoater",
+   "section": "Incoming tests",
+   "start": 2050.8,
+   "dur": 27.467,
+   "frames": 824,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0104",
+   "heading": "The chiller: not bought yet",
+   "section": "Incoming tests",
+   "start": 2078.267,
+   "dur": 30.967,
+   "frames": 929,
+   "visual": "image",
+   "gap": "Not bought: the chiller (Boss CW-6000 or CW-5200; order by Wed Jan 6)"
+  },
+  {
+   "id": "1.0105",
+   "heading": "The lens, the window, the analyzer",
+   "section": "Incoming tests",
+   "start": 2109.233,
+   "dur": 19.567,
+   "frames": 587,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0106",
+   "heading": "Two open PRs disagree on the analyzer",
+   "section": "Incoming tests",
+   "start": 2128.8,
+   "dur": 18.7,
+   "frames": 561,
+   "visual": "image",
+   "gap": "Not read yet: the analyzer's manual, on air exposure"
+  },
+  {
+   "id": "1.0107",
+   "heading": "The board: no returns, a complaint",
+   "section": "Incoming tests",
+   "start": 2147.5,
+   "dur": 22.133,
+   "frames": 664,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0108",
+   "heading": "The room oxygen monitor stays sealed",
+   "section": "Incoming tests",
+   "start": 2169.633,
+   "dur": 23.467,
+   "frames": 704,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0109",
+   "heading": "Made-to-order pieces: report fast",
+   "section": "Incoming tests",
+   "start": 2193.1,
+   "dur": 21.9,
+   "frames": 657,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0110",
+   "heading": "Final sale, or close to it",
+   "section": "Incoming tests",
+   "start": 2215.0,
+   "dur": 14.2,
+   "frames": 426,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0111",
+   "heading": "The incoming-test schedule",
+   "section": "Incoming tests",
+   "start": 2229.2,
+   "dur": 20.3,
+   "frames": 609,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0112",
+   "heading": "Messages to send before paying",
+   "section": "Incoming tests",
+   "start": 2249.5,
+   "dur": 27.767,
+   "frames": 833,
+   "visual": "image",
+   "gap": "Not recorded yet: which messages were sent, and the answers"
+  },
+  {
+   "id": "1.0113",
+   "heading": "The Nilfisk check decides the cap",
+   "section": "Risks",
+   "start": 2277.267,
+   "dur": 26.6,
+   "frames": 798,
+   "visual": "image",
+   "gap": "Not checked yet: the Nilfisk's nameplate and Nilfisk's written OK for AlSi10Mg"
+  },
+  {
+   "id": "1.0114",
+   "heading": "The chiller: capacity, pressure and current",
+   "section": "Risks",
+   "start": 2303.867,
+   "dur": 35.367,
+   "frames": 1061,
+   "visual": "list",
+   "gap": "Not answered yet: Boss Laser on a 110 V CW-6000 at 10.2 A or less"
+  },
+  {
+   "id": "1.0115",
+   "heading": "The fallback: an RTC4 and a PC, if needed",
+   "section": "Risks",
+   "start": 2339.233,
+   "dur": 41.7,
+   "frames": 1251,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0116",
+   "heading": "Open items against the headroom",
+   "section": "Risks",
+   "start": 2380.933,
+   "dur": 15.033,
+   "frames": 451,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0117",
+   "heading": "Prices read again on Dec 17",
+   "section": "Risks",
+   "start": 2395.967,
+   "dur": 16.2,
+   "frames": 486,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0118",
+   "heading": "Where the sources disagree",
+   "section": "Wrap-up",
+   "start": 2412.167,
+   "dur": 24.1,
+   "frames": 723,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0119",
+   "heading": "What this chapter couldn't show",
+   "section": "Wrap-up",
+   "start": 2436.267,
+   "dur": 22.067,
+   "frames": 662,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0120",
+   "heading": "Next: making the parts",
+   "section": "Wrap-up",
+   "start": 2458.333,
+   "dur": 24.167,
+   "frames": 725,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

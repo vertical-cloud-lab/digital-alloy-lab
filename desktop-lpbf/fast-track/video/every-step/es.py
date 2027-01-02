@@ -50,6 +50,80 @@ AREA_FULL = (40, 120, 1880, 1000)
 PANEL_BOX = (1370, 120, 1880, 1000)
 GAP_H = 70
 
+# v2 (2026-12-18): the open PRs a beat may rest on, pinned to the head each was read at. A beat lists them in
+# "prs": [562, ...]; the header shows "rests on open PR 562" and STORYBOARD.md and the README list them per chapter.
+BASE = "169c14bc54b16bf8a68ba0354a8177acb565578c"   # claude/desktop-lpbf-fast-track when v2 was made
+OPEN_PRS = {
+    562: "85ab45593b01e49cfca1073aeed597a49a20014c",   # build modules: three on one screw drive (issue 544)
+    556: "efac29e0a56b640f63913bda971e4225a9bccd3d",   # Pico 2 XY2-100 controller and firmware (issue 549)
+    563: "de42c3331aec4f1245d5fd4a81f11abbb9602533",   # returns and incoming tests (issue 559)
+    561: "7df1093a9fc6f3fedfa64e22e8e22985e07fcee2",   # assumptions audit (issue 560)
+    500: "7fdcf9881a8c4482a58f9a540adb1f2ee3598c1a",   # installation, power and safety engineering (issue 494)
+    504: "cf54bf05765d5670db9948930b188a79326305cd",   # shop programs (issue 486)
+    505: "59cf1d818c46e60a6d2bc84b7661aea6e2da07f5",   # written procedures (issue 491)
+    506: "2837a3a2a2e2a0886018b9b0d57ee0cea6ab1b58",   # wiring and gas details (issue 488)
+    508: "c7437d4a536a64043f2d695d98b40e60d0c97c1a",   # commissioning pass marks (issue 489)
+    510: "bda5bdc4b10640a3dc3d488ec1bd880942f4d211",   # ftctl features (issue 490)
+    511: "cc3a03406c68f8654306ef9f269b7173b412da30",   # the Ø40 hopper's capacity (issue 492)
+    517: "43957418d81cbd2e12f5c650e372b933dd3da540",   # gas monitoring, HEPA, build powder, ordering (issue 495)
+    498: "fe653ccdd6fdb9359b59fafdd3d146b412fee3df",   # fastener schedule and torques (issue 485)
+    545: "9b9109f4c76e5c0718feaa613eeb10fad3b7920c",   # break plan with Jacob (issue 455)
+    539: "b5143e9eae0562de5967acca1f2c2a03358afff9",   # spreading in 3D at real particle size (issue 502)
+}
+
+
+# v2.1 (2026-12-22): PR 294's branch after the Dec 18 purchases and the Dec 19 rubber-duck review
+# (shop/rubber-duck-dec18.md, budget-35k/bought.csv, shop/out/jan4.csv, cooling/layouts.py, shop/duck/). v2's builders
+# still read this checkout (at BASE plus v2's commits); a v2.1 beat that uses the newer design reads it with
+# base_file(rel), pinned here, and is marked "v21": "changed" or "new" (a blue badge in its header).
+BASE21 = "ef2f43399d483d3cd64bb3f3659ee6dcf85f4593"   # claude/desktop-lpbf-fast-track when v2.1 was made
+
+
+def at_commit(sha: str, rel: str) -> Path:
+    """A file as it is at commit `sha`, as a local path (git show into the scratch folder, fetching if needed)."""
+    out = SCR / "prsrc" / sha[:12] / rel
+    if not out.exists():
+        root = HERE.parents[3]
+        r = subprocess.run(["git", "-C", str(root), "show", f"{sha}:{rel}"], capture_output=True)
+        if r.returncode != 0:
+            subprocess.run(["git", "-C", str(root), "fetch", "-q", "origin", sha], capture_output=True)
+            r = subprocess.run(["git", "-C", str(root), "show", f"{sha}:{rel}"], capture_output=True)
+        if r.returncode != 0:
+            raise FileNotFoundError(f"{sha[:8]} has no {rel}")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(r.stdout)
+    return out
+
+
+def base_file(rel: str) -> Path:
+    """A file as it is on claude/desktop-lpbf-fast-track at BASE21 (v2.1's pin), e.g.
+    base_file("desktop-lpbf/fast-track/budget-35k/bought.csv")."""
+    return at_commit(BASE21, rel)
+
+
+def pr_file(pr: int, rel: str) -> Path:
+    """A file as it is on open PR `pr` (at its pinned head), as a local path: /tmp/pr/<pr>/<rel> if that worktree is
+    at the pinned commit, otherwise `git show <sha>:<rel>` into the scratch folder (fetching the commit if needed)."""
+    sha = OPEN_PRS[pr]
+    wt = Path(f"/tmp/pr/{pr}")
+    if (wt / rel).exists():
+        head = subprocess.run(["git", "-C", str(wt), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        if head == sha:
+            return wt / rel
+    out = SCR / "prsrc" / sha[:12] / rel
+    if not out.exists():
+        root = HERE.parents[3]
+        r = subprocess.run(["git", "-C", str(root), "show", f"{sha}:{rel}"], capture_output=True)
+        if r.returncode != 0:
+            subprocess.run(["git", "-C", str(root), "fetch", "-q", "origin", sha], capture_output=True)
+            r = subprocess.run(["git", "-C", str(root), "show", f"{sha}:{rel}"], capture_output=True)
+        if r.returncode != 0:
+            raise FileNotFoundError(f"PR {pr} at {sha[:8]} has no {rel}")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(r.stdout)
+    return out
+
+
 # x264 settings shared by every segment, so they join with -c copy
 X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", "-profile:v", "high",
         "-level", "4.1", "-g", "300", "-keyint_min", "30", "-sc_threshold", "0", "-r", str(FPS),
@@ -58,9 +132,10 @@ X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv
 
 # ----------------------------------------------------------------------------------------------- slots
 @contextlib.contextmanager
-def heavy_slot(label: str = "", slots: int = 2):
-    """At most `slots` heavy jobs at once across every agent and worktree on this runner (flock on /tmp)."""
-    d = SCR / "slots"
+def heavy_slot(label: str = "", slots: int = 2, pool: str = "slots"):
+    """At most `slots` heavy jobs at once across every agent and worktree on this runner (flock on /tmp). The
+    narration workers use a pool of their own (`pool="slots-tts"`), so they never starve the renders."""
+    d = SCR / pool
     d.mkdir(parents=True, exist_ok=True)
     t0, said = time.time(), False
     while True:
@@ -132,6 +207,15 @@ SAY = {
     "VFD": "V F D", "UV": "U V", "IR": "I R", "QA": "Q A", "DAL": "D A L", "M²": "M squared",
     "EDM": "E D M", "Haas": "Haas", "DM-1": "D M one", "VF-4": "V F four", "ST-25Y": "S T twenty-five Y",
     "H2D": "H two D", "MK4S": "M K four S", "MK3S": "M K three S", "XL": "X L", "CO2": "C O two",
+    "Pico 2": "Pico two", "RP2350": "R P twenty-three fifty", "XY2-100": "X Y two one hundred", "JLCPCB": "J L C P C B",
+    "JLC": "J L C", "PCB": "P C B", "PCBs": "P C Bs", "KiCad": "key cad", "TEYU": "Teyu", "CW-6000DN": "C W six thousand D N",
+    "CW-5200": "C W fifty-two hundred", "E8": "E eight", "ASTM": "A S T M", "ME Orders": "M E Orders", "EB": "E B",
+    "ELLB": "E L L B", "FKM": "F K M", "PL c": "performance level C", "PL d": "performance level D", "CAEDM": "C A E D M",
+    "SHT45": "S H T forty-five", "GPIO": "G P I O", "PIO": "P I O", "SSI": "S S I", "EMC": "E M C", "E-stop": "E stop",
+    "PSC": "P S C", "hurrySCAN": "hurry scan", "SCANLAB": "Scan lab", "PicoScope": "Pico scope", "MCC": "M C C",
+    "OCO": "O C O", "BK10": "B K ten", "Ø25": "diameter 25", "Ø40": "diameter 40", "IH": "industrial hygienist",
+    "NFPA": "N F P A", "EDM": "E D M", "DXF": "D X F", "STEP": "step", "STL": "S T L", "DFM": "D F M", "RMA": "R M A",
+    "NCNR": "non-cancellable, non-returnable", "LTL": "L T L", "UHMW": "U H M W", "TIG": "tig", "MIG": "mig",
     "vs": "versus", "e.g.": "for example", "i.e.": "that is", "approx.": "about", "etc.": "and so on",
 }
 UNITS = {  # spoken only right after a number
@@ -373,7 +457,23 @@ def draw_header(d, story: dict, b: dict):
     label = f"{ch}  {story.get('title', '')}" if ch else story.get("title", "")
     if b.get("section"):
         label += "   ·   " + b["section"]
-    d.text((40, 16), label, font=font(26), fill=DIM)
+    prs = [int(x) for x in (b.get("prs") or [])]
+    badge = ("rests on open PR " + ", ".join(str(x) for x in prs)) if prs else ""
+    fb = font(24, True)
+    bw = text_w(d, badge, fb) if badge else 0
+    if badge:
+        d.rounded_rectangle((1880 - bw - 24, 10, 1880, 46), radius=8, outline=TAGC["estimate"], width=2)
+        d.text((1880 - bw - 12, 14), badge, font=fb, fill=TAGC["estimate"])
+    # v2.1: a beat changed or added since v2 (OJ2m_4qL7kQ) says so, left of the open-PR badge
+    v21 = {"changed": "changed in v2.1", "new": "new in v2.1"}.get(str(b.get("v21") or ""), "")
+    if v21:
+        x1 = 1880 - (bw + 36 if badge else 0)
+        vw = text_w(d, v21, fb)
+        d.rounded_rectangle((x1 - vw - 24, 10, x1, 46), radius=8, outline=ACCENT, width=2)
+        d.text((x1 - vw - 12, 14), v21, font=fb, fill=ACCENT)
+        bw += vw + 36 if badge else vw
+    fl, ll = fit(d, label, 1840 - (bw + 60 if (badge or v21) else 0), 26, 20, 1)
+    d.text((40, 16), ll[0], font=fl, fill=DIM)
     f, ls = fit(d, b.get("heading", ""), 1840, 46, 30, 1, bold=True)
     d.text((40, 52), ls[0], font=f, fill=FG)
     d.line((40, 110, 1880, 110), fill="#30363d", width=2)
@@ -668,6 +768,11 @@ def check(root: Path, n: int, quiet=False) -> dict:
             warns.append(f"{bid}: no heading")
         if len(b.get("heading", "")) > 60:
             warns.append(f"{bid}: heading over 60 characters")
+        if b.get("v21") and b["v21"] not in {"changed", "new"}:
+            probs.append(f"{bid}: v21 is {b['v21']!r} (changed or new)")
+        for pr in b.get("prs") or []:
+            if int(pr) not in OPEN_PRS:
+                probs.append(f"{bid}: prs lists {pr}, which isn't in es.OPEN_PRS")
         facts = b.get("facts", []) or []
         if len(facts) > 6:
             probs.append(f"{bid}: {len(facts)} facts (max 6)")
@@ -757,7 +862,8 @@ def seg_hash(root: Path, story: dict, b: dict, frames: int) -> str:
         st = p.stat()
         extra = f"{st.st_size}-{int(st.st_mtime)}"
     blob = json.dumps({"v": v, "h": b.get("heading"), "s": b.get("section"), "f": b.get("facts"), "g": b.get("gap"),
-                       "t": story.get("title"), "c": story.get("chapter"), "n": frames, "x": extra, "r": 4},
+                       "p": b.get("prs"), "t": story.get("title"), "c": story.get("chapter"), "n": frames, "x": extra, "r": 4,
+                       **({"u": b["v21"]} if b.get("v21") else {})},
                       sort_keys=True, ensure_ascii=False)
     return hashlib.sha1(blob.encode()).hexdigest()[:12]
 
@@ -987,6 +1093,8 @@ def md(root: Path, n: int, offset: float | None = None):
             ss = int(starts[b["id"]] + off)
             ts = f"{ss // 3600}:{ss % 3600 // 60:02d}:{ss % 60:02d}"
         head = f"**{b.get('heading', '')}**" + (f"<br>{b['section']}" if b.get("section") else "")
+        if b.get("prs"):
+            head += "<br>*rests on open PR " + ", ".join(str(x) for x in b["prs"]) + "*"
         cell = lambda x: str(x).replace("|", "\\|").replace("\n", " ")
         out.append(f"| {ts} | {b['id']} {cell(head)} | {cell(what)} | {cell(b.get('say', ''))} | {cell(facts)} |")
     p = chapter_dir(root, n) / "STORYBOARD.md"

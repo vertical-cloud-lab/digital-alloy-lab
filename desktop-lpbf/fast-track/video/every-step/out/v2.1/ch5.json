@@ -1,0 +1,628 @@
+{
+ "chapter": 5,
+ "title": "Installation in CB 154",
+ "frames": 34435,
+ "seconds": 1147.833,
+ "beats": [
+  {
+   "id": "5.0001",
+   "heading": "Installation in CB 154",
+   "section": "Opening",
+   "start": 0.0,
+   "dur": 16.9,
+   "frames": 507,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "5.0002",
+   "heading": "What changed since v1",
+   "section": "Opening",
+   "start": 16.9,
+   "dur": 22.133,
+   "frames": 664,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0003",
+   "heading": "When these steps happen",
+   "section": "Opening",
+   "start": 39.033,
+   "dur": 23.933,
+   "frames": 718,
+   "visual": "table",
+   "gap": "No date yet: Facilities' 208 V circuit (the laser's boot, S1 by Thu Jan 21, S2 by Mon Jan 25)"
+  },
+  {
+   "id": "5.0004",
+   "heading": "CB 154 as the design assumes it",
+   "section": "Opening",
+   "start": 62.967,
+   "dur": 13.2,
+   "frames": 396,
+   "visual": "image",
+   "gap": "Not measured: the wall behind the bench, and where the chiller and the cylinder stand"
+  },
+  {
+   "id": "5.0005",
+   "heading": "Facilities walked CB 154 on Dec 17",
+   "section": "Before it comes in",
+   "start": 76.167,
+   "dur": 23.567,
+   "frames": 707,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0006",
+   "heading": "One work order, three things",
+   "section": "Before it comes in",
+   "start": 99.733,
+   "dur": 29.233,
+   "frames": 877,
+   "visual": "image",
+   "gap": "Tell Facilities: the chiller is now ≤ 10.2 A (not 17.4); a 15 A breaker for the C13 cord"
+  },
+  {
+   "id": "5.0007",
+   "heading": "The industrial hygienist's cylinder rule",
+   "section": "Before it comes in",
+   "start": 128.967,
+   "dur": 17.167,
+   "frames": 515,
+   "visual": "list",
+   "gap": "Open with EHS: a third argon cylinder in the booth"
+  },
+  {
+   "id": "5.0008",
+   "heading": "What the LSO has asked for",
+   "section": "Before it comes in",
+   "start": 146.133,
+   "dur": 15.967,
+   "frames": 479,
+   "visual": "list",
+   "gap": "Open with the LSO: Class 1 in operation, and PL c with a daily proof test"
+  },
+  {
+   "id": "5.0009",
+   "heading": "Measure the room before anything is cut",
+   "section": "Before it comes in",
+   "start": 162.1,
+   "dur": 12.4,
+   "frames": 372,
+   "visual": "list",
+   "gap": "Not measured: the slab, the wall, the chiller's spot, the booth's third spot"
+  },
+  {
+   "id": "5.0010",
+   "heading": "Which bench: CB 154's own, if it passes",
+   "section": "The bench and its opening",
+   "start": 174.5,
+   "dur": 17.467,
+   "frames": 524,
+   "visual": "table",
+   "gap": "Not done yet: the eight checks on CB 154's bench"
+  },
+  {
+   "id": "5.0011",
+   "heading": "The floor sets the frame's target",
+   "section": "The bench and its opening",
+   "start": 191.967,
+   "dur": 13.567,
+   "frames": 407,
+   "visual": "image",
+   "gap": "Not measured: the floor's vibration where the bench stands"
+  },
+  {
+   "id": "5.0012",
+   "heading": "The frame and the bench matter about equally",
+   "section": "The bench and its opening",
+   "start": 205.533,
+   "dur": 17.633,
+   "frames": 529,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0013",
+   "heading": "The drive needs a 141 × 117 mm opening",
+   "section": "The bench and its opening",
+   "start": 223.167,
+   "dur": 15.433,
+   "frames": 463,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0014",
+   "heading": "How deep each part of the drive hangs",
+   "section": "The bench and its opening",
+   "start": 238.6,
+   "dur": 15.933,
+   "frames": 478,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0015",
+   "heading": "Cutting the opening",
+   "section": "The bench and its opening",
+   "start": 254.533,
+   "dur": 14.2,
+   "frames": 426,
+   "visual": "image",
+   "gap": "Not written: how the opening is laid out and cut, and who may cut CB 154's bench"
+  },
+  {
+   "id": "5.0016",
+   "heading": "If it's the bought bench: assembly",
+   "section": "The bench and its opening",
+   "start": 268.733,
+   "dur": 17.667,
+   "frames": 530,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0017",
+   "heading": "Torques for the bench and its fixings",
+   "section": "The bench and its opening",
+   "start": 286.4,
+   "dur": 12.633,
+   "frames": 379,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0018",
+   "heading": "Level the top: three checks",
+   "section": "The bench and its opening",
+   "start": 299.033,
+   "dur": 14.867,
+   "frames": 446,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0019",
+   "heading": "Why the bench must be anchored",
+   "section": "The bench and its opening",
+   "start": 313.9,
+   "dur": 12.833,
+   "frames": 385,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0020",
+   "heading": "B7: four clips, anchored into the slab",
+   "section": "The bench and its opening",
+   "start": 326.733,
+   "dur": 13.5,
+   "frames": 405,
+   "visual": "image",
+   "gap": "Open with EHS and Facilities: the slab, what's buried in it, and who drills"
+  },
+  {
+   "id": "5.0021",
+   "heading": "Anchored, the bench passes",
+   "section": "The bench and its opening",
+   "start": 340.233,
+   "dur": 14.033,
+   "frames": 421,
+   "visual": "table",
+   "gap": "Not checked: whether CB 154 is at grade, and the slab's thickness"
+  },
+  {
+   "id": "5.0022",
+   "heading": "The frame's fixings, as the build reaches them",
+   "section": "Held to the bench",
+   "start": 354.267,
+   "dur": 12.733,
+   "frames": 382,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0023",
+   "heading": "B9: plates under the cabinet's stand and table",
+   "section": "Held to the bench",
+   "start": 367.0,
+   "dur": 10.733,
+   "frames": 322,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0024",
+   "heading": "The laser comes as a parcel, not freight",
+   "section": "The laser onto the bench",
+   "start": 377.733,
+   "dur": 27.633,
+   "frames": 829,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0025",
+   "heading": "Why not a two-person carry",
+   "section": "The laser onto the bench",
+   "start": 405.367,
+   "dur": 15.7,
+   "frames": 471,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0026",
+   "heading": "The lift plan, in elevation",
+   "section": "The laser onto the bench",
+   "start": 421.067,
+   "dur": 13.467,
+   "frames": 404,
+   "visual": "image",
+   "gap": "Not arranged: borrowing a lift cart that reaches 36 in. from a BYU shop"
+  },
+  {
+   "id": "5.0027",
+   "heading": "From the parcel to the cart",
+   "section": "The laser onto the bench",
+   "start": 434.533,
+   "dur": 19.467,
+   "frames": 584,
+   "visual": "list",
+   "gap": "Not known until it lands: the laser's packing (PR 500's lift plan assumed an LTL crate)"
+  },
+  {
+   "id": "5.0028",
+   "heading": "Steps 5 to 8: raise, slide, chock, route",
+   "section": "The laser onto the bench",
+   "start": 454.0,
+   "dur": 13.233,
+   "frames": 397,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0029",
+   "heading": "B4: six chocks around the laser",
+   "section": "The laser onto the bench",
+   "start": 467.233,
+   "dur": 10.9,
+   "frames": 327,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0030",
+   "heading": "B5: the mast's base plate and wall tie",
+   "section": "Fiber mast",
+   "start": 478.133,
+   "dur": 12.1,
+   "frames": 363,
+   "visual": "image",
+   "gap": "Not known: the wall's material, so the wall anchors aren't chosen"
+  },
+  {
+   "id": "5.0031",
+   "heading": "The mast's modes, and the reel on the wall",
+   "section": "Fiber mast",
+   "start": 490.233,
+   "dur": 16.2,
+   "frames": 486,
+   "visual": "image",
+   "gap": "Not decided: moving the reel to the wall (33.6 Hz, in the fans' band)"
+  },
+  {
+   "id": "5.0032",
+   "heading": "Each circuit's draw against its limit",
+   "section": "Power",
+   "start": 506.433,
+   "dur": 29.5,
+   "frames": 885,
+   "visual": "image",
+   "gap": "Open with Facilities: which circuits carry B and C; C is now ≤ 10.2 A, not 17.4"
+  },
+  {
+   "id": "5.0033",
+   "heading": "Circuit A: 208 V and a C13 cord rated 15 A",
+   "section": "Power",
+   "start": 535.933,
+   "dur": 32.633,
+   "frames": 979,
+   "visual": "list",
+   "gap": "Open with Facilities: a 15 A breaker and an L6-15R, or the electrician's written OK on 20 A"
+  },
+  {
+   "id": "5.0034",
+   "heading": "208 V leaves only 4 % of margin",
+   "section": "Power",
+   "start": 568.567,
+   "dur": 17.533,
+   "frames": 526,
+   "visual": "image",
+   "gap": "Not measured: circuit A's voltage under load (at commissioning)"
+  },
+  {
+   "id": "5.0035",
+   "heading": "The cord, the disconnect and the lockout",
+   "section": "Power",
+   "start": 586.1,
+   "dur": 16.567,
+   "frames": 497,
+   "visual": "image",
+   "gap": "Not bought: a plug lockout for the laser's twist-lock plug, if Facilities fits no disconnect"
+  },
+  {
+   "id": "5.0036",
+   "heading": "GFCI, leakage and fault current",
+   "section": "Power",
+   "start": 602.667,
+   "dur": 16.7,
+   "frames": 501,
+   "visual": "table",
+   "gap": "Open with Facilities: the panel's fault current, and whether circuit A needs GFCI"
+  },
+  {
+   "id": "5.0037",
+   "heading": "Circuit B: the cabinet on a 15 A plug",
+   "section": "Power",
+   "start": 619.367,
+   "dur": 17.833,
+   "frames": 535,
+   "visual": "image",
+   "gap": "Not settled: which CB 154 circuit carries B"
+  },
+  {
+   "id": "5.0038",
+   "heading": "Commissioning the circuits",
+   "section": "Power",
+   "start": 637.2,
+   "dur": 16.233,
+   "frames": 487,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0039",
+   "heading": "Bonding to ground",
+   "section": "Power",
+   "start": 653.433,
+   "dur": 10.533,
+   "frames": 316,
+   "visual": "list",
+   "gap": "Not identified: the building ground point for the grounding wires"
+  },
+  {
+   "id": "5.0040",
+   "heading": "The chiller: a pick and a fallback, not bought",
+   "section": "The chiller",
+   "start": 663.967,
+   "dur": 30.533,
+   "frames": 916,
+   "visual": "table",
+   "gap": "Not bought: the chiller (Boss Laser's 110 V answer; Sterling's call on the cap)"
+  },
+  {
+   "id": "5.0041",
+   "heading": "Both candidates against FT-1's heat",
+   "section": "The chiller",
+   "start": 694.5,
+   "dur": 32.5,
+   "frames": 975,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0042",
+   "heading": "Placing the chiller",
+   "section": "The chiller",
+   "start": 727.0,
+   "dur": 14.733,
+   "frames": 442,
+   "visual": "image",
+   "gap": "Not settled: where the chiller stands, and its airflow clearance"
+  },
+  {
+   "id": "5.0043",
+   "heading": "Loop R: the laser alone on the chiller line",
+   "section": "The chiller",
+   "start": 741.733,
+   "dur": 24.367,
+   "frames": 731,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0044",
+   "heading": "Why a booster, and its relief at 35 psi",
+   "section": "The chiller",
+   "start": 766.1,
+   "dur": 36.4,
+   "frames": 1092,
+   "visual": "image",
+   "gap": "Not measured: the laser's own pressure drop (the outlet gauge reads it at commissioning)"
+  },
+  {
+   "id": "5.0045",
+   "heading": "The head's branch: about 1 L/min",
+   "section": "The chiller",
+   "start": 802.5,
+   "dur": 23.9,
+   "frames": 717,
+   "visual": "image",
+   "gap": "To measure when the head lands (Dec 22–26): its water push-ins, 6 or 8 mm"
+  },
+  {
+   "id": "5.0046",
+   "heading": "The dump on tap water, to the sink's drain",
+   "section": "The chiller",
+   "start": 826.4,
+   "dur": 25.267,
+   "frames": 758,
+   "visual": "image",
+   "gap": "Not read by ftctl yet: the dump's flow switch (read the flow at each power step)"
+  },
+  {
+   "id": "5.0047",
+   "heading": "Fill, then find the alarm contact",
+   "section": "The chiller",
+   "start": 851.667,
+   "dur": 21.267,
+   "frames": 638,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0048",
+   "heading": "Run it, set the relief to 35 psi, read both gauges",
+   "section": "The chiller",
+   "start": 872.933,
+   "dur": 27.233,
+   "frames": 817,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0049",
+   "heading": "The flowmeter: 3.5 L/min or more at every start",
+   "section": "The chiller",
+   "start": 900.167,
+   "dur": 21.9,
+   "frames": 657,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0050",
+   "heading": "The cooling string",
+   "section": "The chiller",
+   "start": 922.067,
+   "dur": 25.167,
+   "frames": 755,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0051",
+   "heading": "22 °C, constant mode, above the dew point",
+   "section": "The chiller",
+   "start": 947.233,
+   "dur": 16.133,
+   "frames": 484,
+   "visual": "image",
+   "gap": "Not in the now set: a room humidity sensor (a hygrometer reading before arming)"
+  },
+  {
+   "id": "5.0052",
+   "heading": "Argon a build, against one cylinder",
+   "section": "Argon",
+   "start": 963.367,
+   "dur": 17.033,
+   "frames": 511,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0053",
+   "heading": "The cylinder in the booth's third spot",
+   "section": "Argon",
+   "start": 980.4,
+   "dur": 14.133,
+   "frames": 424,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0054",
+   "heading": "The regulator and the line to the gas panel",
+   "section": "Argon",
+   "start": 994.533,
+   "dur": 17.467,
+   "frames": 524,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0055",
+   "heading": "If the cylinder empties into the booth",
+   "section": "Argon",
+   "start": 1012.0,
+   "dur": 19.2,
+   "frames": 576,
+   "visual": "image",
+   "gap": "Open with EHS: the O₂ monitor in the booth, not only the open room"
+  },
+  {
+   "id": "5.0056",
+   "heading": "The room O₂ monitor: height and power",
+   "section": "Argon",
+   "start": 1031.2,
+   "dur": 17.133,
+   "frames": 514,
+   "visual": "list",
+   "gap": "Open with EHS: the O₂ sensor's height, and a supply no lockout cuts"
+  },
+  {
+   "id": "5.0057",
+   "heading": "The exhaust to the building exhaust",
+   "section": "Argon",
+   "start": 1048.333,
+   "dur": 13.667,
+   "frames": 410,
+   "visual": "image",
+   "gap": "Open with Facilities: where FT-1's exhaust joins the building exhaust"
+  },
+  {
+   "id": "5.0058",
+   "heading": "Outside the strip doors",
+   "section": "Signs and safety kit",
+   "start": 1062.0,
+   "dur": 15.033,
+   "frames": 451,
+   "visual": "image",
+   "gap": "Open with the LSO: the sign's wording; a sign on CB 154's own door too?"
+  },
+  {
+   "id": "5.0059",
+   "heading": "Inside, by the doors",
+   "section": "Signs and safety kit",
+   "start": 1077.033,
+   "dur": 19.1,
+   "frames": 573,
+   "visual": "image",
+   "gap": "Open with EHS: a Class D extinguisher within 75 ft? Where the powder is stored"
+  },
+  {
+   "id": "5.0060",
+   "heading": "Still open with Facilities, EHS and the LSO",
+   "section": "Hand-over",
+   "start": 1096.133,
+   "dur": 21.1,
+   "frames": 633,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0061",
+   "heading": "Ready for chapter 6: the checklist",
+   "section": "Hand-over",
+   "start": 1117.233,
+   "dur": 20.133,
+   "frames": 604,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0062",
+   "heading": "Chapter 6 picks up from here",
+   "section": "Hand-over",
+   "start": 1137.367,
+   "dur": 10.467,
+   "frames": 314,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

@@ -1,0 +1,1058 @@
+{
+ "chapter": 7,
+ "title": "Operation",
+ "frames": 54206,
+ "seconds": 1806.867,
+ "beats": [
+  {
+   "id": "7.0001",
+   "heading": "Operation",
+   "section": "Chapter 7",
+   "start": 0.0,
+   "dur": 19.367,
+   "frames": 581,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "7.0002",
+   "heading": "Three build modules, one screw drive",
+   "section": "Chapter 7",
+   "start": 19.367,
+   "dur": 20.0,
+   "frames": 600,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "7.0003",
+   "heading": "Who does what",
+   "section": "Chapter 7",
+   "start": 39.367,
+   "dur": 17.533,
+   "frames": 526,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "7.0004",
+   "heading": "The first build's day at a glance",
+   "section": "Chapter 7",
+   "start": 56.9,
+   "dur": 21.333,
+   "frames": 640,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0005",
+   "heading": "The powder: one 10 kilogram order",
+   "section": "First build · before the day",
+   "start": 78.233,
+   "dur": 18.833,
+   "frames": 565,
+   "visual": "list",
+   "gap": "Open with EHS: where 22 lb of powder may be stored"
+  },
+  {
+   "id": "7.0006",
+   "heading": "Drying: written, but no oven yet",
+   "section": "First build · before the day",
+   "start": 97.067,
+   "dur": 20.333,
+   "frames": 610,
+   "visual": "list",
+   "gap": "Not bought: a vacuum oven (PR 505 and PR 517 name different ones)"
+  },
+  {
+   "id": "7.0007",
+   "heading": "Enough argon: FT-1 has one cylinder",
+   "section": "First build · before the day",
+   "start": 117.4,
+   "dur": 19.533,
+   "frames": 586,
+   "visual": "image",
+   "gap": "Open with the industrial hygienist: FT-1's cylinder is a third in the booth, where the rule allows two"
+  },
+  {
+   "id": "7.0008",
+   "heading": "Start of the day: four checks",
+   "section": "First build · start of the day",
+   "start": 136.933,
+   "dur": 15.833,
+   "frames": 475,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0009",
+   "heading": "Power up: the Pi and the scan controller",
+   "section": "First build · start of the day",
+   "start": 152.767,
+   "dur": 16.3,
+   "frames": 489,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0010",
+   "heading": "PPE for powder",
+   "section": "First build · start of the day",
+   "start": 169.067,
+   "dur": 16.933,
+   "frames": 508,
+   "visual": "list",
+   "gap": "Open with EHS: respirator required or voluntary, and the operators' fit tests"
+  },
+  {
+   "id": "7.0011",
+   "heading": "Does one fill last 500 layers?",
+   "section": "First build · powder into the hopper",
+   "start": 186.0,
+   "dur": 24.133,
+   "frames": 724,
+   "visual": "image",
+   "gap": "Not settled: MK-08's taller rim (PR 511) or a refill pause (PR 562); PR 505 allows no refill"
+  },
+  {
+   "id": "7.0012",
+   "heading": "Why the numbers differ",
+   "section": "First build · powder into the hopper",
+   "start": 210.133,
+   "dur": 25.667,
+   "frames": 770,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "7.0013",
+   "heading": "Weigh it out in the glove bag",
+   "section": "First build · powder into the hopper",
+   "start": 235.8,
+   "dur": 16.133,
+   "frames": 484,
+   "visual": "list",
+   "gap": "Not designed: an O₂ reading in the glove bag, or an argon hose to it"
+  },
+  {
+   "id": "7.0014",
+   "heading": "Hopper to its left park, lid open",
+   "section": "First build · powder into the hopper",
+   "start": 251.933,
+   "dur": 12.633,
+   "frames": 379,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0015",
+   "heading": "Fill the hopper, in the box",
+   "section": "First build · powder into the hopper",
+   "start": 264.567,
+   "dur": 14.6,
+   "frames": 438,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0016",
+   "heading": "If powder spills",
+   "section": "First build · powder into the hopper",
+   "start": 279.167,
+   "dur": 21.567,
+   "frames": 647,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0017",
+   "heading": "The overflow: room for this build",
+   "section": "First build · powder into the hopper",
+   "start": 300.733,
+   "dur": 17.767,
+   "frames": 533,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0018",
+   "heading": "A new lot: calibrate the dose",
+   "section": "First build · the dose for this lot",
+   "start": 318.5,
+   "dur": 14.967,
+   "frames": 449,
+   "visual": "image",
+   "gap": "Not in ftctl: running the calibration from IDLE (PR 505 asks for it)"
+  },
+  {
+   "id": "7.0019",
+   "heading": "The dose and the spread, in the DEM",
+   "section": "First build · the dose for this lot",
+   "start": 333.467,
+   "dur": 14.967,
+   "frames": 449,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0020",
+   "heading": "At real particle size: about half lands",
+   "section": "First build · the dose for this lot",
+   "start": 348.433,
+   "dur": 15.133,
+   "frames": 454,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0021",
+   "heading": "Pick the pulse; check the lot doesn't run free",
+   "section": "First build · the dose for this lot",
+   "start": 363.567,
+   "dur": 20.8,
+   "frames": 624,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0022",
+   "heading": "Confirm: 20 dose-and-spread cycles",
+   "section": "First build · the dose for this lot",
+   "start": 384.367,
+   "dur": 14.3,
+   "frames": 429,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0023",
+   "heading": "A fresh substrate disc",
+   "section": "First build · the plate",
+   "start": 398.667,
+   "dur": 17.967,
+   "frames": 539,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0024",
+   "heading": "Bead-blasted, never shiny",
+   "section": "First build · the plate",
+   "start": 416.633,
+   "dur": 12.833,
+   "frames": 385,
+   "visual": "image",
+   "gap": "Not in parts.csv: a bead blaster (the shop's is assumed)"
+  },
+  {
+   "id": "7.0025",
+   "heading": "Screw the disc down: 0.15 N·m",
+   "section": "First build · the plate",
+   "start": 429.467,
+   "dur": 20.0,
+   "frames": 600,
+   "visual": "image",
+   "gap": "Torque from open PR 498's schedule; the 1.27 mm bit is 0.03 mm under the socket"
+  },
+  {
+   "id": "7.0026",
+   "heading": "The rope wiper and the gap",
+   "section": "First build · the plate",
+   "start": 449.467,
+   "dur": 18.9,
+   "frames": 567,
+   "visual": "clip",
+   "gap": "Open: the Nilfisk's Class II Group E nameplate and its maker's OK for AlSi10Mg"
+  },
+  {
+   "id": "7.0027",
+   "heading": "A clean cover slide, a sound blade",
+   "section": "First build · the plate",
+   "start": 468.367,
+   "dur": 13.7,
+   "frames": 411,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0028",
+   "heading": "Empty cup, clean gasket, lid down",
+   "section": "First build · the plate",
+   "start": 482.067,
+   "dur": 16.733,
+   "frames": 502,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0029",
+   "heading": "Load the program; ftctl checks it",
+   "section": "First build · the recipe and the purge",
+   "start": 498.8,
+   "dur": 24.1,
+   "frames": 723,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0030",
+   "heading": "Choose the dwell: block at set point or 20 K below",
+   "section": "First build · the recipe and the purge",
+   "start": 522.9,
+   "dur": 21.2,
+   "frames": 636,
+   "visual": "list",
+   "gap": "Not decided: whether routine builds run the well block 20 K below the plate"
+  },
+  {
+   "id": "7.0031",
+   "heading": "A pressure-decay check",
+   "section": "First build · the recipe and the purge",
+   "start": 544.1,
+   "dur": 13.233,
+   "frames": 397,
+   "visual": "list",
+   "gap": "Not in the design yet: the box-pressure transmitter"
+  },
+  {
+   "id": "7.0032",
+   "heading": "The purge, without the percent sensor",
+   "section": "First build · the recipe and the purge",
+   "start": 557.333,
+   "dur": 24.1,
+   "frames": 723,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0033",
+   "heading": "Two sources on purging without it",
+   "section": "First build · the recipe and the purge",
+   "start": 581.433,
+   "dur": 18.333,
+   "frames": 550,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0034",
+   "heading": "Heat to 200 °C",
+   "section": "First build · heat, home and arm",
+   "start": 599.767,
+   "dur": 14.433,
+   "frames": 433,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0035",
+   "heading": "Two limits on the heat",
+   "section": "First build · heat, home and arm",
+   "start": 614.2,
+   "dur": 19.433,
+   "frames": 583,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0036",
+   "heading": "Home: the screw drive homes up",
+   "section": "First build · heat, home and arm",
+   "start": 633.633,
+   "dur": 19.633,
+   "frames": 589,
+   "visual": "image",
+   "gap": "Not written: ftctl's backend for the BYU screw piston (PR 505 flags it)"
+  },
+  {
+   "id": "7.0037",
+   "heading": "Arm: a person at the machine",
+   "section": "First build · heat, home and arm",
+   "start": 653.267,
+   "dur": 19.333,
+   "frames": 580,
+   "visual": "clip",
+   "gap": "Not designed: a PERMIT RESET button on the interlock station"
+  },
+  {
+   "id": "7.0038",
+   "heading": "Class 1: no eyewear for a build",
+   "section": "First build · heat, home and arm",
+   "start": 672.6,
+   "dur": 13.6,
+   "frames": 408,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0039",
+   "heading": "One layer, eight steps",
+   "section": "First build · one layer",
+   "start": 686.2,
+   "dur": 10.7,
+   "frames": 321,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0040",
+   "heading": "Return over the scanned layer",
+   "section": "First build · one layer",
+   "start": 696.9,
+   "dur": 15.633,
+   "frames": 469,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0041",
+   "heading": "The plate steps down 30 µm",
+   "section": "First build · one layer",
+   "start": 712.533,
+   "dur": 14.7,
+   "frames": 441,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0042",
+   "heading": "The dose, with the hopper parked",
+   "section": "First build · one layer",
+   "start": 727.233,
+   "dur": 18.833,
+   "frames": 565,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0043",
+   "heading": "The spread, at 26 mm/s",
+   "section": "First build · one layer",
+   "start": 746.067,
+   "dur": 15.333,
+   "frames": 460,
+   "visual": "clip",
+   "gap": "Not checked: the dose and the layer at 26 mm/s"
+  },
+  {
+   "id": "7.0044",
+   "heading": "No layer camera yet: judged by eye",
+   "section": "First build · one layer",
+   "start": 761.4,
+   "dur": 17.0,
+   "frames": 510,
+   "visual": "image",
+   "gap": "Later, after first coupons: all in-situ monitoring; no layer is imaged"
+  },
+  {
+   "id": "7.0045",
+   "heading": "The scan",
+   "section": "First build · one layer",
+   "start": 778.4,
+   "dur": 20.467,
+   "frames": 614,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0046",
+   "heading": "Five coupons, three settings",
+   "section": "First build · one layer",
+   "start": 798.867,
+   "dur": 15.9,
+   "frames": 477,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0047",
+   "heading": "Watched while the beam runs",
+   "section": "First build · one layer",
+   "start": 814.767,
+   "dur": 18.1,
+   "frames": 543,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0048",
+   "heading": "Log, then wait for the plate",
+   "section": "First build · one layer",
+   "start": 832.867,
+   "dur": 15.333,
+   "frames": 460,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0049",
+   "heading": "Where one layer's time goes",
+   "section": "First build · one layer",
+   "start": 848.2,
+   "dur": 14.133,
+   "frames": 424,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0050",
+   "heading": "500 layers: about 4.5 hours",
+   "section": "First build · five hundred layers",
+   "start": 862.333,
+   "dur": 17.7,
+   "frames": 531,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0051",
+   "heading": "A hold before a layer",
+   "section": "First build · five hundred layers",
+   "start": 880.033,
+   "dur": 15.867,
+   "frames": 476,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0052",
+   "heading": "Hold and resume: written, off by default",
+   "section": "First build · five hundred layers",
+   "start": 895.9,
+   "dur": 22.933,
+   "frames": 688,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0053",
+   "heading": "Who stays with a running build",
+   "section": "First build · five hundred layers",
+   "start": 918.833,
+   "dur": 21.1,
+   "frames": 633,
+   "visual": "list",
+   "gap": "Not designed: an alarm that reaches anyone outside the room"
+  },
+  {
+   "id": "7.0054",
+   "heading": "Argon while it builds",
+   "section": "First build · five hundred layers",
+   "start": 939.933,
+   "dur": 20.933,
+   "frames": 628,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0055",
+   "heading": "The data each layer leaves",
+   "section": "First build · five hundred layers",
+   "start": 960.867,
+   "dur": 15.867,
+   "frames": 476,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0056",
+   "heading": "If something trips",
+   "section": "First build · five hundred layers",
+   "start": 976.733,
+   "dur": 18.933,
+   "frames": 568,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0057",
+   "heading": "The last layer",
+   "section": "First build · five hundred layers",
+   "start": 995.667,
+   "dur": 7.0,
+   "frames": 210,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0058",
+   "heading": "Cool under argon",
+   "section": "First build · cool and vent",
+   "start": 1002.667,
+   "dur": 14.733,
+   "frames": 442,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0059",
+   "heading": "Vent: a timed 28 minutes",
+   "section": "First build · cool and vent",
+   "start": 1017.4,
+   "dur": 16.367,
+   "frames": 491,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0060",
+   "heading": "Safe to open",
+   "section": "First build · cool and vent",
+   "start": 1033.767,
+   "dur": 15.533,
+   "frames": 466,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0061",
+   "heading": "Respirator on before the lid opens",
+   "section": "First build · open and depowder",
+   "start": 1049.3,
+   "dur": 12.5,
+   "frames": 375,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0062",
+   "heading": "Shells out, lid up, look first",
+   "section": "First build · open and depowder",
+   "start": 1061.8,
+   "dur": 14.133,
+   "frames": 424,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0063",
+   "heading": "Empty the overflow, scoop the hopper",
+   "section": "First build · open and depowder",
+   "start": 1075.933,
+   "dur": 18.367,
+   "frames": 551,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0064",
+   "heading": "Lift the disc and coupons out",
+   "section": "First build · open and depowder",
+   "start": 1094.3,
+   "dur": 9.167,
+   "frames": 275,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0065",
+   "heading": "Depowder in the glove bag",
+   "section": "First build · open and depowder",
+   "start": 1103.467,
+   "dur": 13.0,
+   "frames": 390,
+   "visual": "list",
+   "gap": "Open with EHS: depowdering in the bag, and how long it may take"
+  },
+  {
+   "id": "7.0066",
+   "heading": "Sieve at 63 µm, or don't reuse",
+   "section": "First build · open and depowder",
+   "start": 1116.467,
+   "dur": 16.633,
+   "frames": 499,
+   "visual": "list",
+   "gap": "Later: the sieve; until then recovered powder is not reused"
+  },
+  {
+   "id": "7.0067",
+   "heading": "Wipe the box down",
+   "section": "First build · open and depowder",
+   "start": 1133.1,
+   "dur": 14.167,
+   "frames": 425,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0068",
+   "heading": "The coupons off the disc",
+   "section": "First build · part and plate",
+   "start": 1147.267,
+   "dur": 19.433,
+   "frames": 583,
+   "visual": "image",
+   "gap": "Not asked yet: the student shop for the saw and its training, or PF for wire EDM"
+  },
+  {
+   "id": "7.0069",
+   "heading": "What the coupons are for",
+   "section": "First build · part and plate",
+   "start": 1166.7,
+   "dur": 15.567,
+   "frames": 467,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0070",
+   "heading": "The used disc: skim, blast, reuse",
+   "section": "First build · part and plate",
+   "start": 1182.267,
+   "dur": 16.5,
+   "frames": 495,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0071",
+   "heading": "Powder reuse: limits and tests",
+   "section": "First build · part and plate",
+   "start": 1198.767,
+   "dur": 20.133,
+   "frames": 604,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0072",
+   "heading": "Waste: fines under oil",
+   "section": "First build · part and plate",
+   "start": 1218.9,
+   "dur": 16.933,
+   "frames": 508,
+   "visual": "list",
+   "gap": "Open with EHS: the passivation method and who takes the waste"
+  },
+  {
+   "id": "7.0073",
+   "heading": "The filter: when to change it",
+   "section": "First build · part and plate",
+   "start": 1235.833,
+   "dur": 18.967,
+   "frames": 569,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0074",
+   "heading": "End of the day",
+   "section": "First build · part and plate",
+   "start": 1254.8,
+   "dur": 13.733,
+   "frames": 412,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0075",
+   "heading": "Normal operation: tensile bars",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1268.533,
+   "dur": 10.4,
+   "frames": 312,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "7.0076",
+   "heading": "Why both orientations",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1278.933,
+   "dur": 17.7,
+   "frames": 531,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0077",
+   "heading": "Three blanks in a row",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1296.633,
+   "dur": 20.1,
+   "frames": 603,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0078",
+   "heading": "The tall build's powder: one fill",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1316.733,
+   "dur": 19.6,
+   "frames": 588,
+   "visual": "image",
+   "gap": "Not drawn yet: the tall module's MK-41 hopper (an estimate of about 275 cm³)"
+  },
+  {
+   "id": "7.0079",
+   "heading": "10.6 hours: past a working day",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1336.333,
+   "dur": 20.367,
+   "frames": 611,
+   "visual": "image",
+   "gap": "Conflict: PR 562 pauses the tall build overnight; PR 505 allows no overnight build or hold"
+  },
+  {
+   "id": "7.0080",
+   "heading": "The tall build on one cylinder",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1356.7,
+   "dur": 19.767,
+   "frames": 593,
+   "visual": "image",
+   "gap": "Not shown yet: that the gas sheet recovers between scans, so the low flow can be turned on"
+  },
+  {
+   "id": "7.0081",
+   "heading": "The tall tube runs hot",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1376.467,
+   "dur": 31.467,
+   "frames": 944,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0082",
+   "heading": "Heat in the bars",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1407.933,
+   "dur": 21.367,
+   "frames": 641,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0083",
+   "heading": "Flat bars on the T3: one at a time",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1429.3,
+   "dur": 21.0,
+   "frames": 630,
+   "visual": "image",
+   "gap": "Open with the industrial hygienist: a header for two cylinders, for three bars a build"
+  },
+  {
+   "id": "7.0084",
+   "heading": "The T3 hopper is short",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1450.3,
+   "dur": 26.733,
+   "frames": 802,
+   "visual": "table",
+   "gap": "Not settled: the T3's hopper against its build; one bar a build needs a third as much"
+  },
+  {
+   "id": "7.0085",
+   "heading": "The T3's dose: the moving pulse",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1477.033,
+   "dur": 15.567,
+   "frames": 467,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0086",
+   "heading": "Bars off the plate",
+   "section": "Normal operation · bars in both orientations",
+   "start": 1492.6,
+   "dur": 18.333,
+   "frames": 550,
+   "visual": "list",
+   "gap": "Not asked yet: PF's wire EDM for the bars"
+  },
+  {
+   "id": "7.0087",
+   "heading": "Swapping build modules",
+   "section": "Swapping build modules",
+   "start": 1510.933,
+   "dur": 7.467,
+   "frames": 224,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "7.0088",
+   "heading": "What swaps, and what stays",
+   "section": "Swapping build modules",
+   "start": 1518.4,
+   "dur": 15.1,
+   "frames": 453,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0089",
+   "heading": "1 · Cool down, then clear the bed",
+   "section": "Swapping build modules",
+   "start": 1533.5,
+   "dur": 17.0,
+   "frames": 510,
+   "visual": "image",
+   "gap": "Open: whether the lab's Nilfisk is listed for aluminum dust"
+  },
+  {
+   "id": "7.0090",
+   "heading": "2 · Release it, from above and below",
+   "section": "Swapping build modules",
+   "start": 1550.5,
+   "dur": 17.5,
+   "frames": 525,
+   "visual": "image",
+   "gap": "Not cut yet: the bench's opening; 162 mm risers are the fallback"
+  },
+  {
+   "id": "7.0091",
+   "heading": "3 · Lift it out",
+   "section": "Swapping build modules",
+   "start": 1568.0,
+   "dur": 15.9,
+   "frames": 477,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0092",
+   "heading": "4 · The next module in",
+   "section": "Swapping build modules",
+   "start": 1583.9,
+   "dur": 14.2,
+   "frames": 426,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0093",
+   "heading": "5 · The plug names the module",
+   "section": "Swapping build modules",
+   "start": 1598.1,
+   "dur": 20.633,
+   "frames": 619,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0094",
+   "heading": "ftctl's module registry",
+   "section": "Swapping build modules",
+   "start": 1618.733,
+   "dur": 15.067,
+   "frames": 452,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "7.0095",
+   "heading": "MODULE_MISMATCH: before anything moves",
+   "section": "Swapping build modules",
+   "start": 1633.8,
+   "dur": 16.067,
+   "frames": 482,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0096",
+   "heading": "The tall module's seal limit: 200 °C",
+   "section": "Swapping build modules",
+   "start": 1649.867,
+   "dur": 16.8,
+   "frames": 504,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0097",
+   "heading": "6 · Home, then the purge and the flush",
+   "section": "Swapping build modules",
+   "start": 1666.667,
+   "dur": 24.2,
+   "frames": 726,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0098",
+   "heading": "The rod's own pocket",
+   "section": "Swapping build modules",
+   "start": 1690.867,
+   "dur": 12.7,
+   "frames": 381,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "7.0099",
+   "heading": "7 · The module's own parts",
+   "section": "Swapping build modules",
+   "start": 1703.567,
+   "dur": 14.667,
+   "frames": 440,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "7.0100",
+   "heading": "FT-1 has no robot",
+   "section": "The robot",
+   "start": 1718.233,
+   "dur": 12.633,
+   "frames": 379,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0101",
+   "heading": "Could an arm reach FT-1's hopper?",
+   "section": "The robot",
+   "start": 1730.867,
+   "dur": 19.8,
+   "frames": 594,
+   "visual": "image",
+   "gap": "Not in FT-1's design: any robot step"
+  },
+  {
+   "id": "7.0102",
+   "heading": "The feed, in MuJoCo: motors only",
+   "section": "The robot",
+   "start": 1750.667,
+   "dur": 15.833,
+   "frames": 475,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "7.0103",
+   "heading": "The time ledger",
+   "section": "Wrap-up",
+   "start": 1766.5,
+   "dur": 18.433,
+   "frames": 553,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "7.0104",
+   "heading": "The biggest gaps in operation",
+   "section": "Wrap-up",
+   "start": 1784.933,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "7.0105",
+   "heading": "Next: maintenance",
+   "section": "Wrap-up",
+   "start": 1794.933,
+   "dur": 11.933,
+   "frames": 358,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

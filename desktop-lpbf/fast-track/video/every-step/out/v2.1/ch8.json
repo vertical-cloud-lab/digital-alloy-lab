@@ -1,0 +1,898 @@
+{
+ "chapter": 8,
+ "title": "Maintenance and failure recovery",
+ "frames": 41180,
+ "seconds": 1372.667,
+ "beats": [
+  {
+   "id": "8.0001",
+   "heading": "Maintenance and failure recovery",
+   "section": "Chapter 8",
+   "start": 0.0,
+   "dur": 18.733,
+   "frames": 562,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "8.0002",
+   "heading": "Where this chapter's numbers come from",
+   "section": "Chapter 8",
+   "start": 18.733,
+   "dur": 18.533,
+   "frames": 556,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0003",
+   "heading": "FT-1's first year: 59 % available as designed",
+   "section": "Chapter 8",
+   "start": 37.267,
+   "dur": 17.8,
+   "frames": 534,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0004",
+   "heading": "Most of the downtime is waiting for parts",
+   "section": "Chapter 8",
+   "start": 55.067,
+   "dur": 15.4,
+   "frames": 462,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0005",
+   "heading": "What the cap changes for service",
+   "section": "Chapter 8",
+   "start": 70.467,
+   "dur": 18.267,
+   "frames": 548,
+   "visual": "list",
+   "gap": "Not bought under the cap: most of the study's spares and all of its gauges (budget-35k, PR 562)"
+  },
+  {
+   "id": "8.0006",
+   "heading": "The schedule at a glance",
+   "section": "Scheduled service",
+   "start": 88.733,
+   "dur": 9.4,
+   "frames": 282,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0007",
+   "heading": "Daily: room O₂, the chiller, argon, the log",
+   "section": "Scheduled service",
+   "start": 98.133,
+   "dur": 16.067,
+   "frames": 482,
+   "visual": "list",
+   "gap": "Not in the budget's total: the box gauge the HEPA's drop is read on (PR 506; PR 517 §3.3)"
+  },
+  {
+   "id": "8.0008",
+   "heading": "Daily: shut down, and prove the chain",
+   "section": "Scheduled service",
+   "start": 114.2,
+   "dur": 15.433,
+   "frames": 463,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0009",
+   "heading": "Before each build: a fresh cover slide",
+   "section": "Every build: before",
+   "start": 129.633,
+   "dur": 14.5,
+   "frames": 435,
+   "visual": "clip",
+   "gap": "Not bought under the cap: the plan's stock of 20 cover slides"
+  },
+  {
+   "id": "8.0010",
+   "heading": "Before each build: the blade's silicone cord",
+   "section": "Every build: before",
+   "start": 144.133,
+   "dur": 9.1,
+   "frames": 273,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0011",
+   "heading": "Before each build: clear the piston gap",
+   "section": "Every build: before",
+   "start": 153.233,
+   "dur": 13.333,
+   "frames": 400,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0012",
+   "heading": "Before each build: dried powder, dose set for the lot",
+   "section": "Every build: before",
+   "start": 166.567,
+   "dur": 14.233,
+   "frames": 427,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0013",
+   "heading": "Before each build: the one argon cylinder",
+   "section": "Every build: before",
+   "start": 180.8,
+   "dur": 16.0,
+   "frames": 480,
+   "visual": "clip",
+   "gap": "Not bought under the cap: a transducer on the cylinder; the gauge is read by eye"
+  },
+  {
+   "id": "8.0014",
+   "heading": "Before each build: the chiller, under 3.5 bar",
+   "section": "Every build: before",
+   "start": 196.8,
+   "dur": 28.667,
+   "frames": 860,
+   "visual": "list",
+   "gap": "Not bought yet: the chiller (Boss CW-6000 or CW-5200) and loop R's booster and relief (Jan 4 list)"
+  },
+  {
+   "id": "8.0015",
+   "heading": "Before each build: a bead-blasted plate",
+   "section": "Every build: before",
+   "start": 225.467,
+   "dur": 12.767,
+   "frames": 383,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0016",
+   "heading": "Before each build: the right module, plugged in",
+   "section": "Every build: before",
+   "start": 238.233,
+   "dur": 13.433,
+   "frames": 403,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0017",
+   "heading": "Arming: what the supervisor checks",
+   "section": "Every build: before",
+   "start": 251.667,
+   "dur": 16.5,
+   "frames": 495,
+   "visual": "list",
+   "gap": "Later under the cap: the input module (io-list P-10), so ftctl can't yet name the open contact"
+  },
+  {
+   "id": "8.0018",
+   "heading": "The purge: a pressure-decay check, then O₂",
+   "section": "Every build: before",
+   "start": 268.167,
+   "dur": 15.933,
+   "frames": 478,
+   "visual": "list",
+   "gap": "Not in the budget's total: a box gauge to read the decay (PR 506's Magnehelic; G6b later, PR 517)"
+  },
+  {
+   "id": "8.0019",
+   "heading": "During the build: what stops it",
+   "section": "Every build: during and after",
+   "start": 284.1,
+   "dur": 14.7,
+   "frames": 441,
+   "visual": "list",
+   "gap": "Later under the cap: the layer camera (MON1) and the window-ring thermocouple (MON6)"
+  },
+  {
+   "id": "8.0020",
+   "heading": "After the build: cool, recover, wipe down",
+   "section": "Every build: during and after",
+   "start": 298.8,
+   "dur": 13.167,
+   "frames": 395,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0021",
+   "heading": "Every stop gets a row in the downtime log",
+   "section": "Every build: during and after",
+   "start": 311.967,
+   "dur": 10.567,
+   "frames": 317,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "8.0022",
+   "heading": "Weekly, or every 10 builds",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 322.533,
+   "dur": 15.033,
+   "frames": 451,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0023",
+   "heading": "Monthly: laser power into the dump",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 337.567,
+   "dur": 16.0,
+   "frames": 480,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0024",
+   "heading": "Monthly: focus ladder and scanner grid",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 353.567,
+   "dur": 13.533,
+   "frames": 406,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0025",
+   "heading": "Monthly: O₂, leaks, heater leads, module plugs",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 367.1,
+   "dur": 19.367,
+   "frames": 581,
+   "visual": "list",
+   "gap": "Later under the cap: the room O₂ monitor's bump-test kit (S23); until then, EHS's test gas"
+  },
+  {
+   "id": "8.0026",
+   "heading": "Every six months: the analyzer and the chiller",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 386.467,
+   "dur": 12.433,
+   "frames": 373,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0027",
+   "heading": "The filter change: when",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 398.9,
+   "dur": 17.967,
+   "frames": 539,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0028",
+   "heading": "The filter change: the procedure",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 416.867,
+   "dur": 19.833,
+   "frames": 595,
+   "visual": "image",
+   "gap": "A draft: no HEPA change after an aluminum build until EHS answers its questions (PR 505)"
+  },
+  {
+   "id": "8.0029",
+   "heading": "The screw drive: keep the plate level",
+   "section": "Servicing the new parts",
+   "start": 436.7,
+   "dur": 18.333,
+   "frames": 550,
+   "visual": "image",
+   "gap": "Not settled: whether the rails keep the plate's tilt within the pass mark (PR 561, risk 9)"
+  },
+  {
+   "id": "8.0030",
+   "heading": "Swapping a module, cold",
+   "section": "Servicing the new parts",
+   "start": 455.033,
+   "dur": 16.133,
+   "frames": 484,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0031",
+   "heading": "The module's seals: FKM, good to 200 °C",
+   "section": "Servicing the new parts",
+   "start": 471.167,
+   "dur": 18.5,
+   "frames": 555,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0032",
+   "heading": "The tall module's tube runs hot",
+   "section": "Servicing the new parts",
+   "start": 489.667,
+   "dur": 18.567,
+   "frames": 557,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0033",
+   "heading": "The cross-flow nozzle and collector",
+   "section": "Servicing the new parts",
+   "start": 508.233,
+   "dur": 15.8,
+   "frames": 474,
+   "visual": "image",
+   "gap": "Not written yet: when and how to clean the nozzle's screens and the collector's baffle"
+  },
+  {
+   "id": "8.0034",
+   "heading": "The chiller: fill, set, and its alarm",
+   "section": "Servicing the new parts",
+   "start": 524.033,
+   "dur": 22.6,
+   "frames": 678,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0035",
+   "heading": "The laser's 208 V circuit and its breaker",
+   "section": "Servicing the new parts",
+   "start": 546.633,
+   "dur": 17.667,
+   "frames": 530,
+   "visual": "image",
+   "gap": "Open with Facilities: the circuit is requested, not yet installed (work order of Dec 17)"
+  },
+  {
+   "id": "8.0036",
+   "heading": "The scan controller board: what fails",
+   "section": "Servicing the new parts",
+   "start": 564.3,
+   "dur": 13.233,
+   "frames": 397,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0037",
+   "heading": "Reflashing the Pico 2",
+   "section": "Servicing the new parts",
+   "start": 577.533,
+   "dur": 16.1,
+   "frames": 483,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0038",
+   "heading": "Falling back to the RTC4",
+   "section": "Servicing the new parts",
+   "start": 593.633,
+   "dur": 21.033,
+   "frames": 631,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0039",
+   "heading": "The piston's controller: the files disagree",
+   "section": "Servicing the new parts",
+   "start": 614.667,
+   "dur": 16.2,
+   "frames": 486,
+   "visual": "image",
+   "gap": "Files disagree: custom-pcbs' board (5 PCBs, 2 assembled), or the Teensy 4.1 (A11) budget-35k and PR 510 keep"
+  },
+  {
+   "id": "8.0040",
+   "heading": "The used recoater: no encoder",
+   "section": "Servicing the new parts",
+   "start": 630.867,
+   "dur": 14.2,
+   "frames": 426,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0041",
+   "heading": "Spares bought now",
+   "section": "Spares under the cap",
+   "start": 645.067,
+   "dur": 14.067,
+   "frames": 422,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0042",
+   "heading": "The plan's spares: what waits (1 of 2)",
+   "section": "Spares under the cap",
+   "start": 659.133,
+   "dur": 12.0,
+   "frames": 360,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "8.0043",
+   "heading": "The plan's spares: what waits (2 of 2)",
+   "section": "Spares under the cap",
+   "start": 671.133,
+   "dur": 12.2,
+   "frames": 366,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "8.0044",
+   "heading": "When something fails: hardware first",
+   "section": "When something fails",
+   "start": 683.333,
+   "dur": 15.567,
+   "frames": 467,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0045",
+   "heading": "What the supervisor logs, and where",
+   "section": "When something fails",
+   "start": 698.9,
+   "dur": 14.0,
+   "frames": 420,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0046",
+   "heading": "Hold and resume, now written",
+   "section": "When something fails",
+   "start": 712.9,
+   "dur": 16.767,
+   "frames": 503,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0047",
+   "heading": "Resuming a held build",
+   "section": "When something fails",
+   "start": 729.667,
+   "dur": 17.1,
+   "frames": 513,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0048",
+   "heading": "The faults, ranked by days down (1 of 2)",
+   "section": "The faults, ranked",
+   "start": 746.767,
+   "dur": 13.167,
+   "frames": 395,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0049",
+   "heading": "The faults, ranked (2 of 2)",
+   "section": "The faults, ranked",
+   "start": 759.933,
+   "dur": 10.933,
+   "frames": 328,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0050",
+   "heading": "1 · First-year design faults",
+   "section": "1 · First-year design faults",
+   "start": 770.867,
+   "dur": 18.133,
+   "frames": 544,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0051",
+   "heading": "Risks that would show up as faults",
+   "section": "1 · First-year design faults",
+   "start": 789.0,
+   "dur": 17.667,
+   "frames": 530,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "8.0052",
+   "heading": "2 · A sooted cover slide",
+   "section": "2 · Window, cover slide and lens",
+   "start": 806.667,
+   "dur": 17.1,
+   "frames": 513,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0053",
+   "heading": "Window fouling: diagnose and fix",
+   "section": "2 · Window, cover slide and lens",
+   "start": 823.767,
+   "dur": 15.033,
+   "frames": 451,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0054",
+   "heading": "3 · The laser loses power, or stops",
+   "section": "3 · The laser and its fiber",
+   "start": 838.8,
+   "dur": 12.0,
+   "frames": 360,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0055",
+   "heading": "The laser: diagnose",
+   "section": "3 · The laser and its fiber",
+   "start": 850.8,
+   "dur": 17.0,
+   "frames": 510,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0056",
+   "heading": "The laser: fix, and what it costs",
+   "section": "3 · The laser and its fiber",
+   "start": 867.8,
+   "dur": 12.567,
+   "frames": 377,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0057",
+   "heading": "Back reflection into the fiber",
+   "section": "3 · The laser and its fiber",
+   "start": 880.367,
+   "dur": 17.333,
+   "frames": 520,
+   "visual": "clip",
+   "gap": "Open with IPG: the back-reflection trip level of this unit (PR 561, LAS-18 and LAS-19)"
+  },
+  {
+   "id": "8.0058",
+   "heading": "4 · The scan head and its controller",
+   "section": "4 · The scan head and its controller",
+   "start": 897.7,
+   "dur": 14.6,
+   "frames": 438,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0059",
+   "heading": "Scan head: diagnose and fix",
+   "section": "4 · The scan head and its controller",
+   "start": 912.3,
+   "dur": 14.7,
+   "frames": 441,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0060",
+   "heading": "The scan board's own faults",
+   "section": "4 · The scan head and its controller",
+   "start": 927.0,
+   "dur": 17.367,
+   "frames": 521,
+   "visual": "image",
+   "gap": "Not run on hardware yet: the Pico 2 XY2-100 controller (PR 556); the Jan 12 bench gate decides"
+  },
+  {
+   "id": "8.0061",
+   "heading": "5 · Gas: O₂ climbs during a build",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "start": 944.367,
+   "dur": 15.633,
+   "frames": 469,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0062",
+   "heading": "Leaks: find them with the pressure decay",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "start": 960.0,
+   "dur": 12.567,
+   "frames": 377,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0063",
+   "heading": "O₂ sensing: one trace cell",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "start": 972.567,
+   "dur": 15.467,
+   "frames": 464,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0064",
+   "heading": "Argon runs out mid-build",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "start": 988.033,
+   "dur": 18.0,
+   "frames": 540,
+   "visual": "image",
+   "gap": "Not bought under the cap: a cylinder transducer or a changeover; a second cylinder needs EHS's OK"
+  },
+  {
+   "id": "8.0065",
+   "heading": "6 · The Pi, the boards and the software",
+   "section": "6 · The Pi, the boards and the software",
+   "start": 1006.033,
+   "dur": 15.333,
+   "frames": 460,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0066",
+   "heading": "Software stops: diagnose and fix",
+   "section": "6 · The Pi, the boards and the software",
+   "start": 1021.367,
+   "dur": 13.733,
+   "frames": 412,
+   "visual": "image",
+   "gap": "Later under the cap: the spare SD card and the spare Pi (recovery.md, PR 510)"
+  },
+  {
+   "id": "8.0067",
+   "heading": "7 · The filter clogs",
+   "section": "7 · The filter",
+   "start": 1035.1,
+   "dur": 15.9,
+   "frames": 477,
+   "visual": "image",
+   "gap": "Not bought under the cap: a pressure-drop gauge across the HEPA (G4b, PR 517)"
+  },
+  {
+   "id": "8.0068",
+   "heading": "8 · No trained operator free",
+   "section": "8 · People and lockouts",
+   "start": 1051.0,
+   "dur": 11.567,
+   "frames": 347,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0069",
+   "heading": "After an incident: the plan",
+   "section": "8 · People and lockouts",
+   "start": 1062.567,
+   "dur": 16.167,
+   "frames": 485,
+   "visual": "list",
+   "gap": "Drafts awaiting EHS: the incident plan and the dust hazard analysis (PR 505)"
+  },
+  {
+   "id": "8.0070",
+   "heading": "9 · The piston binds",
+   "section": "9 · The piston and the modules",
+   "start": 1078.733,
+   "dur": 15.167,
+   "frames": 455,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0071",
+   "heading": "The piston: diagnose and fix",
+   "section": "9 · The piston and the modules",
+   "start": 1093.9,
+   "dur": 16.0,
+   "frames": 480,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0072",
+   "heading": "10 · The chiller stops, or pushes too hard",
+   "section": "10 · Cooling: the chiller",
+   "start": 1109.9,
+   "dur": 23.7,
+   "frames": 711,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0073",
+   "heading": "Cooling: diagnose and fix",
+   "section": "10 · Cooling: the chiller",
+   "start": 1133.6,
+   "dur": 15.233,
+   "frames": 457,
+   "visual": "image",
+   "gap": "Not studied yet: the chiller in place of building water; the study's cooling rates are for the loop"
+  },
+  {
+   "id": "8.0074",
+   "heading": "11 · An interlock trips mid-build",
+   "section": "11 · Interlock trips",
+   "start": 1148.833,
+   "dur": 14.467,
+   "frames": 434,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0075",
+   "heading": "Interlocks: find the open contact",
+   "section": "11 · Interlock trips",
+   "start": 1163.3,
+   "dur": 15.767,
+   "frames": 473,
+   "visual": "image",
+   "gap": "Later under the cap: the input module (io-list P-10) that names the open contact"
+  },
+  {
+   "id": "8.0076",
+   "heading": "12 · Short feeds and bridging",
+   "section": "12 · Powder and the feed",
+   "start": 1179.067,
+   "dur": 14.3,
+   "frames": 429,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0077",
+   "heading": "The feed: diagnose and fix",
+   "section": "12 · Powder and the feed",
+   "start": 1193.367,
+   "dur": 13.667,
+   "frames": 410,
+   "visual": "image",
+   "gap": "Later under the cap: the layer camera (MON1), so the spread is judged by eye"
+  },
+  {
+   "id": "8.0078",
+   "heading": "Powder handling",
+   "section": "12 · Powder and the feed",
+   "start": 1207.033,
+   "dur": 13.533,
+   "frames": 406,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0079",
+   "heading": "13 · A heater or thermocouple fails",
+   "section": "13 · Heat",
+   "start": 1220.567,
+   "dur": 13.733,
+   "frames": 412,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0080",
+   "heading": "Heat: diagnose, fix, restart",
+   "section": "13 · Heat",
+   "start": 1234.3,
+   "dur": 15.267,
+   "frames": 458,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0081",
+   "heading": "14 · Streaks, a crash, lost steps",
+   "section": "14 · The recoater and its blade",
+   "start": 1249.567,
+   "dur": 11.867,
+   "frames": 356,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0082",
+   "heading": "The recoater: diagnose and fix",
+   "section": "14 · The recoater and its blade",
+   "start": 1261.433,
+   "dur": 16.5,
+   "frames": 495,
+   "visual": "image",
+   "gap": "Not designed yet: the breakaway blade mount and the cover over the stage"
+  },
+  {
+   "id": "8.0083",
+   "heading": "15 · The box fan, and the room",
+   "section": "15 · The box fan and the room",
+   "start": 1277.933,
+   "dur": 14.867,
+   "frames": 446,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0084",
+   "heading": "16 · The power goes out mid-build",
+   "section": "16 · Power loss mid-build",
+   "start": 1292.8,
+   "dur": 13.967,
+   "frames": 419,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0085",
+   "heading": "After a power cut",
+   "section": "16 · Power loss mid-build",
+   "start": 1306.767,
+   "dur": 12.933,
+   "frames": 388,
+   "visual": "list",
+   "gap": "Later under the cap: a UPS on the controls"
+  },
+  {
+   "id": "8.0086",
+   "heading": "How much the estimates matter",
+   "section": "What is not settled",
+   "start": 1319.7,
+   "dur": 12.533,
+   "frames": 376,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "8.0087",
+   "heading": "What this chapter still lacks",
+   "section": "What is not settled",
+   "start": 1332.233,
+   "dur": 16.3,
+   "frames": 489,
+   "visual": "list",
+   "gap": "Not bought, approved, run or answered yet: the list on the left"
+  },
+  {
+   "id": "8.0088",
+   "heading": "Where the files disagree",
+   "section": "What is not settled",
+   "start": 1348.533,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0089",
+   "heading": "How this chapter gets better",
+   "section": "What is not settled",
+   "start": 1358.533,
+   "dur": 14.133,
+   "frames": 424,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

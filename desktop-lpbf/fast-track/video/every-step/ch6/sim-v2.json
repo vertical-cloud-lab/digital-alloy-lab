@@ -1,0 +1,1829 @@
+{
+ "prs": {
+  "508": "c7437d4a536a64043f2d695d98b40e60d0c97c1a",
+  "510": "bda5bdc4b10640a3dc3d488ec1bd880942f4d211",
+  "562": "85ab45593b01e49cfca1073aeed597a49a20014c"
+ },
+ "pr510": {
+  "hold": {
+   "fault_spec": "lid_open@layer3",
+   "result": "complete",
+   "fault": null,
+   "holds": [
+    {
+     "layer": 3,
+     "code": "INTERLOCK_OPEN",
+     "message": "safety relay open: the lid is open",
+     "t_start": 1073.79,
+     "next_layer": 3,
+     "t_end": 1376.79,
+     "s": 303.0,
+     "resume_s": 37.25
+    }
+   ],
+   "times_s": {
+    "purge_s": 213.5,
+    "heat_s": 816.5,
+    "ready_from_start_s": 1030.0,
+    "piston_start_load": 0.146,
+    "home_s": 13.999999999987267,
+    "startup_s": 1049.9999999999873,
+    "build_s": 403.2899999999115,
+    "cooldown_s": 2784.0,
+    "vent_s": 1134.0,
+    "total_s": 5371.289999999899
+   },
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "layers_done": 8,
+   "recoater_drift_um": {
+    "n": 2,
+    "max_abs": 1.1,
+    "readings": [
+     -1.1,
+     1.04
+    ]
+   },
+   "strokes": {
+    "piston:start": {
+     "n": 2,
+     "max_um": 1.465,
+     "median_um": 1.465,
+     "max_load": 0.146,
+     "baseline_load": null,
+     "warnings": 0
+    },
+    "piston:step": {
+     "n": 9,
+     "max_um": 1.562,
+     "median_um": 1.016,
+     "max_load": 0.156,
+     "baseline_load": 0.113,
+     "warnings": 0
+    }
+   },
+   "events": [
+    {
+     "t": 0.0,
+     "kind": "state",
+     "code": "PURGE",
+     "text": "argon on, purge to 1000 ppm"
+    },
+    {
+     "t": 213.5,
+     "kind": "state",
+     "code": "HEAT",
+     "text": "plate and block to 200 C"
+    },
+    {
+     "t": 1030.0,
+     "kind": "state",
+     "code": "HOME",
+     "text": "home both stages hot, then to the build start"
+    },
+    {
+     "t": 1044.0,
+     "kind": "warning",
+     "code": "DEW_POINT_UNCHECKED",
+     "text": "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    },
+    {
+     "t": 1044.0,
+     "kind": "prompt",
+     "code": "safety_reset",
+     "text": "Close the lid, turn the key on, press SAFETY RESET"
+    },
+    {
+     "t": 1047.0,
+     "kind": "prompt",
+     "code": "laser_start",
+     "text": "Press LASER START"
+    },
+    {
+     "t": 1050.0,
+     "kind": "state",
+     "code": "READY",
+     "text": "armed"
+    },
+    {
+     "t": 1050.0,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.470 mm"
+    },
+    {
+     "t": 1050.1,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1053.1,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1054.3,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1054.3,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1056.9,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.440 mm"
+    },
+    {
+     "t": 1057.1,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1060.0,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1061.2,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1061.2,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1063.8,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.410 mm"
+    },
+    {
+     "t": 1063.9,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1066.9,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1068.0,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1068.0,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1070.6,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.380 mm"
+    },
+    {
+     "t": 1070.8,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1073.7,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1073.8,
+     "kind": "fault",
+     "code": "INTERLOCK_OPEN",
+     "text": "safety relay open: the lid is open"
+    },
+    {
+     "t": 1073.8,
+     "kind": "state",
+     "code": "HELD",
+     "text": "INTERLOCK_OPEN on layer 3"
+    },
+    {
+     "t": 1073.8,
+     "kind": "prompt",
+     "code": "HOLD",
+     "text": "build held on layer 3: safety relay open: the lid is open. Clear the cause, look at the last frame, then resume (python -m ftctl resume; then, at the machine, the key off and on and SAFETY RESET) or stop; the layer is redone from its spread"
+    },
+    {
+     "t": 1373.8,
+     "kind": "prompt",
+     "code": "RESUME_RESET",
+     "text": "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    },
+    {
+     "t": 1376.8,
+     "kind": "hold",
+     "code": "RESUME",
+     "text": "layer 3: resumed after 303 s, the chain closed by hand"
+    },
+    {
+     "t": 1376.8,
+     "kind": "hold",
+     "code": "RESUMING",
+     "text": "layer 3: purge, heat, home hot, LASER START by hand, then the layer"
+    },
+    {
+     "t": 1376.8,
+     "kind": "state",
+     "code": "PURGE",
+     "text": "argon on, purge to 1000 ppm"
+    },
+    {
+     "t": 1376.8,
+     "kind": "state",
+     "code": "HEAT",
+     "text": "plate and block to 200 C"
+    },
+    {
+     "t": 1376.8,
+     "kind": "state",
+     "code": "HOME",
+     "text": "home both stages hot, then the piston to layer 3's height, 15.380 mm"
+    },
+    {
+     "t": 1411.0,
+     "kind": "prompt",
+     "code": "laser_start",
+     "text": "Press LASER START"
+    },
+    {
+     "t": 1414.0,
+     "kind": "state",
+     "code": "READY",
+     "text": "armed"
+    },
+    {
+     "t": 1414.0,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.380 mm"
+    },
+    {
+     "t": 1414.1,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1417.1,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1418.2,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1418.2,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1420.8,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.350 mm"
+    },
+    {
+     "t": 1421.0,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1424.0,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1425.1,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1425.1,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1435.3,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.320 mm"
+    },
+    {
+     "t": 1435.5,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1438.4,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1439.6,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1439.6,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1442.2,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.290 mm"
+    },
+    {
+     "t": 1442.3,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1445.3,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1446.4,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1446.4,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1449.0,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.260 mm"
+    },
+    {
+     "t": 1449.2,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1452.1,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1453.3,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1453.3,
+     "kind": "state",
+     "code": "DONE",
+     "text": "all layers scanned"
+    },
+    {
+     "t": 1453.3,
+     "kind": "state",
+     "code": "COOLDOWN",
+     "text": "heaters off, argon at the idle flow until the plate < 60 C"
+    },
+    {
+     "t": 4237.3,
+     "kind": "state",
+     "code": "VENT",
+     "text": "argon off, trace cell isolated, air in slowly through the inlet filter"
+    },
+    {
+     "t": 5371.3,
+     "kind": "state",
+     "code": "SAFE_TO_OPEN",
+     "text": "O2 19.5 %, plate 42 C"
+    },
+    {
+     "t": 5371.3,
+     "kind": "state",
+     "code": "STOPPED",
+     "text": ""
+    }
+   ]
+  },
+  "bind": {
+   "fault_spec": "piston_bind@layer4",
+   "result": "complete",
+   "fault": null,
+   "holds": [
+    {
+     "layer": 5,
+     "code": "STROKE_LOAD",
+     "message": "piston step: the scale 10.84 um behind the pulses (100% of the stop limit), at or over its 10 um stop: fines in the 0.1 mm gap or a dry wiper (vacuum the gap, check the rope and the O-rings)",
+     "t_start": 1092.0,
+     "next_layer": 5,
+     "t_end": 1398.0,
+     "s": 306.0,
+     "resume_s": 26.7
+    }
+   ],
+   "times_s": {
+    "purge_s": 213.5,
+    "heat_s": 816.5,
+    "ready_from_start_s": 1030.0,
+    "piston_start_load": 0.146,
+    "home_s": 13.999999999987267,
+    "startup_s": 1049.9999999999873,
+    "build_s": 392.62999999992394,
+    "cooldown_s": 2782.0,
+    "vent_s": 1134.0,
+    "total_s": 5358.629999999911
+   },
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "layers_done": 8,
+   "recoater_drift_um": {
+    "n": 2,
+    "max_abs": 1.1,
+    "readings": [
+     -1.1,
+     1.04
+    ]
+   },
+   "strokes": {
+    "piston:start": {
+     "n": 2,
+     "max_um": 1.465,
+     "median_um": 1.465,
+     "max_load": 0.146,
+     "baseline_load": null,
+     "warnings": 0
+    },
+    "piston:step": {
+     "n": 8,
+     "max_um": 1.406,
+     "median_um": 0.996,
+     "max_load": 0.141,
+     "baseline_load": 0.113,
+     "warnings": 0
+    }
+   },
+   "events": [
+    {
+     "t": 0.0,
+     "kind": "state",
+     "code": "PURGE",
+     "text": "argon on, purge to 1000 ppm"
+    },
+    {
+     "t": 213.5,
+     "kind": "state",
+     "code": "HEAT",
+     "text": "plate and block to 200 C"
+    },
+    {
+     "t": 1030.0,
+     "kind": "state",
+     "code": "HOME",
+     "text": "home both stages hot, then to the build start"
+    },
+    {
+     "t": 1044.0,
+     "kind": "warning",
+     "code": "DEW_POINT_UNCHECKED",
+     "text": "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    },
+    {
+     "t": 1044.0,
+     "kind": "prompt",
+     "code": "safety_reset",
+     "text": "Close the lid, turn the key on, press SAFETY RESET"
+    },
+    {
+     "t": 1047.0,
+     "kind": "prompt",
+     "code": "laser_start",
+     "text": "Press LASER START"
+    },
+    {
+     "t": 1050.0,
+     "kind": "state",
+     "code": "READY",
+     "text": "armed"
+    },
+    {
+     "t": 1050.0,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.470 mm"
+    },
+    {
+     "t": 1050.1,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1053.1,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1054.3,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1054.3,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1056.9,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.440 mm"
+    },
+    {
+     "t": 1057.1,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1060.0,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1061.2,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1061.2,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1063.8,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.410 mm"
+    },
+    {
+     "t": 1063.9,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1066.9,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1068.0,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1068.0,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1070.6,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.380 mm"
+    },
+    {
+     "t": 1070.8,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1073.7,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1074.9,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1074.9,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1077.5,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.350 mm"
+    },
+    {
+     "t": 1077.6,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1080.6,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1081.7,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1081.7,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1091.9,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.320 mm"
+    },
+    {
+     "t": 1092.0,
+     "kind": "fault",
+     "code": "STROKE_LOAD",
+     "text": "piston step: the scale 10.84 um behind the pulses (100% of the stop limit), at or over its 10 um stop: fines in the 0.1 mm gap or a dry wiper (vacuum the gap, check the rope and the O-rings)"
+    },
+    {
+     "t": 1092.0,
+     "kind": "state",
+     "code": "HELD",
+     "text": "STROKE_LOAD on layer 5"
+    },
+    {
+     "t": 1092.0,
+     "kind": "prompt",
+     "code": "HOLD",
+     "text": "build held on layer 5: piston step: the scale 10.84 um behind the pulses (100% of the stop limit), at or over its 10 um stop: fines in the 0.1 mm gap or a dry wiper (vacuum the gap, check the rope and the O-rings). Clear the cause, look at "
+    },
+    {
+     "t": 1392.0,
+     "kind": "prompt",
+     "code": "RESUME_KEY_OFF",
+     "text": "resume of layer 5: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    },
+    {
+     "t": 1395.0,
+     "kind": "prompt",
+     "code": "RESUME_RESET",
+     "text": "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    },
+    {
+     "t": 1398.0,
+     "kind": "hold",
+     "code": "RESUME",
+     "text": "layer 5: resumed after 306 s, the chain closed by hand"
+    },
+    {
+     "t": 1398.0,
+     "kind": "hold",
+     "code": "RESUMING",
+     "text": "layer 5: purge, heat, home hot, LASER START by hand, then the layer"
+    },
+    {
+     "t": 1398.0,
+     "kind": "state",
+     "code": "PURGE",
+     "text": "argon on, purge to 1000 ppm"
+    },
+    {
+     "t": 1398.0,
+     "kind": "state",
+     "code": "HEAT",
+     "text": "plate and block to 200 C"
+    },
+    {
+     "t": 1398.0,
+     "kind": "state",
+     "code": "HOME",
+     "text": "home both stages hot, then the piston to layer 5's height, 15.320 mm"
+    },
+    {
+     "t": 1421.7,
+     "kind": "prompt",
+     "code": "laser_start",
+     "text": "Press LASER START"
+    },
+    {
+     "t": 1424.7,
+     "kind": "state",
+     "code": "READY",
+     "text": "armed"
+    },
+    {
+     "t": 1424.7,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.320 mm"
+    },
+    {
+     "t": 1424.8,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1427.8,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1428.9,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1428.9,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1431.5,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.290 mm"
+    },
+    {
+     "t": 1431.7,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1434.6,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1435.8,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1435.8,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1438.4,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.260 mm"
+    },
+    {
+     "t": 1438.5,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1441.5,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1442.6,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1442.6,
+     "kind": "state",
+     "code": "DONE",
+     "text": "all layers scanned"
+    },
+    {
+     "t": 1442.6,
+     "kind": "state",
+     "code": "COOLDOWN",
+     "text": "heaters off, argon at the idle flow until the plate < 60 C"
+    },
+    {
+     "t": 4224.6,
+     "kind": "state",
+     "code": "VENT",
+     "text": "argon off, trace cell isolated, air in slowly through the inlet filter"
+    },
+    {
+     "t": 5358.6,
+     "kind": "state",
+     "code": "SAFE_TO_OPEN",
+     "text": "O2 19.5 %, plate 42 C"
+    },
+    {
+     "t": 5358.6,
+     "kind": "state",
+     "code": "STOPPED",
+     "text": ""
+    }
+   ]
+  },
+  "slip": {
+   "fault_spec": "recoater_slip@layer4",
+   "result": "complete",
+   "fault": null,
+   "holds": [
+    {
+     "layer": 5,
+     "code": "STROKE_LOAD",
+     "message": "the recoater lost +59.9 um (+19.7 full steps) since its last home (layer 5): over 50 um. The blade slipped on something (a curled edge, spatter, a part standing proud): look at the bed",
+     "t_start": 1090.35,
+     "next_layer": 5,
+     "t_end": 1396.35,
+     "s": 306.0,
+     "resume_s": 20.9
+    }
+   ],
+   "times_s": {
+    "purge_s": 213.5,
+    "heat_s": 816.5,
+    "ready_from_start_s": 1030.0,
+    "piston_start_load": 0.146,
+    "home_s": 13.999999999987267,
+    "startup_s": 1049.9999999999873,
+    "build_s": 385.1799999999307,
+    "cooldown_s": 2782.0000000000005,
+    "vent_s": 1134.0,
+    "total_s": 5351.179999999918
+   },
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "layers_done": 8,
+   "recoater_drift_um": {
+    "n": 2,
+    "max_abs": 62.04,
+    "readings": [
+     59.9,
+     62.04
+    ]
+   },
+   "strokes": {
+    "piston:start": {
+     "n": 2,
+     "max_um": 1.465,
+     "median_um": 1.465,
+     "max_load": 0.146,
+     "baseline_load": null,
+     "warnings": 0
+    },
+    "piston:step": {
+     "n": 8,
+     "max_um": 1.504,
+     "median_um": 1.162,
+     "max_load": 0.15,
+     "baseline_load": 0.113,
+     "warnings": 0
+    }
+   },
+   "events": [
+    {
+     "t": 0.0,
+     "kind": "state",
+     "code": "PURGE",
+     "text": "argon on, purge to 1000 ppm"
+    },
+    {
+     "t": 213.5,
+     "kind": "state",
+     "code": "HEAT",
+     "text": "plate and block to 200 C"
+    },
+    {
+     "t": 1030.0,
+     "kind": "state",
+     "code": "HOME",
+     "text": "home both stages hot, then to the build start"
+    },
+    {
+     "t": 1044.0,
+     "kind": "warning",
+     "code": "DEW_POINT_UNCHECKED",
+     "text": "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    },
+    {
+     "t": 1044.0,
+     "kind": "prompt",
+     "code": "safety_reset",
+     "text": "Close the lid, turn the key on, press SAFETY RESET"
+    },
+    {
+     "t": 1047.0,
+     "kind": "prompt",
+     "code": "laser_start",
+     "text": "Press LASER START"
+    },
+    {
+     "t": 1050.0,
+     "kind": "state",
+     "code": "READY",
+     "text": "armed"
+    },
+    {
+     "t": 1050.0,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.470 mm"
+    },
+    {
+     "t": 1050.1,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1053.1,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1054.3,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1054.3,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1056.9,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.440 mm"
+    },
+    {
+     "t": 1057.1,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1060.0,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1061.2,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1061.2,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1063.8,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.410 mm"
+    },
+    {
+     "t": 1063.9,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1066.9,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1068.0,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1068.0,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1070.6,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.380 mm"
+    },
+    {
+     "t": 1070.8,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1073.7,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1074.9,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1074.9,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1077.5,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.350 mm"
+    },
+    {
+     "t": 1077.6,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1080.6,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1081.7,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1081.7,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1090.3,
+     "kind": "fault",
+     "code": "STROKE_LOAD",
+     "text": "the recoater lost +59.9 um (+19.7 full steps) since its last home (layer 5): over 50 um. The blade slipped on something (a curled edge, spatter, a part standing proud): look at the bed"
+    },
+    {
+     "t": 1090.3,
+     "kind": "state",
+     "code": "HELD",
+     "text": "STROKE_LOAD on layer 5"
+    },
+    {
+     "t": 1090.3,
+     "kind": "prompt",
+     "code": "HOLD",
+     "text": "build held on layer 5: the recoater lost +59.9 um (+19.7 full steps) since its last home (layer 5): over 50 um. The blade slipped on something (a curled edge, spatter, a part standing proud): look at the bed. Clear the cause, look at the la"
+    },
+    {
+     "t": 1390.3,
+     "kind": "prompt",
+     "code": "RESUME_KEY_OFF",
+     "text": "resume of layer 5: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    },
+    {
+     "t": 1393.3,
+     "kind": "prompt",
+     "code": "RESUME_RESET",
+     "text": "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    },
+    {
+     "t": 1396.3,
+     "kind": "hold",
+     "code": "RESUME",
+     "text": "layer 5: resumed after 306 s, the chain closed by hand"
+    },
+    {
+     "t": 1396.3,
+     "kind": "hold",
+     "code": "RESUMING",
+     "text": "layer 5: purge, heat, home hot, LASER START by hand, then the layer"
+    },
+    {
+     "t": 1396.3,
+     "kind": "state",
+     "code": "PURGE",
+     "text": "argon on, purge to 1000 ppm"
+    },
+    {
+     "t": 1396.3,
+     "kind": "state",
+     "code": "HEAT",
+     "text": "plate and block to 200 C"
+    },
+    {
+     "t": 1396.3,
+     "kind": "state",
+     "code": "HOME",
+     "text": "home both stages hot, then the piston to layer 5's height, 15.320 mm"
+    },
+    {
+     "t": 1414.2,
+     "kind": "prompt",
+     "code": "laser_start",
+     "text": "Press LASER START"
+    },
+    {
+     "t": 1417.2,
+     "kind": "state",
+     "code": "READY",
+     "text": "armed"
+    },
+    {
+     "t": 1417.2,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.320 mm"
+    },
+    {
+     "t": 1417.3,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1420.3,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1421.5,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1421.5,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1424.1,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.290 mm"
+    },
+    {
+     "t": 1424.2,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1427.2,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1428.3,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1428.3,
+     "kind": "state",
+     "code": "RECOAT_RETURN",
+     "text": ""
+    },
+    {
+     "t": 1430.9,
+     "kind": "state",
+     "code": "PLATE_STEP",
+     "text": "z = 15.260 mm"
+    },
+    {
+     "t": 1431.1,
+     "kind": "state",
+     "code": "SPREAD",
+     "text": ""
+    },
+    {
+     "t": 1434.0,
+     "kind": "state",
+     "code": "SCAN",
+     "text": ""
+    },
+    {
+     "t": 1435.2,
+     "kind": "state",
+     "code": "LOG",
+     "text": ""
+    },
+    {
+     "t": 1435.2,
+     "kind": "state",
+     "code": "DONE",
+     "text": "all layers scanned"
+    },
+    {
+     "t": 1435.2,
+     "kind": "state",
+     "code": "COOLDOWN",
+     "text": "heaters off, argon at the idle flow until the plate < 60 C"
+    },
+    {
+     "t": 4217.2,
+     "kind": "state",
+     "code": "VENT",
+     "text": "argon off, trace cell isolated, air in slowly through the inlet filter"
+    },
+    {
+     "t": 5351.2,
+     "kind": "state",
+     "code": "SAFE_TO_OPEN",
+     "text": "O2 19.5 %, plate 42 C"
+    },
+    {
+     "t": 5351.2,
+     "kind": "state",
+     "code": "STOPPED",
+     "text": ""
+    }
+   ]
+  }
+ },
+ "pr562": {
+  "modules": {
+   "d40": {
+    "id_ohm": 1000.0,
+    "id_volts": 0.3,
+    "build_mm": 15.0,
+    "stroke_mm": 20.0,
+    "max_setpoint_C": null,
+    "deadleg_strokes": 0,
+    "hopper_g": 40.0
+   },
+   "d25": {
+    "id_ohm": 2200.0,
+    "id_volts": 0.595,
+    "build_mm": 15.0,
+    "stroke_mm": 20.0,
+    "max_setpoint_C": null,
+    "deadleg_strokes": 0,
+    "hopper_g": 40.0
+   },
+   "t3": {
+    "id_ohm": 4700.0,
+    "id_volts": 1.055,
+    "build_mm": 15.0,
+    "stroke_mm": 20.0,
+    "max_setpoint_C": null,
+    "deadleg_strokes": 0,
+    "hopper_g": 168.0
+   },
+   "v40": {
+    "id_ohm": 10000.0,
+    "id_volts": 1.65,
+    "build_mm": 110.0,
+    "stroke_mm": 120.0,
+    "max_setpoint_C": 200.0,
+    "deadleg_strokes": 3,
+    "hopper_g": 370.0
+   }
+  },
+  "id_tolerance": 0.05,
+  "drives": {
+   "x-vsr20a": 20.0,
+   "byu-screw": 150.0
+  },
+  "runs": {
+   "wrong_module": {
+    "fault": {
+     "code": "MODULE_MISMATCH",
+     "message": "the shallow \u00d840 (first tracks and coupons) is in the machine; the recipe is for the T3 (three flat E8 sub-size bars)",
+     "t": 0.0
+    },
+    "first": {
+     "t": 0.0,
+     "code": "MODULE_MISMATCH",
+     "text": "the shallow \u00d840 (first tracks and coupons) is in the machine; the recipe is for the T3 (three flat E8 sub-size bars)"
+    }
+   },
+   "unplugged": {
+    "fault": {
+     "code": "MODULE_MISMATCH",
+     "message": "no module plugged in: the ID reads open",
+     "t": 0.0
+    },
+    "first": {
+     "t": 0.0,
+     "code": "MODULE_MISMATCH",
+     "text": "no module plugged in: the ID reads open"
+    }
+   },
+   "too_tall": {
+    "fault": {
+     "code": "MODULE_MISMATCH",
+     "message": "the recipe is 15.30 mm tall (510 layers); the shallow \u00d840 (first tracks and coupons) builds at most 15.0 mm",
+     "t": 0.0
+    },
+    "first": {
+     "t": 0.0,
+     "code": "MODULE_MISMATCH",
+     "text": "the recipe is 15.30 mm tall (510 layers); the shallow \u00d840 (first tracks and coupons) builds at most 15.0 mm"
+    }
+   },
+   "seal_limit": {
+    "fault": {
+     "code": "MODULE_MISMATCH",
+     "message": "the recipe runs the tall \u00d840 (three vertical E8 sub-size bars)'s well at 250 C; its FKM seals (port plate T, the gland cap) allow 200 C",
+     "t": 0.0
+    },
+    "first": {
+     "t": 0.0,
+     "code": "MODULE_MISMATCH",
+     "text": "the recipe runs the tall \u00d840 (three vertical E8 sub-size bars)'s well at 250 C; its FKM seals (port plate T, the gland cap) allow 200 C"
+    }
+   },
+   "v40_start": {
+    "result": "complete",
+    "times_s": {
+     "deadleg_s": 37.64999999999975,
+     "purge_s": 213.64999999999975,
+     "heat_s": 1889.5,
+     "ready_from_start_s": 2103.1499999999996,
+     "home_s": 2.3500000000085493,
+     "startup_s": 2111.500000000008,
+     "build_s": 14.580000000050859,
+     "total_s": 2126.080000000059
+    },
+    "deadleg_below_pct": 1.5,
+    "events": [
+     {
+      "t": 0.0,
+      "kind": "state",
+      "code": "PURGE",
+      "text": "argon on, purge to 1000 ppm"
+     },
+     {
+      "t": 97.0,
+      "kind": "info",
+      "code": "DEADLEG",
+      "text": "3 flush strokes of the tall \u00d840 (three vertical E8 sub-size bars)'s plate, 30.3-144.5 mm"
+     },
+     {
+      "t": 213.6,
+      "kind": "state",
+      "code": "HEAT",
+      "text": "plate and block to 200 C"
+     },
+     {
+      "t": 2103.1,
+      "kind": "state",
+      "code": "HOME",
+      "text": "home both stages hot, then to the build start"
+     },
+     {
+      "t": 2111.5,
+      "kind": "state",
+      "code": "READY",
+      "text": "armed"
+     }
+    ]
+   }
+  }
+ },
+ "facts508": {
+  "marks": {
+   "s1_scale_tol": 0.02,
+   "s1_residual_mm": 0.5,
+   "axis_nominal": [
+    0.0,
+    -30.0
+   ],
+   "s1_axis_tol_mm": 2.0,
+   "s1_axis_fix_mm": 5.0,
+   "bond_ohm": 0.1,
+   "stat_open_C": [
+    70.0,
+    80.0
+   ],
+   "stat_in_place_C": 80.0,
+   "stat_abort_C": 90.0,
+   "stat_rearm_below_C": 45.0,
+   "probe_offset_K": 1.0,
+   "zero_band_K": 0.03,
+   "full_power_min_W": 360.0,
+   "repeat_rel": 0.02,
+   "repeat_abs_W": 3.0,
+   "stability_rel": 0.01,
+   "ladder_up_pct": [
+    10.0,
+    20.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0,
+    70.0,
+    80.0,
+    90.0,
+    100.0
+   ],
+   "ladder_down_pct": [
+    75.0,
+    50.0,
+    25.0
+   ],
+   "hold_min_s": 120.0,
+   "average_s": 60.0,
+   "steady_per_min": 0.005,
+   "gate_rise_s": 2e-05,
+   "gate_mod_50k": 0.9,
+   "analog_rise_s": 0.0001,
+   "grid_n": 9,
+   "grid_pitch_mm": 5.0,
+   "grid_max_um": 50.0,
+   "grid_rms_um": 25.0,
+   "grid_usable_um": 100.0,
+   "axis_keep_mm": 1.0,
+   "axis_recompute_mm": 3.0,
+   "drift_pass_mm": 0.15,
+   "drift_fail_mm": 0.5,
+   "t90_max_s": 30.0,
+   "t90_fix_s": 60.0,
+   "sample_Lpm": [
+    0.5,
+    1.0
+   ],
+   "crossflow_cfd_m_s": 2.5,
+   "crossflow_band": 0.3,
+   "crossflow_low_share": 0.6,
+   "warm_rise_K": 2.0,
+   "warm_other_K": 0.5,
+   "hot_agree_K": 5.0,
+   "cutout_test_C": 100.0,
+   "cutout_tol_K": 5.0,
+   "cutout_plate_max_C": 120.0,
+   "slide_keep": 0.01,
+   "slide_retire": 0.02,
+   "slide_never": 0.05,
+   "rung1_pitch_tol_mm": 0.05,
+   "rung1_length_tol_mm": 0.1,
+   "rung1_center_tol_mm": 0.3,
+   "rung1_rms_log": 0.25,
+   "rung1_A": [
+    0.05,
+    0.6
+   ],
+   "rung1_trend_tol": 0.1,
+   "rung1_continuous": 0.9,
+   "pad_cover": 0.95,
+   "pad_lift_mm": 0.1,
+   "pad_tang": 0.6,
+   "pad_hatch_cap_mm": 0.1,
+   "rho_ref_g_cm3": 2.67,
+   "rel_density_min": 0.985,
+   "section_porosity_max": 0.015
+  },
+  "signatures": {
+   "chain_proof_test": {
+    "devices": [
+     "estop",
+     "key",
+     "lid",
+     "beam_tube"
+    ],
+    "operate": null,
+    "timeout": 120.0
+   },
+   "hot_piston_test": {
+    "strokes": 10,
+    "stroke_mm": 15.0,
+    "currents": [
+     1.0,
+     0.6,
+     0.45,
+     0.35,
+     0.3,
+     0.25,
+     0.2,
+     0.15
+    ]
+   },
+   "dose_calibration": {
+    "pulses": [
+     0.0,
+     0.03,
+     0.06,
+     0.11,
+     0.16,
+     0.25
+    ],
+    "repeats": 3,
+    "target_layers": 2.0,
+    "free_flow_layers": 0.5
+   },
+   "dose_spread_test": {
+    "cycles": 20,
+    "cv_limit": 0.15
+   },
+   "focus_ladder": {
+    "dz_mm": [
+     -1.0,
+     -0.5,
+     0.0,
+     0.5,
+     1.0
+    ],
+    "P_W": 50.0,
+    "v_mm_s": 500.0,
+    "x0": 8.0,
+    "pitch": 1.5
+   }
+  }
+ },
+ "facts510": {
+  "hold": {
+   "enabled": false,
+   "codes": [
+    "INTERLOCK_OPEN",
+    "COOLING_FAULT",
+    "DEW_POINT",
+    "LASER_FAULT",
+    "SCANNER_FAULT",
+    "RTC_ERROR",
+    "O2_HIGH",
+    "O2_TIMEOUT",
+    "IO_LINK_LOST",
+    "INTERNAL_ERROR",
+    "POWER_LOST",
+    "STROKE_LOAD",
+    "SPREAD_CHECK",
+    "OPERATOR_HOLD",
+    "GAS_FLOW_LOST"
+   ],
+   "timeout_s": 36000.0,
+   "heat_max_ppm": 10000.0,
+   "max_per_layer": 2,
+   "state_file": true,
+   "link_wait_s": 300.0,
+   "poll_s": 1.0,
+   "gate_timeout_s": 900.0
+  },
+  "stroke": {
+   "enabled": true,
+   "warn_load": 0.5,
+   "stop_load": 0.85,
+   "stop_on_warn": [
+    "recoater"
+   ],
+   "rise_load": 0.2,
+   "baseline_strokes": 5,
+   "check_current": 0.5
+  },
+  "screw": {
+   "lead_mm": 4.0,
+   "pulses_per_rev": 4000,
+   "vmax": 10.0,
+   "amax": 100.0,
+   "home_speed": 2.0,
+   "home_slow": 0.2,
+   "home_backoff_mm": 1.0,
+   "travel_mm": 20.0,
+   "thrust_N": 294.0,
+   "stiffness_N_um": 20.0,
+   "scale": true,
+   "scale_count_um": 0.48828125,
+   "warn_um": 4.0,
+   "stop_um": 10.0,
+   "watchdog_s": 2.0,
+   "port": "/dev/ttyACM0"
+  },
+  "rehome": {
+   "every_layers": 5,
+   "warn_um": 6.1,
+   "stop_um": 50.0,
+   "run_current": 0.6,
+   "vmax": 26.0,
+   "full_step_um": 3.048
+  },
+  "spread": {
+   "enabled": true,
+   "px_mm": 0.1,
+   "center_px": null,
+   "edge_mm": 1.0,
+   "bump_sigma": 6.0,
+   "bare_texture": 0.45,
+   "bump_max_mm2": 0.3,
+   "bare_max_mm2": 1.5,
+   "respreads": 1
+  },
+  "cooling": {
+   "water_loop": true,
+   "supply_C": 22.0,
+   "low_trip_C": 20.5,
+   "high_trip_C": 25.5,
+   "dew_margin_K": 2.0,
+   "dew_stop_K": 0.0,
+   "room_sensor": true,
+   "supply_from_solo": true,
+   "chiller": false,
+   "chiller_C": 22.0
+  },
+  "contacts": {
+   "monitored": true,
+   "ts_near_K": 10.0
+  },
+  "MONTHLY_POWER_TOL": 0.1,
+  "MONTHLY_POWER_DRIFT": 0.05,
+  "LEAK_MAX_DECAY_MBAR": 5.0,
+  "LEAK_TREND": 1.5,
+  "TC_REF_UNCERTAINTY_C": 0.5,
+  "signatures": {
+   "leak_test": {
+    "start_mbar": 10.0,
+    "hold_s": 600.0,
+    "every_s": 10.0,
+    "fill_timeout_s": 120.0,
+    "first_decay_mbar": null
+   },
+   "laser_power_check": {
+    "powers_W": [
+     100.0,
+     200.0,
+     350.0
+    ],
+    "fire_s": 30.0,
+    "history": null,
+    "tol": 0.1,
+    "drift": 0.05
+   },
+   "room_o2_bump_test": {
+    "timeout": 120.0
+   },
+   "interlock_monitor_check": {
+    "devices": [
+     "estop",
+     "key",
+     "lid",
+     "beam_tube",
+     "water"
+    ],
+    "timeout": 60.0
+   },
+   "thermocouple_check": {
+    "channels": [
+     "plate_C",
+     "block_C",
+     "window",
+     "beam_tube",
+     "box_air",
+     "stage"
+    ]
+   },
+   "chain_proof_test": {
+    "devices": [
+     "estop",
+     "key",
+     "lid",
+     "beam_tube"
+    ],
+    "operate": null,
+    "timeout": 120.0
+   },
+   "hot_piston_test": {
+    "strokes": 10,
+    "stroke_mm": 15.0,
+    "currents": [
+     1.0,
+     0.6,
+     0.45,
+     0.35,
+     0.3,
+     0.25,
+     0.2,
+     0.15
+    ]
+   },
+   "dose_calibration": {
+    "pulses": [
+     0.0,
+     0.03,
+     0.06,
+     0.11,
+     0.16,
+     0.25
+    ],
+    "repeats": 3,
+    "target_layers": 2.0,
+    "free_flow_layers": 0.5
+   },
+   "dose_spread_test": {
+    "cycles": 20,
+    "cv_limit": 0.15
+   },
+   "focus_ladder": {
+    "dz_mm": [
+     -1.0,
+     -0.5,
+     0.0,
+     0.5,
+     1.0
+    ],
+    "P_W": 50.0,
+    "v_mm_s": 500.0,
+    "x0": 8.0,
+    "pitch": 1.5
+   }
+  }
+ }
+}

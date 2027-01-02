@@ -1,0 +1,178 @@
+{
+ "chapter": 0,
+ "title": "How to review this video",
+ "frames": 9410,
+ "seconds": 313.667,
+ "beats": [
+  {
+   "id": "0.0001",
+   "heading": "FT-1, every step, version 2.1",
+   "section": "",
+   "start": 0.0,
+   "dur": 23.6,
+   "frames": 708,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "0.0002",
+   "heading": "What FT-1 is",
+   "section": "What FT-1 is",
+   "start": 23.6,
+   "dur": 28.2,
+   "frames": 846,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "0.0003",
+   "heading": "It is built in four states",
+   "section": "What FT-1 is",
+   "start": 51.8,
+   "dur": 20.433,
+   "frames": 613,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "0.0004",
+   "heading": "What changed since the first cut",
+   "section": "What changed",
+   "start": 72.233,
+   "dur": 14.0,
+   "frames": 420,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "0.0005",
+   "heading": "What changed in v2.1",
+   "section": "What changed",
+   "start": 86.233,
+   "dur": 17.567,
+   "frames": 527,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "0.0006",
+   "heading": "The $35,000 hardware cap",
+   "section": "What changed",
+   "start": 103.8,
+   "dur": 32.267,
+   "frames": 968,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "0.0007",
+   "heading": "No Windows PC: a scan controller board",
+   "section": "What changed",
+   "start": 136.067,
+   "dur": 24.167,
+   "frames": 725,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "0.0008",
+   "heading": "A screw piston and three build modules",
+   "section": "What changed",
+   "start": 160.233,
+   "dur": 18.333,
+   "frames": 550,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "0.0009",
+   "heading": "Gas: once through, across the bed",
+   "section": "What changed",
+   "start": 178.567,
+   "dur": 14.2,
+   "frames": 426,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "0.0010",
+   "heading": "A 208 volt circuit, and a chiller",
+   "section": "What changed",
+   "start": 192.767,
+   "dur": 25.467,
+   "frames": 764,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "0.0011",
+   "heading": "Returns, incoming tests, and an audit",
+   "section": "What changed",
+   "start": 218.233,
+   "dur": 16.433,
+   "frames": 493,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "0.0012",
+   "heading": "Some steps rest on work not merged yet",
+   "section": "How to review",
+   "start": 234.667,
+   "dur": 12.5,
+   "frames": 375,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "0.0013",
+   "heading": "Blue marks what v2.1 changed",
+   "section": "How to review",
+   "start": 247.167,
+   "dur": 10.5,
+   "frames": 315,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "0.0014",
+   "heading": "Leave a comment at the time you mean",
+   "section": "How to review",
+   "start": 257.667,
+   "dur": 11.433,
+   "frames": 343,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "0.0015",
+   "heading": "Every number says where it comes from",
+   "section": "How to review",
+   "start": 269.1,
+   "dur": 16.333,
+   "frames": 490,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "0.0016",
+   "heading": "Gaps are shown, not skipped",
+   "section": "How to review",
+   "start": 285.433,
+   "dur": 10.033,
+   "frames": 301,
+   "visual": "image",
+   "gap": "Open with EHS: a cylinder for FT-1 in the booth, where the rule allows two"
+  },
+  {
+   "id": "0.0017",
+   "heading": "Twelve orders bought; nothing built yet",
+   "section": "How to review",
+   "start": 295.467,
+   "dur": 18.2,
+   "frames": 546,
+   "visual": "list",
+   "gap": ""
+  }
+ ]
+}
