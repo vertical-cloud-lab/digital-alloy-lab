@@ -1,5 +1,16 @@
 # ORC results for issue 343: batches, scaling and the Wilson check at full scale
 
+> **Update (2027-01-02, PR 468's fixes).** The runs here used the code before three small fixes:
+> EIFN's refined recommendation now also starts from the last one, as pKGFN's does; the `reuse`
+> and `choice` arms' incumbent uses each observed point's measured D50 and apparent density, as
+> their search does; and pKGFN stops when the step it chose costs more than what is left, where it
+> used to pass the budget by up to one group's cost. The stored results stay as they are, and
+> `7cdb8e8e` is the last commit that reproduces them all. [`fix_check/`](fix_check/) shows what
+> each fix changes on saved states. The regret tables below never counted the step past the budget,
+> so the third fix changes none of them. The spend table ("Where pKGFN spends its budget") does
+> count it: each run that passed the budget would lose its last step, at most 0.65 of an evaluation
+> per run in any group (single tracks, in (d)).
+
 > **Update (2026-12-27, PR 468's reuse arms).** Every EIFN evaluation here makes a new
 > composition and powder, which this problem doesn't reward, so PR 468 ran EIFN that prints on
 > powders it already has, on the 48 seeds and at equal spend. **About half of pKGFN's lead is
