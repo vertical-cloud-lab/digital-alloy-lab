@@ -321,6 +321,15 @@ b("E8-BOND", "tin-plated copper braid", "the Wiegmann's bond", "304 box", "room"
 b("L293", "brass solenoid valves (seal elastomer not stated)", "gas panel, argon", "argon", "room", "flag",
   "seal material not stated (ASCO 8262 class is usually NBR or FKM); either is fine for dry argon at room temperature")
 b("L334", "brass solenoid valve (seal not stated)", "argon main valve G-01", "argon", "room", "flag", "as L293")
+b("L154", "not stated (vendor to choose; thread read when the laser lands)", "the laser's water ports",
+  "the cooling water", "chiller water, about 20-25 °C", "not stated",
+  "brass or 316 both do: the loop already carries bronze and brass (L147's relief valve, L180's flow switch), so "
+  "what matters is "
+  "the laser's own wetted metals (README row 6, L015)")
+b("F5-ELBOWS", "not stated (push-in elbows are usually nickel-plated brass in a PBT body with NBR seals)",
+  "the Kentek dump's two water ports", "the cooling water", "chiller water", "not stated",
+  "any of the usual push-in materials suits the chiller's water; the same question as README row 6 if the dump "
+  "body is aluminum")
 b("L302", "brass needle valves, metal seat", "gas panel", "argon", "room", "right")
 b("L231", "brass regulator", "cylinder", "argon", "room", "right")
 b("L230", "Dwyer RMC rotameter", "gas panel", "argon", "room", "right")
