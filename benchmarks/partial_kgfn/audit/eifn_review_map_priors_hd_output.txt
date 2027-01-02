@@ -1,0 +1,34 @@
+
+n = 8, root nodes 0 and 2 (10 inputs, 2 active): 8 fits, median [mean]
+  old       RMSE/sd over the box 1.069 [1.075], near the optimum 2.135 [2.252]; NLPD over the box +0.67, near the optimum +2.07; lengthscale of the active inputs 0.33, of the dummies 0.33; noise variance 1.1e-01
+  default   RMSE/sd over the box 1.034 [1.043], near the optimum 1.879 [1.997]; NLPD over the box +0.74, near the optimum +2.55; lengthscale of the active inputs 0.68, of the dummies 1.16; noise variance 6.7e-03
+  map_saas  RMSE/sd over the box 1.220 [1.010], near the optimum 2.006 [1.815]; NLPD over the box +16.13, near the optimum +53.44; lengthscale of the active inputs 351.58, of the dummies 10000.00; noise variance 1.0e-04
+  nuts_a    RMSE/sd over the box 1.039 [1.041], near the optimum 1.965 [2.037]; NLPD over the box +0.66, near the optimum +2.07; lengthscale of the active inputs 2.44, of the dummies 2.40; noise variance 3.5e-02
+  nuts_d    RMSE/sd over the box 1.115 [1.082], near the optimum 1.997 [2.031]; NLPD over the box +1.19, near the optimum +4.45; lengthscale of the active inputs 2.44, of the dummies 2.40; noise variance 3.5e-02
+
+n = 8, nodes 1 and 3 (parents only): 8 fits, median [mean]
+  old       RMSE/sd over the box 0.236 [0.287], near the optimum 1.530 [1.532]; NLPD over the box -4.55, near the optimum +0.65; noise variance 1.0e-04
+  default   RMSE/sd over the box 0.144 [0.286], near the optimum 1.306 [1.369]; NLPD over the box -3.38, near the optimum +0.78; noise variance 1.9e-03
+  map_saas  RMSE/sd over the box 0.025 [0.028], near the optimum 0.078 [0.087]; NLPD over the box -5.37, near the optimum -2.92; noise variance 1.0e-04
+  nuts_a    RMSE/sd over the box 0.059 [0.101], near the optimum 0.216 [0.421]; NLPD over the box -4.50, near the optimum -2.45; noise variance 3.7e-04
+  nuts_d    RMSE/sd over the box 0.063 [0.093], near the optimum 0.180 [0.391]; NLPD over the box -4.78, near the optimum -2.39; noise variance 3.7e-04
+
+n = 20, root nodes 0 and 2 (10 inputs, 2 active): 8 fits, median [mean]
+  old       RMSE/sd over the box 1.032 [1.037], near the optimum 1.879 [1.990]; NLPD over the box +0.57, near the optimum +1.85; lengthscale of the active inputs 0.27, of the dummies 0.43; noise variance 1.0e-04
+  default   RMSE/sd over the box 0.385 [0.621], near the optimum 0.205 [0.836]; NLPD over the box -0.59, near the optimum -0.68; lengthscale of the active inputs 0.44, of the dummies 1.42; noise variance 3.5e-04
+  map_saas  RMSE/sd over the box 0.331 [0.606], near the optimum 0.074 [0.736]; NLPD over the box -1.29, near the optimum -3.05; lengthscale of the active inputs 0.76, of the dummies 5979.13; noise variance 1.0e-04
+
+n = 20, nodes 1 and 3 (parents only): 8 fits, median [mean]
+  old       RMSE/sd over the box 0.024 [0.036], near the optimum 0.011 [0.019]; NLPD over the box -4.86, near the optimum -5.22; noise variance 1.0e-04
+  default   RMSE/sd over the box 0.006 [0.013], near the optimum 0.006 [0.008]; NLPD over the box -5.32, near the optimum -5.70; noise variance 1.0e-04
+  map_saas  RMSE/sd over the box 0.007 [0.015], near the optimum 0.004 [0.005]; NLPD over the box -5.10, near the optimum -5.40; noise variance 1.0e-04
+
+n = 32, root nodes 0 and 2 (10 inputs, 2 active): 8 fits, median [mean]
+  old       RMSE/sd over the box 0.923 [0.949], near the optimum 1.606 [1.609]; NLPD over the box +0.51, near the optimum +1.84; lengthscale of the active inputs 0.26, of the dummies 0.51; noise variance 1.0e-04
+  default   RMSE/sd over the box 0.293 [0.490], near the optimum 0.063 [0.532]; NLPD over the box -1.03, near the optimum -1.67; lengthscale of the active inputs 0.44, of the dummies 2.61; noise variance 1.0e-04
+  map_saas  RMSE/sd over the box 0.321 [0.470], near the optimum 0.085 [0.380]; NLPD over the box -1.30, near the optimum -3.56; lengthscale of the active inputs 0.35, of the dummies 10000.00; noise variance 1.0e-04
+
+n = 32, nodes 1 and 3 (parents only): 8 fits, median [mean]
+  old       RMSE/sd over the box 0.023 [0.034], near the optimum 0.004 [0.015]; NLPD over the box -4.96, near the optimum -5.46; noise variance 1.0e-04
+  default   RMSE/sd over the box 0.007 [0.012], near the optimum 0.004 [0.007]; NLPD over the box -5.44, near the optimum -5.91; noise variance 1.0e-04
+  map_saas  RMSE/sd over the box 0.006 [0.014], near the optimum 0.003 [0.004]; NLPD over the box -5.18, near the optimum -5.59; noise variance 1.0e-04

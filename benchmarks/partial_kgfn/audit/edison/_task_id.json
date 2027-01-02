@@ -1,0 +1,10 @@
+{
+ "task_id": "e2933b47-2de8-4128-b02a-fe13c7760ae7",
+ "job": "analysis",
+ "files": [
+  "lpbf_problem.py",
+  "bofn_expanded_demo.py",
+  "design_points_seeds0-9.csv",
+  "rec_grid_1024.csv"
+ ]
+}

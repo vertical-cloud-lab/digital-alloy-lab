@@ -1,0 +1,27 @@
+# python -W ignore -m benchmarks.partial_kgfn.audit.eifn_review_search map 0 9 --seeds 6
+map seed 0, the state before step 9 (24 points): best_f 0.72834 (file 0.72834); best true evaluated 0.72319
+  the published run's pick: acquisition   -8.848, reference   -9.888, truth 0.5550
+  search seed     9 (the run's seed): acquisition   -8.848, reference   -9.888, truth 0.5550, max |x - file| 0.000 (8 s)
+  search seed     1: acquisition   -7.132, reference   -7.675, truth 0.5765, max |x - file| 0.847 (21 s)
+  search seed     2: acquisition   -6.244, reference   -6.341, truth 0.6895, max |x - file| 0.890 (23 s)
+  search seed     3: acquisition   -7.060, reference   -7.793, truth 0.5086, max |x - file| 0.918 (33 s)
+  search seed     4: acquisition   -8.274, reference   -8.694, truth 0.4903, max |x - file| 0.672 (9 s)
+  search seed     5: acquisition   -6.478, reference   -6.649, truth 0.7030, max |x - file| 0.869 (27 s)
+  over 6 search seeds: acquisition value reached, max -6.244, min -8.848, range 2.60 (a factor 13.5 in EI); reference at the picks, range 3.55
+# python -W ignore -m benchmarks.partial_kgfn.audit.eifn_review_search point 0 4 --seeds 6   (the run's seed, 4, appears twice)
+point seed 0, the state before step 4 (19 points): best_f 0.73251 (file 0.73251); best true evaluated 0.72381
+  the published run's pick: acquisition   -6.540, reference   -6.654, truth 0.7185
+  search seed     4 (the run's seed): acquisition   -6.530, reference   -6.642, truth 0.7187, max |x - file| 0.003 (8 s)
+  search seed     1: acquisition   -6.813, reference   -6.815, truth 0.7195, max |x - file| 0.469 (13 s)
+  search seed     2: acquisition  -32.886, reference  -11.196, truth 0.6509, max |x - file| 0.896 (8 s)
+  search seed     3: acquisition   -6.489, reference   -6.627, truth 0.7197, max |x - file| 0.732 (40 s)
+  search seed     4 (the run's seed): acquisition   -6.530, reference   -6.642, truth 0.7187, max |x - file| 0.003 (8 s)
+  search seed     5: acquisition   -7.527, reference   -7.688, truth 0.7172, max |x - file| 0.779 (12 s)
+  over 6 search seeds: acquisition value reached, max -6.489, min -32.886, range 26.40 (a factor 291267013605.2 in EI); reference at the picks, range 4.57
+# python -W ignore -m benchmarks.partial_kgfn.audit.eifn_review_search saas_on 0 4 --seeds 3
+saas_on seed 0, the state before step 4 (19 points): best_f 0.72945 (the (d) run's file has another incumbent); best true evaluated 0.72381
+  the published run's pick: acquisition   -6.334, reference   -6.394, truth 0.7185
+  search seed     4 (the run's seed): acquisition   -7.280, reference   -7.151, truth 0.6430, max |x - file| 0.997 (33 s)
+  search seed     1: acquisition   -6.103, reference   -6.164, truth 0.7211, max |x - file| 0.550 (28 s)
+  search seed     2: acquisition   -6.115, reference   -6.159, truth 0.7222, max |x - file| 0.397 (32 s)
+  over 3 search seeds: acquisition value reached, max -6.103, min -7.280, range 1.18 (a factor 3.2 in EI); reference at the picks, range 0.99

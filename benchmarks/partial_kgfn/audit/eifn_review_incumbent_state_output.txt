@@ -1,0 +1,4 @@
+arm point seed 0, the state before step 4 (19 points); file best_f 0.73251; f* 0.72820; best true evaluated 0.72381
+  a    plug-in incumbent 0.72945 (truth there 0.72381); MC-mean incumbent 0.72037 (truth there 0.72381); plug-in minus MC mean at the plug-in incumbent +0.00908
+  d    plug-in incumbent 0.73251 (truth there 0.72381); MC-mean incumbent 0.72429 (truth there 0.72381); plug-in minus MC mean at the plug-in incumbent +0.00822
+  MAP  plug-in incumbent 0.73280 (truth there 0.72381); MC-mean incumbent 0.72633 (truth there 0.72381); plug-in minus MC mean at the plug-in incumbent +0.00646

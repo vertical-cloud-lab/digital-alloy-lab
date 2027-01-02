@@ -1,0 +1,4 @@
+map_rerun_raw/*/init/
+map_rerun_raw/*/optimum.json
+*.tmp
+__pycache__/
