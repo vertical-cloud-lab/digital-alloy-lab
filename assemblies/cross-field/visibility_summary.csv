@@ -1,0 +1,59 @@
+part_id,shot,station,frames,min_visible,at_frame,mean_visible,frames_below_0p5,last_frame_visible,min_in_frame,min_screen_fraction
+E1-h2-burner,assembly,,120,0.16,85,0.81,23,1.0,0.498,0.0002
+E1-h2-burner,tests,,353,0.0,232,0.973,6,1.0,0.927,0.0
+E1-h2-burner,tests,1. ct (E1-T02),27,1.0,1,1.0,0,1.0,1.0,0.0089
+E1-h2-burner,tests,2. leak (E1-T03),27,1.0,35,1.0,0,1.0,1.0,0.0086
+E1-h2-burner,tests,3. flow (E1-T04),27,0.99,91,0.995,0,0.99,1.0,0.0131
+E1-h2-burner,tests,4. cutup (E1-T09),27,0.862,113,0.971,0,1.0,1.0,0.0087
+E1-h2-burner,tests,5. rig (E1-T05),27,1.0,137,1.0,0,1.0,1.0,0.0133
+E1-h2-burner,tests,6. hprig (E1-T06),27,1.0,171,1.0,0,1.0,1.0,0.0069
+E1-h2-burner,tests,7. ct_post (E1-T07),27,1.0,205,1.0,0,1.0,1.0,0.0089
+E1-h2-burner,tests,8. gtengine (E1-T08),51,1.0,239,1.0,0,1.0,1.0,0.0
+E1-h2-burner,tests,9. field (E1-T10),51,1.0,297,1.0,0,1.0,1.0,0.0
+E2-cooled-vane,assembly,,120,0.143,66,0.85,21,1.0,1.0,0.0054
+E2-cooled-vane,tests,,251,0.0,132,0.95,4,0.955,1.0,0.0003
+E2-cooled-vane,tests,1. ct (E2-T02),27,1.0,1,1.0,0,1.0,1.0,0.0347
+E2-cooled-vane,tests,2. thermography (E2-T03),27,0.988,60,0.999,0,0.988,1.0,0.0374
+E2-cooled-vane,tests,3. cutup (E2-T04),27,0.785,75,0.961,0,1.0,1.0,0.0174
+E2-cooled-vane,tests,4. coat (E2-T05),27,0.992,123,1.0,0,1.0,1.0,0.0129
+E2-cooled-vane,tests,5. gtengine (E2-T06),51,0.832,137,0.925,0,0.955,1.0,0.0005
+E2-cooled-vane,tests,6. field (E2-T07),51,0.841,195,0.936,0,0.955,1.0,0.0003
+I1-interbody-cage,assembly,,120,0.395,63,0.896,22,1.0,1.0,0.0029
+I1-interbody-cage,tests,,373,0.239,257,0.833,55,1.0,1.0,0.0208
+I1-interbody-cage,tests,1. ct (I1-T02),27,1.0,1,1.0,0,1.0,1.0,0.0235
+I1-interbody-cage,tests,2. spine_static (I1-T03),27,0.721,49,0.853,0,1.0,1.0,0.0469
+I1-interbody-cage,tests,3. spine_shear (I1-T04),27,0.336,89,0.595,16,1.0,1.0,0.087
+I1-interbody-cage,tests,4. spine_torsion (I1-T05),27,0.779,111,0.971,0,1.0,1.0,0.0468
+I1-interbody-cage,tests,5. spine_fatigue (I1-T06),27,0.721,155,0.886,0,1.0,1.0,0.0468
+I1-interbody-cage,tests,6. spine_shear_fatigue (I1-T07),27,0.35,189,0.632,14,1.0,1.0,0.087
+I1-interbody-cage,tests,7. spine_torsion_fatigue (I1-T08),27,0.778,213,0.971,0,1.0,1.0,0.0468
+I1-interbody-cage,tests,8. subsidence (I1-T09),27,0.239,257,0.615,13,1.0,1.0,0.0464
+I1-interbody-cage,tests,9. pushout (I1-T10),27,0.412,299,0.634,6,0.412,1.0,0.0317
+I1-interbody-cage,tests,10. impaction (I1-T11),27,0.312,330,0.687,5,0.312,1.0,0.0358
+I1-interbody-cage,tests,11. debris (I1-T12),27,0.996,362,0.999,0,1.0,1.0,0.0208
+I3-patient-specific,assembly,,120,0.876,50,0.944,0,0.923,1.0,0.0952
+I3-patient-specific,tests,,135,0.04,65,0.863,15,0.991,0.04,0.007
+I3-patient-specific,tests,1. scan (I3-T02),27,1.0,1,1.0,0,1.0,1.0,0.007
+I3-patient-specific,tests,2. fourpoint (I3-T03),27,0.432,56,0.692,14,1.0,1.0,0.0625
+I3-patient-specific,tests,3. fourpoint_fatigue (I3-T04),27,0.503,87,0.757,0,1.0,1.0,0.0612
+I3-patient-specific,tests,4. release (I3-T08),27,0.991,113,0.994,0,0.991,1.0,0.1553
+N1-debris-filter,assembly,,120,0.208,63,0.809,14,1.0,1.0,0.0075
+N1-debris-filter,tests,,347,0.0,237,0.894,7,1.0,1.0,0.0002
+N1-debris-filter,tests,1. ct (N1-T02),27,1.0,1,1.0,0,1.0,1.0,0.0303
+N1-debris-filter,tests,2. penetrant (N1-T03),27,1.0,35,1.0,0,1.0,1.0,0.0725
+N1-debris-filter,tests,3. static (N1-T04),27,0.817,91,0.899,0,0.938,1.0,0.0153
+N1-debris-filter,tests,4. flowloop (N1-T05),27,1.0,103,1.0,0,1.0,1.0,0.0229
+N1-debris-filter,tests,5. debrisloop (N1-T06),27,1.0,137,1.0,0,1.0,1.0,0.0228
+N1-debris-filter,tests,6. fullloop (N1-T07),27,0.614,196,0.659,0,0.614,1.0,0.0061
+N1-debris-filter,tests,7. gsi191 (N1-T08),27,1.0,205,1.0,0,1.0,1.0,0.023
+N1-debris-filter,tests,8. reactor (N1-T10),51,0.6,241,0.68,0,0.684,1.0,0.0002
+N1-debris-filter,tests,9. pool (N1-T11),45,0.767,326,0.975,0,1.0,1.0,0.0004
+N2-irradiation-capsule,assembly,,120,0.724,74,0.948,0,0.983,1.0,0.0001
+N2-irradiation-capsule,tests,,261,0.0,166,0.958,3,0.899,0.948,0.0
+N2-irradiation-capsule,tests,1. metrology (N2-T02),27,0.856,27,0.938,0,0.856,1.0,0.0116
+N2-irradiation-capsule,tests,2. ct (N2-T03),27,1.0,35,1.0,0,1.0,1.0,0.0085
+N2-irradiation-capsule,tests,3. burst (N2-T04),27,0.898,95,0.976,0,0.898,1.0,0.0356
+N2-irradiation-capsule,tests,4. proof (N2-T05),27,0.898,129,0.974,0,0.898,1.0,0.0356
+N2-irradiation-capsule,tests,5. leak (N2-T06),27,0.898,163,0.974,0,0.898,1.0,0.0356
+N2-irradiation-capsule,tests,6. hfir (N2-T09),51,1.0,171,1.0,0,1.0,1.0,0.0
+N2-irradiation-capsule,tests,7. hotcell (N2-T10),27,0.826,241,0.935,0,0.899,1.0,0.0505
