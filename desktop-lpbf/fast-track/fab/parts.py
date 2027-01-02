@@ -1020,7 +1020,7 @@ def mk05():
     pc.pre = turned
     pc.solid = turned
     pc.hole("A", "csk", "M2", [(*polar(17.1, 90 + 120 * k), H) for k in range(3)], through=True,
-            note="M2 x 4 flat head ISO 10642; heads 0.1-0.2 below the top")
+            note="M2 x 8 flat head ISO 10642 into MK-04 (about 2.1 mm of thread); heads 0.1-0.2 below the top")
     pc.lathe_op("turn 39.80 x 70 once for ten discs (from 44.45)", turn_min(44.45, D, 70) / 10)
     pc.lathe_op("face + chamfer + part off at 6.4, each", face_min(D) + part_min(D))
     pc.lathe_op("second op: face to 6.00 in soft jaws, each", face_min(D) + 1.5)
