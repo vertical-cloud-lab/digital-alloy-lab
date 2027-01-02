@@ -1,0 +1,24 @@
+{
+ "slug": "siemens-am-fire-pump-impeller-krsko",
+ "piece": "whole-part-0.36x",
+ "scale": 0.36,
+ "tests": "the whole closed impeller at 0.36x (39 mm across, 11 mm tall): six log-spiral blades between the back and front shrouds, with closed passages that must be cleared of powder through the eye and the rim",
+ "extent_mm": [
+  38.9,
+  38.9,
+  10.8
+ ],
+ "volume_mm3": 2983.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

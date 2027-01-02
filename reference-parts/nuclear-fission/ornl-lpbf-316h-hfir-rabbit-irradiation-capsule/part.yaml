@@ -1,0 +1,231 @@
+slug: ornl-lpbf-316h-hfir-rabbit-irradiation-capsule
+part: 'HFIR irradiation capsule (''rabbit''): LPBF 316H housing with two printed end caps (solid and perforated)'
+catalog_id: ornl-lpbf-316h-hfir-rabbit-irradiation-capsule
+generated_utc: '2026-12-18T00:33:43Z'
+fidelity:
+  grade: B
+  reason: 'The housing OD (~11 mm), bore (9.520 mm), end counterbore (10.00 mm) and cap OD (9.95 mm) are stated
+    in S1, the 64 mm standard length in S6 (S1 Fig. 1: ~63.5 mm), and the component masses are tabulated (S1 App.
+    A). The end cap''s profile (rim, weld-relief groove, central boss) is scaled from S1''s SEM cross section with
+    its 2 mm scale bar, so that detail is grade C.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316H
+sources:
+  S1:
+    title: Qualification of an Additively Manufactured Irradiation Capsule for the High Flux Isotope Reactor (ORNL/TM-2025/3953)
+    org: Oak Ridge National Laboratory, DOE-NE AMMT program
+    date: 2025-07
+    url: https://www.osti.gov/biblio/2588255 (full text https://www.osti.gov/servlets/purl/2588255)
+    license: US-gov public domain
+    used_for: Fig. 1 schematic of a standard HFIR rabbit; Fig. 2 24 housings and 22 end caps after removal, counterbores;
+      Fig. 3 assembled capsules and weld cross section; Fig. 4 capsule R2-13 after ~1 dpa; Appendix A irradiation
+      fabrication file (bore, holder OD, gas gap, facility, fluence, component masses)
+  S2:
+    title: 3D-printed steel capsules endure nuclear reactor testing
+    org: Oak Ridge National Laboratory (news release)
+    date: '2025-07-18'
+    url: https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing
+    license: US-gov public domain
+    used_for: 'photo caption: 40 capsules printed on one square build plate; two capsules tested in HFIR for a month-long
+      irradiation'
+  S3:
+    title: Oak Ridge National Laboratory Creates First 3-D Printed Rabbit Capsule for Use in Test Reactor
+    org: US DOE Office of Nuclear Energy
+    date: '2025-01-15'
+    url: https://www.energy.gov/ne/articles/oak-ridge-national-laboratory-creates-first-3-d-printed-rabbit-capsule-use-test-reactor
+    license: US-gov public domain
+    used_for: first insertion of a printed capsule in HFIR for nearly a month
+  S5:
+    title: Four ways 3D-printing innovations are fueling the future of nuclear energy
+    org: Oak Ridge National Laboratory (news feature)
+    date: '2025-07-23'
+    url: https://www.ornl.gov/news/four-ways-3d-printing-innovations-are-fueling-future-nuclear-energy/
+    license: US-gov public domain
+    used_for: 316H capsules sealed and pressure tested to 6,000 psi before HFIR insertion; 40 capsules on one board
+      (photo)
+  S4:
+    title: Additively Manufactured Pressure Limiting Irradiation Capsule for the High Flux Isotope Reactor (ORNL/TM-2025/4179)
+    org: Oak Ridge National Laboratory, DOE-NE AMMT program
+    date: 2025-09
+    url: https://www.osti.gov/biblio/3002136 (full text https://www.osti.gov/servlets/purl/3002136)
+    license: US-gov public domain
+    used_for: Fig. 3 PLS schematic and wall variants; Table 1 PLS wall dimensions; Fig. 4 dilation of 40 capsules;
+      Fig. 5 48 full-length capsules; Fig. 8 burst pressures; Fig. 9 20 component sets on one plate; Fig. 10 EB-welded
+      caps; Fig. 12 prototypic capsule components
+  S6:
+    title: AMMT FY23 HFIR Irradiation Test Matrix - Supported by the Design of a Miniature Bend Bar Irradiation
+      Vehicle (ORNL/TM-2023/3037)
+    org: Oak Ridge National Laboratory
+    date: 2023-08
+    url: https://www.osti.gov/biblio/1996657
+    license: US-gov public domain
+    used_for: standard HFIR rabbit capsules are 64 mm long aluminum cylinders; housing inner diameter 9.519 mm in
+      the thermal models
+  S7:
+    title: Advanced Materials and Manufacturing Technologies (AMMT) program roadmap, 2025 update
+    org: US DOE Office of Nuclear Energy, AMMT program (national laboratory report)
+    date: '2025'
+    url: https://doi.org/10.2172/3001694
+    license: US-gov public domain
+    used_for: states that a printed 316H specimen capsule completed the HFIR insertion-qualification sequence as
+      a safety-critical HFIR pressure boundary, the first AM component reported qualified for that role (found by
+      the Edison advanced-reactors run, edison/advanced-reactors)
+dimensions:
+  housing_od:
+    value: 11.0
+    unit: mm
+    source: S1 Sec. 2 (stated 'around 11 mm') and S1 Fig. 1 ('~11 mm')
+    uncertainty: +-0.2
+    note: housing OD
+  housing_bore_id:
+    value: 9.52
+    unit: mm
+    source: S1 App. A (stated 9.520 mm for R2-13 and R2-15); S6 uses 9.519 mm in the thermal models
+    uncertainty: +-0.01
+    note: housing bore ID (sets the 0.185 mm gas gap to the holder)
+  housing_wall_thickness:
+    value: 0.55
+    unit: mm
+    source: 'S1 Sec. 2 (stated: the 0.55 mm trial wall was chosen)'
+    uncertainty: +-0.05
+    note: 'recorded, not used directly: with the stated 11 mm OD and 9.52 mm bore the modeled wall is 0.74 mm (see
+      method)'
+  end_counterbore_id:
+    value: 10.0
+    unit: mm
+    source: S1 Sec. 2 (stated 10.00 mm)
+    uncertainty: +-0.01
+    note: end counterbore ID
+  end_cap_od:
+    value: 9.95
+    unit: mm
+    source: 'S1 Sec. 2 (stated: best-fit printed cap OD)'
+    uncertainty: +-0.01
+    note: modeled at the 10.00 mm counterbore so the welded cap fuses with the housing (0.025 mm radial clearance
+      closed)
+  specimen_holder_od:
+    value: 9.15
+    unit: mm
+    source: S1 App. A (stated)
+    uncertainty: +-0.01
+    note: specimen holder OD (mating part, not modeled)
+  overall_capsule_length:
+    value: 64
+    unit: mm
+    source: S6 (standard HFIR rabbit length, stated) applied to the AM rabbit, which replicates the standard design
+      [S1]; S1 Fig. 1 gives ~63.5 mm; S1 Fig. 4c side view scaled against the 11 mm OD gives 62 +-3 mm
+    uncertainty: +-3
+    note: overall capsule length (housing with flush caps)
+  cap_length:
+    value: 3.49
+    unit: mm
+    source: S1 Fig. 3b SEM cross section, scaled from its 2 mm scale bar (bottom face to boss top)
+    uncertainty: +-0.2
+    note: end cap length = counterbore depth
+  cap_base_t:
+    value: 1.95
+    unit: mm
+    source: S1 Fig. 3b SEM, scaled from the 2 mm scale bar (cap bottom face to groove floor)
+    uncertainty: +-0.15
+    note: solid base of the cap under the groove
+  cap_lip_w:
+    value: 0.49
+    unit: mm
+    source: S1 Fig. 3b SEM, scaled from the 2 mm scale bar
+    uncertainty: +-0.1
+    note: radial width of the cap rim that is fused to the housing end
+  cap_groove_w:
+    value: 1.32
+    unit: mm
+    source: S1 Fig. 3b SEM, scaled from the 2 mm scale bar; S1 Fig. 3a photo shows the same ring groove
+    uncertainty: +-0.15
+    note: radial width of the annular weld-relief groove
+  cap_boss_d:
+    value: 6.3
+    unit: mm
+    source: S1 Fig. 3b SEM (5.9-6.3) and S1 Fig. 3a photo (~0.58 of the OD), scaled
+    uncertainty: +-0.4
+    note: central boss diameter
+  backfill_hole_d:
+    value: 0.5
+    unit: mm
+    source: 'est.: S1 Fig. 3a shows a pin-size hole in the perforated cap, ~0.04 of the cap face across'
+    uncertainty: +-0.2
+    note: helium backfill perforation (later closed by a weld bead)
+  housing_mass:
+    value: 10.83
+    unit: g
+    source: S1 App. A (stated 10.831 and 10.852 g)
+    uncertainty: +-0.02
+    note: housing mass
+  two_end_caps_mass:
+    value: 3.56
+    unit: g
+    source: S1 App. A (stated 3.565 and 3.547 g; solid caps 1.794/1.785 g, perforated 1.771/1.762 g)
+    uncertainty: +-0.02
+    note: two end caps mass
+plausible_features:
+- the 0.5 mm helium backfill hole size (S1 shows a pin-size hole; size not stated)
+pins_down:
+- housing OD ~11 mm, bore 9.520 mm, counterbores 10.00 mm, cap OD 9.95 mm (S1, stated)
+- overall length 64 mm for the standard rabbit the AM design replicates (S6), checked against S1 Fig. 1 and the
+  side view S1 Fig. 4c
+- 'end cap profile: a flat inner face, a thin rim fused to the housing end by the autogenous TIG weld, an annular
+  groove and a central boss (S1 Fig. 3a-b)'
+- 'component masses: housing 10.83 g, caps 1.76-1.79 g each (S1 App. A), used as a check below'
+still_guessed:
+- 'the housing wall: S1 states a 0.55 mm wall was chosen, but an 11 mm OD over the 9.520 mm bore of S1 App. A gives
+  0.74 mm; the model keeps the stated OD and bore, and its housing mass is within 8 % of the weighed one (a 0.55
+  mm wall would be 16-22 % light)'
+- the exact length (64 mm standard; +-3 mm)
+- the backfill hole diameter
+- the weld bead shape (caps modeled fused flush with the housing ends)
+model:
+  bbox_mm:
+  - 64.0
+  - 10.997
+  - 10.993
+  volume_mm3: 1921.9
+  valid_solid: true
+  mass_g_in_original_material: 15.3
+  mass_g_in_AlSi10Mg: 5.1
+  stl_triangles: 1760
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0006
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 64.0
+      - 11.0
+      height_mm: 10.99
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5513
+      up_axis: y
+      footprint_dia_mm: 64.94
+      height_mm: 11.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3203
+      up_axis: y
+      footprint_dia_mm: 64.94
+      height_mm: 11.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: ornl-lpbf-316h-hfir-rabbit-irradiation-capsule.step
+  stl: ornl-lpbf-316h-hfir-rabbit-irradiation-capsule.stl
+  render: render.png
+section_suggestion: 'one end, full size: the top 15 mm of the housing with the perforated cap seated, upright on
+  the D25 plate (11 mm across)'

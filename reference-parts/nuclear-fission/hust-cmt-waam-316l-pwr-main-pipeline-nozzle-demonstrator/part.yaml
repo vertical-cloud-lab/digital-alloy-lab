@@ -1,0 +1,153 @@
+slug: hust-cmt-waam-316l-pwr-main-pipeline-nozzle-demonstrator
+part: 316L branch nozzle deposited by CMT wire-arc AM directly on a curved PWR main-pipeline section (feasibility
+  demonstrator)
+catalog_id: hust-cmt-waam-316l-pwr-main-pipeline-nozzle-demonstrator
+generated_utc: '2026-12-17T23:03:04Z'
+fidelity:
+  grade: D
+  reason: Only the abstract is public (S1); it gives no dimension of the pipe or the nozzles. The model is a typical-class
+    branch nozzle stub grown on a section of a PWR hot-leg-sized pipe, as the research row suggests.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (CMT wire-arc DED) on a non-planar spatial path
+material: 316L
+sources:
+  S1:
+    title: Fabrication of 316L nuclear nozzles on the main pipeline with large curvature by CMT wire arc additive
+      manufacturing and self-developed slicing algorithm
+    org: 'Huazhong University of Science and Technology; Materials Science and Engineering: A, vol. 820, article
+      141539 (Elsevier)'
+    date: 2021-07
+    url: https://doi.org/10.1016/j.msea.2021.141539
+    license: copyrighted, cited only
+    used_for: 'abstract (read via the Semantic Scholar record): 316L nozzles deposited directly on a large-curvature
+      PWR main pipeline by WAAM-CMT; delta-ferrite fractions; 25 C and 350 C tensile results vs ASTM A370'
+  S2:
+    title: OpenAlex work record for DOI 10.1016/j.msea.2021.141539
+    org: OpenAlex
+    date: '2021-06-04'
+    url: https://api.openalex.org/works/doi:10.1016/j.msea.2021.141539
+    license: CC0 (metadata)
+    used_for: institutions (Huazhong University of Science and Technology; State Key Laboratory of Materials Processing
+      and Die & Mould Technology) and online publication date 2021-06-04
+  S3:
+    title: A Review of the Latest Developments in the Field of Additive Manufacturing Techniques for Nuclear Reactors
+    org: Nuclear Power Institute of China (Crystals 2022, 12, 918, MDPI)
+    date: '2022-06-28'
+    url: https://doi.org/10.3390/cryst12070918
+    license: CC BY 4.0
+    used_for: 'Section 2, p. 3: cites this work as WAAM fabrication of 316L nuclear nozzles on a large-curvature
+      PWR pipe with a self-developed slicing algorithm'
+dimensions:
+  pipe_id:
+    value: 736.6
+    unit: mm
+    source: 'est.: typical 3-loop PWR hot leg (29 in ID); the paper''s pipe size is not known from the abstract
+      (S1)'
+    uncertainty: +-150 (could be a reduced mock-up)
+    note: main pipeline inside diameter
+  pipe_wall:
+    value: 63.5
+    unit: mm
+    source: 'est.: typical PWR main coolant pipe wall (about 2.5 in)'
+    uncertainty: +-25
+    note: main pipeline wall thickness
+  nozzle_od:
+    value: 90
+    unit: mm
+    source: 'est.: small branch nozzle plausible for a laboratory WAAM feasibility build'
+    uncertainty: +-50
+    note: nozzle outside diameter
+  nozzle_h:
+    value: 80
+    unit: mm
+    source: est.
+    uncertainty: +-50
+    note: nozzle height above the pipe crown
+  nozzle_wall:
+    value: 15
+    unit: mm
+    source: 'est.: several CMT bead widths'
+    uncertainty: +-8
+    note: nozzle wall thickness
+  seg_len:
+    value: 360
+    unit: mm
+    source: 'est.: pipe section about two nozzle diameters either side of the nozzle (research row)'
+    uncertainty: +-100
+    note: length of the pipe section modeled
+  seg_angle:
+    value: 60
+    unit: deg
+    source: 'est.: only a 60 deg arc of the pipe wall around the crown is modeled, to keep the nozzle legible; the
+      specimen may be a full pipe ring or a reduced mock-up'
+    uncertainty: +-60
+    note: arc of the pipe wall modeled
+  fuse_depth:
+    value: 10
+    unit: mm
+    source: 'est.: the nozzle solid is run 10 mm into the pipe wall so the deposit and the pipe are one solid (no
+      bore through the pipe wall is stated)'
+    uncertainty: +-5
+    note: nozzle overlap into the pipe wall (modeling only)
+plausible_features:
+- pipe 736.6 mm ID with a 63.5 mm wall (a typical 3-loop PWR hot leg)
+- nozzle 90 mm OD, 15 mm wall, 80 mm tall, one per specimen, on the crown
+- a 60 deg arc of the pipe wall, 360 mm long, standing for the pipe the nozzles were deposited on
+pins_down:
+- 316L nozzles deposited directly on the outer surface of a large-curvature PWR main pipeline by CMT WAAM with a
+  self-developed spatial slicing path (S1)
+- 'studied as deposited: delta-ferrite fractions, no hot cracks, tensile at 25 C and 350 C above the ASTM A370 criteria
+  (S1)'
+still_guessed:
+- 'every dimension: pipe and nozzle sizes, nozzle count and spacing, whether the pipe is full size or a mock-up'
+- '"large curvature" in the title suggests a pipe that is small relative to the nozzle, or a bend; on the hot-leg-sized
+  pipe drawn here the saddle under the nozzle is only 2.4 mm deep'
+- whether the pipe wall is bored through under the nozzle (not stated; drawn solid)
+- wire-arc bead texture on the nozzle (not modeled)
+model:
+  bbox_mm:
+  - 360.0
+  - 431.8
+  - 192.843
+  volume_mm3: 9862508.1
+  valid_solid: true
+  mass_g_in_original_material: 78406.9
+  mass_g_in_AlSi10Mg: 26332.9
+  stl_triangles: 736
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.057
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 360.0
+      - 431.8
+      height_mm: 192.84
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0637
+      up_axis: z
+      footprint_dia_mm: 562.18
+      height_mm: 192.84
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0417
+      up_axis: x
+      footprint_dia_mm: 431.8
+      height_mm: 360.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0637
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0637x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: hust-cmt-waam-316l-pwr-main-pipeline-nozzle-demonstrator.step
+  stl: hust-cmt-waam-316l-pwr-main-pipeline-nozzle-demonstrator.stl
+  render: render.png
+section_suggestion: a full-size 35 mm piece of the nozzle wall where it meets the pipe (15 mm wall on a curved base),
+  15 mm tall, on D40

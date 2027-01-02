@@ -1,0 +1,304 @@
+slug: nucobam-laborelec-ramen-lpbf-316l-dn40-ball-sector-valve-body
+part: DN40 PN40 ball sector valve body (demonstrator for an ex-core classified valve)
+catalog_id: nucobam-laborelec-ramen-lpbf-316l-dn40-ball-sector-valve-body
+generated_utc: '2026-12-17T22:17:15Z'
+fidelity:
+  grade: C
+  reason: 'DN40, PN40, 27 bar and the 8 mm body wall are stated (S1, S2), and the NUCOBAM line drawing and photo
+    of the demonstrator (S7 Fig. 3) fix the layout: a vertical chamber open at the top, a tubular nozzle on one
+    side and a square 4-bolt flange plate on a short neck on the other. The envelope is scaled from that drawing
+    using the DN40 nozzle and the PN40 plate as anchors (+-10 %); internal details are estimates.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S1:
+    title: 'Performance assessment of an additive manufacturing valve component (Components for an ex-core nuclear
+      user: valve component, NUCOBAM project), ASME PVP2024'
+    org: NUCOBAM consortium (ENGIE Tractebel/Laborelec, Ramén Valves, EDF, CIEMAT, CEA)
+    date: 2024-07
+    url: https://nucobam.eu/wp-content/uploads/2024/11/NUCOBAM_PVP_2024_Valve_Component.pdf
+    license: copyrighted, cited only
+    used_for: valve parameters (DN40, PN40, 27 bar), printing, heat treatment, NDT, static and burst tests, Figures
+      1-12
+  S2:
+    title: Non-Destructive Inspection of Additively Manufactured Classified Components in a Nuclear Installation
+    org: ENGIE Laborelec, NDT (MDPI) 2(3) 228-248
+    date: '2024-07-11'
+    url: https://doi.org/10.3390/ndt2030014
+    license: CC BY 4.0
+    used_for: Figure 5 valve body CAD with seeded flaws and photos; body depth 36 mm, wall 8 mm; UT results
+  S3:
+    title: 'NUCOBAM review: dispersion of characterization in process qualification (SMiRT 28, Toronto)'
+    org: NUCOBAM consortium (CEA coordinator)
+    date: 2025-08
+    url: https://nucobam.eu/wp-content/uploads/2025/12/2025_04_01_SMiRT28_Nucobam_review.pdf
+    license: copyrighted, cited only
+    used_for: machines per partner (ENGIE Laborelec SLM500 quad laser); heat treatments and HIP 1150 C 3 h > 100
+      MPa
+  S4:
+    title: NUCOBAM project overview, ASME PVP2024
+    org: NUCOBAM consortium (CEA)
+    date: 2024-07
+    url: https://nucobam.eu/wp-content/uploads/2024/11/NUCOBAM_PVP_2024-General.pdf
+    license: copyrighted, cited only
+    used_for: 'Figure 10 AM NUCOBAM components; demonstrator roles (valve body: simple shape, obsolescence, pressurized)'
+  S5:
+    title: 'NUCOBAM - Nuclear Components Based on Additive Manufacturing: results in brief / periodic reporting'
+    org: European Commission CORDIS (project 945313)
+    date: '2024'
+    url: https://cordis.europa.eu/project/id/945313/reporting
+    license: copyrighted, cited only
+    used_for: project dates, demonstrators meet in-service requirements, RCC-M and ASME III draft texts
+  S6:
+    title: IOM Ramén Ball Sector Valve type KS/KSP DN 40-300
+    org: Ramén Valves AB
+    date: ''
+    url: https://products.ramenvalves.com/eur_en/mpattachments/file/viewonline/id/254
+    license: copyrighted, cited only
+    used_for: ball sector bore ~80% of DN; PN40 pressure-temperature table; trunnion construction (generic product,
+      not the AM body)
+  S7:
+    title: 'NUCOBAM: Increasing nuclear industry profitability and improving safety'
+    org: Innovation News Network (NUCOBAM coordinator article)
+    date: '2023-02-13'
+    url: https://www.innovationnewsnetwork.com/nucobam-increasing-nuclear-industry-profitability-improving-safety-2/29824/
+    license: copyrighted, cited only
+    used_for: 'Fig. 3: photo and line drawing of the valve body demonstrator (vertical cylindrical chamber, tubular
+      side nozzle, square 4-bolt flange)'
+dimensions:
+  nominal_size:
+    value: 40
+    unit: mm (DN)
+    source: S1 (stated DN40)
+    uncertainty: nominal
+    note: nominal size
+  design_pressure:
+    value: 2.7
+    unit: MPa
+    source: S1 (stated 27 bar)
+    uncertainty: exact
+    note: design pressure
+  body_depth:
+    value: 36
+    unit: mm
+    source: S2 (stated 'valve body depth')
+    uncertainty: +-1
+    note: body depth (between machined top and bottom faces, est. meaning)
+  body_wall_thickness:
+    value: 8
+    unit: mm
+    source: S2 (stated 'valve body thickness')
+    uncertainty: +-1
+    note: body wall thickness
+  ut_path_half_of_body:
+    value: 63
+    unit: mm
+    source: S2 (stated; meaning ambiguous)
+    uncertainty: n/a
+    note: UT path, half of body (inspection target)
+  ball_sector_port_diameter:
+    value: 32
+    unit: mm
+    source: 'S6: ~80% of DN for Ramén ball sector valves (DN40/32 variant)'
+    uncertainty: +-3
+    note: ball sector port diameter
+  flaw_diameters_seeded_in_ndt_body:
+    value: 4
+    unit: mm
+    source: S2 (stated 2, 3 or 4 mm, at 2 mm depth or mid-plane)
+    uncertainty: exact
+    note: flaw diameters seeded in NDT body
+  chamber_outer_diameter:
+    value: 96
+    unit: mm
+    source: 'est.: houses a DN40 ball sector (sphere ~65-70 mm) with clearance, plus the stated 8 mm wall [S2];
+      proportions checked against S7 drawing'
+    uncertainty: +-15
+    note: researcher estimate, superseded by chamber_od (see below)
+  chamber_height:
+    value: 63
+    unit: mm
+    source: 'est.: reading the 63 mm UT path in S2 as the body height; S7 drawing shows height ~0.6-0.7 of chamber
+      OD'
+    uncertainty: +-15
+    note: researcher estimate, superseded by chamber_h (see below)
+  side_nozzle_outer_diameter:
+    value: 56
+    unit: mm
+    source: 'est.: DN40 bore + 2 x 8 mm wall [S2]; S7 drawing nozzle OD ~0.5-0.6 of chamber OD'
+    uncertainty: +-8
+    note: side nozzle outer diameter
+  side_nozzle_length_from_chamber_wall:
+    value: 45
+    unit: mm
+    source: 'est.: S7 drawing proportions'
+    uncertainty: +-15
+    note: side nozzle length from chamber wall
+  square_flange_plate_side:
+    value: 115
+    unit: mm
+    source: 'est.: square 4-bolt plate carrying an EN 1092-1 DN40 PN40 bolt circle of 110 mm (4 x M16)'
+    uncertainty: +-15
+    note: square flange plate side
+  square_flange_plate_thickness:
+    value: 16
+    unit: mm
+    source: 'est.: S7 drawing'
+    uncertainty: +-6
+    note: square flange plate thickness
+  chamber_od:
+    value: 145.0
+    unit: mm
+    source: 'S7 line drawing: chamber ellipse ~2.6 x the nozzle-end ellipse, with the nozzle OD taken as 56 mm (DN40
+      bore + 2 x the 8 mm wall stated in S2)'
+    uncertainty: +-15
+    note: chamber outer diameter
+  chamber_h:
+    value: 109.0
+    unit: mm
+    source: 'S7 line drawing: chamber height ~0.75 x its OD after the isometric 0.816 vertical scale; the same scale
+      makes the plate ~120 mm, close to the 115 mm PN40 estimate'
+    uncertainty: +-15
+    note: chamber height
+  flow_bore:
+    value: 40.0
+    unit: mm
+    source: 'S1: DN40 (stated nominal size), taken as the body bore'
+    uncertainty: +-2
+    note: flow bore through nozzle, chamber and flange neck
+  top_opening:
+    value: 111.0
+    unit: mm
+    source: 'S7 drawing: inner edge of the thick top rim ~0.76 x the chamber OD'
+    uncertainty: +-8
+    note: top opening (bonnet seat) diameter
+  rim_depth:
+    value: 20.0
+    unit: mm
+    source: 'est.: thick top rim (S7 drawing) above an undercut chamber with the stated 8 mm wall'
+    uncertainty: +-8
+    note: top rim depth
+  floor_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: chamber floor taken as the stated 8 mm wall (S2)'
+    uncertainty: +-3
+    note: chamber floor thickness
+  trunnion_bore:
+    value: 20.0
+    unit: mm
+    source: 'est.: lower trunnion bore of the ball sector (Ramen ball sector valves are trunnion-mounted, S6)'
+    uncertainty: +-6
+    note: lower trunnion bore
+  flow_axis_z:
+    value: 57.5
+    unit: mm
+    source: 'est.: flow axis set at half the plate side so the plate stands on the build plate with the chamber
+      (bodies printed upright, S1); S7 drawing shows the nozzle a little below mid-height'
+    uncertainty: +-15
+    note: flow axis height above the chamber bottom
+  neck_len:
+    value: 30.0
+    unit: mm
+    source: 'est.: S7 drawing, short neck between the chamber and the square plate'
+    uncertainty: +-12
+    note: flange neck length from the chamber wall
+  plate_pcd:
+    value: 110.0
+    unit: mm
+    source: 'est.: EN 1092-1 DN40 PN40 bolt circle (110 mm, recalled), the researcher''s basis for the 115 mm plate'
+    uncertainty: +-6
+    note: square plate bolt circle
+  plate_hole:
+    value: 18.0
+    unit: mm
+    source: 'est.: clearance holes for 4 x M16 (EN 1092-1 DN40 PN40)'
+    uncertainty: +-2
+    note: square plate bolt hole
+  cover_holes_pcd:
+    value: 128.0
+    unit: mm
+    source: 'est.: tapped holes in the top rim for the cover (two visible in the S7 drawing), on the rim mid-diameter'
+    uncertainty: +-8
+    note: cover screw circle
+  cover_hole_d:
+    value: 6.8
+    unit: mm
+    source: 'est.: M8 tap drill'
+    uncertainty: +-1.5
+    note: cover screw hole (tap drill)
+  plate_corner_r:
+    value: 6.0
+    unit: mm
+    source: 'est.: S7 drawing shows rounded plate corners'
+    uncertainty: +-3
+    note: square plate corner radius
+  cover_hole_depth:
+    value: 15.0
+    unit: mm
+    source: 'est.: M8 thread depth'
+    uncertainty: +-5
+    note: cover screw hole depth
+plausible_features:
+- undercut chamber (8 mm wall) under a 20 mm top rim with four M8 cover holes
+- lower trunnion bore in an 8 mm floor
+- EN 1092-1 DN40 PN40 bolt pattern (4 x M16 on 110 mm) on the square plate
+- flow axis at half the plate side; plain nozzle end (the drawing shows a threaded end)
+pins_down:
+- DN40, PN40 rating, 27 bar design pressure (S1)
+- 8 mm body wall (S2)
+- 'layout: vertical cylindrical chamber open at the top with a thick rim, tubular side nozzle, square 4-bolt flange
+  plate on a short neck opposite (S7 drawing and photo)'
+- LPBF 316L on an SLM500, four bodies printed upright, burst-tested to 270 bar without damage to the body (S1)
+still_guessed:
+- absolute scale (+-10 %, from two anchors) and the chamber height
+- internal cavity, seat and trunnion details
+- nozzle and neck lengths, plate thickness
+model:
+  bbox_mm:
+  - 236.0
+  - 144.955
+  - 115.0
+  volume_mm3: 792941.3
+  valid_solid: true
+  mass_g_in_original_material: 6303.9
+  mass_g_in_AlSi10Mg: 2117.2
+  stl_triangles: 4550
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0957
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 236.0
+      - 144.95
+      height_mm: 115.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1304
+      up_axis: z
+      footprint_dia_mm: 252.96
+      height_mm: 115.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0822
+      up_axis: y
+      footprint_dia_mm: 252.96
+      height_mm: 144.95
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1304
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.13x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nucobam-laborelec-ramen-lpbf-316l-dn40-ball-sector-valve-body.step
+  stl: nucobam-laborelec-ramen-lpbf-316l-dn40-ball-sector-valve-body.stl
+  render: render.png
+section_suggestion: an 11 mm slab through the chamber wall and the nozzle root (8 mm wall, rim and bore), trimmed
+  to 108 x 47 mm, on the T3 plate

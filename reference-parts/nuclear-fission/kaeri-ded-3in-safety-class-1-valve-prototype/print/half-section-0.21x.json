@@ -1,0 +1,30 @@
+{
+ "slug": "kaeri-ded-3in-safety-class-1-valve-prototype",
+ "piece": "half-section-0.21x",
+ "scale": 0.21,
+ "tests": "the whole body at 0.21x (63 x 46 x 11 mm), as the 52 mm slab behind its axis plane: the cut face shows the S-shaped flow path (inlet bore down into the chamber under the deck, up through the seat port and cage, out through the outlet bore) inside the scaled outline; print it cut face down, which lets the powder out",
+ "extent_mm": [
+  63.0,
+  10.9,
+  45.8
+ ],
+ "volume_mm3": 13544.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -151.0,
+  "x1": 151.0,
+  "y0": 0.0,
+  "y1": 52.0,
+  "z0": -80.0,
+  "z1": 140.0
+ }
+}

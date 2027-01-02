@@ -1,0 +1,265 @@
+slug: epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body
+part: 8 in valve body printed by gas metal arc DED in ER316LSi (replacement for a 316L valve body)
+catalog_id: epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body
+generated_utc: '2026-12-18T01:05:39Z'
+fidelity:
+  grade: C
+  reason: 'The as-printed body is scaled from the S1 p.2 photo, which has a steel rule in inches standing against
+    it; the rule''s label spacing changes from 17.5 to 15.0 px/in down its length (the camera looks down), so features
+    are scaled at the local value and hold to about +-10%. Cross-checks: the model weighs 447 kg against the stated
+    ~1000 lb (454 kg) with 8 in bores, and the flange scales to 548 mm, the OD of an NPS 8 Class 1500/2500 flange.
+    The bores, the flange thickness and the plan shape (round) are estimated.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (gas metal arc DED, spray transfer)
+material: ER316LSi (deposited 316LSi stainless steel; 316L density used)
+sources:
+  S1:
+    title: ASME Additive Manufacturing Codification (Workshop on Advanced Manufacturing Technologies for Nuclear
+      Applications, Rockville, MD)
+    org: GBR Consulting and Lincoln Electric for the ASME Special Committee on AM; hosted by US NRC (ADAMS ML23324A268)
+    date: '2023-10-26'
+    url: https://www.nrc.gov/docs/ML2332/ML23324A268.pdf
+    license: copyrighted, cited only
+    used_for: 'p.2 photo captioned ''Valve Built Using Gas Metal Arc DED, 8in Valve ~1000 lbs (EPRI/Lincoln Electric)'',
+      with a steel rule in inches standing against the as-printed body (534 x 717 px image, used here for scaling)
+      and photo of a PBF tee (Rolls-Royce); p.13 code status: Section III balloted DED and LPBF code cases for 316L;
+      Section I issued a PBF code case for relief valve parts'
+  S2:
+    title: DED - Wire (aka Welding) Use Case Update (NRC Workshop)
+    org: Lincoln Electric; hosted by US NRC (ADAMS ML23324A242)
+    date: 2023-10
+    url: https://www.nrc.gov/docs/ML2332/ML23324A242.pdf
+    license: copyrighted, cited only
+    used_for: 'p.20 ''Replacement for 316L Valve Body - Project between Lincoln Electric & EPRI''; p.21 ''ER316LSi
+      Qualification'': GMAAM PQR data summary (ASME BPVC-IX and Code Case 3020), beads per layer, layer width, thin/thick
+      walls, tensile, side bends, CVN at -320 F; p.20 photo of two machined bodies (run ends bored and coned, the
+      branch flange at the base) and a CAD view of the test-specimen layout; p.22 ''ASME IX Qualification, 316LSi
+      Printed Valve Body'': tensile min/max/average and Table 5-8 (room-temperature tensile data, thin and thick
+      sections); p.15 ASME research project specimen counts'
+  S3:
+    title: 'Quick Insight Brief: Directed Energy Deposition-Additive Manufacturing (3002019764)'
+    org: EPRI
+    date: 2020-09
+    url: https://restservice.epri.com/publicdownload/000000003002019764/0/Product
+    license: copyrighted, cited only
+    used_for: DED-AM suited to 50-500 lb nuclear parts (valves, fittings, pump housings); DED not yet ASME-qualified;
+      EPRI developing a 316L DED data package and code case
+  S4:
+    title: NRC Perspective on AMT in US Nuclear Industry (LWRS meeting slides, 17_AMT-NRC)
+    org: US NRC, hosted by INL Light Water Reactor Sustainability program
+    date: 2025-04
+    url: https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf
+    license: US-gov public domain
+    used_for: 'p.9: Arc DED data package and code case template; Section III working group preparing arc-DED and
+      LPBF code cases'
+dimensions:
+  nominal_valve_size:
+    value: 203
+    unit: mm
+    source: S1 p.2 ('8in valve', stated nominal); bore taken as 8 in (est.)
+    uncertainty: +-25 (nominal size, not measured bore)
+    note: nominal valve size (bore)
+  mass_as_printed:
+    value: 454
+    unit: kg
+    source: S1 p.2 (~1000 lb, stated approximate)
+    uncertainty: +-50
+    note: mass as printed (checked against the model below)
+  thick_wall_layer_width:
+    value: 78.7
+    unit: mm
+    source: S2 p.21 (3.1 in, 9 beads per layer, stated for the slow-cooling, high-heat-input qualification wall)
+    uncertainty: +-2; wall of the valve itself not stated
+    note: thick-wall layer width (PQR)
+  thin_wall_layer_width:
+    value: 15.2
+    unit: mm
+    source: S2 p.21 (0.6 in, 1 bead per layer, stated for the slow-cooling, high-heat-input qualification wall)
+    uncertainty: +-1
+    note: thin-wall layer width (PQR)
+  rule_scale_top:
+    value: 17.5
+    unit: px/in
+    source: 'measured in S1 p.2: inch-label period on the rule''s upper half (y 205-400 px)'
+    uncertainty: +-1
+    note: rule scale, upper half (1.45 mm/px)
+  rule_scale_bottom:
+    value: 15.0
+    unit: px/in
+    source: 'measured in S1 p.2: inch-label period on the rule''s lower half (y 390-590 px)'
+    uncertainty: +-1
+    note: rule scale, lower half (1.69 mm/px)
+  stub_d:
+    value: 247.0
+    unit: mm
+    source: 'scaled: 146 px at 1.69 mm/px (S1 p.2)'
+    uncertainty: +-25
+    note: bottom run end (on the build plate) OD
+  stub_h:
+    value: 93.0
+    unit: mm
+    source: 'scaled: 55 px at 1.69 mm/px'
+    uncertainty: +-15
+    note: bottom run end height
+  body_d:
+    value: 340.0
+    unit: mm
+    source: 'scaled: 240 px across the top of the main body at 1.38-1.45 mm/px (331-348 mm)'
+    uncertainty: +-30
+    note: main body OD
+  body_h:
+    value: 395.0
+    unit: mm
+    source: 'scaled: 260 px at 1.52 mm/px (mean over its height)'
+    uncertainty: +-40
+    note: main body height
+  shoulder_h:
+    value: 42.0
+    unit: mm
+    source: 'scaled: 30 px at 1.40 mm/px'
+    uncertainty: +-10
+    note: conical shoulder from the body to the neck
+  neck_d:
+    value: 254.0
+    unit: mm
+    source: 'scaled: 175 px at 1.45 mm/px'
+    uncertainty: +-25
+    note: top run end (neck) OD
+  neck_h:
+    value: 105.0
+    unit: mm
+    source: 'scaled: 75 px at 1.40 mm/px'
+    uncertainty: +-15
+    note: top run end height
+  branch_z:
+    value: 327.0
+    unit: mm
+    source: 'scaled: branch axis 201 px above the bottom of the stub at 1.63 mm/px'
+    uncertainty: +-30
+    note: branch axis height above the build plate
+  branch_d:
+    value: 326.0
+    unit: mm
+    source: 'scaled: 217 px at 1.50 mm/px'
+    uncertainty: +-30
+    note: branch OD
+  branch_len:
+    value: 389.0
+    unit: mm
+    source: 'scaled: 259 px from the run axis to the hub at 1.50 mm/px'
+    uncertainty: +-35
+    note: run axis to the flange hub
+  hub_d:
+    value: 383.0
+    unit: mm
+    source: 'scaled: ring 255 px across between the branch and the flange'
+    uncertainty: +-35
+    note: hub ring OD
+  hub_t:
+    value: 22.0
+    unit: mm
+    source: 'scaled: 15 px'
+    uncertainty: +-8
+    note: hub ring length
+  flange_od:
+    value: 548.0
+    unit: mm
+    source: 'scaled: 365 px at 1.50 mm/px; an NPS 8 Class 1500/2500 flange (ASME B16.5) is 546-552 mm, a cross-check
+      only (class not stated)'
+    uncertainty: +-40
+    note: branch flange OD
+  flange_t:
+    value: 75.0
+    unit: mm
+    source: 'scaled: the disc spans 78 px along the branch, less ~43 mm for its face seen about 9 deg from edge-on'
+    uncertainty: +-20
+    note: branch flange thickness
+  boss_d:
+    value: 110.0
+    unit: mm
+    source: 'scaled: 73 px at 1.50 mm/px; coaxial with the branch on the far side of the run'
+    uncertainty: +-15
+    note: side boss OD
+  boss_len:
+    value: 70.0
+    unit: mm
+    source: 'scaled: 47 px beyond the body surface'
+    uncertainty: +-15
+    note: side boss length
+  run_bore:
+    value: 203.0
+    unit: mm
+    source: 'est.: 8 in nominal (S1 p.2) through the run; S2 p.20 shows the run ends bored after machining'
+    uncertainty: +-25
+    note: run bore
+  branch_bore:
+    value: 203.0
+    unit: mm
+    source: 'est.: 8 in nominal through the branch and flange'
+    uncertainty: +-25
+    note: branch bore
+plausible_features:
+- 8 in (203 mm) bores through the run and the branch (the photo shows only the outside; S2 p.20 shows the run ends
+  bored after machining)
+- round sections throughout, and a solid side boss
+- smooth surfaces (the real preform has the stepped, rippled bead surface)
+pins_down:
+- 8 in valve, about 1000 lb as printed (S1 p.2)
+- 'as-printed layout from the S1 p.2 photo: a vertical run (247 mm stub on the build plate, 340 mm body, coned shoulder,
+  254 mm neck; 635 mm tall), a 326 mm branch to a hub and a 548 mm flange, and a 110 mm boss opposite the branch'
+- the same body after machining (run ends bored and coned, flange faced), with the test-specimen layout (S2 p.20)
+- GMA-DED (spray transfer) in ER316LSi, solution annealed 3 h at 2050 F, qualified to ASME IX with thin (0.6 in)
+  and thick (3.1 in, 9-bead) PQR walls (S2 p.21, p.22)
+- replacement for a 316L valve body, EPRI and Lincoln Electric (S2 p.20)
+still_guessed:
+- bores and internal shape
+- flange thickness and the depth (plan) shape
+- valve type and pressure class (the flange size fits Class 1500/2500, not stated)
+- where the original valve served
+model:
+  bbox_mm:
+  - 726.0
+  - 547.659
+  - 635.0
+  volume_mm3: 56186728.6
+  valid_solid: true
+  mass_g_in_original_material: 446684.5
+  mass_g_in_AlSi10Mg: 150018.6
+  stl_triangles: 2516
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0201
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 726.0
+      - 635.0
+      height_mm: 547.66
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0274
+      up_axis: y
+      footprint_dia_mm: 857.4
+      height_mm: 547.66
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0243
+      up_axis: y
+      footprint_dia_mm: 857.4
+      height_mm: 547.66
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0274
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0274x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body.step
+  stl: epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body.stl
+  render: render.png
+section_suggestion: a full-size 46 x 71 x 11 mm block across the main body's wall (68.5 mm in the model, est.),
+  on the T3 plate

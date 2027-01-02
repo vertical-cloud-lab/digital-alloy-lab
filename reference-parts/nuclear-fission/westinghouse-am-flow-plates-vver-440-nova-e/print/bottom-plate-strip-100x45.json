@@ -1,0 +1,30 @@
+{
+ "slug": "westinghouse-am-flow-plates-vver-440-nova-e",
+ "piece": "bottom-plate-strip-100x45",
+ "scale": 1.0,
+ "tests": "a full-size 100 x 45 mm strip of the bottom plate through the hub, its top 11 mm: the 6 mm face sheet with 5.5 mm rod holes and 5.6 mm flow holes on the 12.2 mm triangular lattice (about 1.5 mm ligaments) and 5 mm of the 9.4 mm tubes below; flip it to print face down",
+ "extent_mm": [
+  100.0,
+  45.0,
+  11.0
+ ],
+ "volume_mm3": 19546.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -135.09,
+  "x1": -35.09,
+  "y0": -22.5,
+  "y1": 22.5,
+  "z0": 21.5,
+  "z1": 32.5
+ }
+}

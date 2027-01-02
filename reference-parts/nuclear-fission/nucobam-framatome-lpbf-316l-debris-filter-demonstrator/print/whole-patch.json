@@ -1,0 +1,24 @@
+{
+ "slug": "nucobam-framatome-lpbf-316l-debris-filter-demonstrator",
+ "piece": "whole-patch",
+ "scale": 1.0,
+ "tests": "the modeled 11 x 11-cell patch of the debris filter at full size: 0.45 mm ribs (the drawing's callout), two lattice layers and a ringed through-hole; the open cells must be cleared of powder",
+ "extent_mm": [
+  43.9,
+  43.9,
+  10.0
+ ],
+ "volume_mm3": 6907.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

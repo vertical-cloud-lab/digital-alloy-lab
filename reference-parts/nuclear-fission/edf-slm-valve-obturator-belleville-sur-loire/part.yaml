@@ -1,0 +1,142 @@
+slug: edf-slm-valve-obturator-belleville-sur-loire
+part: Valve obturator (closure plug/disc) for an auxiliary-circuit valve, printed replacement
+catalog_id: edf-slm-valve-obturator-belleville-sur-loire
+generated_utc: '2026-12-17T23:09:15Z'
+fidelity:
+  grade: D
+  reason: EDF states only that a rusted valve obturator on an auxiliary circuit at Belleville-sur-Loire was replaced
+    by an SLM-printed part (S1); no size, photo or drawing is published. The model is a generic 60 mm globe-valve
+    plug.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SLM)
+material: not stated (stainless steel assumed; 316L density used)
+sources:
+  S1:
+    title: 'Le parc nucleaire a l''heure de la fabrication additive (R&D : la fabrication additive, un atout pour
+      le nucleaire)'
+    org: EDF Group (interview with a DPN/UTO specialist in innovative manufacturing)
+    date: '2026-06-17'
+    url: https://www.edf.fr/groupe-edf/inventer-l-avenir-de-l-energie/r-d-un-savoir-faire-mondial/pepites-r-d/fabrication-additive/laboratoires-dedies/benefices-production
+    license: copyrighted, cited only
+    used_for: Belleville-sur-Loire rusted valve obturator replaced by an SLM part; auxiliary circuits only; Blayais
+      valve yoke via printed mold (page metadata date; interview likely from about 2021)
+  S2:
+    title: La fabrication additive au service de la maintenance et de la surete des installations
+    org: EDF Group (EDF R&D)
+    date: '2026-06-17'
+    url: https://www.edf.fr/groupe-edf/inventer-l-avenir-de-l-energie/r-d-un-savoir-faire-mondial/pepites-r-d/fabrication-additive/revolution-modes-production
+    license: copyrighted, cited only
+    used_for: for the nuclear fleet EDF works on valve spare parts by rapid casting or SLM; cold spray and laser
+      cladding for repairs; WAAM lab at Chatou (page metadata date)
+dimensions:
+  obturator_diameter:
+    value: 60
+    unit: mm
+    source: 'est.: small auxiliary-circuit valve plug that fits typical SLM build volumes; no size published'
+    uncertainty: +-40
+    note: obturator diameter
+  plug_h:
+    value: 22.0
+    unit: mm
+    source: 'est.: plug body height for a ~60 mm auxiliary-circuit valve plug'
+    uncertainty: +-8
+    note: plug body height
+  seat_angle:
+    value: 45.0
+    unit: deg
+    source: 'est.: common conical seat angle (half-angle) of globe-valve plugs'
+    uncertainty: +-15
+    note: seat cone half-angle
+  seat_drop:
+    value: 8.0
+    unit: mm
+    source: 'est.: axial length of the conical seating face'
+    uncertainty: +-4
+    note: seat cone length
+  boss_d:
+    value: 30.0
+    unit: mm
+    source: 'est.: stem boss on top of the plug'
+    uncertainty: +-8
+    note: stem boss diameter
+  boss_h:
+    value: 15.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+    note: stem boss height
+  stem_bore:
+    value: 14.0
+    unit: mm
+    source: 'est.: tapped bore for an M16 stem end (tap drill ~14 mm)'
+    uncertainty: +-3
+    note: stem bore (tap drill)
+  stem_bore_depth:
+    value: 24.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+    note: stem bore depth
+  pin_hole:
+    value: 5.0
+    unit: mm
+    source: 'est.: cross pin locking the stem'
+    uncertainty: +-1.5
+    note: cross pin hole
+plausible_features:
+- 'the whole geometry: a 60 mm plug with a 45 deg conical seat face, a stem boss with a tapped bore and a cross
+  pin hole'
+pins_down:
+- a valve obturator (closure element) printed by SLM to replace a rusted original on an auxiliary circuit at Belleville-sur-Loire
+  (S1)
+still_guessed:
+- valve type (globe plug, gate disc or butterfly disc), size and stem connection
+- alloy
+- installation date
+model:
+  bbox_mm:
+  - 59.963
+  - 59.981
+  - 37.0
+  volume_mm3: 63299.6
+  valid_solid: true
+  mass_g_in_original_material: 503.2
+  mass_g_in_AlSi10Mg: 169.0
+  stl_triangles: 1664
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2973
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 59.96
+      - 59.98
+      height_mm: 37.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4054
+      up_axis: z
+      footprint_dia_mm: 60.0
+      height_mm: 37.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3467
+      up_axis: z
+      footprint_dia_mm: 60.0
+      height_mm: 37.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4054
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.405x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: edf-slm-valve-obturator-belleville-sur-loire.step
+  stl: edf-slm-valve-obturator-belleville-sur-loire.stl
+  render: render.png
+section_suggestion: the whole plug at about 0.4x on D40, or a full-size 11 mm slice through the seat cone and stem
+  bore (60 x 37 mm) on T3

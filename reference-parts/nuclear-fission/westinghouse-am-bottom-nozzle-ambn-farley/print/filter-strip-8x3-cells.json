@@ -1,0 +1,30 @@
+{
+ "slug": "westinghouse-am-bottom-nozzle-ambn-farley",
+ "piece": "filter-strip-8x3-cells",
+ "scale": 1.0,
+ "tests": "an 8 x 3-cell strip of the top filter at full size, its top 11 mm: the 12.6 mm cell walls, the 1 mm debris-mesh struts spanning the open cells 4 mm below the top face (horizontal bridges), and the instrument-tube boss with two guide-thimble bosses and their screw holes",
+ "extent_mm": [
+  100.8,
+  37.8,
+  11.0
+ ],
+ "volume_mm3": 14561.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -56.69,
+  "x1": 44.09,
+  "y0": -18.9,
+  "y1": 18.9,
+  "z0": 59.0,
+  "z1": 70.0
+ }
+}

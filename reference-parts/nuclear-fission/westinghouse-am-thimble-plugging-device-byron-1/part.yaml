@@ -1,0 +1,289 @@
+slug: westinghouse-am-thimble-plugging-device-byron-1
+part: Thimble plugging device with LPBF 316L rodlets (Westinghouse, Byron Unit 1)
+catalog_id: westinghouse-am-thimble-plugging-device-byron-1
+generated_utc: '2026-12-17T22:10:12Z'
+fidelity:
+  grade: C
+  reason: 'The 24 rodlet positions are fixed by the 17x17 lattice (S5, S9: pitch 12.598 mm) and the rodlet must
+    fit the 11.23 mm guide-thimble bore (S5); the frame, rodlet length, tips, spring and holddown bar are scaled
+    from Westinghouse''s photo (S2) against that lattice. No drawing or stated dimension of the device itself is
+    public.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (rodlets printed onto a wrought base plate)
+material: 316L (LPBF rodlets) on a wrought 304 plate
+sources:
+  S1:
+    title: Westinghouse Installs First-of-a-Kind 3D-printed Fuel Component Inside Commercial Nuclear Reactor
+    org: Westinghouse Electric Company
+    date: '2020-05-04'
+    url: https://info.westinghousenuclear.com/news/westinghouse-installs-first-of-a-kind-3d-printed-fuel-component-inside-commercial-nuclear-reactor
+    license: copyrighted, cited only
+    used_for: installation at Byron 1 in the spring 2020 refueling outage
+  S2:
+    title: Westinghouse unveils 'industry first' with 3D-printed component
+    org: World Nuclear News
+    date: '2020-05-05'
+    url: https://world-nuclear-news.org/articles/westinghouse-3d-printed-component-installed-in-ind
+    license: copyrighted, cited only
+    used_for: photo of the 3D-printed thimble plug assembly (image credit Westinghouse); powder bed fusion program
+  S3:
+    title: PIE of AM 316SS Thimble Plugging Device After Three Cycles of Operation in Byron Unit 1 (2025 CFA project
+      abstract 25-34084, NSUF-2)
+    org: INL Nuclear Energy University Program / Westinghouse, INL, EPRI
+    date: 2026-03
+    url: https://neup.inl.gov/content/uploads/14/2026/03/2025-CFA-Project-Abstract-25-34084-1.pdf
+    license: US-gov public domain
+    used_for: LPBF 316L rodlets on wrought 304 base plate; inserted 2020, removed Fall 2024; ~1.8 dpa; PIE plan
+      and deliverables
+  S4:
+    title: Westinghouse's Additive Manufacturing Innovation Improves Safety and Efficiency in Operating Nuclear
+      Reactors
+    org: Westinghouse Electric Company (copy in WNE 2025 innovation awards file)
+    date: '2024-06-26'
+    url: https://www.world-nuclear-exhibition.com/content/dam/sitebuilder/ref/wne/wne-2025/innovation-awards/pdf%20WH1.pdf.coredownload.604566037.pdf
+    license: copyrighted, cited only
+    used_for: TPD called the first-ever safety-related AM component installed in an operating commercial reactor
+      (2020)
+  S5:
+    title: 'BEAVRS: Benchmark for Evaluation and Validation of Reactor Simulations, specification rev. 2.0.2 (Westinghouse
+      4-loop PWR, 193 17x17 assemblies)'
+    org: MIT Computational Reactor Physics Group
+    date: '2018'
+    url: https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/643/files/2024/07/BEAVRS_2.0.2_spec.pdf
+    license: copyrighted, cited only
+    used_for: Table 1 (17x17, 264 rods, 193 assemblies); guide tube radii 0.56134/0.60198 cm (above dashpot), 0.54610
+      cm OR at dashpot; assembly pitch 21.50364 cm, pin pitch 1.25984 cm; Fig. 32 axial planes (upper nozzle 423.049-431.876
+      cm, top of fuel rod 419.704 cm, bottom of fuel rod 35.0 cm, bottom of support plate 20.0 cm); Fig. 14 guide
+      tube map
+  S6:
+    title: Westinghouse AM Thimble Plugging Device / Advanced Debris Filtering Bottom Nozzle Implementation Process
+      (US NRC Workshop on Advanced Manufacturing), ADAMS ML20344A013
+    org: Westinghouse Electric Company (Non-Proprietary Class 3) / US NRC
+    date: 2020-12
+    url: https://www.nrc.gov/docs/ML2034/ML20344A013.pdf
+    license: copyrighted, cited only
+    used_for: TPD selected Dec 2014; form-fit-function equivalence; 10 CFR 50.59; MIT-reactor irradiated AM 316
+      SS and Alloy 718 tensile specimens (~50 each, RT and 572 F); autoclave 2016-2018; three confirmatory builds;
+      axial pull, lateral bending, baseplate weld tests; dye penetrant; 50x microstructure; density; ASTM E8 bars;
+      PIE plan; AM ADFBN LTA plan (4 to 8) with GSI-191
+  S7:
+    title: DNP-TIP-2021-08, Additively Manufactured Thimble Plugging Device at Byron Unit 1
+    org: Nuclear Energy Institute
+    date: '2021'
+    url: https://www.nei.org/resources/delivering-the-nuclear-promise/dnp-tip-2021-08-additively-manufactured-thimble-p
+    license: copyrighted, cited only
+    used_for: title only; page body not retrieved
+  S8:
+    title: Additive Manufacturing at Westinghouse (2023 NRC Workshop on AMTs for Nuclear Applications), ADAMS ML23324A243
+    org: Westinghouse Electric Company / US NRC
+    date: 2023-10
+    url: https://www.nrc.gov/docs/ML2332/ML23324A243.pdf
+    license: copyrighted, cited only
+    used_for: EOS M 290 (250 x 250 x 325 mm build volume; 718, 316L, 304, 17-4PH, MS-1); TPD installed Byron 1 March
+      2020, outage 25 inspection, removal expected after Cycle 27; StrongHold AM thresholds; VVER-440 AM top flow
+      plate; AM PWR bottom nozzle (Spire) tests
+  S9:
+    title: AP1000 Design Control Document, Tier 2 Chapter 4 Reactor, Rev. 16, Table 4.1-1 (ADAMS ML071580895)
+    org: Westinghouse Electric Company / US NRC
+    date: '2007'
+    url: https://www.nrc.gov/docs/ML0715/ML071580895.pdf
+    license: copyrighted, cited only
+    used_for: 'Table 4.1-1: 17x17 rod pitch 0.496 in, overall assembly dimensions 8.426 x 8.426 in, system pressure
+      2250 psia, inlet temperatures (AP1000 535.0 F, typical XL plant 561.2 F); section 4.1 text on bottom nozzle,
+      top nozzle and thimble plugs'
+dimensions:
+  pitch:
+    value: 12.598
+    unit: mm
+    source: S5 (pin pitch 1.25984 cm, stated); S9 Table 4.1-1 gives 0.496 in (12.60 mm)
+    uncertainty: +-0.01
+    note: 17x17 rod and guide-thimble pitch; fixes the rodlet positions
+  n_rodlets:
+    value: 24
+    unit: count
+    source: 'S5 (17x17 assembly: 24 guide thimbles plus a central instrument tube) and S2 photo (24 rodlets)'
+    uncertainty: +-0
+    note: one rodlet per guide thimble; none at the instrument tube
+  gt_id:
+    value: 11.227
+    unit: mm
+    source: S5 (guide tube inner radius 0.56134 cm above the dashpot, stated)
+    uncertainty: +-0.01
+    note: 'mating bore: the rodlet must slide into it'
+  rodlet_d:
+    value: 10.7
+    unit: mm
+    source: 'S2 photo: rodlet about 0.28 of the 3-pitch (37.8 mm) spacing between neighbors; capped below the 11.23
+      mm thimble bore'
+    uncertainty: +-0.4
+    note: rodlet body diameter
+  rodlet_len:
+    value: 180.0
+    unit: mm
+    source: 'S2 photo: rodlets about 1.1x the frame width when the frame is scaled from the outer rodlets at +-6
+      pitches'
+    uncertainty: +-30
+    note: rodlet length below the plate
+  tip_d:
+    value: 8.5
+    unit: mm
+    source: 'S2 photo: reduced section near the tip about 0.8 of the body'
+    uncertainty: +-1
+    note: reduced tip diameter
+  tip_len:
+    value: 28.0
+    unit: mm
+    source: 'S2 photo: the reduced section is about 1/6 of the rodlet'
+    uncertainty: +-8
+    note: reduced tip length (with the cone)
+  cone_len:
+    value: 12.0
+    unit: mm
+    source: 'S2 photo: conical point'
+    uncertainty: +-4
+    note: cone length
+  frame_halfwidth:
+    value: 75.6
+    unit: mm
+    source: 'S5 pitch x 6: the outer rodlets lie on the frame centerline (S2 photo)'
+    uncertainty: +-0.1
+    note: frame centerline half-width
+  frame_corner_r:
+    value: 43.0
+    unit: mm
+    source: 'geometry: the corner arc that passes through the four (4,4)-type rodlets at (+-63.0, +-63.0) mm, as
+      the photo shows'
+    uncertainty: +-3
+    note: frame centerline corner radius
+  frame_w:
+    value: 12.0
+    unit: mm
+    source: 'S2 photo: frame strip a little wider than a rodlet'
+    uncertainty: +-3
+    note: frame and rib width
+  plate_t:
+    value: 12.0
+    unit: mm
+    source: 'S2 photo: plate edge about one rodlet diameter deep'
+    uncertainty: +-4
+    note: base plate thickness
+  boss_d:
+    value: 17.0
+    unit: mm
+    source: 'S2 photo: round bosses around each rodlet root'
+    uncertainty: +-3
+    note: rodlet boss diameter
+  hub_d:
+    value: 40.0
+    unit: mm
+    source: 'S2 photo: central hub ring the spring sits on'
+    uncertainty: +-8
+    note: central hub diameter
+  spring_mean_d:
+    value: 48.0
+    unit: mm
+    source: 'S2 photo: spring about 0.3 of the frame width'
+    uncertainty: +-8
+    note: holddown spring mean coil diameter
+  spring_wire:
+    value: 6.0
+    unit: mm
+    source: S2 photo
+    uncertainty: +-2
+    note: spring wire diameter
+  spring_h:
+    value: 40.0
+    unit: mm
+    source: 'S2 photo: about 5 coils'
+    uncertainty: +-10
+    note: free spring height
+  post_d:
+    value: 22.0
+    unit: mm
+    source: 'S2 photo: post inside the spring'
+    uncertainty: +-5
+    note: central post diameter
+  bar_w:
+    value: 20.0
+    unit: mm
+    source: S2 photo
+    uncertainty: +-5
+    note: holddown bar width
+  bar_t:
+    value: 8.0
+    unit: mm
+    source: S2 photo
+    uncertainty: +-3
+    note: holddown bar thickness
+  bar_len:
+    value: 95.0
+    unit: mm
+    source: 'S2 photo: bar reaches about the frame half-width beyond the post'
+    uncertainty: +-20
+    note: holddown bar length from the post axis
+  bar_hook:
+    value: 18.0
+    unit: mm
+    source: 'S2 photo: bent end'
+    uncertainty: +-6
+    note: bent end height
+plausible_features:
+- the inner rib web (ribs on the 3-pitch rows and columns) is a simplification of the windows in the photo
+- spring drawn as five stacked round-wire coils joined by short links (not a helix); post and holddown bar shapes
+  simplified
+pins_down:
+- 24 rodlets on the standard 17x17 guide-thimble pattern (S5) at a 12.598 mm pitch
+- rodlet diameter below the 11.23 mm thimble bore (S5)
+- rounded-square frame through the outer rodlets, central coil spring and bent holddown bar (photo S2)
+- LPBF 316L rodlets printed onto a wrought 304 plate (S3); installed March 2020, removed fall 2024 (S3, S8)
+still_guessed:
+- rodlet length (+-30 mm) and tip shape
+- plate thickness and rib layout
+- spring size and holddown bar length
+model:
+  bbox_mm:
+  - 179.088
+  - 168.176
+  - 258.0
+  volume_mm3: 606320.4
+  valid_solid: true
+  mass_g_in_original_material: 4820.2
+  mass_g_in_AlSi10Mg: 1618.9
+  stl_triangles: 62586
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0654
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 179.09
+      - 258.0
+      height_mm: 168.18
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0892
+      up_axis: y
+      footprint_dia_mm: 309.74
+      height_mm: 168.18
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.074
+      up_axis: x
+      footprint_dia_mm: 280.94
+      height_mm: 179.09
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0892
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0892x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: westinghouse-am-thimble-plugging-device-byron-1.step
+  stl: westinghouse-am-thimble-plugging-device-byron-1.stl
+  render: render.png
+section_suggestion: one rodlet with its boss and a 20 mm piece of frame, full size, laid on its side on T3 (about
+  105 x 17 x 11 mm); or a 35 mm frame corner with three rodlet stubs on D40

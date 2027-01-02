@@ -1,0 +1,5 @@
+# STEP and STL files are published as one zip on the draft release reference-parts-nuclear-fission (see README.md),
+# not committed, so this folder stays small in git. Rebuild them with _lib/runbuild.py.
+*.step
+*.stl
+__pycache__/

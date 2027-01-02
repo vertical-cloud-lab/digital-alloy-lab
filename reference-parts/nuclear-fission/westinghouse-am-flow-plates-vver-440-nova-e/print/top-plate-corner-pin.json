@@ -1,0 +1,30 @@
+{
+ "slug": "westinghouse-am-flow-plates-vver-440-nova-e",
+ "piece": "top-plate-corner-pin",
+ "scale": 1.0,
+ "tests": "one full-size corner of the top plate: the 9 mm corner boss with the last 9.5 mm of its integral 5 mm pin (the one-piece pin is what removed the welds), the spoke end and the corners of rings 5 and 6 (1.5 x 5 mm ribs); flip it to print ribs down, pin up",
+ "extent_mm": [
+  27.5,
+  24.0,
+  14.5
+ ],
+ "volume_mm3": 1021.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 133.9,
+  "x1": 161.9,
+  "y0": -12.0,
+  "y1": 12.0,
+  "z0": 18.5,
+  "z1": 33.0
+ }
+}

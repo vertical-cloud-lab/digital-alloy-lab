@@ -1,0 +1,30 @@
+{
+ "slug": "ornl-lpbf-316h-inl-atr-molten-salt-corrosion-liner-capsule",
+ "piece": "axial-slab-108mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the axis of the capsule at full size, 108 of its 117 mm: the cut opens the internal cavities, so it shows how the liner and housing walls build lying down",
+ "extent_mm": [
+  108.0,
+  20.2,
+  11.0
+ ],
+ "volume_mm3": 5727.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 4.5,
+  "x1": 112.5,
+  "y0": -10.8,
+  "y1": 10.8,
+  "z0": -5.5,
+  "z1": 5.5
+ }
+}

@@ -1,0 +1,173 @@
+slug: nucobam-framatome-lpbf-316l-debris-filter-demonstrator
+part: Fuel-assembly debris filter plate (in-core demonstrator)
+catalog_id: nucobam-framatome-lpbf-316l-debris-filter-demonstrator
+generated_utc: '2026-12-17T22:17:49Z'
+fidelity:
+  grade: C
+  reason: 'The rib thickness (0.45 +-0.1 mm) and maximum fillet (R0.5) are toleranced callouts on the published
+    drawing excerpt, and the photos show the two-layer lattice (square cells under an X-rib layer) and the seven
+    large holes (S2 Fig. 3). Cell size and plate thickness are scaled from the photos; the plate size (~214 mm,
+    a 17x17 bottom-nozzle envelope) is an estimate and is not modeled: the model is a representative 11 x 11-cell
+    patch.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S1:
+    title: 'NUCOBAM European project: NUclear COmponents based on additive manufacturing'
+    org: CEA and NUCOBAM consortium, EPJ Nuclear Sci. Technol. 11 (2025)
+    date: '2025'
+    url: https://doi.org/10.1051/epjn/2025031
+    license: CC BY 4.0
+    used_for: abstract (via DOAJ API); full text blocked by captcha
+  S2:
+    title: 'NUCOBAM: Increasing nuclear industry profitability and improving safety'
+    org: Innovation News Network (NUCOBAM coordinator article)
+    date: '2023-02-13'
+    url: https://www.innovationnewsnetwork.com/nucobam-increasing-nuclear-industry-profitability-improving-safety-2/29824/
+    license: copyrighted, cited only
+    used_for: 'Fig. 3: debris filter photo, cross-section and drawing callouts; valve body photo and drawing'
+  S3:
+    title: NUCOBAM periodic reporting / results
+    org: European Commission CORDIS (project 945313)
+    date: '2024'
+    url: https://cordis.europa.eu/project/id/945313/reporting
+    license: copyrighted, cited only
+    used_for: debris filter chosen for its complicated shape; meets irradiation and geometric conformity requirements
+  S4:
+    title: NUCOBAM project overview, ASME PVP2024
+    org: NUCOBAM consortium (CEA)
+    date: 2024-07
+    url: https://nucobam.eu/wp-content/uploads/2024/11/NUCOBAM_PVP_2024-General.pdf
+    license: copyrighted, cited only
+    used_for: 'debris filter: complex shape, not pressurized, irradiated; heat treatments; BR2 irradiation 0.5-4.5
+      dpa'
+  S5:
+    title: 'NUCOBAM review: dispersion of characterization in process qualification (SMiRT 28)'
+    org: NUCOBAM consortium (CEA)
+    date: 2025-08
+    url: https://nucobam.eu/wp-content/uploads/2025/12/2025_04_01_SMiRT28_Nucobam_review.pdf
+    license: copyrighted, cited only
+    used_for: debris filter grid as in-core demonstrator; HIP 1150 C 3 h > 100 MPa
+dimensions:
+  rib_thickness:
+    value: 0.45
+    unit: mm
+    source: S2 Fig. 3 drawing callout (stated 0.45 +-0.1)
+    uncertainty: +-0.1
+    note: rib (web) thickness
+  max_fillet_radius:
+    value: 0.5
+    unit: mm
+    source: S2 Fig. 3 drawing callout (R0.5 MAXI)
+    uncertainty: max
+    note: max fillet radius
+  plate_width:
+    value: 214
+    unit: mm
+    source: 'est.: PWR 17x17 fuel-assembly bottom nozzle envelope (~214 mm); demonstrator may be reduced size'
+    uncertainty: +-40
+    note: plate width (square)
+  plate_thickness:
+    value: 10
+    unit: mm
+    source: 'est.: S2 cross-section photo, two lattice layers'
+    uncertainty: +-5
+    note: plate thickness
+  cell_size:
+    value: 3.5
+    unit: mm
+    source: 'est.: S2 photo, ~50-60 cells across the plate'
+    uncertainty: +-1.5
+    note: cell size (square cell opening)
+  large_through_hole_diameter:
+    value: 12
+    unit: mm
+    source: 'est.: S2 photo, ~3x cell size, matches guide-tube screw holes'
+    uncertainty: +-4
+    note: large through-hole diameter
+  number_of_large_holes:
+    value: 7
+    unit: count
+    source: S2 photo (counted)
+    uncertainty: +-0
+    note: number of large holes
+  patch_cells:
+    value: 11
+    unit: count
+    source: 'modeling choice: an 11 x 11-cell representative patch around one large hole (the full ~214 mm plate
+      has ~2,600 cells per layer)'
+    uncertainty: n/a
+    note: cells per side of the modeled patch
+  lower_layer_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: S2 cross-section photo, square-cell layer about half the plate thickness'
+    uncertainty: +-2
+    note: square-cell layer height
+  boss_wall:
+    value: 1.5
+    unit: mm
+    source: 'est.: S2 photo, a thin solid ring around each large hole'
+    uncertainty: +-1
+    note: ring wall around a large hole
+plausible_features:
+- 5 mm square-cell layer under a 5 mm X-rib layer (split of the 10 mm thickness estimated)
+- 1.5 mm solid ring around the large hole
+- R0.5 fillets at the rib junctions are not modeled
+pins_down:
+- ribs 0.45 +-0.1 mm, fillets R0.5 max (S2 Fig. 3 drawing callouts)
+- a square-cell layer under a layer of X (triangular) ribs (S2 cross-section photo)
+- seven large round holes in the plate (S2 photo)
+- LPBF 316L in-core demonstrator; material irradiated in BR2 (S2, S4)
+still_guessed:
+- cell size (3.5 mm opening, +-1.5) and plate thickness (10 mm, +-5)
+- outer size of the plate (~214 mm est.), the frame band and the hole layout
+- heat treatment route
+model:
+  bbox_mm:
+  - 43.9
+  - 43.9
+  - 10.0
+  volume_mm3: 6907.3
+  valid_solid: true
+  mass_g_in_original_material: 54.9
+  mass_g_in_AlSi10Mg: 18.4
+  stl_triangles: 9724
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0706
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 43.9
+      - 43.9
+      height_mm: 10.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5766
+      up_axis: z
+      footprint_dia_mm: 62.08
+      height_mm: 10.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3417
+      up_axis: x
+      footprint_dia_mm: 45.02
+      height_mm: 43.9
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: nucobam-framatome-lpbf-316l-debris-filter-demonstrator.step
+  stl: nucobam-framatome-lpbf-316l-debris-filter-demonstrator.stl
+  render: render.png
+section_suggestion: the modeled patch itself (43.9 x 43.9 x 10 mm) fits the T3 plate at full size

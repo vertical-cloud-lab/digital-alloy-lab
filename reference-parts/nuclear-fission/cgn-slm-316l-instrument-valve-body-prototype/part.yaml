@@ -1,0 +1,204 @@
+slug: cgn-slm-316l-instrument-valve-body-prototype
+part: Instrument valve body with complex internal flow passages (CGN's first metal 3D-printed valve body), SLM trial
+  piece
+catalog_id: cgn-slm-316l-instrument-valve-body-prototype
+generated_utc: '2026-12-17T22:46:01Z'
+fidelity:
+  grade: D
+  reason: S1 states the outer size (140 x 76 x 56 mm), which is B-quality evidence for the envelope only. No photo
+    or drawing of the body was found, so the outer form, ports, bonnet bore and the curved internal passages are
+    a plausible globe-pattern instrument valve drawn inside that envelope.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (selective laser melting, SLM)
+material: 316L (RCC-M Z2CND17-12)
+sources:
+  S1:
+    title: '3D打印进入核电领域，中广核首个金属3D打印阀体诞生 (3D printing enters the nuclear power field: CGN''s first metal 3D-printed
+      valve body)'
+    org: China General Nuclear Power Group (CGN), group news
+    date: '2016-09-19'
+    url: https://www.cgnpc.com.cn/cgn/c100944/2017-10/19/content_3b11bfc4da8f48d1a1ee6d07bbc90292.shtml
+    license: copyrighted, cited only
+    used_for: SLM instrument valve body with complex flow passages; 140 x 76 x 56 mm; Z2CND17-12 (316L); chemistry
+      and basic mechanical properties meet RCC-M; replaces forging plus machining
+dimensions:
+  body_length:
+    value: 140
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1
+    note: body length along the flow axis
+  body_width:
+    value: 76
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1
+    note: body width
+  body_height:
+    value: 56
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1
+    note: body height
+  port_bore:
+    value: 10
+    unit: mm
+    source: 'est.: instrument valve for about 1/2 in tubing'
+    uncertainty: +-4
+    note: inlet/outlet passage bore
+  bonnet_bore:
+    value: 24
+    unit: mm
+    source: 'est.: typical small globe/needle instrument valve'
+    uncertainty: +-8
+    note: bonnet (stem) bore
+  edge_r:
+    value: 5.0
+    unit: mm
+    source: 'est.: rounded edges of a block body (no photo; a forged-style contoured body is equally possible)'
+    uncertainty: +-5
+    note: edge radius of the block
+  port_z:
+    value: 20.0
+    unit: mm
+    source: 'est.: ports low on the end faces so the inlet can turn up into the seat from below (globe pattern)'
+    uncertainty: +-8
+    note: port centerline height above the bottom face
+  socket_d:
+    value: 21.8
+    unit: mm
+    source: 'est.: ASME B16.11 socket-weld end for 1/2 in NPS pipe (21.3 mm OD); the ends are not described in S1'
+    uncertainty: +-4
+    note: socket (counterbore) diameter at each port
+  socket_depth:
+    value: 10.0
+    unit: mm
+    source: 'est.: B16.11 minimum socket depth for 1/2 in NPS is 10 mm'
+    uncertainty: +-3
+    note: socket depth
+  elbow_r:
+    value: 10.0
+    unit: mm
+    source: 'est.: inlet passage turns up into the seat on a 1 x bore radius (the curved, not drilled, passage SLM
+      allows)'
+    uncertainty: +-4
+    note: inlet elbow centerline radius
+  seat_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: seat orifice a little under the 10 mm bore'
+    uncertainty: +-3
+    note: seat orifice diameter
+  seat_z0:
+    value: 31.0
+    unit: mm
+    source: 'est.: seat land from z 31 to 37 mm, above the inlet elbow'
+    uncertainty: +-5
+    note: seat orifice bottom height
+  seat_len:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+    note: seat land length
+  outlet_z:
+    value: 44.0
+    unit: mm
+    source: 'est.: outlet leaves the bonnet chamber above the seat, then falls to the port height in an S-bend'
+    uncertainty: +-5
+    note: outlet passage height where it leaves the bonnet chamber
+  outlet_bend_r:
+    value: 12.0
+    unit: mm
+    source: 'est.: two 12 mm bends drop the outlet 24 mm from the chamber to the port'
+    uncertainty: +-4
+    note: outlet S-bend centerline radius
+  bonnet_bolt_sq:
+    value: 46.0
+    unit: mm
+    source: 'est.: four bonnet studs on a 46 mm square around the bonnet bore'
+    uncertainty: +-8
+    note: bonnet stud square
+  bonnet_tap_d:
+    value: 6.8
+    unit: mm
+    source: 'est.: M8 tap drill for the bonnet studs'
+    uncertainty: +-1.5
+    note: bonnet stud tap drill
+  bonnet_tap_depth:
+    value: 14.0
+    unit: mm
+    source: 'est.: 1.75 x M8'
+    uncertainty: +-4
+    note: bonnet stud hole depth
+  mount_tap_x:
+    value: 40.0
+    unit: mm
+    source: 'est.: two panel-mounting holes under the body at +-40 mm'
+    uncertainty: +-15
+    note: mounting hole offset from center
+  mount_tap_depth:
+    value: 10.0
+    unit: mm
+    source: 'est.: leaves 5 mm under the 10 mm passages'
+    uncertainty: +-3
+    note: mounting hole depth
+plausible_features:
+- block body with 5 mm rounded edges (a contoured forged-style body is equally possible)
+- 'globe pattern: inlet at the -x end turning up through a 10 mm elbow into an 8 mm seat; outlet leaving the 24
+  mm bonnet chamber and falling to the +x port in an S-bend'
+- 1/2 in socket-weld ends, four M8 bonnet stud holes and two mounting holes underneath
+pins_down:
+- outer size 140 x 76 x 56 mm (S1, stated)
+- one-piece SLM body with complex (non-drilled) internal flow passages (S1)
+- material Z2CND17-12, the RCC-M 316L grade (S1)
+still_guessed:
+- 'everything inside the envelope: port positions and end type, bonnet arrangement, seat and passage routing'
+- whether the 140 mm is port-to-port or includes bosses
+model:
+  bbox_mm:
+  - 140.0
+  - 76.0
+  - 56.0
+  volume_mm3: 560913.8
+  valid_solid: true
+  mass_g_in_original_material: 4459.3
+  mass_g_in_AlSi10Mg: 1497.6
+  stl_triangles: 12194
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1964
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 140.0
+      - 76.0
+      height_mm: 56.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2298
+      up_axis: z
+      footprint_dia_mm: 155.79
+      height_mm: 56.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1406
+      up_axis: y
+      footprint_dia_mm: 147.89
+      height_mm: 76.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2298
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.23x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: cgn-slm-316l-instrument-valve-body-prototype.step
+  stl: cgn-slm-316l-instrument-valve-body-prototype.stl
+  render: render.png
+section_suggestion: a full-size 25 x 25 x 15 mm block around the seat (inlet elbow turning up into the 8 mm seat)
+  on the D40 plate

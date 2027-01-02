@@ -1,0 +1,83 @@
+1. (mcmurtrey2021hightemperaturealloysa pages 31-38): MD McMurtrey. High temperature alloys session 1. Unknown journal, 2021.
+
+2. (wright2023theelevatedtemperaturecyclic pages 1-10): RN Wright, TL Sham, and RE Bass. The elevated-temperature cyclic properties of powder metallurgy-hot isostatic pressed 316h and 316l stainless steel. Unknown journal, 2023.
+
+3. (mcmurtrey2021hightemperaturealloys pages 31-38): MD McMurtrey. High temperature alloys session 1. Unknown journal, 2021.
+
+4. (wright2023theelevatedtemperaturecyclica pages 1-10): RN Wright, TL Sham, and RE Bass. The elevated-temperature cyclic properties of powder metallurgy-hot isostatic pressed 316h and 316l stainless steel. Unknown journal, 2023.
+
+5. (audrain2020overviewofus pages 1-14): M Audrain. Overview of us regulatory activities in advanced manufacturing. Unknown journal, 2020.
+
+6. (gandy2023pmhipfornuclear pages 2-6): D.W. Gandy. Pm-hip for nuclear: outlook, technology and applications. Materials Research Proceedings, 38:1-10, Dec 2023. URL: https://doi.org/10.21741/9781644902837-1, doi:10.21741/9781644902837-1. This article has 5 citations.
+
+7. (albert2022advancedmanufacturingdemonstrations pages 20-28): M Albert. Advanced manufacturing demonstrations and codes & standards development. Unknown journal, 2022.
+
+8. (albert2022advancedmanufacturingdemonstrationsa pages 20-28): M Albert. Advanced manufacturing demonstrations and codes & standards development. Unknown journal, 2022.
+
+9. (sham2020asmecodeactivities pages 1-11): TL Sham. Asme code activities. Unknown journal, 2020.
+
+10. (sham2020asmecodeactivities pages 11-17): TL Sham. Asme code activities. Unknown journal, 2020.
+
+11. (bass2022mrpqualificationof pages 1-21): RE Bass. Mrp: qualification of powder metallurgy hot isostatic pressed (pm hip) materials for elevated-temperature nuclear construction. Unknown journal, 2022.
+
+12. (messner2026draftasmecode pages 36-39): Draft ASME Code Case to qualify L-PBF 316H material for Section III, Division 5 applications
+
+13. (messner2026draftasmecode pages 1-8): Draft ASME Code Case to qualify L-PBF 316H material for Section III, Division 5 applications
+
+14. (messner2026draftasmecode pages 15-17): Draft ASME Code Case to qualify L-PBF 316H material for Section III, Division 5 applications
+
+15. (messner2026draftasmecode pages 17-21): Draft ASME Code Case to qualify L-PBF 316H material for Section III, Division 5 applications
+
+16. (messner2023asmecodequalification pages 28-30): Mark Messner, Bipul Barua, Alex Huning, Stephen Arndt, Caleb Massey, Stephen Taller, Ryan Dehoff, Michael Russell, Luke Scime, Zackary Snow, Amir Ziabari, William Halsey, Stephanie Cooper, Vladimir Orlyanchik, Michael Sprayberry, Gerry Knapp, Benjamin Stump, Vincent Paquit, Thomas Butcher, Michael McMurtrey, Tate Patterson, Subhashish Meher, and Isabella van Rooyen. Asme code qualification plan for lpbf 316 ss. ArXiv, Sep 2023. URL: https://doi.org/10.2172/1997134, doi:10.2172/1997134. This article has 15 citations.
+
+17. (messner2023asmecodequalification pages 35-37): Mark Messner, Bipul Barua, Alex Huning, Stephen Arndt, Caleb Massey, Stephen Taller, Ryan Dehoff, Michael Russell, Luke Scime, Zackary Snow, Amir Ziabari, William Halsey, Stephanie Cooper, Vladimir Orlyanchik, Michael Sprayberry, Gerry Knapp, Benjamin Stump, Vincent Paquit, Thomas Butcher, Michael McMurtrey, Tate Patterson, Subhashish Meher, and Isabella van Rooyen. Asme code qualification plan for lpbf 316 ss. ArXiv, Sep 2023. URL: https://doi.org/10.2172/1997134, doi:10.2172/1997134. This article has 15 citations.
+
+18. (messner2023asmecodequalification pages 30-32): Mark Messner, Bipul Barua, Alex Huning, Stephen Arndt, Caleb Massey, Stephen Taller, Ryan Dehoff, Michael Russell, Luke Scime, Zackary Snow, Amir Ziabari, William Halsey, Stephanie Cooper, Vladimir Orlyanchik, Michael Sprayberry, Gerry Knapp, Benjamin Stump, Vincent Paquit, Thomas Butcher, Michael McMurtrey, Tate Patterson, Subhashish Meher, and Isabella van Rooyen. Asme code qualification plan for lpbf 316 ss. ArXiv, Sep 2023. URL: https://doi.org/10.2172/1997134, doi:10.2172/1997134. This article has 15 citations.
+
+19. (rooyen2023qualificationframeworkevaluations pages 69-73): Isabella Johanna van Rooyen, Carl Enderlin, Efren Ponce, Ayoub Soulami, Thomas Hartmann, Subhashish Meher, Vineet Joshi, and Mohan Sai Kiran Kumar Yadav Nartu. Qualification framework evaluations, status quo, and recommendations. ArXiv, Sep 2023. URL: https://doi.org/10.2172/2478111, doi:10.2172/2478111. This article has 4 citations.
+
+20. (huning2021digitalplatforminformed pages 19-22): Alex Huning, Randall Fair, Alyson Coates, Vincent Paquit, Luke Scime, Michael Russell, Kenneth Kane, Samuel Bell, Bruce Lin, and Benjamin Betzler. Digital platform informed certification of components derived from advanced manufacturing technologies. ArXiv, Sep 2021. URL: https://doi.org/10.2172/1824955, doi:10.2172/1824955. This article has 14 citations.
+
+21. (huning2022advancementofcertification pages 14-17): Alexander Huning, Adam Smith, Luke Scime, Michael Russell, Alyson Coates, Vincent Paquit, and Ryan Dehoff. Advancement of certification methods and applications for industrial deployments of components derived from advanced manufacturing technologies. ArXiv, Sep 2022. URL: https://doi.org/10.2172/1890290, doi:10.2172/1890290. This article has 11 citations.
+
+22. (li2025advancedmaterialsand pages 27-29): Meimei Li, Ryan Dehoff, Andrea Jokisaari, Michael McMurtrey, Isabella van Rooyen, and Dirk Cairns-Gallimore. Advanced Materials and Manufacturing Technologies (AMMT) 2025 Roadmap. Office of Scientific and Technical Information (OSTI), Apr 2025. URL: https://doi.org/10.2172/3001694, doi:10.2172/3001694.
+
+23. (audrain2020overviewofus pages 14-20): M Audrain. Overview of us regulatory activities in advanced manufacturing. Unknown journal, 2020.
+
+24. (belles2018asurveyof pages 16-18): Randy Belles, Richard Hale, Thomas Harrison, Michael Muhlheim, III Willis Poore, and Neil Taylor. A survey of materials for additive manufacturing. ArXiv, Jul 2018. URL: https://doi.org/10.2172/1460194, doi:10.2172/1460194. This article has 4 citations.
+
+25. (belles2018asurveyof pages 18-20): Randy Belles, Richard Hale, Thomas Harrison, Michael Muhlheim, III Willis Poore, and Neil Taylor. A survey of materials for additive manufacturing. ArXiv, Jul 2018. URL: https://doi.org/10.2172/1460194, doi:10.2172/1460194. This article has 4 citations.
+
+26. (byun2021mechanicalpropertiesof pages 11-13): T. Byun, David Collins, Annabelle Le Coq, Tim Lach, Kory Linton, Maxim Gussev, Jesse Werden, Michael Mcalister, Xiang Chen, Chase Joslin, J. Carver, and III Fred List. Mechanical properties of additive manufacturing 316l stainless steel before and after neutron irradiation - fy 2021. ArXiv, Aug 2021. URL: https://doi.org/10.2172/1828253, doi:10.2172/1828253. This article has 15 citations.
+
+27. (byun2021mechanicalbehaviorof pages 1-2): T.S. Byun, B.E. Garrison, M.R. McAlister, X. Chen, M.N. Gussev, T.G. Lach, A. Le Coq, K. Linton, C.B. Joslin, J.K. Carver, F.A. List, R.R. Dehoff, and K.A. Terrani. Mechanical behavior of additively manufactured and wrought 316l stainless steels before and after neutron irradiation. Journal of Nuclear Materials, 548:152849, May 2021. URL: https://doi.org/10.1016/j.jnucmat.2021.152849, doi:10.1016/j.jnucmat.2021.152849. This article has 142 citations and is from a domain leading peer-reviewed journal.
+
+28. (byun2021mechanicalpropertiesof pages 13-15): T. Byun, David Collins, Annabelle Le Coq, Tim Lach, Kory Linton, Maxim Gussev, Jesse Werden, Michael Mcalister, Xiang Chen, Chase Joslin, J. Carver, and III Fred List. Mechanical properties of additive manufacturing 316l stainless steel before and after neutron irradiation - fy 2021. ArXiv, Aug 2021. URL: https://doi.org/10.2172/1828253, doi:10.2172/1828253. This article has 15 citations.
+
+29. (taller2024reportonthe pages 12-15): Stephen Taller, Wei-Ying Chen, Tim Lach, Sourabh Kadambi, Sanjoy Mazumder, Mathew Swisher, William Yorgason, Andrea Jokisaari, Erik Herbert, Geeta Kumari, Alec Pfundheller, Yiren Chen, Peter Baldo, Lin Gao, Dzmitry Harbaruk, Josh Hlavenka, and Rongjie Song. Report on the integration of experimental and modeling data for initial equivalence study of microstructural evolution in irradiated lpbf 316ss. ArXiv, Sep 2024. URL: https://doi.org/10.2172/2462868, doi:10.2172/2462868. This article has 3 citations.
+
+30. (taller2024reportonthe pages 6-9): Stephen Taller, Wei-Ying Chen, Tim Lach, Sourabh Kadambi, Sanjoy Mazumder, Mathew Swisher, William Yorgason, Andrea Jokisaari, Erik Herbert, Geeta Kumari, Alec Pfundheller, Yiren Chen, Peter Baldo, Lin Gao, Dzmitry Harbaruk, Josh Hlavenka, and Rongjie Song. Report on the integration of experimental and modeling data for initial equivalence study of microstructural evolution in irradiated lpbf 316ss. ArXiv, Sep 2024. URL: https://doi.org/10.2172/2462868, doi:10.2172/2462868. This article has 3 citations.
+
+31. (annualUnknownyearammprogramupdate pages 20-22): AMM Annual. Amm program update. Unknown journal, Unknown year.
+
+32. (wharry2023materialsqualificationthrough pages 4-6): Janelle P. Wharry, Donna Post Guillen, Caleb D. Clement, Saquib Bin Habib, Wen Jiang, Yangyang Zhao, Yu Lu, Yaqiao Wu, Ching-Heng Shiau, David Frazer, Brenden J. Heidrich, Collin Knight, and David W. Gandy. Materials qualification through the nuclear science user facilities (nsuf): a case study on irradiated pm-hip structural alloys. Frontiers in Nuclear Engineering, Dec 2023. URL: https://doi.org/10.3389/fnuen.2023.1306529, doi:10.3389/fnuen.2023.1306529. This article has 13 citations.
+
+33. (wharry2023materialsqualificationthrough pages 6-8): Janelle P. Wharry, Donna Post Guillen, Caleb D. Clement, Saquib Bin Habib, Wen Jiang, Yangyang Zhao, Yu Lu, Yaqiao Wu, Ching-Heng Shiau, David Frazer, Brenden J. Heidrich, Collin Knight, and David W. Gandy. Materials qualification through the nuclear science user facilities (nsuf): a case study on irradiated pm-hip structural alloys. Frontiers in Nuclear Engineering, Dec 2023. URL: https://doi.org/10.3389/fnuen.2023.1306529, doi:10.3389/fnuen.2023.1306529. This article has 13 citations.
+
+34. (wharry2023materialsqualificationthrough pages 8-10): Janelle P. Wharry, Donna Post Guillen, Caleb D. Clement, Saquib Bin Habib, Wen Jiang, Yangyang Zhao, Yu Lu, Yaqiao Wu, Ching-Heng Shiau, David Frazer, Brenden J. Heidrich, Collin Knight, and David W. Gandy. Materials qualification through the nuclear science user facilities (nsuf): a case study on irradiated pm-hip structural alloys. Frontiers in Nuclear Engineering, Dec 2023. URL: https://doi.org/10.3389/fnuen.2023.1306529, doi:10.3389/fnuen.2023.1306529. This article has 13 citations.
+
+35. (dixit2026comparativestudyon pages 1-2): Som Dixit, Jia-Xuan Li, Yong-Qiang Wang, Wei-Ying Chen, and Shun-Yu Liu. Comparative study on helium ion irradiation resistance in additively manufactured 316l stainless steel and cocrfeni high-entropy alloy. Applied Sciences, 16:2750, Mar 2026. URL: https://doi.org/10.3390/app16062750, doi:10.3390/app16062750. This article has 0 citations.
+
+36. (chen2026reportsummarizingstress pages 49-53): Report summarizing stress and helium implantation effect on microstructure of LPBF 316H under irradiation
+
+37. (chen2026reportsummarizingstress pages 6-8): Report summarizing stress and helium implantation effect on microstructure of LPBF 316H under irradiation
+
+38. (chen2026reportsummarizingstress pages 21-28): Report summarizing stress and helium implantation effect on microstructure of LPBF 316H under irradiation
+
+39. (loyerprost2023impactofintragranular pages 4-7): Marie Loyer-Prost, Anne-Hélène Puichaud, Camille Flament, E. Rouesne, and Jean-Luc Béchade. Impact of intragranular misorientation on void swelling and inter-granular cavities after ion irradiation in standard and additive manufacturing 316l austenitic steels. Journal of Nuclear Materials, 573:154102, Jan 2023. URL: https://doi.org/10.1016/j.jnucmat.2022.154102, doi:10.1016/j.jnucmat.2022.154102. This article has 20 citations and is from a domain leading peer-reviewed journal.
+
+40. (dryepondt2023prioritizationofexisting pages 70-72): Sebastien Dryepondt, Stephen Taller, Fred List III, Zackary Snow, Michael McMurtrey, Michael Moorehead, Michael Mulholland, Srinivas Mantri, Xuan Zhang, Subhashish Meher, Chinthaka Silva, Mohan Nartu, Ankit Roy, William Frazier, Mageswari Komarasamy, Tanvi Ajantiwalay, Shalini Tripathi, Nathan Canfield, and Isabella van Rooyen. Prioritization of existing reactor materials. ArXiv, Sep 2023. URL: https://doi.org/10.2172/2345330, doi:10.2172/2345330. This article has 5 citations.
+
+41. (dixit2026comparativestudyon pages 2-4): Som Dixit, Jia-Xuan Li, Yong-Qiang Wang, Wei-Ying Chen, and Shun-Yu Liu. Comparative study on helium ion irradiation resistance in additively manufactured 316l stainless steel and cocrfeni high-entropy alloy. Applied Sciences, 16:2750, Mar 2026. URL: https://doi.org/10.3390/app16062750, doi:10.3390/app16062750. This article has 0 citations.
+
+42. (chen2026reportsummarizingstress pages 43-49): Report summarizing stress and helium implantation effect on microstructure of LPBF 316H under irradiation

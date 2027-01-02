@@ -1,0 +1,158 @@
+slug: cgn-eam235-arc-am-chiller-end-cover-daya-bay
+part: Chiller end cover (head) of the compressed-air production system refrigeration unit
+catalog_id: cgn-eam235-arc-am-chiller-end-cover-daya-bay
+generated_utc: '2026-12-17T22:17:39Z'
+fidelity:
+  grade: D
+  reason: CGN's report (S1) gives the part type, the EAM235 alloy and the arc-based process, but no size, photo
+    or drawing. The model is a generic two-pass water head of a shell-and-tube chiller in the researcher's estimated
+    500 mm envelope.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: wire-arc DED ("electric melting" additive manufacturing)
+material: EAM235 alloy (C-Si-Mn-Cr-Ni-Mo-Cu steel; 7.85 g/cm3 of steel used)
+sources:
+  S1:
+    title: 'CGN: metal 3D-printed chiller end cover completes engineering demonstration application at Daya Bay
+      NPP (Chinese)'
+    org: National Business Daily (nbd.com.cn), from CGN information
+    date: '2018-02-12'
+    url: https://www.nbd.com.cn/articles/2018-02-12/1192392.html
+    license: copyrighted, cited only
+    used_for: part, EAM235 alloy, electric-melting AM, reason (obsolete imported spare), demonstration at Daya Bay
+dimensions:
+  end_cover_outer_diameter:
+    value: 500
+    unit: mm
+    source: 'est.: typical shell-and-tube chiller head for a plant compressed-air refrigeration dryer'
+    uncertainty: +-250
+    note: end cover outer (flange) diameter
+  wall_thickness:
+    value: 12
+    unit: mm
+    source: 'est.: low-pressure water head'
+    uncertainty: +-6
+    note: wall thickness
+  box_id:
+    value: 400.0
+    unit: mm
+    source: 'est.: water box bore inside the bolted flange ring'
+    uncertainty: +-200
+    note: water box inner diameter
+  box_depth:
+    value: 130.0
+    unit: mm
+    source: 'est.: water box depth for two-pass flow with DN100 nozzles'
+    uncertainty: +-60
+    note: water box depth (flange face to end)
+  flange_t:
+    value: 25.0
+    unit: mm
+    source: 'est.: bolted flange ring for a low-pressure water head'
+    uncertainty: +-10
+    note: flange thickness
+  bolt_pcd:
+    value: 465.0
+    unit: mm
+    source: 'est.: bolt circle in the flange ring'
+    uncertainty: +-30
+    note: bolt circle
+  bolt_n:
+    value: 16
+    unit: count
+    source: est.
+    uncertainty: +-6
+    note: bolt count
+  bolt_hole:
+    value: 22.0
+    unit: mm
+    source: 'est.: clearance for M20 bolts'
+    uncertainty: +-4
+    note: bolt hole
+  rib_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: pass-partition rib, same as the wall'
+    uncertainty: +-6
+    note: pass-partition rib thickness
+  nozzle_od:
+    value: 114.3
+    unit: mm
+    source: 'est.: DN100 (NPS 4) water nozzles'
+    uncertainty: +-40
+    note: nozzle outer diameter
+  nozzle_wall:
+    value: 6.0
+    unit: mm
+    source: 'est.: NPS 4 schedule 40 wall (6.0 mm)'
+    uncertainty: +-2
+    note: nozzle wall
+  nozzle_len:
+    value: 100.0
+    unit: mm
+    source: 'est.: nozzle stub length beyond the end'
+    uncertainty: +-40
+    note: nozzle length
+  nozzle_x:
+    value: 100.0
+    unit: mm
+    source: 'est.: one nozzle on each side of the partition rib'
+    uncertainty: +-30
+    note: nozzle offset from the axis
+plausible_features:
+- 'the whole geometry: a 500 mm flange ring with 16 M20 holes, a 400 mm water box 130 mm deep with a flat end, a
+  pass-partition rib and two DN100 nozzles'
+pins_down:
+- a chiller end cover of the compressed-air system refrigeration unit at Daya Bay, made by arc-based AM in EAM235
+  alloy to replace an obsolete imported spare (S1)
+- in engineering demonstration use since early 2018 (S1)
+still_guessed:
+- size, shape (dished or flat), nozzles and partition
+- alloy density and properties
+- operating history after 2018
+model:
+  bbox_mm:
+  - 499.689
+  - 499.845
+  - 242.0
+  volume_mm3: 5772777.4
+  valid_solid: true
+  mass_g_in_original_material: 45316.3
+  mass_g_in_AlSi10Mg: 15413.3
+  stl_triangles: 5916
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0455
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 499.69
+      - 499.84
+      height_mm: 242.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.062
+      up_axis: z
+      footprint_dia_mm: 500.0
+      height_mm: 242.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0416
+      up_axis: z
+      footprint_dia_mm: 500.0
+      height_mm: 242.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.062
+  fine_features:
+  - 'smallest wall 0.372 mm at 0.062 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.062x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: cgn-eam235-arc-am-chiller-end-cover-daya-bay.step
+  stl: cgn-eam235-arc-am-chiller-end-cover-daya-bay.stl
+  render: render.png
+section_suggestion: a full-size 108 x 47 x 11 mm piece of the flange-to-box corner (12 mm wall and 25 mm flange),
+  on the T3 plate

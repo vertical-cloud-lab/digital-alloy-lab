@@ -1,0 +1,169 @@
+slug: pnnl-rpmi-ded-316l-marvel-full-scale-ihx-liner
+part: Full-scale MARVEL intermediate heat exchanger liner, powder DED in 316L (RPMi for PNNL, feasibility build)
+catalog_id: pnnl-rpmi-ded-316l-marvel-full-scale-ihx-liner
+generated_utc: '2026-12-17T22:55:49Z'
+fidelity:
+  grade: C
+  reason: The as-built wall (0.085 in) and the model minimum wall are stated in S1; the overall length is stated
+    for the same component in S2, and the diameters and upper-cylinder height are the photo scalings already made
+    for that component in ../ornl-am-316l-in718-marvel-ihx-liner. The DED-specific funnel angle and the chamfered
+    base are scaled from S1 Fig. 50-51; the base and funnel thicknesses, which S1 says were increased, are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder DED (laser, 1070 W)
+material: 316L
+sources:
+  S1:
+    title: 'Benchmark Study Matrix for Microreactor Geometries Relevant to Multiple Developers (PNNL-36686, M3CT-24PN1307031),
+      Section 5.0 ''Full Scale 316L SS Microreactor Heat Exchange Liner: Preliminary Results'''
+    org: Pacific Northwest National Laboratory, DOE-NE AMMT program
+    date: 2024-09
+    url: https://www.osti.gov/servlets/purl/2481593
+    license: US-gov public domain
+    used_for: Section 1.1 and 5.0 text; Figs. 49-51 (build photos, finished liner, scan deviation map); Table 1
+      schedule (full-scale liner, 316L, December 2023)
+  S2:
+    title: Fabrication of a Liner Assembly for the MARVEL Microreactor (ORNL/TM-2024/3332, M3CR-22OR0405011)
+    org: Oak Ridge National Laboratory, DOE-NE AMMT program
+    date: 2024-04
+    url: https://info.ornl.gov/sites/publications/Files/Pub211575.pdf
+    license: US-gov public domain
+    used_for: 'same component: overall length about 620 mm, 2 mm design wall, exploded view of the IHX liner assembly
+      (Fig. 2)'
+dimensions:
+  wall:
+    value: 2.16
+    unit: mm
+    source: 'S1 sec. 5.0 (stated: wall increased from 0.063 to 0.085 in for DED)'
+    uncertainty: +-0.25
+    note: wall thickness as built (DED), tube and upper cylinder
+  wall_requested:
+    value: 1.6
+    unit: mm
+    source: S1 sec. 5.0 (stated 0.063 in)
+    uncertainty: +-0.05
+    note: wall thickness MARVEL requested (record only)
+  wall_model_min:
+    value: 2.24
+    unit: mm
+    source: S1 Fig. 51 caption (stated 0.088 in nominal minimum wall of the scan-comparison model)
+    uncertainty: +-0.05
+    note: model minimum wall (record only)
+  overall_length:
+    value: 620
+    unit: mm
+    source: S2 (stated ~620 mm for the full-height liner; same component), as used in ../ornl-am-316l-in718-marvel-ihx-liner
+    uncertainty: +-30
+    note: overall length
+  tube_od:
+    value: 133
+    unit: mm
+    source: S2 photos scaled against the stated 620 mm length and the 0.75 in DED build stub, as established in
+      ../ornl-am-316l-in718-marvel-ihx-liner (the research row estimated 110 mm from S1 Fig. 50 alone)
+    uncertainty: +-8
+    note: lower tube outer diameter
+  upper_od:
+    value: 219
+    unit: mm
+    source: S2 Fig. 10 scaled, as in ../ornl-am-316l-in718-marvel-ihx-liner; S1 Fig. 50 gives a similar ratio (1.5-1.65
+      x the tube, oblique view)
+    uncertainty: +-12
+    note: upper cylinder outer diameter
+  upper_h:
+    value: 133
+    unit: mm
+    source: S2 Fig. 10 scaled, as in ../ornl-am-316l-in718-marvel-ihx-liner
+    uncertainty: +-10
+    note: upper cylinder height
+  cone_angle:
+    value: 55
+    unit: deg
+    source: 'S1 Fig. 50 scaled: along the tilted axis the funnel rises about 1.5 units per unit of radius (a lower
+      bound, since the axis is foreshortened); steeper than the 33 deg ORNL design, as a DED build growing outward
+      needs (S1 says the funnel was modified for DED)'
+    uncertainty: +-8
+    note: funnel angle from the plane normal to the axis
+  base_chamfer:
+    value: 16.5
+    unit: mm
+    source: 'S1 Fig. 50 and Fig. 51: 45 deg chamfer at the narrow end, about 0.12 of the tube diameter radially;
+      the end face about 0.75 of the tube diameter'
+    uncertainty: +-5
+    note: radial size of the 45 deg base chamfer
+  base_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: S1 says the base was thickened to avoid warpage (no value); drawn about 3 walls thick and closed,
+      as the ORNL design is closed at this end'
+    uncertainty: +-3
+    note: closed base thickness
+  funnel_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: S1 says the funnel was thickened to avoid warpage (no value)'
+    uncertainty: +-1.5
+    note: funnel wall thickness (normal to the cone)
+  chamfer_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: wall of the 45 deg base flare, thickened with the base'
+    uncertainty: +-1.5
+    note: base flare wall thickness (normal to the flare)
+plausible_features:
+- closed flat base 6 mm thick (S1 says only that the base was thickened; the dark end face in Fig. 51 could also
+  be read as an opening)
+- funnel wall 4 mm and base-flare wall 4 mm (thickened, values not given)
+pins_down:
+- wall 0.085 in (2.16 mm) as built, raised from the requested 0.063 in; scan model minimum 0.088 in (S1)
+- narrow tube with a 45 deg chamfered end, a funnel and a wider upper cylinder, open at the top (S1 Fig. 49-51)
+- 'same component and envelope as the ORNL liner: about 620 mm long (S2)'
+still_guessed:
+- diameters (+-6 %) and upper-cylinder height, carried over from the ORNL reconstruction of the same component
+- funnel angle (+-8 deg) and the size of the base chamfer, from an oblique photo
+- base and funnel thicknesses
+model:
+  bbox_mm:
+  - 218.864
+  - 218.932
+  - 620.0
+  volume_mm3: 798786.8
+  valid_solid: true
+  mass_g_in_original_material: 6350.4
+  mass_g_in_AlSi10Mg: 2132.8
+  stl_triangles: 1640
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0503
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 218.93
+      - 620.0
+      height_mm: 218.86
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0557
+      up_axis: y
+      footprint_dia_mm: 643.11
+      height_mm: 218.93
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0323
+      up_axis: y
+      footprint_dia_mm: 643.11
+      height_mm: 218.93
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0557
+  fine_features:
+  - 'smallest wall 0.12 mm at 0.0557 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0557x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: pnnl-rpmi-ded-316l-marvel-full-scale-ihx-liner.step
+  stl: pnnl-rpmi-ded-316l-marvel-full-scale-ihx-liner.stl
+  render: render.png
+section_suggestion: a full-size 35 mm arc of the funnel-to-tube junction (4 mm funnel, 2.16 mm tube wall) on D40,
+  15 mm tall

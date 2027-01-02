@@ -1,0 +1,277 @@
+slug: kaeri-ded-3in-safety-class-1-valve-prototype
+part: 3-inch nuclear safety class 1 valve (body, bonnet and cage) made by laser DED, prototype
+catalog_id: kaeri-ded-3in-safety-class-1-valve-prototype
+generated_utc: '2026-12-18T01:06:14Z'
+fidelity:
+  grade: C
+  reason: The body's outside is scaled from the paper's side photo of the printed body (S1 Fig. 9, seen as reproduced
+    in S2) using the stated 300 mm body length (S1); the NPS 3 ends then measure 91.7 mm against the 88.9 mm pipe
+    OD, a 3% check. The photo is a single side view, so the plan shape (round neck and bowl) and everything inside
+    (bores, chambers, cage and bonnet) are estimated. The model body comes to 25.4 kg against the stated 30 kg (15%
+    low) and the three model parts to 28.5 kg (S2 gives 30 kg as the total), so the real body is likely fuller in
+    plan or thicker inside than drawn.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: laser DED (powder, five-axis) plus CNC machining
+material: 316L
+sources:
+  S1:
+    title: Additive manufacture of 3 inch nuclear safety class 1 valve by laser directed energy deposition (J. Nucl.
+      Mater. 547, 152812)
+    org: Korea Atomic Energy Research Institute and Seoul National University, Journal of Nuclear Materials
+    date: '2021-01-22'
+    url: https://doi.org/10.1016/j.jnucmat.2021.152812
+    license: CC BY-NC-ND 4.0 (cited only)
+    used_for: 'abstract: 30 kg body, 300 mm length, internal flow path, L-DED five-axis plus CNC, tests; Fig. 9,
+      the photo of the printed body (seen as reproduced in S2; the full text was blocked to the fetcher); Crossref
+      lists the version of record as CC BY-NC-ND 4.0'
+  S2:
+    title: Korean researchers 3D print highly resistant large format nuclear safety valve
+    org: 3D Printing Industry
+    date: '2021-01-28'
+    url: https://3dprintingindustry.com/news/korean-researchers-3d-print-highly-resistant-large-format-nuclear-safety-valve-183362/
+    license: copyrighted, cited only
+    used_for: 'three printed parts (body, bonnet, cage), 300 mm and 30 kg, HIP at 1100 C; reproduces S1 Fig. 9 (file
+      1-s2.0-S0022311521000350-gr9_lrg.jpg, 1387 x 1243 px): the body marked 2500 / 3 / UNS S31603, welded to test
+      caps, used here for scaling'
+  S3:
+    title: A Review of the Latest Developments in the Field of Additive Manufacturing Techniques for Nuclear Reactors
+    org: Nuclear Power Institute of China, Crystals 12(7) 918
+    date: '2022-06-28'
+    url: https://doi.org/10.3390/cryst12070918
+    license: CC BY 4.0
+    used_for: fatigue limit ~202.6 MPa at 10^7 cycles for the KAERI L-DED valve material
+  S4:
+    title: NRC Activities in Advanced Manufacturing Technologies (LWRS Spring Meeting)
+    org: US NRC Office of Nuclear Reactor Regulation
+    date: '2025-04-29'
+    url: https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf
+    license: US-gov public domain
+    used_for: 'slide 6: ''L-DED fabrication of a 3" class 1 valve - Korea'' listed among international developments,
+      linked to S1 (the slide''s photo is of a facility visit, not the valve)'
+dimensions:
+  valve_body_length:
+    value: 300
+    unit: mm
+    source: S1 abstract (stated); spans the 1145 px between the weld-bead centers in S1 Fig. 9 (via S2)
+    uncertainty: +-5
+    note: valve body length, end to end
+  valve_body_mass:
+    value: 30
+    unit: kg
+    source: S1 abstract (stated)
+    uncertainty: +-1
+    note: valve body mass (checked against the model below)
+  pressure_class:
+    value: 2500
+    unit: class
+    source: marked "2500" on the body in S1 Fig. 9 (via S2)
+    uncertainty: stated
+    note: ASME pressure class
+  end_od:
+    value: 88.9
+    unit: mm
+    source: NPS 3 pipe OD (ASME B36.10M) for the "3" marked on the body (S1 Fig. 9 via S2); the ends scale to 91.7
+      mm (350 px), 3% high
+    uncertainty: +-3
+    note: butt-weld end OD
+  neck_od:
+    value: 155.0
+    unit: mm
+    source: 'scaled: 592 px across the neck in S1 Fig. 9 (via S2)'
+    uncertainty: +-8
+    note: neck (bonnet boss) OD
+  neck_top:
+    value: 139.0
+    unit: mm
+    source: 'scaled: top rim 532 px above the end centerline'
+    uncertainty: +-7
+    note: neck top above the end centerline
+  neck_x:
+    value: 5.5
+    unit: mm
+    source: 'scaled: neck axis 22 px from the body center, toward the outlet'
+    uncertainty: +-4
+    note: neck axis offset along the run
+  neck_round:
+    value: 12.0
+    unit: mm
+    source: 'scaled: top-rim corner about 45 px'
+    uncertainty: +-4
+    note: top rim round
+  bowl_x:
+    value: -10.0
+    unit: mm
+    source: 'scaled: lowest point of the bowl about 40 px from the body center, toward the inlet'
+    uncertainty: +-6
+    note: bowl axis offset along the run
+  bowl_r:
+    value: 59.0
+    unit: mm
+    source: 'scaled: vertical right wall of the bowl at x_px 870-875, 59 mm from the bowl axis; drawn round in plan
+      (est.)'
+    uncertainty: +-6
+    note: bowl radius
+  bowl_bottom:
+    value: 79.0
+    unit: mm
+    source: 'scaled: bowl bottom 302 px below the end centerline'
+    uncertainty: +-5
+    note: bowl bottom below the end centerline
+  bowl_crown_r:
+    value: 120.0
+    unit: mm
+    source: 'fit to the bottom outline in S1 Fig. 9: -76 mm at x=+18, -72 at x=+31, -71 at x=-61'
+    uncertainty: +-25
+    note: bowl bottom crown radius
+  bowl_knuckle_r:
+    value: 12.0
+    unit: mm
+    source: 'scaled: corner between the bowl wall and bottom'
+    uncertainty: +-5
+    note: bowl knuckle radius
+  inlet_h_100:
+    value: 97.0
+    unit: mm
+    source: 'scaled: inlet silhouette 370 px tall at x=-100 mm, center 4.5 mm below the end centerline'
+    uncertainty: +-5
+    note: inlet height at x=-100
+  inlet_h_74:
+    value: 98.0
+    unit: mm
+    source: 'scaled: inlet silhouette 375 px tall at x=-74 mm, center 14 mm below the end centerline'
+    uncertainty: +-5
+    note: inlet height at x=-74
+  outlet_h_96:
+    value: 99.6
+    unit: mm
+    source: 'scaled: outlet silhouette 380 px tall at x=+96 mm, center 4 mm above the end centerline'
+    uncertainty: +-5
+    note: outlet height at x=+96
+  outlet_h_70:
+    value: 110.0
+    unit: mm
+    source: 'scaled: outlet silhouette 420 px tall at x=+70 mm, center 12 mm above the end centerline'
+    uncertainty: +-6
+    note: outlet height at x=+70
+  flow_bore_diameter:
+    value: 58.4
+    unit: mm
+    source: 'est.: NPS 3 Schedule XXS bore (15.2 mm wall) at the weld ends, for Class 2500; not visible in the photo'
+    uncertainty: +-8
+    note: flow bore diameter
+  bonnet_bore:
+    value: 85.0
+    unit: mm
+    source: 'est.: bore for a pressure-seal bonnet and the cage (no bonnet flange or studs show on the neck); 35
+      mm walls on the 155 mm neck for Class 2500'
+    uncertainty: +-10
+    note: bonnet and cage bore
+  seat_port:
+    value: 52.0
+    unit: mm
+    source: 'est.: seat port about 0.9 x the flow bore'
+    uncertainty: +-8
+    note: seat port diameter
+  deck_z:
+    value: 10.0
+    unit: mm
+    source: 'est.: seat deck 20 mm thick, centered on the end centerline'
+    uncertainty: +-6
+    note: seat deck half thickness
+  lower_chamber_r:
+    value: 34.0
+    unit: mm
+    source: 'est.: inlet chamber under the deck, leaving ~25 mm side and ~24 mm bottom walls in the bowl'
+    uncertainty: +-8
+    note: lower chamber radius
+  cage_id:
+    value: 62.0
+    unit: mm
+    source: 'est.: cage bore that guides the plug, a little above the seat port'
+    uncertainty: +-8
+    note: cage inner diameter
+  cage_window_h:
+    value: 35.0
+    unit: mm
+    source: 'est.: window height, level with the outlet bore'
+    uncertainty: +-10
+    note: cage window height
+  bonnet_h:
+    value: 44.0
+    unit: mm
+    source: 'est.: pressure-seal bonnet plug, flush with the neck top (nothing stands above the rim in the photo)'
+    uncertainty: +-10
+    note: bonnet plug height
+  stem_bore:
+    value: 30.0
+    unit: mm
+    source: 'est.: stem and packing bore'
+    uncertainty: +-8
+    note: stem bore
+plausible_features:
+- round neck and bowl in plan (only the side view is published)
+- 'internal path: inlet bore down into a chamber under a 20 mm seat deck, 52 mm seat port, 85 mm bonnet and cage
+  bore, outlet bore from the upper chamber'
+- pressure-seal bonnet plug flush with the rim, and a four-window cage on the deck (the photo shows no bonnet flange
+  or studs); cage and bonnet fused to the body in this model
+- NPS 3 Schedule XXS bore at the weld ends
+pins_down:
+- 3 in nominal size, nuclear safety class 1 (S1); "2500 / 3 / UNS S31603" and a flow arrow on the body, so Class
+  2500, NPS 3, 316L (S1 Fig. 9 via S2)
+- body 300 mm long and 30 kg (S1 abstract)
+- 'three printed parts: body, bonnet and cage (S2)'
+- 'outside shape from the side photo: 155 mm neck rising 139 mm above the end centerline, a bowl 118 mm across with
+  a crowned bottom 79 mm below it, an inlet that drops into the bowl and an outlet that rises into the neck (S1
+  Fig. 9 via S2)'
+- laser DED with five-axis motion, then CNC machining; HIP at 1100 C studied (S1, S2)
+still_guessed:
+- plan shape (depth) of the neck, bowl and pipe transitions
+- every internal dimension
+- bonnet joint and trim
+model:
+  bbox_mm:
+  - 300.0
+  - 154.952
+  - 218.0
+  volume_mm3: 3581616.0
+  valid_solid: true
+  mass_g_in_original_material: 28473.8
+  mass_g_in_AlSi10Mg: 9562.9
+  stl_triangles: 8749
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.071
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 300.0
+      - 218.0
+      height_mm: 154.95
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0968
+      up_axis: y
+      footprint_dia_mm: 313.39
+      height_mm: 154.95
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0665
+      up_axis: z
+      footprint_dia_mm: 312.89
+      height_mm: 218.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0968
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0968x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: kaeri-ded-3in-safety-class-1-valve-prototype.step
+  stl: kaeri-ded-3in-safety-class-1-valve-prototype.stl
+  render: render.png
+section_suggestion: an 11 mm slab through the seat deck and seat port, 107 x 46 mm, on the T3 plate (estimated interior
+  only; the cut print piece is the body at 0.21x)

@@ -1,0 +1,30 @@
+{
+ "slug": "epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body",
+ "piece": "wall-block-46mm",
+ "scale": 1.0,
+ "tests": "a full-size 11 mm block across the main body's wall, 46 mm wide: the model's 68.5 mm wall (340 mm OD scaled from the photo, 8 in bore estimated), close to the 3.1 in (78.7 mm) thick wall Lincoln deposited for its ASME IX qualification; built in the valve's own build direction, it gives LPBF 316L to set against the GMA-DED wall's tensile data",
+ "extent_mm": [
+  46.0,
+  71.1,
+  11.0
+ ],
+ "volume_mm3": 34840.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -23.0,
+  "x1": 23.0,
+  "y0": 95.0,
+  "y1": 175.0,
+  "z0": 150.0,
+  "z1": 161.0
+ }
+}

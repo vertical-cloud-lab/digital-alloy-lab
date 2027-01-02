@@ -1,0 +1,159 @@
+slug: ornl-waam-316l-snf-canister-leak-test-vessels
+part: Five WAAM 316L spent-fuel canister test vessels (machined, capped and helium leak tested)
+catalog_id: ornl-waam-316l-snf-canister-leak-test-vessels
+generated_utc: '2026-12-17T23:02:00Z'
+fidelity:
+  grade: B
+  reason: 'Every dimension of the vessels is stated in the text of S1: 305 mm tall after machining, 102 mm OD, walls
+    of 3.2, 6.4, 9.5, 12.7 and 15.9 mm, a 12.7 mm welded top cap and a 9.5 mm pressurizing pipe. Only the bottom
+    closure and the pipe stub length are assumed.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED)
+material: 316L
+sources:
+  S1:
+    title: 316L Stainless Steel Wire Arc Additive Manufacturing and Characterization for Potential SNF Canister
+      Production
+    org: Oak Ridge National Laboratory (DOE-sponsored conference paper, OSTI 1906628)
+    date: 2022-11
+    url: https://www.osti.gov/biblio/1906628
+    license: DOE-funded manuscript hosted by OSTI; cited only
+    used_for: 'text: vessel, cap, pipe and wall dimensions, leak-test pressures and criterion; Fig. 1 wall specimen
+      layout'
+dimensions:
+  vessel_height:
+    value: 305.0
+    unit: mm
+    source: S1 (machined to 305 mm, 12 in, stated)
+    uncertainty: +-0.5
+    note: vessel height
+  vessel_outer_diameter:
+    value: 102.0
+    unit: mm
+    source: S1 (4 in, stated)
+    uncertainty: +-0.5
+    note: vessel outer diameter
+  wall_thicknesses:
+    value: 3.2
+    unit: mm
+    source: S1 (3.2, 6.4, 9.5, 12.7, 15.9 mm, stated)
+    uncertainty: +-0.1
+    note: wall thicknesses
+  top_cap_thickness:
+    value: 12.7
+    unit: mm
+    source: S1 (0.5 in, stated)
+    uncertainty: +-0.2
+    note: top cap thickness
+  pressurizing_pipe_diameter:
+    value: 9.5
+    unit: mm
+    source: S1 (0.375 in, stated)
+    uncertainty: +-0.2
+    note: pressurizing pipe diameter
+  walls_2:
+    value: 6.4
+    unit: mm
+    source: S1 (0.25 in, stated)
+    uncertainty: +-0.1
+    note: second vessel wall
+  walls_3:
+    value: 9.5
+    unit: mm
+    source: S1 (0.375 in, stated)
+    uncertainty: +-0.1
+    note: third vessel wall
+  walls_4:
+    value: 12.7
+    unit: mm
+    source: S1 (0.5 in, stated)
+    uncertainty: +-0.1
+    note: fourth vessel wall
+  walls_5:
+    value: 15.9
+    unit: mm
+    source: S1 (0.625 in, stated)
+    uncertainty: +-0.1
+    note: fifth vessel wall
+  bottom_t:
+    value: 12.7
+    unit: mm
+    source: 'est.: closed bottom, taken equal to the 12.7 mm top cap (the paper does not describe the bottom closure)'
+    uncertainty: +-6
+    note: bottom closure thickness
+  pipe_len:
+    value: 40.0
+    unit: mm
+    source: 'est.: pressurizing pipe stub above the cap (length not stated)'
+    uncertainty: +-20
+    note: pipe stub height
+  pipe_wall:
+    value: 1.2
+    unit: mm
+    source: 'est.: 3/8 in stainless tubing, typical wall'
+    uncertainty: +-0.5
+    note: pipe wall
+  gap:
+    value: 25.0
+    unit: mm
+    source: 'modeling choice: spacing between the five vessels set side by side'
+    uncertainty: n/a
+    note: spacing between vessels
+plausible_features:
+- closed bottom, 12.7 mm thick (the paper does not say how the bottom was closed)
+- pipe stub 40 mm above the cap with a 1.2 mm wall
+pins_down:
+- height, OD and the five machined wall thicknesses (S1 text)
+- cap thickness and pipe diameter (S1 text)
+still_guessed:
+- bottom closure
+- pipe stub length and wall
+- the as-printed (unmachined) surfaces, which were slightly taller and thicker
+model:
+  bbox_mm:
+  - 609.937
+  - 101.968
+  - 357.7
+  volume_mm3: 4999491.3
+  valid_solid: true
+  mass_g_in_original_material: 39746.0
+  mass_g_in_AlSi10Mg: 13348.6
+  stl_triangles: 6280
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1079
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 609.94
+      - 357.7
+      height_mm: 101.97
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0521
+      up_axis: y
+      footprint_dia_mm: 687.72
+      height_mm: 101.97
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0341
+      up_axis: z
+      footprint_dia_mm: 609.95
+      height_mm: 357.7
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1079
+  fine_features:
+  - 'smallest wall 0.129 mm at 0.108 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.766 mm at 0.108 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.108x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ornl-waam-316l-snf-canister-leak-test-vessels.step
+  stl: ornl-waam-316l-snf-canister-leak-test-vessels.stl
+  render: render.png
+section_suggestion: 'a full-size ring cut from the 3.2 mm wall vessel, 102 mm OD, 11 mm tall: does not fit T3 (51
+  mm wide); a 90 degree arc segment of it does'

@@ -1,0 +1,166 @@
+slug: ornl-hybrid-ded-316lsi-t-valve-hip-can
+part: T-valve HIP can (fully enclosed double-walled tee, hybrid laser hot-wire DED)
+catalog_id: ornl-hybrid-ded-316lsi-t-valve-hip-can
+generated_utc: '2026-12-17T22:19:35Z'
+fidelity:
+  grade: C
+  reason: The report states the overall size (10.5 in tall, 5.5 in OD), the ~7 mm single-bead wall and the 45 deg
+    outer flanges (S1 Sec. 3.3.2); everything else (run bore, the bulged middle section, branch tube, bore and flange,
+    the cavity and the design walls) is scaled from the CAD section in Fig. 3.9 against its 5.5 in scale bar, to
+    about +-3-5 mm.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED (laser hot-wire, hybrid additive/subtractive)
+material: 316LSi
+sources:
+  S1:
+    title: In Situ Monitoring Assisted Large-Scale Additive Manufacturing of Mild Steel and 316L Alloys for Nuclear
+      Applications (ORNL/TM-2023/3090, milestone M3CR-22OR0402031)
+    org: Oak Ridge National Laboratory, DOE-NE Advanced Materials and Manufacturing Technologies (AMMT) program
+    date: 2023-09
+    url: https://doi.org/10.2172/2007714
+    license: US-gov public domain
+    used_for: 'Sec. 3.3: Fig. 3.8 isometric and Fig. 3.9 CAD section of the HIP valve with a 5.5 in scale bar; Figs.
+      3.10-3.24 build sequence (major cylinder, 90 deg overhang lid, fixturing tube, branch inner and outer walls,
+      flange); Fig. 3.25 final HIP can after machining away the substrate; text: ~7 mm single-bead wall, 10.5 in
+      tall x 5.5 in OD, 45 deg outer wall flanges, ~7 h for the major cylinder; Sec. 4.3 in situ monitoring; Sec.
+      5 conclusions'
+dimensions:
+  overall_height:
+    value: 266.7
+    unit: mm
+    source: S1 Sec. 3.3.2 and Sec. 5 (stated 10.5 in)
+    uncertainty: +-3
+    note: overall height (run cylinder)
+  run_end_od:
+    value: 139.7
+    unit: mm
+    source: S1 Sec. 3.3.2 (stated 5.5 in OD; Fig. 3.9 scale bar spans the run end OD)
+    uncertainty: +-2
+    note: run end OD
+  run_middle_od:
+    value: 160.8
+    unit: mm
+    source: S1 Fig. 3.9 scaled from the 5.5 in bar (373 vs 324 px)
+    uncertainty: +-3
+    note: run middle OD
+  run_bore:
+    value: 106.9
+    unit: mm
+    source: S1 Fig. 3.9 scaled (248 px)
+    uncertainty: +-3
+    note: run bore
+  wall_thickness:
+    value: 3.5
+    unit: mm
+    source: S1 Fig. 3.9 scaled (cut walls 6-9 px = 2.6-3.9 mm); the text gives ~7 mm as the as-deposited single
+      bead
+    uncertainty: +-1
+    note: wall thickness (design)
+  outer_wall_flange_angle:
+    value: 45
+    unit: deg
+    source: S1 Sec. 3.3.2 (stated 'outer wall flanges are 45 deg')
+    uncertainty: +-2
+    note: outer wall flange angle
+  run_end_straight_length:
+    value: 41.6
+    unit: mm
+    source: S1 Fig. 3.9 scaled (bottom 96 px, top 102 px, averaged)
+    uncertainty: +-3
+    note: run end straight length
+  branch_axis_height_above_the_bottom:
+    value: 131.0
+    unit: mm
+    source: S1 Fig. 3.9 scaled (branch centered near mid-height)
+    uncertainty: +-3
+    note: branch axis height above the bottom
+  branch_tube_od:
+    value: 128.5
+    unit: mm
+    source: S1 Fig. 3.9 scaled (298 px)
+    uncertainty: +-4
+    note: branch tube OD
+  branch_bore:
+    value: 98.3
+    unit: mm
+    source: S1 Fig. 3.9 scaled (228 px)
+    uncertainty: +-4
+    note: branch bore
+  branch_flange_od:
+    value: 171.2
+    unit: mm
+    source: S1 Fig. 3.9 scaled (397 px)
+    uncertainty: +-4
+    note: branch flange OD
+  branch_flange_thickness:
+    value: 23.3
+    unit: mm
+    source: S1 Fig. 3.9 scaled (54 px)
+    uncertainty: +-3
+    note: branch flange thickness
+  branch_end_face_from_run_axis:
+    value: 181.7
+    unit: mm
+    source: S1 Fig. 3.9 scaled (421.5 px)
+    uncertainty: +-5
+    note: branch end face from run axis
+plausible_features: []
+pins_down:
+- 10.5 in (267 mm) overall height and 5.5 in (140 mm) run OD (stated)
+- 45 deg outer wall flanges and flat 90 deg overhang lids (stated)
+- double-walled tee with one continuous enclosed cavity through the run, branch and flange (Fig. 3.9 section)
+- proportions of bores, middle section, branch and flange (Fig. 3.9, scaled from the 5.5 in bar)
+still_guessed:
+- 'wall thickness: Fig. 3.9 scales to about 3.5 mm, the text says the single bead is about 7 mm (the run outside
+  was machined to net shape); the model follows the figure'
+- branch axis height (scaled, about mid-height)
+- no powder-fill or evacuation tube is shown in the report, so none is modeled
+- the sacrificial fixturing tube opposite the branch (Figs. 3.16-3.17, 3.25) is left off
+model:
+  bbox_mm:
+  - 262.0
+  - 171.094
+  - 266.7
+  volume_mm3: 1129510.6
+  valid_solid: true
+  mass_g_in_original_material: 8979.6
+  mass_g_in_AlSi10Mg: 3015.8
+  stl_triangles: 3850
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0643
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 262.0
+      - 266.7
+      height_mm: 171.09
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0877
+      up_axis: y
+      footprint_dia_mm: 340.38
+      height_mm: 171.09
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0611
+      up_axis: y
+      footprint_dia_mm: 340.38
+      height_mm: 171.09
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0877
+  fine_features:
+  - 'smallest wall 0.307 mm at 0.0877 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.71 mm at 0.0877 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0877x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ornl-hybrid-ded-316lsi-t-valve-hip-can.step
+  stl: ornl-hybrid-ded-316lsi-t-valve-hip-can.stl
+  render: render.png
+section_suggestion: a full-size 11 mm thick slab of the run wall cut on the XZ plane (bottom lid, end section and
+  45 deg flange, about 60 x 27 mm, both walls and the cavity) printed flat on T3

@@ -1,0 +1,174 @@
+slug: framatome-ksb-am-upper-tie-plate-grid-atrium-11-forsmark-3
+part: ATRIUM 11 upper tie plate grid, 3D-printed stainless steel (Framatome with KSB, Forsmark 3)
+catalog_id: framatome-ksb-am-upper-tie-plate-grid-atrium-11-forsmark-3
+generated_utc: '2026-12-18T00:35:10Z'
+fidelity:
+  grade: D
+  reason: No dimension is public. The 11 x 11 lattice comes from the product name and the boss count on the photo
+    (S1); the pitch and width are set to fit a typical BWR channel (S3); boss sizes are scaled from the photo against
+    the estimated pitch.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: AM, process not stated (S1, S2); powder bed fusion likely (est.)
+material: stainless steel (grade not stated; 316L density used)
+sources:
+  S1:
+    title: 3D-printed fuel component installed at Swedish reactor
+    org: World Nuclear News
+    date: '2022-09-21'
+    url: https://world-nuclear-news.org/articles/3d-printed-fuel-component-installed-at-swedish-rea
+    license: copyrighted, cited only
+    used_for: function, KSB partnership, conventional laser-welded comb design, photo of the grid
+  S2:
+    title: Framatome installs first 3D printed stainless steel fuel component at Forsmark NPP
+    org: Nuclear Engineering International
+    date: '2022-09-22'
+    url: https://www.neimagazine.com/news/framatome-installs-first-3d-printed-stainless-steel-fuel-component-at-forsmark-npp-10026030/
+    license: copyrighted, cited only
+    used_for: installation at Forsmark 3 for a multi-year irradiation program with KSB; stainless steel; a non-structural
+      weight-bearing part that secures the fuel rods and keeps larger debris out from the top; conventional grids
+      are laser-welded from stamped comb-like sheets (read through the lab's network on 2026-12-18)
+  S3:
+    title: US 5,519,746 A, Large BWR fuel channel design (background)
+    org: General Electric Co.
+    date: '1996-05-21'
+    url: https://patents.google.com/patent/US5519746A/en
+    license: US patent (public domain drawings)
+    used_for: 'background: typical BWR fuel assembly (channel) size 5.518 x 5.518 in square by 166.9 in long'
+dimensions:
+  rod_lattice:
+    value: 11
+    unit: rods per side
+    source: 'est.: ATRIUM 11 is an 11x11 BWR lattice (product name); the photo (S1) shows 11 bosses along an edge'
+    uncertainty: +-0
+    note: rod lattice
+  water_channel_rods:
+    value: 3
+    unit: rods per side
+    source: 'est.: the central 3 x 3 rod positions are taken by a square water channel (general knowledge of ATRIUM
+      11, not an opened source); the photo (S1) shows a large square central opening'
+    uncertainty: +-0
+    note: water channel size in rod positions
+  fuel_rod_pitch:
+    value: 11.9
+    unit: mm
+    source: 'est.: ~134.5 mm channel inner width (est. from [S3]) / 11 minus edge gaps'
+    uncertainty: +-0.4
+    note: fuel rod pitch
+  grid_outer_width:
+    value: 130
+    unit: mm
+    source: 'est.: fits inside a BWR channel of ~134 mm inner width; photo [S1] shows a plate a little wider than
+      a gloved hand (the model gives 10 pitches + one boss = 125 mm)'
+    uncertainty: +-5
+    note: grid outer width
+  grid_height:
+    value: 15
+    unit: mm
+    source: 'est. from photo [S1]: bosses about 2.5x their outer diameter tall'
+    uncertainty: +-6
+    note: grid height (boss length)
+  boss_outer_diameter:
+    value: 6.0
+    unit: mm
+    source: 'est.: photo [S1] scaled from the chamfer wall at the serial-number corner, which spans one pitch diagonal
+      (11.9 x 1.414 = 16.8 mm = 95 px); boss 33 px across'
+    uncertainty: +-1.5
+    note: boss outer diameter
+  boss_bore:
+    value: 4.5
+    unit: mm
+    source: 'est.: photo [S1], bore 25 px at the same scale (receives the rod upper end plug)'
+    uncertainty: +-1
+    note: boss bore
+  web_t:
+    value: 0.6
+    unit: mm
+    source: 'est.: photo [S1], webs much thinner than the boss wall'
+    uncertainty: +-0.3
+    note: web (strip) thickness
+  web_drop:
+    value: 1.0
+    unit: mm
+    source: 'est.: photo [S1], boss tops stand slightly proud of the webs'
+    uncertainty: +-1
+    note: boss top above the web top
+  funnel_bottom_half:
+    value: 16.85
+    unit: mm
+    source: 'est.: 1.5 pitches less 1 mm, so the funnel bottom fits a 3 x 3-rod water channel'
+    uncertainty: +-3
+    note: half-width of the funnel bottom opening
+  typical_bwr_assembly_channel_outer_width:
+    value: 140.16
+    unit: mm
+    source: S3 (5.518 in, stated as typical for BWR assemblies; not specific to this plant's fuel)
+    uncertainty: +-1
+    note: typical BWR assembly / channel outer width
+  channel_inner_width:
+    value: 134.5
+    unit: mm
+    source: 'est.: 140.16 mm outer [S3] minus two walls of ~2.5-3 mm'
+    uncertainty: +-2
+    note: channel inner width (est.)
+plausible_features:
+- webs drawn as straight egg-crate strips through the boss centers along rows and columns (the photo is taken corner-on,
+  so the square pockets read as diamonds and triangles)
+- central funnel drawn as a thin square frustum from the ring of bosses two pitches out down to a 3 x 3-rod water
+  channel
+- one chamfered corner without a boss (the serial-number corner in the photo); the other three corners carry bosses
+pins_down:
+- a square open grid of thin-walled vertical bosses at the rod positions joined by thin webs, with a large square
+  central opening framed by sloped walls (photo, S1)
+- replaces a grid laser-welded from stamped comb-like strips (S1)
+- non-structural but weight-bearing; secures the rods and keeps larger debris out from the top (S1)
+- stainless steel, installed at Forsmark 3 in 2022 for a multi-year irradiation program (S1, S2)
+still_guessed:
+- pitch (+-0.4 mm) and outer width (+-5 mm)
+- boss diameter and bore (+-1.5 mm), grid height (+-6 mm)
+- web layout and the funnel slope
+model:
+  bbox_mm:
+  - 125.0
+  - 125.0
+  - 15.0
+  volume_mm3: 31563.9
+  valid_solid: true
+  mass_g_in_original_material: 250.9
+  mass_g_in_AlSi10Mg: 84.3
+  stl_triangles: 61990
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.376
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 125.0
+      - 125.0
+      height_mm: 15.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2054
+      up_axis: z
+      footprint_dia_mm: 174.29
+      height_mm: 15.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.12
+      up_axis: x
+      footprint_dia_mm: 125.9
+      height_mm: 125.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.376
+  fine_features:
+  - 'smallest wall 0.226 mm at 0.376 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.376x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: framatome-ksb-am-upper-tie-plate-grid-atrium-11-forsmark-3.step
+  stl: framatome-ksb-am-upper-tie-plate-grid-atrium-11-forsmark-3.stl
+  render: render.png
+section_suggestion: a full-size 3 x 3-boss corner with the chamfer wall (about 30 x 30 x 15 mm) fits D40 as is

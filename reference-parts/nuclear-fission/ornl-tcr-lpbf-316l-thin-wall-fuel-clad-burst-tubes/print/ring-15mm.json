@@ -1,0 +1,29 @@
+{
+ "slug": "ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes",
+ "piece": "ring-15mm",
+ "scale": 1.0,
+ "tests": "a 15 mm length of the thinnest burst tube at full size: 9.525 mm OD with a 0.254 mm wall, below FT-1's 0.4 mm near-limit line; the report's other walls (0.381, 0.508 mm) bracket the limit",
+ "extent_mm": [
+  9.5,
+  9.5,
+  15.0
+ ],
+ "volume_mm3": 111.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.254 mm full size: near FT-1's resolution (< 0.4 mm, est.)"
+ ],
+ "cut": {
+  "kind": "cyl",
+  "r": 6.0,
+  "z0": 0.0,
+  "z1": 15.0
+ }
+}

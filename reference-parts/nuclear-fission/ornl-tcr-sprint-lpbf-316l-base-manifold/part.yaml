@@ -1,0 +1,266 @@
+slug: ornl-tcr-sprint-lpbf-316l-base-manifold
+part: TCR sprint prototype core base manifold (LPBF 316L, core axis vertical)
+catalog_id: ornl-tcr-sprint-lpbf-316l-base-manifold
+generated_utc: '2026-12-17T22:30:29Z'
+fidelity:
+  grade: D
+  reason: No dimension is published. The layout (round body on a square base, seven hexagonal moderator seats, radial
+    webs, small floor holes) is read from the top views of S1 Fig. 14 and the photo of S1 Fig. 13b, and the size
+    from the square they stand on, taken as the stated 245 mm M2 plate (S3); the internal plenum is only drawn schematically
+    in S2 Fig. 17. Envelope and a plausible shape.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S1:
+    title: Application of Laser Powder Bed Fusion for Transformational Challenge Reactor Core (ORNL/TM-2019/1323)
+    org: Oak Ridge National Laboratory, DOE-NE Crosscutting Technology Development
+    date: '2019-09-13'
+    url: https://info.ornl.gov/sites/publications/Files/Pub132300.pdf
+    license: US-gov public domain
+    used_for: Fig. 2-5 sprint core renderings and cross sections; Table 1 LPBF machines; Fig. 11 hex and wye fuel
+      cans with caps; Fig. 12 24 cans as built and stacked on an LPBF base manifold; Fig. 13 base manifolds in two
+      orientations; Fig. 14 four base manifolds for DED; Fig. 15-16 Inconel 718 top manifold in the X Line; Fig.
+      17 monolithic base manifold/cladding; Fig. 18-19 laser-marked QR codes on cans
+  S2:
+    title: Application of Directed Energy Deposition for Transformational Challenge Reactor Core (ORNL/TM-2019/1316,
+      M3CT-19OR06090125)
+    org: Oak Ridge National Laboratory
+    date: '2019-09-13'
+    url: https://info.ornl.gov/sites/publications/Files/Pub132191.pdf
+    license: US-gov public domain
+    used_for: Fig. 16-19 scaled sprint core and main-structure cross section; Fig. 26-27 DED main structures; Fig.
+      28-31 DED cladding built on an LPBF base manifold segment; Fig. 32-33 cap before and after DED seal weld;
+      reflector size 0.7 m ID x 1.5 m OD x ~0.8 m (planned WAAM)
+  S3:
+    title: Quality Procedures for TCR Metal Core Structure Advanced Manufacturing Processes Report (ORNL/TM-2020/1736,
+      M2TC-20OR04020110)
+    org: Oak Ridge National Laboratory
+    date: 2020-09
+    url: https://info.ornl.gov/sites/publications/Files/Pub147089.pdf
+    license: US-gov public domain
+    used_for: TCR quality procedures for Concept Laser M2 and X Line 2000 builds (setup, job design and slicing,
+      powder sampling, metallography); M2 plate sizes 245 x 245 mm and 150 x 150 mm
+  S5:
+    title: 'Mechanical Properties of Additively Manufactured 316L Stainless Steel Before and After Neutron Irradiation:
+      FY21 (ORNL/TM-2021/2121)'
+    org: Oak Ridge National Laboratory
+    date: 2021-08
+    url: https://www.osti.gov/biblio/1828253
+    license: US-gov public domain
+    used_for: LPBF 316L miniature tensile specimens irradiated in HFIR to 0.2, 2, 8 and 10 dpa at 300 and 600 C;
+      0.2 and 2 dpa results
+  S6:
+    title: Conceptual design of the Transformational Challenge Reactor (Nuclear Science and Engineering, accepted
+      manuscript)
+    org: Oak Ridge National Laboratory and Argonne National Laboratory
+    date: '2022-01-11'
+    url: https://www.osti.gov/biblio/1999105
+    license: US-gov public domain
+    used_for: Table 1 reactor characteristics (3 MWt, He at 5 MPa, 350/550 C); fuel element 10.2 cm tall, 3.375
+      cm ID, 7.9 cm tip to tip; 8 elements per assembly, 130 cm assembly, 54 assemblies; ~75 cm OD x ~80 cm active
+      core; Fig. 12 fuel assembly with top and bottom AM components; Fig. 16 top support plate
+dimensions:
+  manifold_outer_diameter:
+    value: 220
+    unit: mm
+    source: 'est.: must fit the ~250 mm M2 plate with the core axis vertical (S1 Fig. 13b); refined: in the near-orthographic
+      top views of S1 Fig. 14b-d the round body spans about 0.9 of the square it sits on, taken as the standard
+      245 x 245 mm M2 plate (S3 sec. 5, stated)'
+    uncertainty: +-20
+    note: manifold outer diameter (the research row estimated 200 +-50 mm)
+  square_base:
+    value: 232
+    unit: mm
+    source: 'est.: S1 Fig. 13b and 14, S2 Fig. 16 and 18: the round body stands on a square base with a mounting
+      hole in each corner, about as wide as the body plus a margin (if the square is the 245 mm build plate itself,
+      the base is that plate)'
+    uncertainty: +-13
+    note: square base flange width
+  base_t:
+    value: 8
+    unit: mm
+    source: 'est.: S1 Fig. 13b'
+    uncertainty: +-4
+    note: square base flange thickness
+  corner_hole_d:
+    value: 12
+    unit: mm
+    source: 'est.: S1 Fig. 13b, corner holes'
+    uncertainty: +-4
+    note: corner mounting hole diameter
+  height:
+    value: 42
+    unit: mm
+    source: 'est.: S2 Fig. 17 (core section) draws the base manifold about 0.19x as tall as it is wide'
+    uncertainty: +-10
+    note: overall manifold height
+  rim_wall:
+    value: 10
+    unit: mm
+    source: 'est.: S1 Fig. 14b-d, the rim is about 1/20 of the diameter'
+    uncertainty: +-4
+    note: rim wall thickness
+  pocket_depth:
+    value: 14
+    unit: mm
+    source: 'est.: S1 Fig. 13b, can seats recessed below the rim'
+    uncertainty: +-6
+    note: depth of the can-seat pocket below the rim
+  floor_t:
+    value: 4
+    unit: mm
+    source: 'est.: floor between the can-seat pocket and the plenum below'
+    uncertainty: +-2
+    note: pocket floor thickness
+  plenum_h:
+    value: 16
+    unit: mm
+    source: 'est.: S2 Fig. 17 shows coolant turning around inside the base manifold (flow reversal plenum, drawn
+      with a lattice infill)'
+    uncertainty: +-6
+    note: internal plenum height
+  pin_d:
+    value: 5
+    unit: mm
+    source: 'est.: support pins standing in for the internal lattice of S2 Fig. 17'
+    uncertainty: +-2
+    note: plenum support pin diameter
+  pin_pitch:
+    value: 24
+    unit: mm
+    source: est.
+    uncertainty: +-6
+    note: support pin grid pitch
+  hex_ac:
+    value: 48
+    unit: mm
+    source: 'est.: S1 Fig. 14b-d and S2 Fig. 18: seven hexagonal moderator seats, each about 0.2x the body diameter'
+    uncertainty: +-8
+    note: moderator seat hexagon, across corners
+  hex_ring_r:
+    value: 75
+    unit: mm
+    source: 'est.: S1 Fig. 14b-d, outer six seats close to the rim'
+    uncertainty: +-8
+    note: radius of the ring of six outer seats
+  hex_hole_d:
+    value: 10
+    unit: mm
+    source: 'est.: S1 Fig. 14b-d, a central hole in each hexagonal seat'
+    uncertainty: +-3
+    note: hole in each seat
+  rib_t:
+    value: 3
+    unit: mm
+    source: 'est.: S1 Fig. 14b-d, thin radial webs between the seats'
+    uncertainty: +-1
+    note: rib thickness
+  coolant_hole_d:
+    value: 3
+    unit: mm
+    source: 'est.: S1 Fig. 14b-d, rows of small holes in the floor of each cell'
+    uncertainty: +-1
+    note: coolant hole diameter
+  drain_d:
+    value: 6
+    unit: mm
+    source: 'est.: S1 Fig. 14b shows a radial channel; drawn as a powder-removal port into the plenum (plugged in
+      service, est.)'
+    uncertainty: +-3
+    note: radial port diameter
+  base_corner_r:
+    value: 22
+    unit: mm
+    source: 'est.: S1 Fig. 13b and S2 Fig. 18, rounded corners of the square base'
+    uncertainty: +-8
+    note: square base corner radius
+  corner_hole_inset:
+    value: 14
+    unit: mm
+    source: 'est.: S1 Fig. 13b'
+    uncertainty: +-5
+    note: corner hole center inset from each edge
+  plenum_floor:
+    value: 6
+    unit: mm
+    source: 'est.: bottom wall under the plenum'
+    uncertainty: +-3
+    note: plenum floor height above the base
+  plenum_side_wall:
+    value: 4
+    unit: mm
+    source: 'est.: extra wall between the plenum and the rim'
+    uncertainty: +-2
+    note: plenum side wall beyond the rim thickness
+  seat_hole_floor:
+    value: 2
+    unit: mm
+    source: 'est.: seat holes are blind, stopping above the pocket floor'
+    uncertainty: +-1
+    note: seat hole stop above the pocket floor
+plausible_features:
+- internal flow-reversal plenum 16 mm tall with a grid of 5 mm support pins standing in for the lattice drawn in
+  S2 Fig. 17
+- four 3 mm coolant holes per cell through the pocket floor
+- twelve radial ribs 3 mm thick
+- radial 6 mm powder-removal port into the plenum
+pins_down:
+- round body on a square base with corner holes (S1 Fig. 13b, S2 Fig. 16, 18)
+- seven hexagonal moderator seats, one central and six on a ring, each with a central hole (S1 Fig. 14, S2 Fig.
+  18)
+- can seats between the moderator seats, 24 cans per manifold (S1 Fig. 12b)
+- coolant reverses direction inside the base manifold (S2 Fig. 17)
+- built on the M2 with the core axis vertical, one of two demonstrated orientations (S1 sec. 4.2, Fig. 13b)
+still_guessed:
+- diameter (+-20 mm), height (+-10 mm) and every wall
+- the internal channel layout (only the flow reversal is described)
+- the later variants with DED interface features (S1 Fig. 14, S2 Fig. 28-31) and the monolithic base manifold/cladding
+  (S1 Fig. 17) are not modeled
+model:
+  bbox_mm:
+  - 232.0
+  - 232.0
+  - 42.0
+  volume_mm3: 990992.3
+  valid_solid: true
+  mass_g_in_original_material: 7878.4
+  mass_g_in_AlSi10Mg: 2645.9
+  stl_triangles: 28180
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2026
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 232.0
+      - 232.0
+      height_mm: 42.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1155
+      up_axis: z
+      footprint_dia_mm: 309.87
+      height_mm: 42.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0671
+      up_axis: z
+      footprint_dia_mm: 309.87
+      height_mm: 42.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2026
+  fine_features:
+  - 'smallest channel/hole 0.608 mm at 0.203 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.203x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ornl-tcr-sprint-lpbf-316l-base-manifold.step
+  stl: ornl-tcr-sprint-lpbf-316l-base-manifold.stl
+  render: render.png
+section_suggestion: a 35 mm core cut around the central seat (seat, rib roots, floor holes and a pin-supported patch
+  of the plenum), 15 mm tall from the plenum floor up, on the D40 plate
