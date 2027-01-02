@@ -320,9 +320,12 @@ b("D4-KNOB-NUT", "zinc-plated steel coupling nut", "outside: the knob", "18-8 th
 b("D4-KNOB-SEAL", "18-8 bonded to silicone rubber", "outside: the knob's M4 holes in MK-10a", "", "room", "right")
 b("D4-KNOB-PIN", "spring steel spring pin", "outside: the knob", "", "room", "right")
 b("E8-BOND", "tin-plated copper braid", "the Wiegmann's bond", "304 box", "room", "right")
-b("L293", "brass solenoid valves (seal elastomer not stated)", "gas panel, argon", "argon", "room", "flag",
-  "seal material not stated (ASCO 8262 class is usually NBR or FKM); either is fine for dry argon at room temperature")
-b("L334", "brass solenoid valve (seal not stated)", "argon main valve G-01", "argon", "room", "flag", "as L293")
+b("L293", "brass solenoid valves, Viton (FKM) seals (AutomationDirect's page; the list line doesn't say)",
+  "gas panel, argon", "argon", "room", "right, note",
+  "the seller's page for S301YH16V8BD7 (read Jan 2) gives a brass body and Viton seals, rated for air and inert gas: "
+  "right for dry argon at room temperature")
+b("L334", "brass solenoid valve (seal not stated)", "argon main valve G-01", "argon", "room", "flag",
+  "seal not stated, and McMaster's page needs a login; NBR or FKM are both fine for dry argon at room temperature")
 b("L154", "not stated (vendor to choose; thread read when the laser lands)", "the laser's water ports",
   "the cooling water", "chiller water, about 20-25 °C", "not stated",
   "brass or 316 both do: the loop already carries bronze and brass (L147's relief valve, L180's flow switch), so "

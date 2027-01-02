@@ -5,10 +5,10 @@ Made by `inventory.py` from `fab/out/pieces.json` (79 made pieces) and `shop/out
 | Verdict | Rows |
 |---|---:|
 | right | 528 |
-| right, note | 37 |
+| right, note | 38 |
 | not stated | 35 |
 | watch | 13 |
-| flag | 9 |
+| flag | 8 |
 | n/a | 4 |
 | change | 2 |
 
@@ -41,10 +41,9 @@ Made by `inventory.py` from `fab/out/pieces.json` (79 made pieces) and `shop/out
 | MK-18a | made | 6061-T6511 | printed in PC per the cut order, but parts.py and its drawing still say 6061; label it 'guide laser only' |
 | MK-20a | made | 6061-T6511 | printed per the cut order; parts.py and its drawing still say 6061 |
 | MK-20c | made | 6061-T6511, black anodized | printed per the cut order; parts.py and its drawing still say 6061 black anodized |
-| L293 | bought | brass solenoid valves (seal elastomer not stated) | seal material not stated (ASCO 8262 class is usually NBR or FKM); either is fine for dry argon at room temperature |
 | L290 | bought | type K probe, 304 sheath | the model and PROCEDURE.md name KMTXL-062U-6 (Super OMEGACLAD XL sheath); the list buys KMTSS-062U-6 (304). Both suit 200 °C |
 | L303 | bought | type K probes, 304 sheath | as L290 |
-| L334 | bought | brass solenoid valve (seal not stated) | as L293 |
+| L334 | bought | brass solenoid valve (seal not stated) | seal not stated, and McMaster's page needs a login; NBR or FKM are both fine for dry argon at room temperature |
 
 ## Bought lines whose words don't name a material (35)
 

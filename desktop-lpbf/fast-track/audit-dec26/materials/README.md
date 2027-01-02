@@ -290,7 +290,7 @@ The rest is sized to its job.
 
 ## Where the current choice is right
 
-Most of the machine: 528 of 628 rows are "right" and 37 more "right, with a note". The ones that matter most:
+Most of the machine: 528 of 628 rows are "right" and 38 more "right, with a note". The ones that matter most:
 
 - **The cassette:** 6061 throughout, with plate and bore the same alloy so the 0.1 mm gap holds. Macor standoffs
   under it. A 304 tube rod as the thermal break through FKM seals with silicone grease.
@@ -315,8 +315,9 @@ From [`inventory.md`](inventory.md):
   left.
 - The block thermocouple is KMTXL-062U-6 in the model and `PROCEDURE.md`, but KMTSS-062U-6 on the list (`L290`,
   `L303`). Both suit 200 °C.
-- `L293` and `L334`, the solenoid valves, don't state their seal elastomer. NBR or FKM are both fine for dry argon
-  at room temperature.
+- `L293` and `L334`, the solenoid valves, don't state their seal elastomer on the list. AutomationDirect's page gives
+  `L293`'s as Viton (FKM); `L334`'s McMaster page needs a login. NBR or FKM are both fine for dry argon at room
+  temperature.
 - bom-full's H4/B0183 still says M3 x 35 (see above).
 - `L378`'s line says its RTV is for `MK-27b` and `MK-27d`. The drawings also call for RTV on the hopper end seams
   (`MK-08a`, `b`, `MK-28a`, `b`), the recoater cord in its clamps (`MK-08c`, `MK-28c`), the hopper outlet inserts
