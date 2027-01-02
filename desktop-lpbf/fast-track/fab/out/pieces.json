@@ -454,7 +454,7 @@
      "n": 4,
      "kind": "cbore",
      "size": "M3",
-     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - \u00d840 well block's standoffs (MK-03): M3 x 35 SHCS up through the Macor standoff",
+     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - \u00d840 well block's standoffs (MK-03): M3 x 25 SHCS up through the Macor standoff",
      "axis": "+z",
      "pts": [
       [
@@ -484,7 +484,7 @@
      "n": 4,
      "kind": "cbore",
      "size": "M3",
-     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - T3 well block's standoffs (MK-24): M3 x 35 SHCS up through the Macor standoff",
+     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - T3 well block's standoffs (MK-24): M3 x 25 SHCS up through the Macor standoff",
      "axis": "+z",
      "pts": [
       [
@@ -974,7 +974,7 @@
      "n": 4,
      "kind": "cbore",
      "size": "M3",
-     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - well-block standoffs: M3 x 35 SHCS up through the Macor standoff",
+     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - well-block standoffs: M3 x 25 SHCS up through the Macor standoff",
      "axis": "+z",
      "pts": [
       [

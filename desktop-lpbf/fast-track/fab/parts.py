@@ -454,9 +454,9 @@ def mk01():
     so = P["so_xy"]
     cx3, cy3 = T3["c"]
     pc.hole("A", "cbore", "M3", [(sx, sy, 0.0) for sx in (-so, so) for sy in (-so, so)], axis="+z", through=True,
-            note="Ø40 well block's standoffs (MK-03): M3 x 35 SHCS up through the Macor standoff")
+            note="Ø40 well block's standoffs (MK-03): M3 x 25 SHCS up through the Macor standoff")
     pc.hole("A2", "cbore", "M3", [(cx3 + a, cy3 + b, 0.0) for a, b in T3["so"]], axis="+z", through=True,
-            note="T3 well block's standoffs (MK-24): M3 x 35 SHCS up through the Macor standoff")
+            note="T3 well block's standoffs (MK-24): M3 x 25 SHCS up through the Macor standoff")
     g = P["gland_screw"]
     pc.hole("B", "tap", "M5", [(sx, sy, t) for sx in (-g, g) for sy in (-g, g)], through=True, thread="through",
             note="rod-gland screws from below, inside the gland's face seal; the S1 target stand screws into them from "
@@ -512,7 +512,7 @@ def mk01_cube():
                tool=3)
     so = P["so_xy"]
     pc.hole("A", "cbore", "M3", [(sx, sy, 0.0) for sx in (-so, so) for sy in (-so, so)], axis="+z", through=True,
-            note="well-block standoffs: M3 x 35 SHCS up through the Macor standoff")
+            note="well-block standoffs: M3 x 25 SHCS up through the Macor standoff")
     g = P["gland_screw"]
     pc.hole("B", "tap", "M5", [(sx, sy, t) for sx in (-g, g) for sy in (-g, g)], through=True, thread="through",
             note="rod-gland screws from below through MK-14, inside the gland's face seal")
