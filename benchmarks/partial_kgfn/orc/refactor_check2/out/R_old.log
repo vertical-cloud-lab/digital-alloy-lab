@@ -1,0 +1,7 @@
+  lpbf pkgfn seed 21 step 1: energy (kg/cost 6.56e-05), cost 16916, regret rec 0.0106 refined 0.0058, acq 6.0 s, fit 21.5 s (replayed)
+  lpbf pkgfn seed 21 step 2: calphad (kg/cost 2.47e-05), cost 16917, regret rec 0.0106 refined 0.0058, acq 12.5 s, fit 38.5 s (replayed)
+  lpbf pkgfn seed 21 step 3: calphad (kg/cost 5.7e-06), cost 16918, regret rec 0.0106 refined 0.0061, acq 14.9 s, fit 38.1 s (replayed)
+  replayed 3 logged steps (3 exactly as logged); carrying on
+  lpbf pkgfn seed 21 step 4: calphad (kg/cost 6.08e-05), cost 16919, regret rec 0.0106 refined 0.0059, acq 36.3 s, fit 16.2 s
+  lpbf pkgfn seed 21 step 5: calphad (kg/cost 7.57e-06), cost 16920, regret rec 0.0106 refined 0.0058, acq 16.2 s, fit 11.0 s
+wrote pkgfn/q1/pending_seed21.json in 329 s (peak RSS 1006 MB)
