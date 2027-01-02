@@ -1,0 +1,539 @@
+{
+ "T3 plate 112 x 51, k 0.58": {
+  "rows": [
+   {
+    "z_mm": 20.0,
+    "center": [
+     -2.1783876785752556e-14,
+     6.827370307242064
+    ],
+    "chief_ray_radius_mm": 59.26559925407652,
+    "beam_w_mm": 0.19654088050314464,
+    "needed_diameter_mm": 119.31736203016561,
+    "diameter_chief_only_mm": 118.53119850815304,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 50.0,
+    "center": [
+     -2.1049698442632265e-14,
+     4.319881860315457
+    ],
+    "chief_ray_radius_mm": 55.86674303578406,
+    "beam_w_mm": 0.4913522012578616,
+    "needed_diameter_mm": 113.69889487659957,
+    "diameter_chief_only_mm": 111.73348607156812,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 100.0,
+    "center": [
+     -4.5304038298610294e-14,
+     0.1457338610038142
+    ],
+    "chief_ray_radius_mm": 50.2069524256781,
+    "beam_w_mm": 0.9827044025157232,
+    "needed_diameter_mm": 104.34472246141908,
+    "diameter_chief_only_mm": 100.4139048513562,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 152.025,
+    "center": [
+     -1.5102936262723074e-14,
+     -4.187907592906232
+    ],
+    "chief_ray_radius_mm": 44.32682626242093,
+    "beam_w_mm": 1.4939563679245282,
+    "needed_diameter_mm": 94.62947799653998,
+    "diameter_chief_only_mm": 88.65365252484186,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 157.025,
+    "center": [
+     -1.5430105110292294e-14,
+     -4.603695916824989
+    ],
+    "chief_ray_radius_mm": 43.76231802929826,
+    "beam_w_mm": 1.5430915880503144,
+    "needed_diameter_mm": 93.69700241079777,
+    "diameter_chief_only_mm": 87.52463605859651,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   }
+  ],
+  "footprint_mm_per_mm": {
+   "x": [
+    0.72525246058773,
+    0.7298128234486306,
+    0.7298128234485242,
+    0.7276918137054206,
+    0.7238747661753375
+   ],
+   "y": [
+    0.6592210072142182,
+    0.6604604322088481,
+    0.6604604322088472,
+    0.667856867284808,
+    0.6543944676702154
+   ]
+  }
+ },
+ "T3 plate 112 x 51, k 0.72": {
+  "rows": [
+   {
+    "z_mm": 20.0,
+    "center": [
+     3.900137591356102e-14,
+     6.3735880809511904
+    ],
+    "chief_ray_radius_mm": 58.56719098404043,
+    "beam_w_mm": 0.19654088050314464,
+    "needed_diameter_mm": 117.92054549009343,
+    "diameter_chief_only_mm": 117.13438196808086,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 50.0,
+    "center": [
+     3.515894173022893e-14,
+     3.1849083093771036
+    ],
+    "chief_ray_radius_mm": 54.12081914425603,
+    "beam_w_mm": 0.4913522012578616,
+    "needed_diameter_mm": 110.20704709354351,
+    "diameter_chief_only_mm": 108.24163828851206,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 100.0,
+    "center": [
+     3.3718340619604e-14,
+     -2.1260351128871244
+    ],
+    "chief_ray_radius_mm": 46.71583873304804,
+    "beam_w_mm": 0.9827044025157232,
+    "needed_diameter_mm": 97.36249507615896,
+    "diameter_chief_only_mm": 93.43167746609608,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 152.025,
+    "center": [
+     2.880647109737566e-14,
+     -7.644445220960668
+    ],
+    "chief_ray_radius_mm": 39.02223251686316,
+    "beam_w_mm": 1.4939563679245282,
+    "needed_diameter_mm": 84.02029050542444,
+    "diameter_chief_only_mm": 78.04446503372633,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 157.025,
+    "center": [
+     2.1596851910998806e-14,
+     -8.174158559755554
+    ],
+    "chief_ray_radius_mm": 38.28366903902878,
+    "beam_w_mm": 1.5430915880503144,
+    "needed_diameter_mm": 82.73970443025881,
+    "diameter_chief_only_mm": 76.56733807805756,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   }
+  ],
+  "footprint_mm_per_mm": {
+   "x": [
+    0.6409394912663008,
+    0.6442917805156472,
+    0.6442917805156189,
+    0.6424276151945325,
+    0.6401014478457168
+   ],
+   "y": [
+    0.5735869423927582,
+    0.5744076041173176,
+    0.5744076041173193,
+    0.5793005531571502,
+    0.5703963119138891
+   ]
+  }
+ },
+ "T3 plate 112 x 51, k 0.86": {
+  "rows": [
+   {
+    "z_mm": 20.0,
+    "center": [
+     -7.809863866725664e-14,
+     5.919493923616802
+    ],
+    "chief_ray_radius_mm": 57.86861441546118,
+    "beam_w_mm": 0.19654088050314464,
+    "needed_diameter_mm": 116.52339235293493,
+    "diameter_chief_only_mm": 115.73722883092236,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 50.0,
+    "center": [
+     -7.241776622812779e-14,
+     2.0491881029388654
+    ],
+    "chief_ray_radius_mm": 52.374481529362804,
+    "beam_w_mm": 0.4913522012578616,
+    "needed_diameter_mm": 106.71437186375705,
+    "diameter_chief_only_mm": 104.74896305872561,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 100.0,
+    "center": [
+     -5.715428130770307e-14,
+     -4.400046578397571
+    ],
+    "chief_ray_radius_mm": 43.224128377749054,
+    "beam_w_mm": 0.9827044025157232,
+    "needed_diameter_mm": 90.379074365561,
+    "diameter_chief_only_mm": 86.44825675549811,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 152.025,
+    "center": [
+     -4.693091618448997e-14,
+     -11.106757809423861
+    ],
+    "chief_ray_radius_mm": 33.718119773161355,
+    "beam_w_mm": 1.4939563679245282,
+    "needed_diameter_mm": 73.41206501802083,
+    "diameter_chief_only_mm": 67.43623954632271,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   },
+   {
+    "z_mm": 157.025,
+    "center": [
+     -5.052525780570305e-14,
+     -11.751020848564057
+    ],
+    "chief_ray_radius_mm": 32.80578960483874,
+    "beam_w_mm": 1.5430915880503144,
+    "needed_diameter_mm": 71.78394556187874,
+    "diameter_chief_only_mm": 65.61157920967749,
+    "passes_O50_8": false,
+    "passes_chief_only": false
+   }
+  ],
+  "footprint_mm_per_mm": {
+   "x": [
+    0.5566204594160169,
+    0.5587563448145437,
+    0.5587563448144157,
+    0.557148577114123,
+    0.5563270862125421
+   ],
+   "y": [
+    0.4879312963129969,
+    0.4883305418731436,
+    0.48833054187314356,
+    0.4906914001415821,
+    0.48639444247876895
+   ]
+  }
+ },
+ "O40 bed, k 0.58": {
+  "rows": [
+   {
+    "z_mm": 20.0,
+    "center": [
+     4.0793366948288503e-14,
+     -1.3612530531486082
+    ],
+    "chief_ray_radius_mm": 19.27712369371117,
+    "beam_w_mm": 0.19654088050314464,
+    "needed_diameter_mm": 39.34041090943492,
+    "diameter_chief_only_mm": 38.55424738742234,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 50.0,
+    "center": [
+     3.901974229836291e-14,
+     -3.4031326328715226
+    ],
+    "chief_ray_radius_mm": 18.192809234280617,
+    "beam_w_mm": 0.4913522012578616,
+    "needed_diameter_mm": 38.35102727359268,
+    "diameter_chief_only_mm": 36.38561846856123,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 100.0,
+    "center": [
+     3.547249299851174e-14,
+     -6.8062652657430505
+    ],
+    "chief_ray_radius_mm": 16.38561846857175,
+    "beam_w_mm": 0.9827044025157232,
+    "needed_diameter_mm": 36.702054547206394,
+    "diameter_chief_only_mm": 32.7712369371435,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 152.025,
+    "center": [
+     3.181549262324529e-14,
+     -10.347287731015788
+    ],
+    "chief_ray_radius_mm": 14.505236476838594,
+    "beam_w_mm": 1.4939563679245282,
+    "needed_diameter_mm": 34.9862984253753,
+    "diameter_chief_only_mm": 29.010472953677187,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 157.025,
+    "center": [
+     3.090647854829542e-14,
+     -10.687603065040314
+    ],
+    "chief_ray_radius_mm": 14.324517400267947,
+    "beam_w_mm": 1.5430915880503144,
+    "needed_diameter_mm": 34.82140115273715,
+    "diameter_chief_only_mm": 28.649034800535894,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   }
+  ],
+  "footprint_mm_per_mm": {
+   "x": [
+    0.7245951740934762,
+    0.7257216313076246,
+    0.7258703046716735,
+    0.7238402613431931
+   ],
+   "y": [
+    0.6569137291696645,
+    0.6572151059847398,
+    0.6613974429248657,
+    0.6542740562925857
+   ]
+  }
+ },
+ "O40 bed, k 0.72": {
+  "rows": [
+   {
+    "z_mm": 20.0,
+    "center": [
+     2.4848959695455972e-14,
+     -1.6936684241675022
+    ],
+    "chief_ray_radius_mm": 19.055497873865143,
+    "beam_w_mm": 0.19654088050314464,
+    "needed_diameter_mm": 38.897159269742865,
+    "diameter_chief_only_mm": 38.110995747730286,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 50.0,
+    "center": [
+     2.365106808316364e-14,
+     -4.234274267435332
+    ],
+    "chief_ray_radius_mm": 17.63874468458483,
+    "beam_w_mm": 0.4913522012578616,
+    "needed_diameter_mm": 37.2428981742011,
+    "diameter_chief_only_mm": 35.27748936916966,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 100.0,
+    "center": [
+     2.0411458439249794e-14,
+     -8.468496931362417
+    ],
+    "chief_ray_radius_mm": 15.277489369176864,
+    "beam_w_mm": 0.9827044025157232,
+    "needed_diameter_mm": 34.48579634841662,
+    "diameter_chief_only_mm": 30.55497873835373,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 152.025,
+    "center": [
+     1.5974184865499838e-14,
+     -12.87423245990372
+    ],
+    "chief_ray_radius_mm": 12.820603213513696,
+    "beam_w_mm": 1.4939563679245282,
+    "needed_diameter_mm": 31.617031898725504,
+    "diameter_chief_only_mm": 25.64120642702739,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 157.025,
+    "center": [
+     1.5974184865499838e-14,
+     -13.297657306471846
+    ],
+    "chief_ray_radius_mm": 12.584477681976,
+    "beam_w_mm": 1.5430915880503144,
+    "needed_diameter_mm": 31.34132171615326,
+    "diameter_chief_only_mm": 25.168955363952,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   }
+  ],
+  "footprint_mm_per_mm": {
+   "x": [
+    0.6405394443825154,
+    0.6413683918453044,
+    0.6413158975576231,
+    0.6400804818939745
+   ],
+   "y": [
+    0.5720614429078577,
+    0.5722610186085691,
+    0.5750263418785586,
+    0.570316738847481
+   ]
+  }
+ },
+ "O40 bed, k 0.86": {
+  "rows": [
+   {
+    "z_mm": 20.0,
+    "center": [
+     3.9067447193952274e-14,
+     -2.0261346022984843
+    ],
+    "chief_ray_radius_mm": 18.833858802048407,
+    "beam_w_mm": 0.19654088050314464,
+    "needed_diameter_mm": 38.453881126109394,
+    "diameter_chief_only_mm": 37.667717604096815,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 50.0,
+    "center": [
+     3.640360582424229e-14,
+     -5.065460092739528
+    ],
+    "chief_ray_radius_mm": 17.084647005038104,
+    "beam_w_mm": 0.4913522012578616,
+    "needed_diameter_mm": 36.13470281510765,
+    "diameter_chief_only_mm": 34.16929401007621,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 100.0,
+    "center": [
+     3.018820545104551e-14,
+     -10.13085839198246
+    ],
+    "chief_ray_radius_mm": 14.169294010042076,
+    "beam_w_mm": 0.9827044025157232,
+    "needed_diameter_mm": 32.26940563014705,
+    "diameter_chief_only_mm": 28.338588020084153,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 152.025,
+    "center": [
+     2.4860875077331594e-14,
+     -15.401437470411357
+    ],
+    "chief_ray_radius_mm": 11.135869218772221,
+    "beam_w_mm": 1.4939563679245282,
+    "needed_diameter_mm": 28.247563909242555,
+    "diameter_chief_only_mm": 22.271738437544442,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   },
+   {
+    "z_mm": 157.025,
+    "center": [
+     2.3972986681712607e-14,
+     -15.907980390010483
+    ],
+    "chief_ray_radius_mm": 10.84433391927526,
+    "beam_w_mm": 1.5430915880503144,
+    "needed_diameter_mm": 27.861034190751777,
+    "diameter_chief_only_mm": 21.68866783855052,
+    "passes_O50_8": true,
+    "passes_chief_only": true
+   }
+  ],
+  "footprint_mm_per_mm": {
+   "x": [
+    0.5564800408144661,
+    0.5570093127886719,
+    0.556753192095407,
+    0.5563197854724667
+   ],
+   "y": [
+    0.4871960777023645,
+    0.4872930879119806,
+    0.48862570112363457,
+    0.4863561575814259
+   ]
+  }
+ },
+ "window_fluence": {
+  "P 255 W, footprint speed 612 mm/s": {
+   "peak_W_cm2": 7273.517295056678,
+   "pass_fluence_J_cm2": 22.234953989293,
+   "w_mm": 1.4939563679245282
+  },
+  "P 255 W, footprint speed 750 mm/s": {
+   "peak_W_cm2": 7273.517295056678,
+   "pass_fluence_J_cm2": 18.15854575792262,
+   "w_mm": 1.4939563679245282
+  },
+  "P 255 W, footprint speed 912 mm/s": {
+   "peak_W_cm2": 7273.517295056678,
+   "pass_fluence_J_cm2": 14.924832129799412,
+   "w_mm": 1.4939563679245282
+  },
+  "P 400 W, footprint speed 612 mm/s": {
+   "peak_W_cm2": 11409.438894206554,
+   "pass_fluence_J_cm2": 34.87835919889098,
+   "w_mm": 1.4939563679245282
+  },
+  "P 400 W, footprint speed 750 mm/s": {
+   "peak_W_cm2": 11409.438894206554,
+   "pass_fluence_J_cm2": 28.483993345760968,
+   "w_mm": 1.4939563679245282
+  },
+  "P 400 W, footprint speed 912 mm/s": {
+   "peak_W_cm2": 11409.438894206554,
+   "pass_fluence_J_cm2": 23.411501380077507,
+   "w_mm": 1.4939563679245282
+  }
+ },
+ "O50.8_aperture_mm": 50.8
+}

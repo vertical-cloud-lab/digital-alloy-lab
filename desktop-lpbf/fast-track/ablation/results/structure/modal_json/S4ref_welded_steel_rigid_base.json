@@ -1,0 +1,2011 @@
+{
+ "runs": {
+  "S4ref_welded_steel_rigid_base_h12_25": {
+   "case": {
+    "variant": "front_lower_back_g4b",
+    "tie": "plate",
+    "floor": "rigid_top",
+    "braces": "stiff",
+    "base": "stiff",
+    "backpost": "stiff",
+    "basebrace": "stiff",
+    "joints": "rigid",
+    "mat": "steel",
+    "mk09": true
+   },
+   "hmax": 12.0,
+   "hbench": 25.0,
+   "freqs_hz": [
+    49.93,
+    66.7,
+    102.61,
+    112.13,
+    133.21,
+    160.41,
+    212.73,
+    223.46,
+    226.06,
+    239.32,
+    246.12,
+    257.21,
+    262.19,
+    278.75,
+    285.13,
+    309.87,
+    328.26,
+    336.35,
+    346.78,
+    355.29,
+    379.46,
+    397.27,
+    408.53,
+    434.87,
+    442.28,
+    466.39,
+    478.95,
+    484.66,
+    513.55,
+    528.61
+   ],
+   "modes": [
+    {
+     "max_in": "post 0 (back left)",
+     "max_at": [
+      -310.0,
+      201.0,
+      496.0
+     ],
+     "head_move": 3.537353604393159,
+     "bed_move": 2.942711888926304,
+     "spot_rel": 0.6002541986812798,
+     "spot_rel_share": 0.1696901881496393,
+     "head_dir": [
+      0.06,
+      0.99,
+      -0.13
+     ],
+     "share": {
+      "bench": 0.026594967737300114,
+      "base": 0.4865412540056092,
+      "gantry": 1.0
+     },
+     "f_hz": 49.93243,
+     "modal": {
+      "gamma": [
+       0.009079494386449501,
+       0.23607611645683416,
+       -0.02572437408764621
+      ],
+      "rel": [
+       0.1102004434919206,
+       0.5900412419707525,
+       -0.43067477198422965
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "post 1 (back right)",
+     "max_at": [
+      254.0,
+      201.0,
+      496.0
+     ],
+     "head_move": 5.7024908621894435,
+     "bed_move": 1.4394200663788674,
+     "spot_rel": 4.2644104643911955,
+     "spot_rel_share": 0.7478153963676666,
+     "head_dir": [
+      -0.99,
+      0.11,
+      -0.06
+     ],
+     "share": {
+      "bench": 0.01941099962580633,
+      "base": 0.32408740559299526,
+      "gantry": 1.0
+     },
+     "f_hz": 66.69778,
+     "modal": {
+      "gamma": [
+       -0.2162131032829133,
+       0.01054922845356493,
+       -0.0065668543846504395
+      ],
+      "rel": [
+       -4.244437426342486,
+       0.41147073469709283,
+       -0.3605802463049041
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "post 0 (back left)",
+     "max_at": [
+      -310.0,
+      201.0,
+      496.0
+     ],
+     "head_move": 1.6464238485325864,
+     "bed_move": 1.1960766924649344,
+     "spot_rel": 2.8403262208433415,
+     "spot_rel_share": 1.7251488572489087,
+     "head_dir": [
+      -0.79,
+      0.59,
+      -0.16
+     ],
+     "share": {
+      "bench": 0.020634170797760556,
+      "base": 0.4528069315044184,
+      "gantry": 1.0
+     },
+     "f_hz": 102.6078,
+     "modal": {
+      "gamma": [
+       -0.009652991785428493,
+       -0.010884160849233169,
+       -0.00869035778325606
+      ],
+      "rel": [
+       -2.2085562124363993,
+       1.7853863373092718,
+       -0.07067197341280153
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail front",
+     "max_at": [
+      -34.0,
+      -103.0,
+      -65.0
+     ],
+     "head_move": 1.281773017721943,
+     "bed_move": 5.7133631601955415,
+     "spot_rel": 6.977292861243101,
+     "spot_rel_share": 1.2212234135321973,
+     "head_dir": [
+      -0.16,
+      -0.97,
+      0.18
+     ],
+     "share": {
+      "bench": 0.036031403026910325,
+      "base": 1.0,
+      "gantry": 0.5698497445962603
+     },
+     "f_hz": 112.1317,
+     "modal": {
+      "gamma": [
+       -0.003405521457683385,
+       0.04297237834043833,
+       0.05596139144611498
+      ],
+      "rel": [
+       -0.0896502750039557,
+       -6.976480315984675,
+       -2.928516773200696
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail front",
+     "max_at": [
+      -318.0,
+      -73.0,
+      -65.0
+     ],
+     "head_move": 2.771412659072877,
+     "bed_move": 6.83547560976576,
+     "spot_rel": 9.559948649365548,
+     "spot_rel_share": 1.3985784157736394,
+     "head_dir": [
+      -0.97,
+      -0.25,
+      -0.03
+     ],
+     "share": {
+      "bench": 0.04894832862921171,
+      "base": 1.0,
+      "gantry": 0.7669277232433513
+     },
+     "f_hz": 133.2138,
+     "modal": {
+      "gamma": [
+       0.1056415317372897,
+       0.00047686565288796,
+       0.010837963456229824
+      ],
+      "rel": [
+       -9.517517584146175,
+       -0.8960001847124829,
+       -0.18928644447357687
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail front",
+     "max_at": [
+      -28.0,
+      -73.0,
+      -65.0
+     ],
+     "head_move": 3.119875653052553,
+     "bed_move": 1.855541106266682,
+     "spot_rel": 4.907569955138663,
+     "spot_rel_share": 1.5730017798424087,
+     "head_dir": [
+      -0.08,
+      0.91,
+      0.41
+     ],
+     "share": {
+      "bench": 0.0401127541481083,
+      "base": 1.0,
+      "gantry": 0.6191752956346205
+     },
+     "f_hz": 160.411,
+     "modal": {
+      "gamma": [
+       -0.007407262629401762,
+       0.011850287162041444,
+       0.18046588342707498
+      ],
+      "rel": [
+       0.19790965123388546,
+       4.90344289014614,
+       -4.921242148839206
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "added brace 0",
+     "max_at": [
+      -8.0,
+      -151.0,
+      -17.0
+     ],
+     "head_move": 0.3178754218961662,
+     "bed_move": 0.3750543102164297,
+     "spot_rel": 0.6918484228483309,
+     "spot_rel_share": 1.8446619702866267,
+     "head_dir": [
+      -0.13,
+      0.5,
+      -0.86
+     ],
+     "share": {
+      "bench": 0.018839065500163937,
+      "base": 0.08832385210558175,
+      "gantry": 1.0
+     },
+     "f_hz": 212.7267,
+     "modal": {
+      "gamma": [
+       -0.0029591714800251715,
+       -0.04833038391760349,
+       -0.00513724048749684
+      ],
+      "rel": [
+       -0.13103397239578318,
+       0.6792674313013279,
+       -1.1744061787449105
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "diagonal 1",
+     "max_at": [
+      247.0,
+      33.0,
+      186.0
+     ],
+     "head_move": 3.039410065016384,
+     "bed_move": 0.8248954405663651,
+     "spot_rel": 3.1803626731224273,
+     "spot_rel_share": 1.0463749889257814,
+     "head_dir": [
+      0.8,
+      0.06,
+      -0.6
+     ],
+     "share": {
+      "bench": 0.034412942912368696,
+      "base": 0.598410270309387,
+      "gantry": 1.0
+     },
+     "f_hz": 223.4589,
+     "modal": {
+      "gamma": [
+       -0.009149667170789336,
+       -0.027490493025927033,
+       -0.0391943222113298
+      ],
+      "rel": [
+       2.998809436770236,
+       1.058378725007967,
+       -5.4095637734579975
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "added brace 0",
+     "max_at": [
+      -30.0,
+      -136.0,
+      -48.0
+     ],
+     "head_move": 0.5765453181713247,
+     "bed_move": 0.4338273979758144,
+     "spot_rel": 0.36857898063999656,
+     "spot_rel_share": 0.6392888278219798,
+     "head_dir": [
+      -0.52,
+      -0.34,
+      -0.79
+     ],
+     "share": {
+      "bench": 0.008216647150671021,
+      "base": 0.10562056893328427,
+      "gantry": 1.0
+     },
+     "f_hz": 226.0604,
+     "modal": {
+      "gamma": [
+       0.02630742020629083,
+       -0.010993300209526867,
+       -0.051402662313379206
+      ],
+      "rel": [
+       -0.35486757885139186,
+       0.09946944059459409,
+       -2.0250604587082552
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "knee brace 0",
+     "max_at": [
+      -303.0,
+      17.0,
+      183.0
+     ],
+     "head_move": 2.323923638377855,
+     "bed_move": 0.5291936240271277,
+     "spot_rel": 1.8263097400130777,
+     "spot_rel_share": 0.7858733866521871,
+     "head_dir": [
+      0.59,
+      -0.81,
+      -0.02
+     ],
+     "share": {
+      "bench": 0.021743415008481377,
+      "base": 0.353964291920315,
+      "gantry": 1.0
+     },
+     "f_hz": 239.3199,
+     "modal": {
+      "gamma": [
+       -0.010901306104985173,
+       0.011846800815812459,
+       0.011490580078837442
+      ],
+      "rel": [
+       1.196337570881843,
+       -1.379667055172762,
+       -0.06433499023358497
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "diagonal 1",
+     "max_at": [
+      244.0,
+      24.0,
+      181.0
+     ],
+     "head_move": 2.5418759697703277,
+     "bed_move": 0.6270385436029324,
+     "spot_rel": 2.652987701608356,
+     "spot_rel_share": 1.043712491545395,
+     "head_dir": [
+      0.8,
+      0.21,
+      -0.56
+     ],
+     "share": {
+      "bench": 0.026094628769560084,
+      "base": 0.2567609535272481,
+      "gantry": 1.0
+     },
+     "f_hz": 246.1204,
+     "modal": {
+      "gamma": [
+       0.022125845691354888,
+       0.010382086179594009,
+       -0.03165652876465269
+      ],
+      "rel": [
+       2.338064974772588,
+       1.252554182222719,
+       -2.471414886652737
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "knee brace 0",
+     "max_at": [
+      -283.0,
+      2.0,
+      173.0
+     ],
+     "head_move": 6.949928353490434,
+     "bed_move": 0.19647832253652076,
+     "spot_rel": 6.833999429927401,
+     "spot_rel_share": 0.9833194073857163,
+     "head_dir": [
+      -0.82,
+      -0.16,
+      0.54
+     ],
+     "share": {
+      "bench": 0.03925985313537943,
+      "base": 0.26914952409878656,
+      "gantry": 1.0
+     },
+     "f_hz": 257.2106,
+     "modal": {
+      "gamma": [
+       0.00012084491044570553,
+       0.0024699086345753725,
+       0.09506599617035599
+      ],
+      "rel": [
+       -6.732652447858325,
+       -1.1677590023055566,
+       4.359038385559065
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "diagonal 1",
+     "max_at": [
+      242.0,
+      21.0,
+      226.0
+     ],
+     "head_move": 5.059206157823616,
+     "bed_move": 1.1550343506570393,
+     "spot_rel": 4.063003552658485,
+     "spot_rel_share": 0.8030911225816344,
+     "head_dir": [
+      -0.96,
+      0.01,
+      0.26
+     ],
+     "share": {
+      "bench": 0.010913046429536784,
+      "base": 0.11614179649846196,
+      "gantry": 1.0
+     },
+     "f_hz": 262.1895,
+     "modal": {
+      "gamma": [
+       0.0006690717326572684,
+       0.0023217326910606726,
+       0.02418214075650864
+      ],
+      "rel": [
+       -4.031888445948365,
+       -0.4947536282542835,
+       2.4016676679020916
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "added brace 1",
+     "max_at": [
+      -21.0,
+      173.0,
+      207.0
+     ],
+     "head_move": 3.0489700911925204,
+     "bed_move": 0.8130744496045077,
+     "spot_rel": 2.3316773513007387,
+     "spot_rel_share": 0.7647426119515549,
+     "head_dir": [
+      -0.47,
+      -0.86,
+      -0.2
+     ],
+     "share": {
+      "bench": 0.012434346701023112,
+      "base": 0.17804533282143906,
+      "gantry": 1.0
+     },
+     "f_hz": 278.7472,
+     "modal": {
+      "gamma": [
+       0.00600212686526178,
+       -0.005747865017865569,
+       -0.03152453556409326
+      ],
+      "rel": [
+       -1.4082132959443219,
+       -1.8575158286214115,
+       -1.6352709932623402
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "added brace 1",
+     "max_at": [
+      -4.0,
+      191.0,
+      215.0
+     ],
+     "head_move": 8.914746397176048,
+     "bed_move": 1.2550868531769563,
+     "spot_rel": 7.73002828723551,
+     "spot_rel_share": 0.8671057978367366,
+     "head_dir": [
+      0.53,
+      0.85,
+      0.05
+     ],
+     "share": {
+      "bench": 0.0353828085815068,
+      "base": 0.3502812069289519,
+      "gantry": 1.0
+     },
+     "f_hz": 285.1317,
+     "modal": {
+      "gamma": [
+       0.001692864967342945,
+       0.017513405622324108,
+       0.030789908175318122
+      ],
+      "rel": [
+       3.7808450421668516,
+       6.739996882551354,
+       1.6749592364934267
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "added brace 1",
+     "max_at": [
+      -31.0,
+      192.0,
+      217.0
+     ],
+     "head_move": 3.30112965438581,
+     "bed_move": 0.9023584150686392,
+     "spot_rel": 4.19994878964669,
+     "spot_rel_share": 1.2722762294618537,
+     "head_dir": [
+      -0.81,
+      -0.3,
+      0.51
+     ],
+     "share": {
+      "bench": 0.03131250147669833,
+      "base": 0.2343421510323204,
+      "gantry": 1.0
+     },
+     "f_hz": 309.8741,
+     "modal": {
+      "gamma": [
+       -0.006535546282504356,
+       -0.0032937306976110903,
+       0.01573565599627852
+      ],
+      "rel": [
+       -3.9091531431676043,
+       -1.5325830032941568,
+       2.1288503027520567
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "added brace 1",
+     "max_at": [
+      -33.0,
+      166.0,
+      212.0
+     ],
+     "head_move": 4.406181469629762,
+     "bed_move": 0.8889341239673294,
+     "spot_rel": 3.524595316513858,
+     "spot_rel_share": 0.7999205980978398,
+     "head_dir": [
+      -0.36,
+      -0.87,
+      -0.33
+     ],
+     "share": {
+      "bench": 0.031233951613921493,
+      "base": 0.4535817180551861,
+      "gantry": 1.0
+     },
+     "f_hz": 328.2563,
+     "modal": {
+      "gamma": [
+       0.0017739632976038228,
+       -0.014286669767421808,
+       -0.02224138224844881
+      ],
+      "rel": [
+       -1.4533882202587514,
+       -3.209743181600981,
+       -2.525171773281837
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "diagonal 1",
+     "max_at": [
+      222.0,
+      4.0,
+      257.0
+     ],
+     "head_move": 3.790450957301853,
+     "bed_move": 0.7116649225215412,
+     "spot_rel": 3.351525151647527,
+     "spot_rel_share": 0.8842022201055556,
+     "head_dir": [
+      0.6,
+      -0.77,
+      0.19
+     ],
+     "share": {
+      "bench": 0.049874308879815865,
+      "base": 0.5505583583966227,
+      "gantry": 1.0
+     },
+     "f_hz": 336.3501,
+     "modal": {
+      "gamma": [
+       -0.005235575961734585,
+       -0.014754741478631423,
+       0.009563000115791368
+      ],
+      "rel": [
+       2.446762111827832,
+       -2.2889620712376186,
+       0.23397311762385667
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail back",
+     "max_at": [
+      -75.0,
+      193.0,
+      -95.0
+     ],
+     "head_move": 2.3892635089334955,
+     "bed_move": 1.3866790899322068,
+     "spot_rel": 2.723751836540875,
+     "spot_rel_share": 1.1399964157811484,
+     "head_dir": [
+      0.21,
+      0.84,
+      -0.49
+     ],
+     "share": {
+      "bench": 0.070654737716504,
+      "base": 1.0,
+      "gantry": 0.8679809527210585
+     },
+     "f_hz": 346.7753,
+     "modal": {
+      "gamma": [
+       -0.007758763466257679,
+       0.00011090381352349963,
+       -0.007543912440631721
+      ],
+      "rel": [
+       1.9201841381261346,
+       1.9304250404556906,
+       -0.36321026275873114
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "knee brace 0",
+     "max_at": [
+      -273.0,
+      6.0,
+      197.0
+     ],
+     "head_move": 4.99587094929347,
+     "bed_move": 1.0319340494309603,
+     "spot_rel": 4.257433130658592,
+     "spot_rel_share": 0.852190373584548,
+     "head_dir": [
+      -0.89,
+      -0.46,
+      0.01
+     ],
+     "share": {
+      "bench": 0.035663602879417076,
+      "base": 0.9220472438439868,
+      "gantry": 1.0
+     },
+     "f_hz": 355.2866,
+     "modal": {
+      "gamma": [
+       -0.004123626288689927,
+       -0.028205370927909132,
+       0.013424951111677921
+      ],
+      "rel": [
+       -4.033631550424627,
+       -1.3584050451723886,
+       -0.9573805724312257
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "post 2 (front left)",
+     "max_at": [
+      -266.0,
+      -173.0,
+      78.0
+     ],
+     "head_move": 9.575937674185937,
+     "bed_move": 1.2219596515031605,
+     "spot_rel": 8.7229260972329,
+     "spot_rel_share": 0.9109213524590372,
+     "head_dir": [
+      -0.86,
+      -0.51,
+      -0.08
+     ],
+     "share": {
+      "bench": 0.0620995744439902,
+      "base": 0.7813195100039134,
+      "gantry": 1.0
+     },
+     "f_hz": 379.4641,
+     "modal": {
+      "gamma": [
+       -0.005043170304569949,
+       0.02265697269034371,
+       -0.017170070946590493
+      ],
+      "rel": [
+       -7.038855371593646,
+       -5.148578831188398,
+       -0.3803579996835234
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "knee brace 0",
+     "max_at": [
+      -283.0,
+      -5.0,
+      183.0
+     ],
+     "head_move": 3.4120745253026037,
+     "bed_move": 2.119854722037433,
+     "spot_rel": 2.7120046950751755,
+     "spot_rel_share": 0.7948257504236834,
+     "head_dir": [
+      -0.09,
+      -1.0,
+      -0.01
+     ],
+     "share": {
+      "bench": 0.11982860011251029,
+      "base": 0.9665145573579713,
+      "gantry": 1.0
+     },
+     "f_hz": 397.2662,
+     "modal": {
+      "gamma": [
+       0.003253149985093317,
+       -0.0011576302103072861,
+       -0.008170215563995845
+      ],
+      "rel": [
+       1.4931745572047035,
+       -2.2626089240068934,
+       0.06673088062548212
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail front",
+     "max_at": [
+      -22.0,
+      -103.0,
+      -95.0
+     ],
+     "head_move": 8.016014256073198,
+     "bed_move": 0.9605374327325067,
+     "spot_rel": 8.458803276838912,
+     "spot_rel_share": 1.0552380530548886,
+     "head_dir": [
+      0.18,
+      0.98,
+      0.07
+     ],
+     "share": {
+      "bench": 0.04088815480067576,
+      "base": 1.0,
+      "gantry": 0.5108118038822586
+     },
+     "f_hz": 408.5256,
+     "modal": {
+      "gamma": [
+       -0.013211586433638007,
+       0.006445167657176616,
+       0.029624535304191128
+      ],
+      "rel": [
+       2.3811780087235146,
+       8.114903486838365,
+       1.4337314953383662
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail front",
+     "max_at": [
+      -46.0,
+      -73.0,
+      -95.0
+     ],
+     "head_move": 5.904861351868224,
+     "bed_move": 0.8596728791298482,
+     "spot_rel": 6.70584590678842,
+     "spot_rel_share": 1.1356483255388843,
+     "head_dir": [
+      -0.86,
+      -0.49,
+      -0.1
+     ],
+     "share": {
+      "bench": 0.04732792775254007,
+      "base": 1.0,
+      "gantry": 0.35648827657920273
+     },
+     "f_hz": 434.8717,
+     "modal": {
+      "gamma": [
+       0.002893459752833386,
+       0.013051745976156348,
+       -0.029924455898263848
+      ],
+      "rel": [
+       -5.6444361243431835,
+       -3.61677226647529,
+       -0.6272258469875004
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail front",
+     "max_at": [
+      -75.0,
+      -73.0,
+      -95.0
+     ],
+     "head_move": 4.12032251571267,
+     "bed_move": 0.9146740287049827,
+     "spot_rel": 3.897484536069093,
+     "spot_rel_share": 0.9459173453549343,
+     "head_dir": [
+      0.99,
+      0.1,
+      -0.1
+     ],
+     "share": {
+      "bench": 0.06983727855561013,
+      "base": 1.0,
+      "gantry": 0.7261005347632433
+     },
+     "f_hz": 442.2777,
+     "modal": {
+      "gamma": [
+       0.03282357824689575,
+       -0.0009874622142274215,
+       0.005925789620234626
+      ],
+      "rel": [
+       3.8669215598305193,
+       -0.4750602051748855,
+       -1.1065118485973071
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail front",
+     "max_at": [
+      -10.0,
+      -73.0,
+      -95.0
+     ],
+     "head_move": 3.011156966935488,
+     "bed_move": 1.25330190461107,
+     "spot_rel": 4.107611310955467,
+     "spot_rel_share": 1.3641305837124333,
+     "head_dir": [
+      -0.73,
+      0.69,
+      0.05
+     ],
+     "share": {
+      "bench": 0.048519663499138374,
+      "base": 1.0,
+      "gantry": 0.39145325800311626
+     },
+     "f_hz": 466.3905,
+     "modal": {
+      "gamma": [
+       0.017079134126133932,
+       0.015701303769996764,
+       0.007156606077015081
+      ],
+      "rel": [
+       -2.4584957214203755,
+       3.289286144178662,
+       0.9276679976173134
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail back",
+     "max_at": [
+      -28.0,
+      163.0,
+      -95.0
+     ],
+     "head_move": 3.506310926756918,
+     "bed_move": 1.3420429898358803,
+     "spot_rel": 4.735702569779727,
+     "spot_rel_share": 1.350622539958231,
+     "head_dir": [
+      -0.51,
+      -0.81,
+      0.3
+     ],
+     "share": {
+      "bench": 0.043763199298192154,
+      "base": 1.0,
+      "gantry": 0.5730415082469837
+     },
+     "f_hz": 478.9471,
+     "modal": {
+      "gamma": [
+       -0.004035270367161166,
+       -0.0037260736052605035,
+       0.012056722683300743
+      ],
+      "rel": [
+       -1.9767345000575087,
+       -4.301590482837353,
+       -0.11861067257711025
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail back",
+     "max_at": [
+      -22.0,
+      163.0,
+      -95.0
+     ],
+     "head_move": 6.694394311912446,
+     "bed_move": 0.7525214655504716,
+     "spot_rel": 5.971075447670804,
+     "spot_rel_share": 0.891951559687107,
+     "head_dir": [
+      -0.06,
+      0.96,
+      -0.29
+     ],
+     "share": {
+      "bench": 0.05293468185429765,
+      "base": 1.0,
+      "gantry": 0.8396436004961286
+     },
+     "f_hz": 484.6647,
+     "modal": {
+      "gamma": [
+       0.02835299891308945,
+       -0.00018831251128400843,
+       -0.023275334788049124
+      ],
+      "rel": [
+       -0.5410990401315638,
+       5.945041434435397,
+       -2.111058228262685
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail front",
+     "max_at": [
+      262.0,
+      -73.0,
+      -85.0
+     ],
+     "head_move": 2.000222005824494,
+     "bed_move": 0.30050063334063504,
+     "spot_rel": 2.279836577818298,
+     "spot_rel_share": 1.1397917687034678,
+     "head_dir": [
+      0.25,
+      -0.95,
+      -0.19
+     ],
+     "share": {
+      "bench": 0.12961395995603162,
+      "base": 1.0,
+      "gantry": 0.8591605174194056
+     },
+     "f_hz": 513.5507,
+     "modal": {
+      "gamma": [
+       0.017552982134850594,
+       -0.028176087099892087,
+       -0.0016829536942945464
+      ],
+      "rel": [
+       0.6949954250487616,
+       -2.17053680958218,
+       -0.9616276928018992
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    },
+    {
+     "max_in": "support rail front",
+     "max_at": [
+      -318.0,
+      -73.0,
+      -90.0
+     ],
+     "head_move": 2.0293773210122867,
+     "bed_move": 0.0844277666096965,
+     "spot_rel": 1.9596167558905784,
+     "spot_rel_share": 0.965624645353329,
+     "head_dir": [
+      0.85,
+      0.53,
+      0.02
+     ],
+     "share": {
+      "bench": 0.14835929328673816,
+      "base": 1.0,
+      "gantry": 0.8565765585691593
+     },
+     "f_hz": 528.6096,
+     "modal": {
+      "gamma": [
+       0.004984753184431081,
+       0.05099556036652721,
+       0.00034841244959682677
+      ],
+      "rel": [
+       1.683956015180659,
+       1.0005546968367591,
+       0.2637567502596532
+      ],
+      "m_total_t": 0.1238814423483966,
+      "m_missing_t": 0.0
+     }
+    }
+   ],
+   "ccx_s": 230,
+   "nodes": 236186,
+   "elements": 120237,
+   "joints": [
+    {
+     "name": "post 0 (back left) / back beam",
+     "cls": "beam-post",
+     "nodes": [
+      25,
+      72
+     ]
+    },
+    {
+     "name": "post 0 (back left) / knee brace 0",
+     "cls": "brace",
+     "nodes": [
+      84,
+      167
+     ]
+    },
+    {
+     "name": "post 0 (back left) / knee brace 2",
+     "cls": "brace",
+     "nodes": [
+      69,
+      133
+     ]
+    },
+    {
+     "name": "post 0 (back left) / added brace 1",
+     "cls": "brace",
+     "nodes": [
+      71,
+      305
+     ]
+    },
+    {
+     "name": "post 0 (back left) / support rail back",
+     "cls": "backpost",
+     "nodes": [
+      34,
+      57
+     ]
+    },
+    {
+     "name": "post 1 (back right) / back beam",
+     "cls": "beam-post",
+     "nodes": [
+      25,
+      72
+     ]
+    },
+    {
+     "name": "post 1 (back right) / diagonal 1",
+     "cls": "brace",
+     "nodes": [
+      96,
+      186
+     ]
+    },
+    {
+     "name": "post 1 (back right) / knee brace 3",
+     "cls": "brace",
+     "nodes": [
+      69,
+      128
+     ]
+    },
+    {
+     "name": "post 1 (back right) / added brace 1",
+     "cls": "brace",
+     "nodes": [
+      66,
+      303
+     ]
+    },
+    {
+     "name": "post 1 (back right) / support rail back",
+     "cls": "backpost",
+     "nodes": [
+      34,
+      57
+     ]
+    },
+    {
+     "name": "post 2 (front left) / front beam",
+     "cls": "beam-post",
+     "nodes": [
+      29,
+      72
+     ]
+    },
+    {
+     "name": "post 2 (front left) / knee brace 0",
+     "cls": "brace",
+     "nodes": [
+      84,
+      155
+     ]
+    },
+    {
+     "name": "post 2 (front left) / knee brace 4",
+     "cls": "brace",
+     "nodes": [
+      96,
+      423
+     ]
+    },
+    {
+     "name": "post 2 (front left) / added brace 0",
+     "cls": "brace",
+     "nodes": [
+      86,
+      355
+     ]
+    },
+    {
+     "name": "post 2 (front left) / bench",
+     "cls": "foot",
+     "nodes": [
+      96,
+      236
+     ]
+    },
+    {
+     "name": "post 3 (front right) / front beam",
+     "cls": "beam-post",
+     "nodes": [
+      29,
+      72
+     ]
+    },
+    {
+     "name": "post 3 (front right) / diagonal 1",
+     "cls": "brace",
+     "nodes": [
+      97,
+      177
+     ]
+    },
+    {
+     "name": "post 3 (front right) / knee brace 5",
+     "cls": "brace",
+     "nodes": [
+      97,
+      434
+     ]
+    },
+    {
+     "name": "post 3 (front right) / added brace 0",
+     "cls": "brace",
+     "nodes": [
+      83,
+      360
+     ]
+    },
+    {
+     "name": "post 3 (front right) / bench",
+     "cls": "foot",
+     "nodes": [
+      96,
+      236
+     ]
+    },
+    {
+     "name": "back beam / knee brace 2",
+     "cls": "brace",
+     "nodes": [
+      59,
+      80
+     ]
+    },
+    {
+     "name": "back beam / knee brace 3",
+     "cls": "brace",
+     "nodes": [
+      53,
+      68
+     ]
+    },
+    {
+     "name": "back beam / head mount, entrance side (MK-09 flange plate, brackets, top flange, gussets)",
+     "cls": "mount",
+     "nodes": [
+      139,
+      357
+     ]
+    },
+    {
+     "name": "back beam / head mount, far side (support plate and brackets)",
+     "cls": "mount",
+     "nodes": [
+      28,
+      80
+     ]
+    },
+    {
+     "name": "front beam / knee brace 4",
+     "cls": "brace",
+     "nodes": [
+      197,
+      418
+     ]
+    },
+    {
+     "name": "front beam / knee brace 5",
+     "cls": "brace",
+     "nodes": [
+      184,
+      417
+     ]
+    },
+    {
+     "name": "front beam / head mount, entrance side (MK-09 flange plate, brackets, top flange, gussets)",
+     "cls": "mount",
+     "nodes": [
+      143,
+      371
+     ]
+    },
+    {
+     "name": "front beam / head mount, far side (support plate and brackets)",
+     "cls": "mount",
+     "nodes": [
+      28,
+      80
+     ]
+    },
+    {
+     "name": "base rail front / cross member left",
+     "cls": "base",
+     "nodes": [
+      49,
+      72
+     ]
+    },
+    {
+     "name": "base rail front / support post front left",
+     "cls": "base",
+     "nodes": [
+      43,
+      72
+     ]
+    },
+    {
+     "name": "base rail front / cross member right",
+     "cls": "base",
+     "nodes": [
+      49,
+      72
+     ]
+    },
+    {
+     "name": "base rail front / support post front right",
+     "cls": "base",
+     "nodes": [
+      43,
+      72
+     ]
+    },
+    {
+     "name": "base rail front / base knee brace, front left, x",
+     "cls": "basebrace",
+     "nodes": [
+      92,
+      134
+     ]
+    },
+    {
+     "name": "base rail front / base knee brace, front right, x",
+     "cls": "basebrace",
+     "nodes": [
+      90,
+      132
+     ]
+    },
+    {
+     "name": "support rail front / support post front left",
+     "cls": "base",
+     "nodes": [
+      49,
+      72
+     ]
+    },
+    {
+     "name": "support rail front / support post front right",
+     "cls": "base",
+     "nodes": [
+      49,
+      72
+     ]
+    },
+    {
+     "name": "base rail back / cross member left",
+     "cls": "base",
+     "nodes": [
+      49,
+      72
+     ]
+    },
+    {
+     "name": "base rail back / support post back left",
+     "cls": "base",
+     "nodes": [
+      43,
+      72
+     ]
+    },
+    {
+     "name": "base rail back / cross member right",
+     "cls": "base",
+     "nodes": [
+      49,
+      72
+     ]
+    },
+    {
+     "name": "base rail back / support post back right",
+     "cls": "base",
+     "nodes": [
+      43,
+      72
+     ]
+    },
+    {
+     "name": "base rail back / base knee brace, back left, x",
+     "cls": "basebrace",
+     "nodes": [
+      97,
+      134
+     ]
+    },
+    {
+     "name": "base rail back / base knee brace, back right, x",
+     "cls": "basebrace",
+     "nodes": [
+      90,
+      132
+     ]
+    },
+    {
+     "name": "support rail back / support post back left",
+     "cls": "base",
+     "nodes": [
+      49,
+      72
+     ]
+    },
+    {
+     "name": "support rail back / support post back right",
+     "cls": "base",
+     "nodes": [
+      49,
+      72
+     ]
+    },
+    {
+     "name": "cross member left / base knee brace, front left, y",
+     "cls": "basebrace",
+     "nodes": [
+      89,
+      132
+     ]
+    },
+    {
+     "name": "cross member left / base knee brace, back left, y",
+     "cls": "basebrace",
+     "nodes": [
+      95,
+      128
+     ]
+    },
+    {
+     "name": "support post front left / base knee brace, front left, x",
+     "cls": "basebrace",
+     "nodes": [
+      98,
+      138
+     ]
+    },
+    {
+     "name": "support post front left / base knee brace, front left, y",
+     "cls": "basebrace",
+     "nodes": [
+      89,
+      127
+     ]
+    },
+    {
+     "name": "support post back left / base knee brace, back left, x",
+     "cls": "basebrace",
+     "nodes": [
+      101,
+      138
+     ]
+    },
+    {
+     "name": "support post back left / base knee brace, back left, y",
+     "cls": "basebrace",
+     "nodes": [
+      87,
+      125
+     ]
+    },
+    {
+     "name": "cross member right / base knee brace, front right, y",
+     "cls": "basebrace",
+     "nodes": [
+      89,
+      134
+     ]
+    },
+    {
+     "name": "cross member right / base knee brace, back right, y",
+     "cls": "basebrace",
+     "nodes": [
+      95,
+      128
+     ]
+    },
+    {
+     "name": "support post front right / base knee brace, front right, x",
+     "cls": "basebrace",
+     "nodes": [
+      100,
+      129
+     ]
+    },
+    {
+     "name": "support post front right / base knee brace, front right, y",
+     "cls": "basebrace",
+     "nodes": [
+      85,
+      129
+     ]
+    },
+    {
+     "name": "support post back right / base knee brace, back right, x",
+     "cls": "basebrace",
+     "nodes": [
+      98,
+      128
+     ]
+    },
+    {
+     "name": "support post back right / base knee brace, back right, y",
+     "cls": "basebrace",
+     "nodes": [
+      84,
+      133
+     ]
+    },
+    {
+     "name": "base rail front hold-down bolt at x -278",
+     "cls": "holddown",
+     "nodes": [
+      47,
+      9
+     ]
+    },
+    {
+     "name": "base rail front hold-down bolt at x -28",
+     "cls": "holddown",
+     "nodes": [
+      47,
+      11
+     ]
+    },
+    {
+     "name": "base rail front hold-down bolt at x 222",
+     "cls": "holddown",
+     "nodes": [
+      47,
+      9
+     ]
+    },
+    {
+     "name": "base rail back hold-down bolt at x -278",
+     "cls": "holddown",
+     "nodes": [
+      47,
+      11
+     ]
+    },
+    {
+     "name": "base rail back hold-down bolt at x -28",
+     "cls": "holddown",
+     "nodes": [
+      47,
+      9
+     ]
+    },
+    {
+     "name": "base rail back hold-down bolt at x 222",
+     "cls": "holddown",
+     "nodes": [
+      47,
+      11
+     ]
+    }
+   ],
+   "equipment": {},
+   "bench_members": [],
+   "extra_braces": [
+    [
+     [
+      -288.0,
+      -150.85,
+      -240.0
+     ],
+     [
+      232.0,
+      -150.85,
+      140.0
+     ]
+    ],
+    [
+     [
+      -288.0,
+      178.35,
+      185.0
+     ],
+     [
+      232.0,
+      178.35,
+      255.0
+     ]
+    ]
+   ],
+   "brace_ext": [
+    {
+     "name": "knee brace 0",
+     "ext_mm": [
+      53.0,
+      53.0
+     ]
+    },
+    {
+     "name": "diagonal 1",
+     "ext_mm": [
+      11.0,
+      59.0
+     ]
+    },
+    {
+     "name": "knee brace 2",
+     "ext_mm": [
+      42.0,
+      35.0
+     ]
+    },
+    {
+     "name": "knee brace 3",
+     "ext_mm": [
+      42.0,
+      35.0
+     ]
+    },
+    {
+     "name": "knee brace 4",
+     "ext_mm": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "knee brace 5",
+     "ext_mm": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "added brace 0",
+     "ext_mm": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "added brace 1",
+     "ext_mm": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "base_braces": [
+    [
+     "base knee brace, front left, x",
+     [
+      -293.7,
+      -88.4,
+      -145.0
+     ],
+     [
+      -190.4,
+      -88.4,
+      -248.3
+     ]
+    ],
+    [
+     "base knee brace, front left, y",
+     [
+      -303.0,
+      -79.0,
+      -145.0
+     ],
+     [
+      -303.0,
+      24.2,
+      -248.3
+     ]
+    ],
+    [
+     "base knee brace, back left, x",
+     [
+      -293.7,
+      178.4,
+      -145.0
+     ],
+     [
+      -190.4,
+      178.4,
+      -248.3
+     ]
+    ],
+    [
+     "base knee brace, back left, y",
+     [
+      -303.0,
+      169.0,
+      -145.0
+     ],
+     [
+      -303.0,
+      65.8,
+      -248.3
+     ]
+    ],
+    [
+     "base knee brace, front right, x",
+     [
+      237.7,
+      -88.4,
+      -145.0
+     ],
+     [
+      134.4,
+      -88.4,
+      -248.3
+     ]
+    ],
+    [
+     "base knee brace, front right, y",
+     [
+      247.0,
+      -79.0,
+      -145.0
+     ],
+     [
+      247.0,
+      24.2,
+      -248.3
+     ]
+    ],
+    [
+     "base knee brace, back right, x",
+     [
+      237.7,
+      178.4,
+      -145.0
+     ],
+     [
+      134.4,
+      178.4,
+      -248.3
+     ]
+    ],
+    [
+     "base knee brace, back right, y",
+     [
+      247.0,
+      169.0,
+      -145.0
+     ],
+     [
+      247.0,
+      65.8,
+      -248.3
+     ]
+    ]
+   ],
+   "wall_s": 359,
+   "utc": "2026-12-18 02:00",
+   "commit": "b38e490e"
+  }
+ },
+ "meta": {
+  "method": "What is modeled (CalculiX, C3D10, modal):",
+  "KR_MID": 3000000.0,
+  "KT_MID": 20000.0,
+  "KR_STIFF": 100000000.0,
+  "KT_STIFF": 100000.0,
+  "BOX_KG": 15.0,
+  "BOX_BOLT_KT": 10000.0,
+  "LEVELER_KT": 19000.0,
+  "ANCHOR": [
+   100000.0,
+   3000000.0
+  ],
+  "WALL_KT": 5000.0,
+  "EQUIP": {
+   "laser (IPG YLR-400-SM, 6U)": [
+    50.0,
+    [
+     -837.7,
+     -389.7,
+     -127.0,
+     367.0
+    ],
+    133.0
+   ],
+   "control cabinet on its stand": [
+    47.6,
+    [
+     [
+      310.0,
+      439.0,
+      -148.8,
+      -58.8
+     ],
+     [
+      310.0,
+      439.0,
+      308.4,
+      398.4
+     ]
+    ],
+    [
+     514.8,
+     105.5,
+     643.2
+    ]
+   ],
+   "PC with the RTC4": [
+    10.0,
+    [
+     470.0,
+     624.0,
+     -30.0,
+     262.0
+    ],
+    160.0
+   ],
+   "gas panel": [
+    6.0,
+    [
+     -740.0,
+     -400.0,
+     -300.0,
+     -243.6
+    ],
+    230.0
+   ],
+   "trace O2 analyzer (Alpha Omega 3000)": [
+    6.0,
+    [
+     -139.8,
+     19.8,
+     265.0,
+     356.4
+    ],
+    120.0
+   ]
+  },
+  "BENCH": {
+   "L": 1828.8,
+   "D": 914.4,
+   "top_t": 44.449999999999996,
+   "x0": -866.0,
+   "y0": -360.0,
+   "height": 914.4,
+   "leg": [
+    50.8,
+    1.9049999999999998
+   ],
+   "leg_in": [
+    38.0,
+    38.0
+   ],
+   "rail": [
+    50.8,
+    25.4,
+    1.9049999999999998
+   ],
+   "low_z": 152.39999999999998,
+   "low": [
+    38.099999999999994,
+    25.4,
+    1.9049999999999998
+   ],
+   "foot": [
+    63.5,
+    6.35
+   ],
+   "leveler": [
+    12.7,
+    50.8,
+    25.4
+   ],
+   "wood": {
+    "E_L": 12600.0,
+    "E_R": 1650.0,
+    "E_T": 820.0,
+    "G_LR": 1400.0,
+    "G_LT": 800.0,
+    "G_RT": 270.0,
+    "nu_LR": 0.42,
+    "nu_LT": 0.47,
+    "nu_RT": 0.71,
+    "rho": 705.0,
+    "src": "USDA FPL Wood Handbook (FPL-GTR-282, 2021), Tables 5-1 and 5-3a: sugar maple at 12 % MC, E 12.6 GPa, ratios E_R/E_L 0.132, E_T/E_L 0.065, G_LR/E_L 0.111, G_LT/E_L 0.063, G_RT/E_L 0.021; specific gravity 0.63 (705 kg/m3)"
+   },
+   "steel": {
+    "E": 200000.0,
+    "nu": 0.29,
+    "rho": 7850.0
+   }
+  },
+  "FOOT": {
+   "t": 15.875,
+   "w": 150.0,
+   "front": 85.0,
+   "back": 45.0,
+   "bolt_dx": 57.0,
+   "bolt_y": [
+    -67.0,
+    27.0
+   ],
+   "bolt_d": 8.0,
+   "bolt_hole": 9.0,
+   "washer": [
+    8.4,
+    32.0,
+    2.0
+   ]
+  }
+ }
+}

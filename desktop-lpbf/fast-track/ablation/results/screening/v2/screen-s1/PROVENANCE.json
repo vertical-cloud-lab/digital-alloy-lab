@@ -1,0 +1,75 @@
+{
+ "study": "FT-1 ablation (issue 558)",
+ "slurm_job_id": "16501441",
+ "slurm_array_job_id": "16501439",
+ "slurm_array_task_id": "1",
+ "partition": "physics2",
+ "cpus": "1",
+ "node_type": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "gpu": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+ },
+ "utc_start": "2026-12-18T03:51:50Z",
+ "utc_end": "2026-12-18T03:53:51Z",
+ "exit_code": 0,
+ "commit": "",
+ "command": "~/nobackup/autodelete/dal_hpc/runs/558-50012939154/venv/bin/python ~/nobackup/archive/dal_hpc/runs/558-50184435306/screening-v2/code/desktop-lpbf/fast-track/ablation/model/system_model.py screen --seed 1 --out screen_s1.json",
+ "env_lock": {
+  "file": "envlock/env-lock.txt",
+  "sha256": "874c31b7ae9a7c2a546f56533969fe40ad09b56c8888a1e4f6b0189a6641172f"
+ },
+ "inputs": [
+  {
+   "path": "screening-v2/code/desktop-lpbf/fast-track/ablation/model/system_model.py",
+   "bytes": 14238,
+   "sha256": "ecd7e6bad46994afe19d8971c6482181ab97d6c2e5a6b2353311c8b282c0e55e"
+  },
+  {
+   "path": "screening-v2/code/desktop-lpbf/fast-track/ablation/results/effects.csv",
+   "bytes": 6845,
+   "sha256": "0d453d7444e1efeb84ead6aa00ebc9f112dc9d68fa9902d2d1cb71cc54312b05"
+  },
+  {
+   "path": "screening-v2/code/desktop-lpbf/fast-track/ablation/results/metrics.csv",
+   "bytes": 2928,
+   "sha256": "ee38eb4b0e0b5a33ed5cdc0f511773b3834ce98e2469ec45d13a648943abf6a0"
+  },
+  {
+   "path": "screening-v2/code/desktop-lpbf/fast-track/ablation/results/lookups.csv",
+   "bytes": 1468,
+   "sha256": "41aeeae81f01248bf76b68f3bc4701931f32c93d44511aa7c969a25f1ba22c58"
+  },
+  {
+   "path": "screening-v2/code/desktop-lpbf/fast-track/ablation/results/cost/cost_parts.csv",
+   "bytes": 10023,
+   "sha256": "4c5367c35fcbfda6bd56696dd9fa7ee865e2bf2aa516ea364011fcdba835f28c"
+  },
+  {
+   "path": "screening-v2/code/desktop-lpbf/fast-track/ablation/candidates.csv",
+   "bytes": 8873,
+   "sha256": "1b36292350548f446c96c6f260492c34f63cfe08e7f701f2ff09c617d35721a7"
+  },
+  {
+   "path": "screening-v2/code/COMMIT",
+   "bytes": 41,
+   "sha256": "08515da6fd93b9aee1a9c0919626234743165112487b9c990a02bde38ebd2b1c"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/screening-v2/screen-s1/screen_s1.json",
+   "bytes": 60592,
+   "sha256": "6a4c9c3161f4bafc58df6029b01fdbc5aa54b4d8ec7ed0327a53c7561ed2603c"
+  },
+  {
+   "path": "out/screening-v2/screen-s1/stderr.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/screening-v2/screen-s1/stdout.log",
+   "bytes": 38,
+   "sha256": "62640ab918e337042c6d15a46ca42b07ecb1e671ae817b0bafeaf83c3803ad8f"
+  }
+ ]
+}

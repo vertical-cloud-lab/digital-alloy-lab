@@ -1,0 +1,6 @@
+s3d cal_cord_sheet --bed sec --W 5e-4 --refine 5e-4 --layers 6 --frame-layers 0,5 --frame-dt 0.01 --psd ref501 --gamma-w 0.57 --mu-pp 0.38 --mu-pw 0.39 --mu-r 0.085 --E 1e6 --tool cord --feed sheet
+s3d cal_steel_sheet --bed sec --W 5e-4 --refine 5e-4 --layers 6 --frame-layers 0,5 --frame-dt 0.01 --psd ref501 --gamma-w 0.57 --mu-pp 0.38 --mu-pw 0.39 --mu-r 0.085 --E 1e6 --tool steel --feed sheet
+s3d cal_cord_two-sided --bed sec --W 5e-4 --refine 5e-4 --layers 6 --frame-layers 0,5 --frame-dt 0.01 --psd ref501 --gamma-w 0.57 --mu-pp 0.38 --mu-pw 0.39 --mu-r 0.085 --E 1e6 --tool cord --feed two-sided
+s3d cal_cord_doser --bed sec --W 5e-4 --refine 5e-4 --layers 6 --frame-layers 0,5 --frame-dt 0.01 --psd ref501 --gamma-w 0.57 --mu-pp 0.38 --mu-pw 0.39 --mu-r 0.085 --E 1e6 --tool cord --feed doser
+hop t3_12V__gamma_w=0.57__mu_r=0.085__E=1000000__W=0.00025__t_end=0.3
+hop t3_off__gamma_w=0.57__mu_r=0.085__E=1000000__W=0.00025__t_end=0.2

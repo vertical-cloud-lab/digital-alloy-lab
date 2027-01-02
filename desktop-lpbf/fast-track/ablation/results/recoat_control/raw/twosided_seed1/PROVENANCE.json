@@ -1,0 +1,50 @@
+{
+ "study": "FT-1 ablation (issue 558)",
+ "slurm_job_id": "16498451",
+ "slurm_array_job_id": "16498442",
+ "slurm_array_task_id": "8",
+ "partition": "physics2",
+ "cpus": "1",
+ "node_type": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "gpu": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+ },
+ "utc_start": "2026-12-18T01:11:27Z",
+ "utc_end": "2026-12-18T01:16:02Z",
+ "exit_code": 0,
+ "commit": "b38e490e65791308315b2840e4f5f3d3d94c05e4",
+ "command": "python ~/nobackup/archive/dal_hpc/runs/558-50184435306/control/ftvar.py --suite twosided --seed 1",
+ "env_lock": {
+  "file": "envlock/env-lock.txt",
+  "sha256": "874c31b7ae9a7c2a546f56533969fe40ad09b56c8888a1e4f6b0189a6641172f"
+ },
+ "inputs": [
+  {
+   "path": "control/ftvar.py",
+   "bytes": 10084,
+   "sha256": "90319a9932f2f31b6e1b02e5b7dc921253056c499dcabbae47612656749ab5dd"
+  },
+  {
+   "path": "control/ftvar.sbatch",
+   "bytes": 779,
+   "sha256": "45a72fc81359ec8879be1d2a6a0ae9d5c7c5779f36213e3ed2b02cbb032fa9ad"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/control-twosided/seed1/ftvar_twosided_seed1.json",
+   "bytes": 12321,
+   "sha256": "bf10143d8ca75be69fd5a7b63c8c49b1e8661e86cf7bf710949e10ed77a32006"
+  },
+  {
+   "path": "out/control-twosided/seed1/stderr.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/control-twosided/seed1/stdout.log",
+   "bytes": 607,
+   "sha256": "a23f16cdb90127d6daf910cb4d2b7c9c8090e0d1648dbd980e462691df3dedc5"
+  }
+ ]
+}

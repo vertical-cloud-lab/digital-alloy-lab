@@ -1,0 +1,16 @@
+{
+ "description": "Ablation study of FT-1, the Vertical Cloud Lab's fast-track desktop laser powder bed fusion printer (digital-alloy-lab issue 558): each candidate part or feature removed one at a time, plus factorials and Morris/Sobol screening, with OpenFOAM purge CFD, DEM powder spreading, CalculiX modal and thermal FEA, a back-reflection ray trace, Eagar-Tsai and laserbeamFoam melt pools, the ftctl supervisor simulator and a reliability Monte Carlo, run on BYU's Office of Research Computing. Every number is labeled simulated, model or estimate. Interpretation: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/ablation-20261217/desktop-lpbf/fast-track/ablation/README.md. The bulk ORC outputs (CFD fields, modal meshes, DEM snapshots) are in the separate encrypted orc-data artifact of run 50184435306 and on the lab's Box and OneDrive.",
+ "keywords": [
+  "laser powder bed fusion",
+  "ablation study",
+  "design for cost",
+  "OpenFOAM",
+  "DEM",
+  "CalculiX",
+  "back reflection",
+  "reliability",
+  "Sobol",
+  "Morris"
+ ],
+ "title": "FT-1 desktop LPBF ablation study (digital-alloy-lab issue 558): results, scripts and ORC records"
+}

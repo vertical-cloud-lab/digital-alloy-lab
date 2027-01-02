@@ -1,0 +1,140 @@
+{
+ "study": "FT-1 ablation (issue 558)",
+ "slurm_job_id": "16498774",
+ "slurm_array_job_id": null,
+ "slurm_array_task_id": null,
+ "partition": "m12",
+ "cpus": "2",
+ "node_type": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "gpu": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+ },
+ "utc_start": "2026-12-18T01:30:22Z",
+ "utc_end": "2026-12-18T02:17:25Z",
+ "exit_code": 0,
+ "commit": "b38e490e65791308315b2840e4f5f3d3d94c05e4",
+ "command": "~/nobackup/autodelete/dal_hpc/runs/558-50012939154/venv/bin/python ~/nobackup/archive/dal_hpc/runs/558-50184435306/structure/h2/h2_run.py al_standoffs ~/nobackup/archive/dal_hpc/runs/558-50184435306/structure/h2/desktop-lpbf/fast-track/analysis/fea/ft_thermal.py",
+ "env_lock": {
+  "file": "envlock/env-lock.txt",
+  "sha256": "874c31b7ae9a7c2a546f56533969fe40ad09b56c8888a1e4f6b0189a6641172f"
+ },
+ "inputs": [
+  {
+   "path": "structure/h2/h2_run.py",
+   "bytes": 3096,
+   "sha256": "c29e37997ad1387c918cbff46338071b7ff2cc7eeaf501268b73989fa419c2e5"
+  },
+  {
+   "path": "structure/h2/desktop-lpbf/fast-track/analysis/fea/ft_thermal.py",
+   "bytes": 149145,
+   "sha256": "01ebec694f831e7cd05f8a52e344589a9bf754796968d05223506ae37e7f67d2"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/structure-h2/al_standoffs/h2_al_standoffs.json",
+   "bytes": 39129,
+   "sha256": "1493129b7247b9db30e62af752c098543f80dd458fab8530e58781e70d699365"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/block.brep",
+   "bytes": 14082,
+   "sha256": "f9c1f051ab6776706cc78ee1b0a51c2a5a447e8540f5dc76d51ec4aa44cee288"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/clamp.brep",
+   "bytes": 124242,
+   "sha256": "1670799be05f3c4174f5a2735bc3ba5d8838314fbc16eafc75bbfe4838e35369"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/collector.brep",
+   "bytes": 15185,
+   "sha256": "c6e784b1411bd989eeec26b7f380cbb5a78be81ef32d4cc4bb931280f602776f"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/collector_base.brep",
+   "bytes": 2659,
+   "sha256": "cf436ec1d2d66e9bc7ac70b2ab0edf3617c516b944b14a708d018cedc3de5962"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/deck.brep",
+   "bytes": 16552,
+   "sha256": "2dcb70342a66a79051fdf66dfde021ed138631c1d0f9afbc296a477622b189ee"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/floor.brep",
+   "bytes": 4922,
+   "sha256": "b762d190452bc44d4cf0de3f9489efd2c28dade4e000d179ee5cf9e41cfe5ec5"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/gland.brep",
+   "bytes": 22077,
+   "sha256": "915c59e034140ae0d4b2c8b6b7239da682af0f8534710f897154ce41cbd34b50"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/heater_plate.brep",
+   "bytes": 23518,
+   "sha256": "a16fb9aa9f78f4b1c7afc2357e50d61a05371b141bf8ed191cbecd4886e5cf4b"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/nozzle.brep",
+   "bytes": 31993,
+   "sha256": "949d20dcfeb0953306367517fa79d0b04c39880b686f829d72575362df25dab3"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/nozzle_base.brep",
+   "bytes": 2685,
+   "sha256": "3557aac591231e182006f8fd6c77e8dc30f8e3fce785525cbfea5b8d35cc9601"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/platform.brep",
+   "bytes": 1483560,
+   "sha256": "c9d7fa0cd03d7ab37ce30ec8cdf74c8d44f23db82141d03aff2fb48eb9a400ff"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/recoater_stage.brep",
+   "bytes": 1991235,
+   "sha256": "813a1d26d6ec8f26453cd274eabd44b2a55fc62e96b9d886c9fbc7620e027116"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/riser.brep",
+   "bytes": 33794,
+   "sha256": "e5a82bbed92db035ed935e43b0b1ef52a566f6e0139a12983a7634249988fd19"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/rod.brep",
+   "bytes": 39078,
+   "sha256": "7b2b5a4a0824780d4f9eb389dafad780b6b64a55b4a641dca54441d5c40b2405"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/rope.brep",
+   "bytes": 16758,
+   "sha256": "f6555d86f6da310e9ad0bcf38ba73c34ddd538d7b85ca7f43413409dfcf1cf56"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/stage_body.brep",
+   "bytes": 14109,
+   "sha256": "810ecfea83c6c442412e9c9d3bd162819f67a77e9faf86217ce4de2a7adc4359"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/standoffs.brep",
+   "bytes": 6797,
+   "sha256": "b9417f11e340fe61ee45997beedc1d7f059a88687a52dda23ac6ffdde3cef529"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/scratch/substrate.brep",
+   "bytes": 6257,
+   "sha256": "7bb527eefcabc1cc6c7d3a843c6166ef5f70d850963f898087fcdbd0066766a5"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/stderr.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/structure-h2/al_standoffs/stdout.log",
+   "bytes": 1602,
+   "sha256": "07f5979338c6717b4135031face2e9175ba9f52a5ce67b1a00219d5c7a62d027"
+  }
+ ]
+}

@@ -1,0 +1,2093 @@
+{
+ "variant": "steel_standoffs_steel_rope",
+ "steady": {
+  "t3_pz0_fan_asdrawn": {
+   "label": "t3_pz0_fan_asdrawn",
+   "state": "FT-1",
+   "pz": 0.0,
+   "T_in": 39.0,
+   "T_room": 25.0,
+   "nodes": 129930,
+   "heaters_W": {
+    "plate": 32.34,
+    "block": 82.01
+   },
+   "heaters_total_W": 114.35,
+   "sensors": {
+    "sub_top": 200.0,
+    "tc_block": 200.0,
+    "tc_plate": 201.57
+   },
+   "substrate_top_r15": {
+    "min": 199.73,
+    "max": 200.06,
+    "range_K": 0.33,
+    "n": 135
+   },
+   "substrate_top_r19": {
+    "min": 199.71,
+    "max": 200.1,
+    "range_K": 0.4,
+    "n": 227
+   },
+   "bodies": {
+    "substrate": {
+     "min": 199.71,
+     "mean": 200.15,
+     "max": 200.49
+    },
+    "heater plate": {
+     "min": 200.92,
+     "mean": 201.97,
+     "max": 202.97
+    },
+    "rope": {
+     "min": 200.11,
+     "mean": 201.12,
+     "max": 201.77
+    },
+    "block": {
+     "min": 196.41,
+     "mean": 198.97,
+     "max": 202.7
+    },
+    "standoffs": {
+     "min": 86.4,
+     "mean": 117.09,
+     "max": 143.94
+    },
+    "deck": {
+     "min": 41.12,
+     "mean": 41.83,
+     "max": 43.3
+    },
+    "floor": {
+     "min": 37.46,
+     "mean": 40.47,
+     "max": 42.06
+    },
+    "rod": {
+     "min": 29.22,
+     "mean": 77.81,
+     "max": 201.44
+    },
+    "gland": {
+     "min": 40.96,
+     "mean": 41.24,
+     "max": 41.9
+    },
+    "clamp": {
+     "min": 29.19,
+     "mean": 29.22,
+     "max": 29.31
+    },
+    "platform": {
+     "min": 25.0,
+     "mean": 28.5,
+     "max": 29.15
+    },
+    "stage body": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    },
+    "riser": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    },
+    "recoater stage": {
+     "min": 39.0,
+     "mean": 40.27,
+     "max": 41.55
+    },
+    "nozzle": {
+     "min": 44.64,
+     "mean": 45.65,
+     "max": 47.54
+    },
+    "nozzle base": {
+     "min": 38.32,
+     "mean": 102.63,
+     "max": 197.21
+    },
+    "collector": {
+     "min": 78.27,
+     "mean": 79.14,
+     "max": 80.51
+    },
+    "collector base": {
+     "min": 69.05,
+     "mean": 141.25,
+     "max": 198.59
+    }
+   },
+   "oring_upper": 50.66,
+   "oring_lower": 43.61,
+   "deck_under_recoater": {
+    "mean": 41.5,
+    "max": 41.8
+   },
+   "clearance": [
+    {
+     "z_mm": -29.0,
+     "T_plate": 202.04,
+     "T_long_walls": 198.96,
+     "T_end_walls": 199.09,
+     "d_clearance_x_um": -3.64,
+     "d_clearance_y_um": -1.35
+    },
+    {
+     "z_mm": -27.0,
+     "T_plate": 202.05,
+     "T_long_walls": 198.87,
+     "T_end_walls": 199.24,
+     "d_clearance_x_um": -3.77,
+     "d_clearance_y_um": -1.27
+    },
+    {
+     "z_mm": -25.0,
+     "T_plate": 202.04,
+     "T_long_walls": 198.84,
+     "T_end_walls": 199.12,
+     "d_clearance_x_um": -3.81,
+     "d_clearance_y_um": -1.34
+    },
+    {
+     "z_mm": -23.0,
+     "T_plate": 202.02,
+     "T_long_walls": 199.06,
+     "T_end_walls": 199.15,
+     "d_clearance_x_um": -3.48,
+     "d_clearance_y_um": -1.31
+    },
+    {
+     "z_mm": -21.0,
+     "T_plate": 202.03,
+     "T_long_walls": 198.99,
+     "T_end_walls": 199.29,
+     "d_clearance_x_um": -3.58,
+     "d_clearance_y_um": -1.22
+    },
+    {
+     "z_mm": -19.0,
+     "T_plate": 202.02,
+     "T_long_walls": 198.92,
+     "T_end_walls": 199.14,
+     "d_clearance_x_um": -3.67,
+     "d_clearance_y_um": -1.31
+    },
+    {
+     "z_mm": -17.0,
+     "T_plate": 202.03,
+     "T_long_walls": 199.02,
+     "T_end_walls": 199.14,
+     "d_clearance_x_um": -3.55,
+     "d_clearance_y_um": -1.32
+    },
+    {
+     "z_mm": -15.0,
+     "T_plate": 202.01,
+     "T_long_walls": 198.78,
+     "T_end_walls": 199.19,
+     "d_clearance_x_um": -3.84,
+     "d_clearance_y_um": -1.27
+    },
+    {
+     "z_mm": -13.0,
+     "T_plate": 201.98,
+     "T_long_walls": 198.76,
+     "T_end_walls": 199.11,
+     "d_clearance_x_um": -3.83,
+     "d_clearance_y_um": -1.3
+    },
+    {
+     "z_mm": -11.0,
+     "T_plate": 201.9,
+     "T_long_walls": 198.75,
+     "T_end_walls": 198.95,
+     "d_clearance_x_um": -3.75,
+     "d_clearance_y_um": -1.35
+    },
+    {
+     "z_mm": -9.0,
+     "T_plate": 201.86,
+     "T_long_walls": 198.65,
+     "T_end_walls": 198.96,
+     "d_clearance_x_um": -3.82,
+     "d_clearance_y_um": -1.32
+    },
+    {
+     "z_mm": -7.0,
+     "T_plate": 200.91,
+     "T_long_walls": 198.54,
+     "T_end_walls": 199.19,
+     "d_clearance_x_um": -2.71,
+     "d_clearance_y_um": -0.61
+    },
+    {
+     "z_mm": -5.0,
+     "T_plate": 200.84,
+     "T_long_walls": 198.52,
+     "T_end_walls": 198.68,
+     "d_clearance_x_um": -2.65,
+     "d_clearance_y_um": -0.88
+    },
+    {
+     "z_mm": -3.0,
+     "T_plate": 200.14,
+     "T_long_walls": 198.39,
+     "T_end_walls": 198.75,
+     "d_clearance_x_um": -1.89,
+     "d_clearance_y_um": -0.42
+    },
+    {
+     "z_mm": -1.0,
+     "T_plate": 200.09,
+     "T_long_walls": 198.2,
+     "T_end_walls": 198.88,
+     "d_clearance_x_um": -2.08,
+     "d_clearance_y_um": -0.31
+    }
+   ],
+   "substrate_top_all": {
+    "min": 199.71,
+    "mean": 200.09,
+    "max": 200.39,
+    "range_K": 0.68,
+    "n": 1181
+   },
+   "blanks_area": {
+    "min": 199.73,
+    "mean": 200.09,
+    "max": 200.38,
+    "range_K": 0.65,
+    "n": 891,
+    "ends_mean": 200.18,
+    "middle_mean": 199.98,
+    "minus_x_end_mean": 200.24,
+    "plus_x_end_mean": 200.12,
+    "ends_minus_middle_K": 0.2,
+    "bars": [
+     {
+      "y": [
+       -22.5,
+       -9.5
+      ],
+      "min": 199.73,
+      "mean": 199.93,
+      "max": 200.15,
+      "range_K": 0.42
+     },
+     {
+      "y": [
+       -6.5,
+       6.5
+      ],
+      "min": 199.93,
+      "mean": 200.11,
+      "max": 200.32,
+      "range_K": 0.38
+     },
+     {
+      "y": [
+       9.5,
+       22.5
+      ],
+      "min": 200.08,
+      "mean": 200.22,
+      "max": 200.38,
+      "range_K": 0.31
+     }
+    ],
+    "profile_x": {
+     "x": [
+      -52.0,
+      -48.0,
+      -44.0,
+      -40.0,
+      -36.0,
+      -32.0,
+      -28.0,
+      -24.0,
+      -20.0,
+      -16.0,
+      -12.0,
+      -8.0,
+      -4.0,
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0,
+      36.0,
+      40.0,
+      44.0,
+      48.0,
+      52.0
+     ],
+     "T": [
+      200.249,
+      200.234,
+      200.236,
+      200.223,
+      200.207,
+      200.173,
+      200.138,
+      200.113,
+      200.081,
+      200.043,
+      200.013,
+      199.995,
+      199.983,
+      199.966,
+      199.972,
+      199.982,
+      199.99,
+      200.006,
+      200.024,
+      200.047,
+      200.081,
+      200.094,
+      200.115,
+      200.131,
+      200.126,
+      200.122,
+      200.123
+     ]
+    }
+   },
+   "block_spread": {
+    "all": {
+     "min": 196.41,
+     "mean": 198.97,
+     "max": 202.7,
+     "range_K": 6.3,
+     "n": 8376
+    },
+    "bore_wall": {
+     "min": 196.77,
+     "mean": 198.96,
+     "max": 201.09,
+     "range_K": 4.33,
+     "n": 2391
+    }
+   },
+   "stages": {
+    "recoater stage": {
+     "min": 39.0,
+     "mean": 40.27,
+     "max": 41.55
+    },
+    "platform": {
+     "min": 25.0,
+     "mean": 28.5,
+     "max": 29.15
+    },
+    "stage body": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    }
+   },
+   "flows_W": {
+    "plate_stack_to_block": 7.707,
+    "plate_stack_to_rod": 1.489,
+    "plate_stack_to_powder": 0.0,
+    "plate_stack_exposed": 23.146,
+    "rod_to_clamp": 0.558,
+    "rod_to_gland": 0.311,
+    "block_to_standoffs": 9.487,
+    "block_to_nozzle_collector": 30.817,
+    "deck_to_floor": 6.548,
+    "jet_faces": 25.917,
+    "exposed_total": 114.382,
+    "exposed_by_body": {
+     "substrate": 17.535,
+     "heater plate": 5.52,
+     "rope": 0.091,
+     "block": 49.416,
+     "standoffs": 1.585,
+     "deck": 0.747,
+     "floor": 5.969,
+     "rod": 0.497,
+     "gland": 0.905,
+     "clamp": 0.275,
+     "platform": 0.309,
+     "stage body": -0.0,
+     "riser": -0.0,
+     "recoater stage": 0.716,
+     "nozzle": 7.31,
+     "nozzle base": 8.428,
+     "collector": 7.325,
+     "collector base": 7.754
+    },
+    "to_box_inside_W": 106.978,
+    "to_room_outside_W": 7.404,
+    "to_argon_W": 46.63,
+    "box_air_load_W": 60.348
+   },
+   "gas": {
+    "T_feed": 25.0,
+    "m_cp_WK": 1.239,
+    "T_nozzle_exit": 36.42,
+    "T_bed_mean": 45.11,
+    "T_collector_in": 53.79,
+    "T_out": 62.62,
+    "Q_nozzle_W": 14.15,
+    "Q_bed_W": 21.53,
+    "Q_collector_W": 10.95,
+    "UA_bed_WK": 0.1397,
+    "regions": [
+     {
+      "name": "feed",
+      "part": "noz",
+      "h": 130.0,
+      "UA_WK": 0.0102,
+      "Q_W": 0.2,
+      "T_gas": 25.08
+     },
+     {
+      "name": "plenum",
+      "part": "noz",
+      "h": 60.0,
+      "UA_WK": 0.233,
+      "Q_W": 4.19,
+      "T_gas": 26.85
+     },
+     {
+      "name": "holes",
+      "part": "noz",
+      "h": 309.25052683774527,
+      "UA_WK": 0.1497,
+      "Q_W": 2.55,
+      "T_gas": 29.57
+     },
+     {
+      "name": "slot",
+      "part": "noz",
+      "h": 36.0,
+      "UA_WK": 0.1173,
+      "Q_W": 7.21,
+      "T_gas": 33.51
+     },
+     {
+      "name": "chan",
+      "part": "col",
+      "h": 36.0,
+      "UA_WK": 0.0674,
+      "Q_W": 3.88,
+      "T_gas": 55.36
+     },
+     {
+      "name": "baffle holes",
+      "part": "col",
+      "h": 70.68583470577035,
+      "UA_WK": 0.0531,
+      "Q_W": 1.22,
+      "T_gas": 57.41
+     },
+     {
+      "name": "manifold",
+      "part": "col",
+      "h": 35.0,
+      "UA_WK": 0.1953,
+      "Q_W": 5.54,
+      "T_gas": 60.14
+     },
+     {
+      "name": "ports",
+      "part": "col",
+      "h": 40.0,
+      "UA_WK": 0.0094,
+      "Q_W": 0.16,
+      "T_gas": 62.43
+     },
+     {
+      "name": "ports",
+      "part": "col",
+      "h": 40.0,
+      "UA_WK": 0.0094,
+      "Q_W": 0.16,
+      "T_gas": 62.56
+     }
+    ]
+   },
+   "heat_cap_JK": {
+    "substrate": 82.6,
+    "heater plate": 321.2,
+    "rope": 11.4,
+    "block": 616.4,
+    "standoffs": 8.1,
+    "deck": 1732.3,
+    "floor": 941.6,
+    "rod": 10.5,
+    "gland": 153.0,
+    "clamp": 207.4,
+    "platform": 42.7,
+    "stage body": 260.8,
+    "riser": 1477.6,
+    "recoater stage": 140.1,
+    "nozzle": 74.9,
+    "nozzle base": 13.2,
+    "collector": 40.5,
+    "collector base": 9.4
+   },
+   "mass_kg": {
+    "substrate": 0.0922,
+    "heater plate": 0.3585,
+    "rope": 0.0228,
+    "block": 0.6879,
+    "standoffs": 0.0161,
+    "deck": 1.9334,
+    "floor": 1.8832,
+    "rod": 0.0211,
+    "gland": 0.3059,
+    "clamp": 0.2315,
+    "platform": 0.0477,
+    "stage body": 0.2911,
+    "riser": 1.6491,
+    "recoater stage": 0.1564,
+    "nozzle": 0.0836,
+    "nozzle base": 0.0098,
+    "collector": 0.0452,
+    "collector base": 0.007
+   },
+   "box_air_from_load": {
+    "fan": 30.6,
+    "still": 43.7,
+    "hA_fan_WK": 10.74,
+    "hA_still_WK": 3.22
+   },
+   "gas_on": true,
+   "seconds": 942.5
+  },
+  "t3_pz0_fan_gasoff_asdrawn": {
+   "label": "t3_pz0_fan_gasoff_asdrawn",
+   "state": "FT-1",
+   "pz": 0.0,
+   "T_in": 39.0,
+   "T_room": 25.0,
+   "nodes": 129930,
+   "heaters_W": {
+    "plate": 24.66,
+    "block": 67.63
+   },
+   "heaters_total_W": 92.29,
+   "sensors": {
+    "sub_top": 200.0,
+    "tc_block": 200.0,
+    "tc_plate": 201.04
+   },
+   "substrate_top_r15": {
+    "min": 199.97,
+    "max": 200.05,
+    "range_K": 0.08,
+    "n": 135
+   },
+   "substrate_top_r19": {
+    "min": 199.96,
+    "max": 200.08,
+    "range_K": 0.12,
+    "n": 227
+   },
+   "bodies": {
+    "substrate": {
+     "min": 199.96,
+     "mean": 200.12,
+     "max": 200.3
+    },
+    "heater plate": {
+     "min": 200.42,
+     "mean": 201.36,
+     "max": 202.11
+    },
+    "rope": {
+     "min": 200.12,
+     "mean": 200.75,
+     "max": 201.23
+    },
+    "block": {
+     "min": 197.44,
+     "mean": 199.14,
+     "max": 201.96
+    },
+    "standoffs": {
+     "min": 86.64,
+     "mean": 117.09,
+     "max": 143.51
+    },
+    "deck": {
+     "min": 41.11,
+     "mean": 41.82,
+     "max": 43.3
+    },
+    "floor": {
+     "min": 37.45,
+     "mean": 40.47,
+     "max": 42.06
+    },
+    "rod": {
+     "min": 28.75,
+     "mean": 77.48,
+     "max": 200.9
+    },
+    "gland": {
+     "min": 40.94,
+     "mean": 41.22,
+     "max": 41.87
+    },
+    "clamp": {
+     "min": 28.71,
+     "mean": 28.74,
+     "max": 28.84
+    },
+    "platform": {
+     "min": 25.0,
+     "mean": 28.09,
+     "max": 28.66
+    },
+    "stage body": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    },
+    "riser": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    },
+    "recoater stage": {
+     "min": 39.0,
+     "mean": 40.27,
+     "max": 41.54
+    },
+    "nozzle": {
+     "min": 91.91,
+     "mean": 92.83,
+     "max": 94.07
+    },
+    "nozzle base": {
+     "min": 77.75,
+     "mean": 133.84,
+     "max": 199.7
+    },
+    "collector": {
+     "min": 98.1,
+     "mean": 99.05,
+     "max": 100.48
+    },
+    "collector base": {
+     "min": 81.99,
+     "mean": 151.68,
+     "max": 199.29
+    }
+   },
+   "oring_upper": 50.47,
+   "oring_lower": 43.37,
+   "deck_under_recoater": {
+    "mean": 41.49,
+    "max": 41.79
+   },
+   "clearance": [
+    {
+     "z_mm": -29.0,
+     "T_plate": 201.4,
+     "T_long_walls": 199.12,
+     "T_end_walls": 199.24,
+     "d_clearance_x_um": -2.58,
+     "d_clearance_y_um": -0.87
+    },
+    {
+     "z_mm": -27.0,
+     "T_plate": 201.4,
+     "T_long_walls": 199.05,
+     "T_end_walls": 199.43,
+     "d_clearance_x_um": -2.68,
+     "d_clearance_y_um": -0.76
+    },
+    {
+     "z_mm": -25.0,
+     "T_plate": 201.4,
+     "T_long_walls": 199.09,
+     "T_end_walls": 199.25,
+     "d_clearance_x_um": -2.64,
+     "d_clearance_y_um": -0.87
+    },
+    {
+     "z_mm": -23.0,
+     "T_plate": 201.39,
+     "T_long_walls": 199.21,
+     "T_end_walls": 199.31,
+     "d_clearance_x_um": -2.46,
+     "d_clearance_y_um": -0.83
+    },
+    {
+     "z_mm": -21.0,
+     "T_plate": 201.4,
+     "T_long_walls": 199.19,
+     "T_end_walls": 199.52,
+     "d_clearance_x_um": -2.5,
+     "d_clearance_y_um": -0.7
+    },
+    {
+     "z_mm": -19.0,
+     "T_plate": 201.4,
+     "T_long_walls": 199.18,
+     "T_end_walls": 199.3,
+     "d_clearance_x_um": -2.5,
+     "d_clearance_y_um": -0.84
+    },
+    {
+     "z_mm": -17.0,
+     "T_plate": 201.41,
+     "T_long_walls": 199.25,
+     "T_end_walls": 199.36,
+     "d_clearance_x_um": -2.42,
+     "d_clearance_y_um": -0.81
+    },
+    {
+     "z_mm": -15.0,
+     "T_plate": 201.39,
+     "T_long_walls": 199.08,
+     "T_end_walls": 199.45,
+     "d_clearance_x_um": -2.64,
+     "d_clearance_y_um": -0.74
+    },
+    {
+     "z_mm": -13.0,
+     "T_plate": 201.37,
+     "T_long_walls": 199.06,
+     "T_end_walls": 199.27,
+     "d_clearance_x_um": -2.63,
+     "d_clearance_y_um": -0.84
+    },
+    {
+     "z_mm": -11.0,
+     "T_plate": 201.33,
+     "T_long_walls": 199.1,
+     "T_end_walls": 199.26,
+     "d_clearance_x_um": -2.52,
+     "d_clearance_y_um": -0.82
+    },
+    {
+     "z_mm": -9.0,
+     "T_plate": 201.3,
+     "T_long_walls": 198.97,
+     "T_end_walls": 199.21,
+     "d_clearance_x_um": -2.65,
+     "d_clearance_y_um": -0.83
+    },
+    {
+     "z_mm": -7.0,
+     "T_plate": 200.64,
+     "T_long_walls": 198.92,
+     "T_end_walls": 199.43,
+     "d_clearance_x_um": -1.86,
+     "d_clearance_y_um": -0.31
+    },
+    {
+     "z_mm": -5.0,
+     "T_plate": 200.6,
+     "T_long_walls": 198.96,
+     "T_end_walls": 199.14,
+     "d_clearance_x_um": -1.74,
+     "d_clearance_y_um": -0.46
+    },
+    {
+     "z_mm": -3.0,
+     "T_plate": 200.12,
+     "T_long_walls": 198.84,
+     "T_end_walls": 199.09,
+     "d_clearance_x_um": -1.27,
+     "d_clearance_y_um": -0.2
+    },
+    {
+     "z_mm": -1.0,
+     "T_plate": 200.09,
+     "T_long_walls": 198.74,
+     "T_end_walls": 199.06,
+     "d_clearance_x_um": -1.36,
+     "d_clearance_y_um": -0.19
+    }
+   ],
+   "substrate_top_all": {
+    "min": 199.96,
+    "mean": 200.08,
+    "max": 200.22,
+    "range_K": 0.26,
+    "n": 1181
+   },
+   "blanks_area": {
+    "min": 199.97,
+    "mean": 200.08,
+    "max": 200.22,
+    "range_K": 0.25,
+    "n": 891,
+    "ends_mean": 200.15,
+    "middle_mean": 200.0,
+    "minus_x_end_mean": 200.21,
+    "plus_x_end_mean": 200.09,
+    "ends_minus_middle_K": 0.15,
+    "bars": [
+     {
+      "y": [
+       -22.5,
+       -9.5
+      ],
+      "min": 199.97,
+      "mean": 200.07,
+      "max": 200.22,
+      "range_K": 0.25
+     },
+     {
+      "y": [
+       -6.5,
+       6.5
+      ],
+      "min": 199.99,
+      "mean": 200.09,
+      "max": 200.22,
+      "range_K": 0.23
+     },
+     {
+      "y": [
+       9.5,
+       22.5
+      ],
+      "min": 199.97,
+      "mean": 200.08,
+      "max": 200.22,
+      "range_K": 0.24
+     }
+    ],
+    "profile_x": {
+     "x": [
+      -52.0,
+      -48.0,
+      -44.0,
+      -40.0,
+      -36.0,
+      -32.0,
+      -28.0,
+      -24.0,
+      -20.0,
+      -16.0,
+      -12.0,
+      -8.0,
+      -4.0,
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0,
+      36.0,
+      40.0,
+      44.0,
+      48.0,
+      52.0
+     ],
+     "T": [
+      200.217,
+      200.215,
+      200.209,
+      200.198,
+      200.182,
+      200.161,
+      200.136,
+      200.109,
+      200.081,
+      200.055,
+      200.033,
+      200.013,
+      199.999,
+      199.99,
+      199.987,
+      199.99,
+      199.998,
+      200.01,
+      200.025,
+      200.043,
+      200.058,
+      200.073,
+      200.085,
+      200.09,
+      200.091,
+      200.088,
+      200.083
+     ]
+    }
+   },
+   "block_spread": {
+    "all": {
+     "min": 197.44,
+     "mean": 199.14,
+     "max": 201.96,
+     "range_K": 4.52,
+     "n": 8376
+    },
+    "bore_wall": {
+     "min": 197.64,
+     "mean": 199.12,
+     "max": 200.87,
+     "range_K": 3.23,
+     "n": 2391
+    }
+   },
+   "stages": {
+    "recoater stage": {
+     "min": 39.0,
+     "mean": 40.27,
+     "max": 41.54
+    },
+    "platform": {
+     "min": 25.0,
+     "mean": 28.09,
+     "max": 28.66
+    },
+    "stage body": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    }
+   },
+   "flows_W": {
+    "plate_stack_to_block": 5.653,
+    "plate_stack_to_rod": 1.485,
+    "plate_stack_to_powder": 0.0,
+    "plate_stack_exposed": 17.523,
+    "rod_to_clamp": 0.568,
+    "rod_to_gland": 0.301,
+    "block_to_standoffs": 9.489,
+    "block_to_nozzle_collector": 19.806,
+    "deck_to_floor": 6.554,
+    "jet_faces": 14.869,
+    "exposed_total": 92.233,
+    "exposed_by_body": {
+     "substrate": 11.941,
+     "heater plate": 5.491,
+     "rope": 0.091,
+     "block": 43.991,
+     "standoffs": 1.585,
+     "deck": 0.745,
+     "floor": 5.965,
+     "rod": 0.494,
+     "gland": 0.903,
+     "clamp": 0.238,
+     "platform": 0.269,
+     "stage body": -0.0,
+     "riser": -0.0,
+     "recoater stage": 0.713,
+     "nozzle": 5.146,
+     "nozzle base": 3.282,
+     "collector": 6.219,
+     "collector base": 5.159
+    },
+    "to_box_inside_W": 84.91,
+    "to_room_outside_W": 7.323,
+    "to_argon_W": 0.0,
+    "box_air_load_W": 84.91
+   },
+   "heat_cap_JK": {
+    "substrate": 82.6,
+    "heater plate": 321.2,
+    "rope": 11.4,
+    "block": 616.4,
+    "standoffs": 8.1,
+    "deck": 1732.3,
+    "floor": 941.6,
+    "rod": 10.5,
+    "gland": 153.0,
+    "clamp": 207.4,
+    "platform": 42.7,
+    "stage body": 260.8,
+    "riser": 1477.6,
+    "recoater stage": 140.1,
+    "nozzle": 74.9,
+    "nozzle base": 13.2,
+    "collector": 40.5,
+    "collector base": 9.4
+   },
+   "mass_kg": {
+    "substrate": 0.0922,
+    "heater plate": 0.3585,
+    "rope": 0.0228,
+    "block": 0.6879,
+    "standoffs": 0.0161,
+    "deck": 1.9334,
+    "floor": 1.8832,
+    "rod": 0.0211,
+    "gland": 0.3059,
+    "clamp": 0.2315,
+    "platform": 0.0477,
+    "stage body": 0.2911,
+    "riser": 1.6491,
+    "recoater stage": 0.1564,
+    "nozzle": 0.0836,
+    "nozzle base": 0.0098,
+    "collector": 0.0452,
+    "collector base": 0.007
+   },
+   "box_air_from_load": {
+    "fan": 32.9,
+    "still": 51.4,
+    "hA_fan_WK": 10.74,
+    "hA_still_WK": 3.22
+   },
+   "gas_on": false,
+   "seconds": 849.1
+  },
+  "t3_pz0_still_asdrawn": {
+   "label": "t3_pz0_still_asdrawn",
+   "state": "FT-1",
+   "pz": 0.0,
+   "T_in": 71.0,
+   "T_room": 25.0,
+   "nodes": 129930,
+   "heaters_W": {
+    "plate": 29.55,
+    "block": 70.71
+   },
+   "heaters_total_W": 100.26,
+   "sensors": {
+    "sub_top": 200.0,
+    "tc_block": 200.0,
+    "tc_plate": 201.5
+   },
+   "substrate_top_r15": {
+    "min": 199.73,
+    "max": 200.06,
+    "range_K": 0.33,
+    "n": 135
+   },
+   "substrate_top_r19": {
+    "min": 199.71,
+    "max": 200.1,
+    "range_K": 0.38,
+    "n": 227
+   },
+   "bodies": {
+    "substrate": {
+     "min": 199.71,
+     "mean": 200.13,
+     "max": 200.45
+    },
+    "heater plate": {
+     "min": 200.94,
+     "mean": 201.88,
+     "max": 202.79
+    },
+    "rope": {
+     "min": 200.14,
+     "mean": 201.09,
+     "max": 201.67
+    },
+    "block": {
+     "min": 196.65,
+     "mean": 199.12,
+     "max": 202.38
+    },
+    "standoffs": {
+     "min": 100.03,
+     "mean": 127.57,
+     "max": 151.31
+    },
+    "deck": {
+     "min": 59.56,
+     "mean": 60.07,
+     "max": 61.14
+    },
+    "floor": {
+     "min": 54.57,
+     "mean": 58.06,
+     "max": 59.71
+    },
+    "rod": {
+     "min": 30.84,
+     "mean": 84.55,
+     "max": 201.41
+    },
+    "gland": {
+     "min": 56.56,
+     "mean": 57.2,
+     "max": 57.77
+    },
+    "clamp": {
+     "min": 30.79,
+     "mean": 30.84,
+     "max": 30.99
+    },
+    "platform": {
+     "min": 25.0,
+     "mean": 29.83,
+     "max": 30.71
+    },
+    "stage body": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    },
+    "riser": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    },
+    "recoater stage": {
+     "min": 60.6,
+     "mean": 65.82,
+     "max": 71.0
+    },
+    "nozzle": {
+     "min": 49.17,
+     "mean": 50.1,
+     "max": 51.99
+    },
+    "nozzle base": {
+     "min": 43.35,
+     "mean": 106.27,
+     "max": 197.5
+    },
+    "collector": {
+     "min": 84.82,
+     "mean": 85.6,
+     "max": 86.83
+    },
+    "collector base": {
+     "min": 82.56,
+     "mean": 144.71,
+     "max": 198.55
+    }
+   },
+   "oring_upper": 61.51,
+   "oring_lower": 52.76,
+   "deck_under_recoater": {
+    "mean": 60.1,
+    "max": 60.32
+   },
+   "clearance": [
+    {
+     "z_mm": -29.0,
+     "T_plate": 201.95,
+     "T_long_walls": 199.12,
+     "T_end_walls": 199.27,
+     "d_clearance_x_um": -3.32,
+     "d_clearance_y_um": -1.19
+    },
+    {
+     "z_mm": -27.0,
+     "T_plate": 201.95,
+     "T_long_walls": 199.03,
+     "T_end_walls": 199.37,
+     "d_clearance_x_um": -3.44,
+     "d_clearance_y_um": -1.13
+    },
+    {
+     "z_mm": -25.0,
+     "T_plate": 201.95,
+     "T_long_walls": 199.0,
+     "T_end_walls": 199.3,
+     "d_clearance_x_um": -3.48,
+     "d_clearance_y_um": -1.17
+    },
+    {
+     "z_mm": -23.0,
+     "T_plate": 201.93,
+     "T_long_walls": 199.19,
+     "T_end_walls": 199.31,
+     "d_clearance_x_um": -3.19,
+     "d_clearance_y_um": -1.15
+    },
+    {
+     "z_mm": -21.0,
+     "T_plate": 201.93,
+     "T_long_walls": 199.13,
+     "T_end_walls": 199.41,
+     "d_clearance_x_um": -3.28,
+     "d_clearance_y_um": -1.1
+    },
+    {
+     "z_mm": -19.0,
+     "T_plate": 201.92,
+     "T_long_walls": 199.05,
+     "T_end_walls": 199.31,
+     "d_clearance_x_um": -3.37,
+     "d_clearance_y_um": -1.15
+    },
+    {
+     "z_mm": -17.0,
+     "T_plate": 201.93,
+     "T_long_walls": 199.14,
+     "T_end_walls": 199.29,
+     "d_clearance_x_um": -3.26,
+     "d_clearance_y_um": -1.17
+    },
+    {
+     "z_mm": -15.0,
+     "T_plate": 201.91,
+     "T_long_walls": 198.93,
+     "T_end_walls": 199.32,
+     "d_clearance_x_um": -3.52,
+     "d_clearance_y_um": -1.13
+    },
+    {
+     "z_mm": -13.0,
+     "T_plate": 201.88,
+     "T_long_walls": 198.9,
+     "T_end_walls": 199.28,
+     "d_clearance_x_um": -3.51,
+     "d_clearance_y_um": -1.14
+    },
+    {
+     "z_mm": -11.0,
+     "T_plate": 201.81,
+     "T_long_walls": 198.89,
+     "T_end_walls": 199.12,
+     "d_clearance_x_um": -3.44,
+     "d_clearance_y_um": -1.2
+    },
+    {
+     "z_mm": -9.0,
+     "T_plate": 201.77,
+     "T_long_walls": 198.8,
+     "T_end_walls": 199.13,
+     "d_clearance_x_um": -3.5,
+     "d_clearance_y_um": -1.16
+    },
+    {
+     "z_mm": -7.0,
+     "T_plate": 200.86,
+     "T_long_walls": 198.69,
+     "T_end_walls": 199.31,
+     "d_clearance_x_um": -2.44,
+     "d_clearance_y_um": -0.51
+    },
+    {
+     "z_mm": -5.0,
+     "T_plate": 200.8,
+     "T_long_walls": 198.67,
+     "T_end_walls": 198.86,
+     "d_clearance_x_um": -2.39,
+     "d_clearance_y_um": -0.74
+    },
+    {
+     "z_mm": -3.0,
+     "T_plate": 200.13,
+     "T_long_walls": 198.56,
+     "T_end_walls": 198.94,
+     "d_clearance_x_um": -1.66,
+     "d_clearance_y_um": -0.29
+    },
+    {
+     "z_mm": -1.0,
+     "T_plate": 200.08,
+     "T_long_walls": 198.37,
+     "T_end_walls": 199.05,
+     "d_clearance_x_um": -1.84,
+     "d_clearance_y_um": -0.2
+    }
+   ],
+   "substrate_top_all": {
+    "min": 199.71,
+    "mean": 200.08,
+    "max": 200.36,
+    "range_K": 0.64,
+    "n": 1181
+   },
+   "blanks_area": {
+    "min": 199.74,
+    "mean": 200.08,
+    "max": 200.35,
+    "range_K": 0.61,
+    "n": 891,
+    "ends_mean": 200.16,
+    "middle_mean": 199.98,
+    "minus_x_end_mean": 200.21,
+    "plus_x_end_mean": 200.12,
+    "ends_minus_middle_K": 0.18,
+    "bars": [
+     {
+      "y": [
+       -22.5,
+       -9.5
+      ],
+      "min": 199.74,
+      "mean": 199.92,
+      "max": 200.12,
+      "range_K": 0.38
+     },
+     {
+      "y": [
+       -6.5,
+       6.5
+      ],
+      "min": 199.93,
+      "mean": 200.1,
+      "max": 200.29,
+      "range_K": 0.35
+     },
+     {
+      "y": [
+       9.5,
+       22.5
+      ],
+      "min": 200.08,
+      "mean": 200.21,
+      "max": 200.35,
+      "range_K": 0.27
+     }
+    ],
+    "profile_x": {
+     "x": [
+      -52.0,
+      -48.0,
+      -44.0,
+      -40.0,
+      -36.0,
+      -32.0,
+      -28.0,
+      -24.0,
+      -20.0,
+      -16.0,
+      -12.0,
+      -8.0,
+      -4.0,
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0,
+      36.0,
+      40.0,
+      44.0,
+      48.0,
+      52.0
+     ],
+     "T": [
+      200.216,
+      200.202,
+      200.205,
+      200.194,
+      200.18,
+      200.148,
+      200.117,
+      200.096,
+      200.068,
+      200.034,
+      200.007,
+      199.992,
+      199.982,
+      199.968,
+      199.974,
+      199.985,
+      199.993,
+      200.008,
+      200.026,
+      200.047,
+      200.08,
+      200.093,
+      200.113,
+      200.129,
+      200.125,
+      200.122,
+      200.124
+     ]
+    }
+   },
+   "block_spread": {
+    "all": {
+     "min": 196.65,
+     "mean": 199.12,
+     "max": 202.38,
+     "range_K": 5.73,
+     "n": 8376
+    },
+    "bore_wall": {
+     "min": 196.98,
+     "mean": 199.13,
+     "max": 200.99,
+     "range_K": 4.01,
+     "n": 2391
+    }
+   },
+   "stages": {
+    "recoater stage": {
+     "min": 60.6,
+     "mean": 65.82,
+     "max": 71.0
+    },
+    "platform": {
+     "min": 25.0,
+     "mean": 29.83,
+     "max": 30.71
+    },
+    "stage body": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    }
+   },
+   "flows_W": {
+    "plate_stack_to_block": 7.068,
+    "plate_stack_to_rod": 1.32,
+    "plate_stack_to_powder": 0.0,
+    "plate_stack_exposed": 21.167,
+    "rod_to_clamp": 0.866,
+    "rod_to_gland": 0.014,
+    "block_to_standoffs": 8.266,
+    "block_to_nozzle_collector": 29.592,
+    "deck_to_floor": 13.644,
+    "jet_faces": 24.971,
+    "exposed_total": 100.24,
+    "exposed_by_body": {
+     "substrate": 16.766,
+     "heater plate": 4.328,
+     "rope": 0.073,
+     "block": 39.916,
+     "standoffs": 1.143,
+     "deck": -2.795,
+     "floor": 11.634,
+     "rod": 0.35,
+     "gland": 2.034,
+     "clamp": 0.406,
+     "platform": 0.44,
+     "stage body": -0.0,
+     "riser": -0.0,
+     "recoater stage": -3.646,
+     "nozzle": 7.659,
+     "nozzle base": 7.588,
+     "collector": 7.087,
+     "collector base": 7.259
+    },
+    "to_box_inside_W": 82.773,
+    "to_room_outside_W": 17.467,
+    "to_argon_W": 49.23,
+    "box_air_load_W": 33.543
+   },
+   "gas": {
+    "T_feed": 25.0,
+    "m_cp_WK": 1.239,
+    "T_nozzle_exit": 37.77,
+    "T_bed_mean": 46.27,
+    "T_collector_in": 54.77,
+    "T_out": 64.71,
+    "Q_nozzle_W": 15.83,
+    "Q_bed_W": 21.08,
+    "Q_collector_W": 12.32,
+    "UA_bed_WK": 0.1377,
+    "regions": [
+     {
+      "name": "feed",
+      "part": "noz",
+      "h": 130.0,
+      "UA_WK": 0.0102,
+      "Q_W": 0.25,
+      "T_gas": 25.1
+     },
+     {
+      "name": "plenum",
+      "part": "noz",
+      "h": 60.0,
+      "UA_WK": 0.233,
+      "Q_W": 5.15,
+      "T_gas": 27.27
+     },
+     {
+      "name": "holes",
+      "part": "noz",
+      "h": 309.25052683774527,
+      "UA_WK": 0.1497,
+      "Q_W": 3.05,
+      "T_gas": 30.58
+     },
+     {
+      "name": "slot",
+      "part": "noz",
+      "h": 36.0,
+      "UA_WK": 0.1173,
+      "Q_W": 7.39,
+      "T_gas": 34.79
+     },
+     {
+      "name": "chan",
+      "part": "col",
+      "h": 36.0,
+      "UA_WK": 0.0674,
+      "Q_W": 4.09,
+      "T_gas": 56.42
+     },
+     {
+      "name": "baffle holes",
+      "part": "col",
+      "h": 70.68583470577035,
+      "UA_WK": 0.0531,
+      "Q_W": 1.48,
+      "T_gas": 58.67
+     },
+     {
+      "name": "manifold",
+      "part": "col",
+      "h": 35.0,
+      "UA_WK": 0.1953,
+      "Q_W": 6.35,
+      "T_gas": 61.83
+     },
+     {
+      "name": "ports",
+      "part": "col",
+      "h": 40.0,
+      "UA_WK": 0.0094,
+      "Q_W": 0.2,
+      "T_gas": 64.47
+     },
+     {
+      "name": "ports",
+      "part": "col",
+      "h": 40.0,
+      "UA_WK": 0.0094,
+      "Q_W": 0.2,
+      "T_gas": 64.63
+     }
+    ]
+   },
+   "heat_cap_JK": {
+    "substrate": 82.6,
+    "heater plate": 321.2,
+    "rope": 11.4,
+    "block": 616.4,
+    "standoffs": 8.1,
+    "deck": 1732.3,
+    "floor": 941.6,
+    "rod": 10.5,
+    "gland": 153.0,
+    "clamp": 207.4,
+    "platform": 42.7,
+    "stage body": 260.8,
+    "riser": 1477.6,
+    "recoater stage": 140.1,
+    "nozzle": 74.9,
+    "nozzle base": 13.2,
+    "collector": 40.5,
+    "collector base": 9.4
+   },
+   "mass_kg": {
+    "substrate": 0.0922,
+    "heater plate": 0.3585,
+    "rope": 0.0228,
+    "block": 0.6879,
+    "standoffs": 0.0161,
+    "deck": 1.9334,
+    "floor": 1.8832,
+    "rod": 0.0211,
+    "gland": 0.3059,
+    "clamp": 0.2315,
+    "platform": 0.0477,
+    "stage body": 0.2911,
+    "riser": 1.6491,
+    "recoater stage": 0.1564,
+    "nozzle": 0.0836,
+    "nozzle base": 0.0098,
+    "collector": 0.0452,
+    "collector base": 0.007
+   },
+   "box_air_from_load": {
+    "fan": 28.1,
+    "still": 35.4,
+    "hA_fan_WK": 10.74,
+    "hA_still_WK": 3.22
+   },
+   "gas_on": true,
+   "seconds": 847.9
+  },
+  "t3_pz0_still_gasoff_asdrawn": {
+   "label": "t3_pz0_still_gasoff_asdrawn",
+   "state": "FT-1",
+   "pz": 0.0,
+   "T_in": 71.0,
+   "T_room": 25.0,
+   "nodes": 129930,
+   "heaters_W": {
+    "plate": 19.65,
+    "block": 53.78
+   },
+   "heaters_total_W": 73.43,
+   "sensors": {
+    "sub_top": 200.0,
+    "tc_block": 200.0,
+    "tc_plate": 200.82
+   },
+   "substrate_top_r15": {
+    "min": 199.97,
+    "max": 200.04,
+    "range_K": 0.06,
+    "n": 135
+   },
+   "substrate_top_r19": {
+    "min": 199.97,
+    "max": 200.06,
+    "range_K": 0.09,
+    "n": 227
+   },
+   "bodies": {
+    "substrate": {
+     "min": 199.97,
+     "mean": 200.1,
+     "max": 200.24
+    },
+    "heater plate": {
+     "min": 200.27,
+     "mean": 201.08,
+     "max": 201.68
+    },
+    "rope": {
+     "min": 200.09,
+     "mean": 200.59,
+     "max": 200.98
+    },
+    "block": {
+     "min": 197.95,
+     "mean": 199.32,
+     "max": 201.55
+    },
+    "standoffs": {
+     "min": 100.27,
+     "mean": 127.58,
+     "max": 150.91
+    },
+    "deck": {
+     "min": 59.56,
+     "mean": 60.08,
+     "max": 61.16
+    },
+    "floor": {
+     "min": 54.57,
+     "mean": 58.07,
+     "max": 59.71
+    },
+    "rod": {
+     "min": 31.36,
+     "mean": 84.6,
+     "max": 200.71
+    },
+    "gland": {
+     "min": 56.59,
+     "mean": 57.22,
+     "max": 57.78
+    },
+    "clamp": {
+     "min": 31.31,
+     "mean": 31.35,
+     "max": 31.5
+    },
+    "platform": {
+     "min": 25.0,
+     "mean": 30.28,
+     "max": 31.3
+    },
+    "stage body": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    },
+    "riser": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    },
+    "recoater stage": {
+     "min": 60.61,
+     "mean": 65.82,
+     "max": 71.0
+    },
+    "nozzle": {
+     "min": 113.26,
+     "mean": 114.01,
+     "max": 115.0
+    },
+    "nozzle base": {
+     "min": 101.05,
+     "mean": 146.67,
+     "max": 199.75
+    },
+    "collector": {
+     "min": 118.61,
+     "mean": 119.39,
+     "max": 120.54
+    },
+    "collector base": {
+     "min": 104.59,
+     "mean": 160.92,
+     "max": 199.41
+    }
+   },
+   "oring_upper": 61.62,
+   "oring_lower": 52.96,
+   "deck_under_recoater": {
+    "mean": 60.1,
+    "max": 60.32
+   },
+   "clearance": [
+    {
+     "z_mm": -29.0,
+     "T_plate": 201.11,
+     "T_long_walls": 199.3,
+     "T_end_walls": 199.41,
+     "d_clearance_x_um": -1.97,
+     "d_clearance_y_um": -0.6
+    },
+    {
+     "z_mm": -27.0,
+     "T_plate": 201.11,
+     "T_long_walls": 199.24,
+     "T_end_walls": 199.56,
+     "d_clearance_x_um": -2.05,
+     "d_clearance_y_um": -0.51
+    },
+    {
+     "z_mm": -25.0,
+     "T_plate": 201.12,
+     "T_long_walls": 199.27,
+     "T_end_walls": 199.42,
+     "d_clearance_x_um": -2.02,
+     "d_clearance_y_um": -0.6
+    },
+    {
+     "z_mm": -23.0,
+     "T_plate": 201.1,
+     "T_long_walls": 199.37,
+     "T_end_walls": 199.46,
+     "d_clearance_x_um": -1.87,
+     "d_clearance_y_um": -0.56
+    },
+    {
+     "z_mm": -21.0,
+     "T_plate": 201.11,
+     "T_long_walls": 199.35,
+     "T_end_walls": 199.63,
+     "d_clearance_x_um": -1.9,
+     "d_clearance_y_um": -0.47
+    },
+    {
+     "z_mm": -19.0,
+     "T_plate": 201.11,
+     "T_long_walls": 199.35,
+     "T_end_walls": 199.46,
+     "d_clearance_x_um": -1.91,
+     "d_clearance_y_um": -0.57
+    },
+    {
+     "z_mm": -17.0,
+     "T_plate": 201.12,
+     "T_long_walls": 199.4,
+     "T_end_walls": 199.5,
+     "d_clearance_x_um": -1.84,
+     "d_clearance_y_um": -0.55
+    },
+    {
+     "z_mm": -15.0,
+     "T_plate": 201.11,
+     "T_long_walls": 199.26,
+     "T_end_walls": 199.58,
+     "d_clearance_x_um": -2.01,
+     "d_clearance_y_um": -0.5
+    },
+    {
+     "z_mm": -13.0,
+     "T_plate": 201.09,
+     "T_long_walls": 199.25,
+     "T_end_walls": 199.43,
+     "d_clearance_x_um": -2.01,
+     "d_clearance_y_um": -0.57
+    },
+    {
+     "z_mm": -11.0,
+     "T_plate": 201.06,
+     "T_long_walls": 199.28,
+     "T_end_walls": 199.43,
+     "d_clearance_x_um": -1.92,
+     "d_clearance_y_um": -0.56
+    },
+    {
+     "z_mm": -9.0,
+     "T_plate": 201.03,
+     "T_long_walls": 199.18,
+     "T_end_walls": 199.39,
+     "d_clearance_x_um": -2.03,
+     "d_clearance_y_um": -0.57
+    },
+    {
+     "z_mm": -7.0,
+     "T_plate": 200.51,
+     "T_long_walls": 199.14,
+     "T_end_walls": 199.55,
+     "d_clearance_x_um": -1.39,
+     "d_clearance_y_um": -0.15
+    },
+    {
+     "z_mm": -5.0,
+     "T_plate": 200.47,
+     "T_long_walls": 199.17,
+     "T_end_walls": 199.33,
+     "d_clearance_x_um": -1.3,
+     "d_clearance_y_um": -0.27
+    },
+    {
+     "z_mm": -3.0,
+     "T_plate": 200.1,
+     "T_long_walls": 199.07,
+     "T_end_walls": 199.29,
+     "d_clearance_x_um": -0.93,
+     "d_clearance_y_um": -0.06
+    },
+    {
+     "z_mm": -1.0,
+     "T_plate": 200.07,
+     "T_long_walls": 198.99,
+     "T_end_walls": 199.27,
+     "d_clearance_x_um": -1.0,
+     "d_clearance_y_um": -0.06
+    }
+   ],
+   "substrate_top_all": {
+    "min": 199.97,
+    "mean": 200.07,
+    "max": 200.18,
+    "range_K": 0.21,
+    "n": 1181
+   },
+   "blanks_area": {
+    "min": 199.97,
+    "mean": 200.06,
+    "max": 200.18,
+    "range_K": 0.2,
+    "n": 891,
+    "ends_mean": 200.12,
+    "middle_mean": 200.0,
+    "minus_x_end_mean": 200.17,
+    "plus_x_end_mean": 200.07,
+    "ends_minus_middle_K": 0.12,
+    "bars": [
+     {
+      "y": [
+       -22.5,
+       -9.5
+      ],
+      "min": 199.97,
+      "mean": 200.06,
+      "max": 200.18,
+      "range_K": 0.2
+     },
+     {
+      "y": [
+       -6.5,
+       6.5
+      ],
+      "min": 200.0,
+      "mean": 200.07,
+      "max": 200.18,
+      "range_K": 0.18
+     },
+     {
+      "y": [
+       9.5,
+       22.5
+      ],
+      "min": 199.98,
+      "mean": 200.06,
+      "max": 200.17,
+      "range_K": 0.19
+     }
+    ],
+    "profile_x": {
+     "x": [
+      -52.0,
+      -48.0,
+      -44.0,
+      -40.0,
+      -36.0,
+      -32.0,
+      -28.0,
+      -24.0,
+      -20.0,
+      -16.0,
+      -12.0,
+      -8.0,
+      -4.0,
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0,
+      36.0,
+      40.0,
+      44.0,
+      48.0,
+      52.0
+     ],
+     "T": [
+      200.173,
+      200.171,
+      200.167,
+      200.158,
+      200.145,
+      200.129,
+      200.108,
+      200.087,
+      200.065,
+      200.044,
+      200.026,
+      200.01,
+      199.999,
+      199.992,
+      199.99,
+      199.993,
+      199.999,
+      200.009,
+      200.021,
+      200.036,
+      200.049,
+      200.061,
+      200.07,
+      200.075,
+      200.076,
+      200.073,
+      200.07
+     ]
+    }
+   },
+   "block_spread": {
+    "all": {
+     "min": 197.95,
+     "mean": 199.32,
+     "max": 201.55,
+     "range_K": 3.6,
+     "n": 8376
+    },
+    "bore_wall": {
+     "min": 198.17,
+     "mean": 199.3,
+     "max": 200.68,
+     "range_K": 2.51,
+     "n": 2391
+    }
+   },
+   "stages": {
+    "recoater stage": {
+     "min": 60.61,
+     "mean": 65.82,
+     "max": 71.0
+    },
+    "platform": {
+     "min": 25.0,
+     "mean": 30.28,
+     "max": 31.3
+    },
+    "stage body": {
+     "min": 25.0,
+     "mean": 25.0,
+     "max": 25.0
+    }
+   },
+   "flows_W": {
+    "plate_stack_to_block": 4.494,
+    "plate_stack_to_rod": 1.312,
+    "plate_stack_to_powder": 0.0,
+    "plate_stack_exposed": 13.843,
+    "rod_to_clamp": 0.853,
+    "rod_to_gland": 0.021,
+    "block_to_standoffs": 8.268,
+    "block_to_nozzle_collector": 16.014,
+    "deck_to_floor": 13.642,
+    "jet_faces": 11.731,
+    "exposed_total": 73.515,
+    "exposed_by_body": {
+     "substrate": 9.478,
+     "heater plate": 4.292,
+     "rope": 0.073,
+     "block": 33.996,
+     "standoffs": 1.143,
+     "deck": -2.793,
+     "floor": 11.638,
+     "rod": 0.349,
+     "gland": 2.035,
+     "clamp": 0.449,
+     "platform": 0.485,
+     "stage body": -0.0,
+     "riser": -0.0,
+     "recoater stage": -3.645,
+     "nozzle": 3.982,
+     "nozzle base": 2.823,
+     "collector": 4.862,
+     "collector base": 4.347
+    },
+    "to_box_inside_W": 55.954,
+    "to_room_outside_W": 17.561,
+    "to_argon_W": 0.0,
+    "box_air_load_W": 55.954
+   },
+   "heat_cap_JK": {
+    "substrate": 82.6,
+    "heater plate": 321.2,
+    "rope": 11.4,
+    "block": 616.4,
+    "standoffs": 8.1,
+    "deck": 1732.3,
+    "floor": 941.6,
+    "rod": 10.5,
+    "gland": 153.0,
+    "clamp": 207.4,
+    "platform": 42.7,
+    "stage body": 260.8,
+    "riser": 1477.6,
+    "recoater stage": 140.1,
+    "nozzle": 74.9,
+    "nozzle base": 13.2,
+    "collector": 40.5,
+    "collector base": 9.4
+   },
+   "mass_kg": {
+    "substrate": 0.0922,
+    "heater plate": 0.3585,
+    "rope": 0.0228,
+    "block": 0.6879,
+    "standoffs": 0.0161,
+    "deck": 1.9334,
+    "floor": 1.8832,
+    "rod": 0.0211,
+    "gland": 0.3059,
+    "clamp": 0.2315,
+    "platform": 0.0477,
+    "stage body": 0.2911,
+    "riser": 1.6491,
+    "recoater stage": 0.1564,
+    "nozzle": 0.0836,
+    "nozzle base": 0.0098,
+    "collector": 0.0452,
+    "collector base": 0.007
+   },
+   "box_air_from_load": {
+    "fan": 30.2,
+    "still": 42.4,
+    "hA_fan_WK": 10.74,
+    "hA_still_WK": 3.22
+   },
+   "gas_on": false,
+   "seconds": 856.3
+  }
+ }
+}

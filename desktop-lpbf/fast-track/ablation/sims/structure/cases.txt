@@ -1,0 +1,13 @@
+baseline
+baseline_714kg
+S1_no_braces
+S1a_no_base_knee
+S1b_no_front_knee
+S2_no_foot_plates
+S4ref_welded_steel_rigid_base
+S6_generic_bench
+S6b_generic_bench_unanchored
+F1_half_screws
+F1b_quarter_stiffness
+F2_welded_steel_2in_plate
+F2b_welded_steel_no_plate

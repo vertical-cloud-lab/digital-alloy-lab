@@ -1,0 +1,7 @@
+# <name>.tar <folder>, packed by scripts/orc_bundle.sh in orc-data.yml
+558-ablation-results.tar desktop-lpbf/fast-track/ablation/results
+558-ablation-sims.tar desktop-lpbf/fast-track/ablation/sims
+558-ablation-model.tar desktop-lpbf/fast-track/ablation/model
+558-ablation-orc.tar desktop-lpbf/fast-track/ablation/orc
+558-ablation-figures.tar desktop-lpbf/fast-track/ablation/figures
+558-ablation-data.tar desktop-lpbf/fast-track/ablation/data
