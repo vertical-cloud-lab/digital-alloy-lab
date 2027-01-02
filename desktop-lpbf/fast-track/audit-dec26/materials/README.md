@@ -277,9 +277,10 @@ Temperatures are the FE's. Limits are makers' numbers where cited, otherwise the
 (`MK-17b`, beside the gland, up to about 77 °C in still air), and the H2D's PC
 (`L049`) is right for all of them. Issue 445's calls stand. PPS-CF inside the box adds cost and solves nothing
 that 6061 doesn't. Flame-retardant PC is not needed where nothing burns. As for resin: the Form 4 in 117 EB
-stocks Tough, Clear and Gray, whose heat deflection temperatures (roughly 50-75 °C at 0.45 MPa, est. from
-Formlabs' standard resins) sit close to these parts' 50 °C and below `MK-17b`'s 77 °C still-air bound. Formlabs' High Temp resin would take the heat,
-but it is brittle and would be one more resin to buy. PC stays.
+runs Grey V5, Clear V5 and Tough 2000, whose heat deflection temperatures at 0.45 MPa are 71, 74 and 70 °C
+(63 °C for Tough 2000 V1; Formlabs' data as copied in `shop/machines.csv`). That is above these parts' 50 °C with
+the fan, but below `MK-17b`'s 77 °C still-air bound, and a part under steady load creeps below its HDT.
+Formlabs' High Temp resin would take the heat, but it is brittle and would be one more resin to buy. PC stays.
 `MK-17b` (the lead terminal bracket under the gland) sees about 50 °C, 77 °C at worst in still air, far below
 PC's heat deflection temperature. `MK-18a`, printed, must be used with the guide laser only; label it.
 
