@@ -94,8 +94,10 @@ def run_eifn_noisy(seed: int, method: str, args, opt: dict) -> dict:
     full = prob.full_cost
     cost, wall = args.n_init * full, fit0
     f_star = opt["f"]
+    x_ref = None  # the last refined recommendation
 
     def record(b, fit_s, acq_s, Xb=None, Yb=None, best_f=None):
+        nonlocal x_ref
         x_rec = mb.recommend(models, prob, torch.cat([X_rec_grid, X]))
         y_true = true_final(prob, X)
         e = {"batch": b, "cost": cost, "wall": wall, "fit_seconds": fit_s, "acq_seconds": acq_s,
@@ -105,9 +107,10 @@ def run_eifn_noisy(seed: int, method: str, args, opt: dict) -> dict:
              "best_noisy_observation": float(prob.objective(Y, X).max()),
              "feasible_evaluated": int((prob.objective_true(X) == prob.evaluate_true(X)[:, 9]).sum())}
         if getattr(args, "refine_rec", False):
-            # the recommendation refined with L-BFGS-B, as pKGFN's runs record it (issue 464)
-            x_ref = refine_recommendation(models, prob, torch.cat([X_rec_grid, X]),
-                                          n_starts=getattr(args, "rec_starts", 3))
+            # the recommendation refined with L-BFGS-B, as pKGFN's runs record it (issue 464),
+            # also from the last one (since PR 468)
+            starts = torch.cat([X_rec_grid, X] if x_ref is None else [X_rec_grid, X, x_ref.unsqueeze(0)])
+            x_ref = refine_recommendation(models, prob, starts, n_starts=getattr(args, "rec_starts", 3))
             e["regret_refined"] = f_star - float(true_final(prob, x_ref.unsqueeze(0)))
             e["x_refined"] = x_ref.tolist()
         if Xb is not None:

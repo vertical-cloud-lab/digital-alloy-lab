@@ -178,11 +178,13 @@ def search_reuse(models, prob, best_f, powders, measured, X, seed, args):
 # ---------------------------------------------------------------------------
 
 
-def regrets(models, prob, X, Y, grid, f_star, rec_starts):
-    """The history entry's regrets, on the noiseless network, and the refined recommendation."""
+def regrets(models, prob, X, Y, grid, f_star, rec_starts, x_last=None):
+    """The history entry's regrets, on the noiseless network, and the refined recommendation.
+    As pKGFN's, the refinement also starts from the last refined recommendation ``x_last``."""
     X_rec = torch.cat([grid, X])
     x_rec = recommend(models, prob, X_rec)
-    x_ref = refine_recommendation(models, prob, X_rec, n_starts=rec_starts)
+    starts = X_rec if x_last is None else torch.cat([X_rec, x_last.unsqueeze(0)])
+    x_ref = refine_recommendation(models, prob, starts, n_starts=rec_starts)
     with torch.no_grad():
         y_true = prob.objective_true(X)
         y_obj = prob.objective(Y, X)
@@ -313,8 +315,9 @@ def run(arm, seed, args, steps_path=None, init_dir=C_LPBF, max_evals=None):
                                  samples=args.samples, thinning=args.thinning)
         fit_s = time.perf_counter() - t0
         wall += acq_s + fit_s
+        x_last = torch.tensor(history[-1]["x_refined"], dtype=torch.double)
         e = {"batch": b, "cost": cost, "wall": wall, "fit_seconds": fit_s, "acq_seconds": acq_s,
-             **regrets(models, prob, X, Y, grid, f_star, args.rec_starts), **info,
+             **regrets(models, prob, X, Y, grid, f_star, args.rec_starts, x_last), **info,
              "X": [x.tolist()], "y_final": [float(y[9])],
              "y_final_true": [float(prob.objective_true(x.unsqueeze(0))[0])],
              "kind": kind, "powder": j, "log_ei": info["log_ei_new"] if kind == "new" else r["log_ei"]}
