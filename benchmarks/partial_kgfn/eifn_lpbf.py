@@ -10,7 +10,7 @@ Three arms, which differ only in the powder an evaluation prints on and what it 
   one (1051), whichever has the larger expected improvement per dollar (log EI minus log
   cost). Once less than 1051 is left, it reuses.
 
-Every arm starts from C's 16-point Sobol design and its initial NUTS fit, and spends a budget
+Every arm starts from the shared 16-point Sobol design and initial NUTS fit, and spends a budget
 of 24 full passes after the design: 24 evaluations for ``new``, 33 for ``reuse``. After each
 evaluation, the nodes that got a training row are refitted with NUTS.
 

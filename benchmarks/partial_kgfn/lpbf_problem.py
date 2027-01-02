@@ -66,7 +66,8 @@ weight ``PENALTY``): equal to yield strength inside the window (2.2% of the box)
 outside it. Its maximum, 0.7282, is on the keyholing boundary at an interior power and
 composition. ``LPBFNetwork(window=False)`` gives the plain yield strength. The constraints
 are known functions of modeled outputs, so the optimizer applies them to the network's samples
-(``orc/lpbf.py``), not to a GP of its own.
+(the objective of ``eifn_lpbf.full_network``; ``pkgfn_lpbf.expected_objective``), not to a GP of
+its own.
 
 **Regret** is measured on the noiseless network (``objective_true``); ``optimum.json`` holds
 its maximum (``lpbf_optimum``).
@@ -94,10 +95,6 @@ NAMES = ["phase_fraction", "solidification_range", "d50", "apparent_density", "m
          "melt_pool_depth", "layer_quality", "residual_stress", "part_density", "yield_strength"]
 INPUT_NAMES = ["comp_1", "comp_2", "comp_3", "atom_1", "atom_2", "power", "speed", "spot_size",
                "hatch", "rotation", "contour", "preheat", "dwell"]
-# the file's nine nodes as groups of single-output nodes, and their costs (USD, the file's
-# NODE_COSTS; atomization, 200 per composition, comes before any powder measurement)
-GROUPS = {"calphad": [0, 1], "powder_psd": [2], "powder_dens": [3], "energy": [4, 5], "scan": [6],
-          "thermal": [7], "density": [8], "mech": [9]}
 # 3% of each node's output range over 2^14 Sobol points (``noise_levels(0.03)``; checked by
 # test_lpbf_problem.py)
 NOISE_SD = [0.029997, 0.020998, 0.008681, 0.013015, 0.022734, 0.024470, 0.016503, 0.007013,
@@ -177,7 +174,6 @@ class LPBFNetwork:
         self.noise_sd = torch.tensor(NOISE_SD if noise_sd is None else noise_sd, dtype=torch.double)
         self.noise_salt = noise_salt
         self.full_cost = demo.FULL_PIPELINE_COST  # every node of the file, and atomization
-        self.group_costs = {g: demo.NODE_COSTS[g] for g in GROUPS}
 
     def node_input(self, k: int, X: Tensor, Y: Tensor) -> Tensor:
         parts = [X[..., self.active_input_indices[k]]] + [Y[..., [j]] for j in self.parent_nodes[k]]

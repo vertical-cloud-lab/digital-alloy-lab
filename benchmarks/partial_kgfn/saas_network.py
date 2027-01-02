@@ -95,9 +95,10 @@ def node_data(prob, X, Y):
 
 
 def initial_fit(prob, seed, init_dir, n_init=16):
-    """C's initial design for ``seed`` (``n_init`` Sobol points), its noisy observations, and
-    the node models rebuilt from C's initial NUTS draws (``init_dir/init/seed{seed}.json``).
-    Every method starts from these."""
+    """The initial design for ``seed`` (``n_init`` Sobol points), its noisy observations, and
+    the node models rebuilt from the initial NUTS draws saved in ``init_dir/init/seed{seed}.json``
+    (``orc/results_followup/c_lpbf/``, fitted once for issue 343's benchmark). Every method starts
+    from these."""
     X = draw_sobol_samples(bounds=prob.bounds, n=n_init, q=1, seed=seed).squeeze(-2)
     Y = prob.evaluate(X)
     tX, tY = node_data(prob, X, Y)

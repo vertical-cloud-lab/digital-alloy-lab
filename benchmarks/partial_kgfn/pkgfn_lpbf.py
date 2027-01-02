@@ -343,6 +343,7 @@ def mixture_fantasy_condition(model, P, z, config_of_fantasy):
     shape = B + (F, C, n)
     Y_cond = y.reshape(B + (F, 1, n)).expand(shape).unsqueeze(-1)
     X_cond = P.reshape(B + (1, 1, n, d)).expand(shape + (d,))
+    # condition_on_observations applies the model's input and outcome transforms to X_cond and Y_cond
     return model.condition_on_observations(X=X_cond, Y=Y_cond), ll
 
 
@@ -468,8 +469,9 @@ def fit_group(models, tX, tY, nodes, args, seed, batch):
 
 
 def run_pkgfn_lpbf(seed, args, f_star, init_dir):
-    """pKGFN from C's initial design and NUTS fit, until the cost reaches that of C's EIFN runs
-    (``n_init + evals`` full passes), or after ``max_batches`` steps or ``max_seconds``.
+    """pKGFN from the shared initial design and NUTS fit. Steps run while the cost is below that of
+    the EIFN runs (``n_init + evals`` full passes), so the last step can pass it by up to one
+    group's cost; or until ``max_batches`` steps or ``max_seconds``.
 
     With ``args.replay_log``, the steps of that log are repeated first (only the logged group
     is searched) and checked against it, then the run carries on."""

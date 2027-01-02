@@ -1,5 +1,6 @@
-"""Tests for pKGFN on the LPBF network (``pkgfn_lpbf.py``, issue 464) and the group-aware
-knowledge gradient it shares with Manu's pKGFN (``mcmc_batch.group_kg_values``).
+"""Tests for pKGFN on the LPBF network (``pkgfn_lpbf.py``, issue 464). Some tests compare its
+group knowledge gradient with the batch code's (``batch/mcmc_batch.group_kg_values``), which
+matches it with the plug-in window, or run it through ``orc/step3.py``.
 
 Run from the repo root: ``python -m pytest benchmarks/partial_kgfn/test_pkgfn_lpbf.py``.
 """
